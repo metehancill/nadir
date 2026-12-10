@@ -84,7 +84,7 @@ content/packs.json           paket sırası (günlük seçimi belirler, değişt
 src/template.html            sayfa, arayüz ve oyun mantığı
 src/stage.js                 arka plan sahnesi ve rakım geçişleri
 src/match.js                 Türkçe normalleştirme ve cevap eşleştirme
-src/assets/                  ikon, tilki sprite'ları, arka plan manzaraları
+src/assets/                  ikon ve tilki sprite'ları (manzaralar kodla üretilir)
 scripts/                     derleme ve içerik doğrulama
 tests/                       günlük seçim ve tarayıcı testleri
 ```

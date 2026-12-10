@@ -1,13 +1,14 @@
 /* ---------- orman sahnesi ----------
-   Tam ekran arka plan: 4 görsel (gece ormanı, şafak, sabah, zirve). Oyuncunun rakımı (kazandığı metre) arttıkça
-   görseller birbirine karışarak karanlıktan en parlak dağ manzarasına geçer. Üstüne yıldız, ateşböceği, düşen yaprak,
-   ön plan otları, hız çizgileri ve kıvılcım çizilir. Tilki bu sahnede DEĞİL; popup'ın yanında "buddy" olarak durur.
-   Canvas küçük çözünürlükte çizilip CSS ile (tam sayı katı) büyütülür: 8-bit görünüm. */
+   Tam ekran arka plan: 4 manzara KODLA üretilir (piksel çizim, harici görsel yok): gece ormanı, şafak, sabah, zirve.
+   Dördü aynı kompozisyondur (solda uzun çamlar, ortada göl/çayır ve tepeler, altta patika, sağda dağ); yalnız renk ve ışık
+   değişir. Oyuncunun rakımı (kazandığı metre) arttıkça manzaralar birbirine karışarak karanlıktan en parlak zirveye geçer.
+   Üstüne yıldız, ateşböceği, düşen yaprak, ön plan otları, hız çizgileri ve kıvılcım çizilir.
+   Tilki bu sahnede DEĞİL; popup'ın yanında "buddy" olarak durur.
+   Manzaralar ekranın mantıksal çözünürlüğünde (CSS'te tam sayı katı büyütülür) üretilir: keskin 8-bit görünüm. */
 /* animasyonlar HER ZAMAN açık (kapatma seçeneği yok); sistemin 'hareketi azalt' ayarı yok sayılır. reduced() eski çağrılar için sabit false */
 function reduced(){ return false; }
 var ICON_URL = '@@ICON@@';
 var FOXIMG = /*@@FOXIMG@@*/null;
-var BGIMG = /*@@BGIMG@@*/null;
 /* rakım: 0 m = gece ormanı, ALT_TOP m = zirve. Bölgeler eşit aralıklı: gece, şafak, sabah, zirve */
 var ALT_TOP = 450, ALT_NAMES = ['GECE', 'ŞAFAK', 'SABAH', 'ZİRVE'];
 function altP(m){ return Math.max(0, Math.min(3, m / ALT_TOP * 3)); }
@@ -15,11 +16,141 @@ function altZone(m){ return ALT_NAMES[Math.min(3, Math.floor(altP(m)))]; }
 function altFrac(m){ return Math.max(0, Math.min(1, m / ALT_TOP)); }
 
 var Scene = (function(){
-  var imgs = BGIMG.map(function(u){ var im = new Image(); im.src = u; return im; });
-  var BL = null;
+  /* paletler: 0 gece, 1 şafak, 2 sabah, 3 zirve */
+  var PAL = [
+    { sky: [[0, '#071228'], [.55, '#14284d'], [1, '#3a5f86']], mtn: '#243f5e', peak: .50, hill1: '#1d3a52', hill2: '#173047', fog: '#4a6f94', fogA: .3,
+      p1: '#09201a', p2: '#0f2e25', p3: '#1b4638', trunk: '#161210', g1: '#15343a', g2: '#0f2830', g3: '#0a1c24', tuft: '#245048', rock: ['#26364c', '#384c66'],
+      bush: ['#0c2822', '#16403a'], path: ['#304657', '#293b4b', '#213240'], fgd: '#050c16', lake: ['#2c5078', '#16335c'], hi: '#7fa0c8',
+      clouds: [[.15, .12, .7, .05, '#1c3358', .75], [.55, .2, .8, .045, '#223d66', .6], [.3, .3, .9, .04, '#1a2f52', .55], [.8, .36, .6, .03, '#2a4a76', .5]] },
+    { sky: [[0, '#8fa6cf'], [.5, '#e3b3b4'], [1, '#fbe0b4']], mtn: '#a99bbd', peak: .44, hill1: '#9ba3b6', hill2: '#6f8c78', fog: '#efd9d8', fogA: .45,
+      p1: '#1d4235', p2: '#2b5845', p3: '#46806a', trunk: '#382a20', g1: '#6d9858', g2: '#4c7b47', g3: '#2f5838', tuft: '#8ab56a', rock: ['#686d7e', '#888ea0'],
+      bush: ['#2a5a3a', '#3e7a4a'], path: ['#d6bb88', '#bfa071', '#a78959'], fgd: '#0f2419', hi: '#fff0c8', glow: [.62, .6, '#ffe6b0'],
+      clouds: [[.1, .2, .6, .018, '#f6c9c4', .8], [.5, .28, .7, .016, '#f2bcb8', .7], [.3, .4, .5, .014, '#fde0c8', .7], [.75, .15, .5, .016, '#e9b6c4', .6]] },
+    { sky: [[0, '#9fd0d8'], [.55, '#d6e6e2'], [1, '#f1e4d8']], mtn: '#a5b8c0', peak: .44, hill1: '#a2b8b8', hill2: '#78a088', fog: '#e6ece8', fogA: .4,
+      p1: '#1e4839', p2: '#2e5f47', p3: '#4a8a68', trunk: '#483424', g1: '#76a25a', g2: '#568a4b', g3: '#366a3c', tuft: '#9cc476', rock: ['#6a7280', '#8a92a0'],
+      bush: ['#2d613d', '#45804d'], path: ['#d4bd8c', '#bea373', '#a68a5b'], fgd: '#122f1f', hi: '#fff6dc', glow: [.6, .6, '#fff2d6'],
+      clouds: [[.12, .18, .5, .02, '#f2f6f4', .55], [.6, .26, .6, .018, '#f2f6f4', .5]] },
+    { sky: [[0, '#4f9ee0'], [.5, '#86c4ee'], [1, '#d2eaf6']], mtn: '#9db8d6', peak: .36, snow: '#f5f9ff', snow2: '#c0d4ee', hill1: '#86b4a8', hill2: '#5c9a58', fog: '#e8f4fa', fogA: .3,
+      p1: '#1e5833', p2: '#2c7240', p3: '#4a9a54', trunk: '#593b25', g1: '#90c23c', g2: '#68a23a', g3: '#3e7a30', tuft: '#b8dc5a', rock: ['#6e7683', '#8e96a4'],
+      bush: ['#2e6a37', '#498b47'], path: ['#dfc78f', '#c8ad77', '#af915f'], fgd: '#17401c', sun: [.5, .13, .05],
+      clouds: [[.12, .22, .22, .06, '#ffffff', 1, '#cfe4f4'], [.62, .16, .2, .05, '#ffffff', 1, '#cfe4f4'], [.34, .4, .3, .07, '#ffffff', .95, '#d6e8f6'], [.95, .3, .22, .06, '#ffffff', .95, '#cfe4f4']] }
+  ];
+  function hex(c){ return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function mix(a, b, t){ var A = hex(a), B = hex(b); return 'rgb(' + Math.round(A[0] + (B[0] - A[0]) * t) + ',' + Math.round(A[1] + (B[1] - A[1]) * t) + ',' + Math.round(A[2] + (B[2] - A[2]) * t) + ')'; }
+  function grad(st, t){ for(var i = 1; i < st.length; i++){ if(t <= st[i][0]){ var a = st[i - 1], b = st[i]; return mix(a[1], b[1], (t - a[0]) / (b[0] - a[0] || 1)); } } return st[st.length - 1][1]; }
   function mk(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-  function rc(x, col, X, Y, w, h){ x.fillStyle = col; x.fillRect(X, Y, w, h); }
-  /* ön plan otları: ekranın altına hizalı iki katman */
+  function rc(x, col, X, Y, w, h){ x.fillStyle = col; x.fillRect(Math.round(X), Math.round(Y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); }
+  function ell(x, cx, cy, rx, ry, col){ ry = Math.max(1, Math.round(ry)); for(var d = -ry; d <= ry; d++){ var hw = Math.round(rx * Math.sqrt(1 - (d / ry) * (d / ry))); rc(x, col, cx - hw, cy + d, hw * 2 + 1, 1); } }
+  function hash(n){ var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }
+
+  /* çam: katman katman üçgen; sol yarı koyu, sağ yarı açık, kenarlarda hafif tırtık. bare: gövde oranı */
+  function pine(x, rn, cx, base, h, w, c1, c2, c3, trunk, bare){
+    var fh = Math.round(h * (1 - bare)), tiers = Math.max(3, Math.round(fh / 9)), th = fh / tiers, r, top = base - h;
+    if(bare > 0) rc(x, trunk, cx - Math.max(1, Math.round(w * .06)), top + fh - 2, Math.max(2, Math.round(w * .12)), h - fh + 2);
+    for(r = 0; r < fh; r++){
+      var tier = Math.floor(r / th), inner = r - tier * th, half = Math.max(1, Math.round((w / 2) * ((tier + 1) / tiers) * (.35 + .65 * inner / th)));
+      var j = rn() > .78 ? 1 : 0, y = top + r, mid = Math.round(half * .25);
+      rc(x, c1, cx - half - j, y, half + j + mid + 1, 1);
+      rc(x, c2, cx + mid, y, half - mid + j + 1, 1);
+      if(half > 2) rc(x, c3, cx + half - 1, y, 1 + j, 1);
+    }
+    if(bare === 0) rc(x, trunk, cx - 1, base - 2, 3, 3);
+  }
+  function snag(x, cx, base, h, col){ // yapraksız, ince uzun gövde ve birkaç dal
+    rc(x, col, cx - 1, base - h, 2, h);
+    for(var k = 0; k < 7; k++){ var by = base - h + 6 + k * 7, bl = 3 + (k % 3); rc(x, col, cx + (k % 2 ? 1 : -bl), by, bl, 1); rc(x, col, cx + (k % 2 ? bl : -bl - 1), by + 1, 1, 2); }
+  }
+  function bush(x, rn, cx, cy, r, cols){ ell(x, cx, cy, r, r * .62, cols[0]); ell(x, cx - r * .15, cy - r * .12, r * .8, r * .46, cols[1]); for(var k = 0; k < r; k++) rc(x, cols[1], cx - r + rn() * r * 1.6, cy - r * .5 + rn() * r * .6, 1, 1); }
+  function cloud(x, cx, cy, w, h, col, a, shade){
+    x.globalAlpha = a;
+    var bumps = [[0, 1, 1], [-.3, .55, .8], [.32, .6, .85], [.12, .5, 1.2]];
+    if(shade) bumps.forEach(function(b){ ell(x, cx + b[0] * w, cy + h * .35, w * b[1] * .5, h * b[2] * .55, shade); });
+    bumps.forEach(function(b){ ell(x, cx + b[0] * w, cy, w * b[1] * .5, h * b[2] * .55, col); });
+    x.globalAlpha = 1;
+  }
+
+  /* tek manzara: SW x SH piksel. Konumlar RW (= SH * 1.78) ve SH oranlarıyla verilir; böylece her çözünürlükte aynı kompozisyon */
+  function scene(i, SW, SH){
+    var P = PAL[i], c = mk(SW, SH), x = c.getContext('2d'), RW = Math.round(SH * 1.78), yH = Math.round(SH * .62), X, Y, k, rn, lake = !!P.lake;
+    function hy(px){ // zemin/tepe çizgisi
+      if(lake) return Math.round(SH * (px < .3 * RW ? .66 : .645));
+      return Math.round(SH * (px < .42 * RW ? .66 : .66 - Math.min(1, (px - .42 * RW) / (.58 * RW)) * .17));
+    }
+    // gökyüzü
+    for(Y = 0; Y < yH + 2; Y += 2) rc(x, grad(P.sky, Math.min(1, Y / yH)), 0, Y, SW, 2);
+    if(P.glow){ var g = P.glow; x.globalAlpha = .12; for(k = 9; k > 0; k--) ell(x, g[0] * RW, g[1] * SH, k * SH * .06, k * SH * .04, g[2]); x.globalAlpha = 1; }
+    if(P.sun){ var s = P.sun, sx = s[0] * RW, sy = s[1] * SH, sr = s[2] * SH;
+      x.globalAlpha = .06; for(k = 8; k > 1; k--) ell(x, sx, sy, sr * (1 + k * .45), sr * (1 + k * .45), '#ffffff'); x.globalAlpha = 1;
+      ell(x, sx, sy, sr, sr, '#fffbe0'); ell(x, sx, sy, sr * .75, sr * .75, '#ffffff'); }
+    P.clouds.forEach(function(cl){ for(var rep = 0; rep < 1 + Math.floor(SW / RW); rep++) cloud(x, (cl[0] + rep) * RW, cl[1] * SH, cl[2] * RW, cl[3] * SH + 2, cl[4], cl[5], cl[6]); });
+    // dağlar: soluk uzak sırt + ana tepe (zirvede karlı)
+    function peak(px0, top, half, col, snow, snow2){
+      var base = yH + 4;
+      for(X = Math.max(0, Math.round(px0 - half)); X < Math.min(SW, px0 + half); X++){
+        var d = Math.abs(X - px0) / half, yy = Math.round(top + (base - top) * Math.pow(d, .95) + (hash(X * .31) - .5) * 3 + Math.sin(X * .09) * 2);
+        rc(x, col, X, yy, 1, base - yy);
+        if(snow){ var sd = Math.round((base - top) * .34 * (1 - d) + hash(X * .7) * 3); if(sd > 1) rc(x, X > px0 ? snow2 : snow, X, yy, 1, sd); }
+        if(!snow && X > px0 && d < .8) rc(x, mix(col, P.fog, .25), X, yy + 2, 1, 2);
+      }
+    }
+    peak(.62 * RW, yH - SH * .2, .32 * RW, mix(P.mtn, grad(P.sky, 1), .45), null);
+    peak(.8 * RW, SH * P.peak, .3 * RW, P.mtn, P.snow, P.snow2);
+    peak(.97 * RW, SH * (P.peak + .1), .2 * RW, mix(P.mtn, P.hill1, .35), null);
+    // sis ve uzak tepeler
+    x.globalAlpha = P.fogA; rc(x, P.fog, 0, yH - SH * .1, SW, SH * .12); x.globalAlpha = 1;
+    for(X = 0; X < SW; X++){ var h1 = Math.round(yH + 2 - SH * (.03 + .035 * Math.sin(X / RW * 7 + 1) + .02 * Math.sin(X / RW * 17))); rc(x, P.hill1, X, h1, 1, SH - h1); }
+    // uzak, sisli çamlar (solda)
+    rn = mulberry(31);
+    for(k = 0; k < 26; k++){ var fx = rn() * .46 * RW, fh = SH * (.12 + .2 * rn() * (1 - fx / (.6 * RW))); pine(x, rn, Math.round(fx), yH + 6, Math.round(fh), Math.round(fh * .34), mix(P.p1, P.fog, .5), mix(P.p2, P.fog, .5), mix(P.p3, P.fog, .45), mix(P.trunk, P.fog, .5), 0); }
+    x.globalAlpha = P.fogA * .8; rc(x, P.fog, 0, yH - SH * .02, SW, SH * .08); x.globalAlpha = 1;
+    // orta tepeler ve zemin
+    for(X = 0; X < SW; X++){
+      var y0 = hy(X), n = (hash(X * .13) - .5) * 1.5, yy0 = Math.round(y0 + n), room = SH - yy0;
+      rc(x, P.hill2, X, yy0 - 3, 1, 3);
+      rc(x, P.g1, X, yy0, 1, room * .25); rc(x, mix(P.g1, P.g2, .5), X, yy0 + room * .25, 1, room * .3); rc(x, P.g2, X, yy0 + room * .55, 1, SH * .86 - yy0 - room * .55); rc(x, P.g3, X, SH * .86, 1, SH - SH * .86);
+    }
+    rn = mulberry(5);
+    for(k = 0; k < SW * SH / 55; k++){ var tx = Math.floor(rn() * SW), ty = Math.floor(rn() * SH); if(ty > hy(tx) + 3) rc(x, rn() > .5 ? P.tuft : P.g3, tx, ty, rn() > .6 ? 2 : 1, 1); }
+    if(lake){ // gece: sağda göl, uzak kıyıda koyu çam şeridi
+      for(X = Math.round(.28 * RW); X < SW; X++){ var lt = Math.round(SH * .645), lb = Math.round(SH * .745), edge = Math.min(1, (X - .28 * RW) / (.1 * RW));
+        for(Y = lt; Y < lb; Y++){ var q = (Y - lt) / (lb - lt); if(q < edge) rc(x, mix(P.lake[0], P.lake[1], q), X, Y, 1, 1); } }
+      rn = mulberry(9); for(k = 0; k < 90; k++){ var wx = .3 * RW + rn() * (SW - .3 * RW), wy = SH * (.66 + rn() * .075); rc(x, P.hi, wx, wy, 3 + rn() * 9, 1); }
+      rn = mulberry(13); for(X = Math.round(.55 * RW); X < SW; X += 2){ var th = SH * (.015 + .03 * rn()); rc(x, '#0b1d22', X, SH * .645 - th, 3, th + 1); }
+    }
+    // soldaki yer örtüsü (çalılık)
+    rn = mulberry(21);
+    for(k = 0; k < 26; k++) bush(x, rn, rn() * .46 * RW, SH * (.64 + rn() * .08), SH * (.02 + .03 * rn()), [P.bush[0], mix(P.bush[0], P.bush[1], .6)]);
+    // sol çam ormanı (ön sıra, en uzun)
+    var T = [[.045, .62, .685, 0], [.15, .5, .67, 0], [.215, .43, .655, 0], [.265, .35, .645, 0], [.315, .28, .64, 0], [.355, .21, .63, 0], [.39, .15, .625, 0], [.42, .1, .62, 0]];
+    rn = mulberry(77);
+    snag(x, Math.round(.115 * RW), Math.round(SH * .67), Math.round(SH * .6), P.trunk);
+    T.forEach(function(t, idx){ var h = Math.round(t[1] * SH); pine(x, rn, Math.round(t[0] * RW), Math.round(t[2] * SH), h, Math.round(h * (idx === 0 ? .36 : .34)), P.p1, P.p2, P.p3, P.trunk, idx === 0 ? .22 : (idx < 3 ? .12 : 0)); });
+    // sağ kıyı ve tepede küçük ağaçlar
+    rn = mulberry(88);
+    [[.845, .17], [.9, .1], [.935, .12], [.965, .09], [.99, .11], [1.04, .1], [1.1, .12], [1.2, .1]].forEach(function(t){ var px = Math.round(t[0] * RW); if(px < SW + 20) pine(x, rn, px, hy(px) + 2, Math.round(t[1] * SH), Math.round(t[1] * SH * .34), P.p1, P.p2, P.p3, P.trunk, 0); });
+    // patika
+    rn = mulberry(77);
+    var yP = Math.round(SH * .795), th2 = Math.round(SH * .05);
+    for(X = 0; X < SW; X++){ var w1 = Math.round(Math.sin(X / RW * 9) * SH * .008 + Math.sin(X / RW * 23) * SH * .004), t0 = yP + w1;
+      rc(x, P.path[0], X, t0, 1, th2 * .3); rc(x, P.path[1], X, t0 + th2 * .3, 1, th2 * .45); rc(x, P.path[2], X, t0 + th2 * .75, 1, th2 * .25); }
+    for(k = 0; k < SW / 2; k++){ rc(x, rn() > .5 ? mix(P.path[0], '#ffffff', .25) : P.path[2], rn() * SW, yP + rn() * th2, 2, 1); }
+    // kayalar, çalılar, çimen öbekleri
+    rn = mulberry(3);
+    [[.2, .735, .018], [.255, .75, .012], [.085, .725, .012], [.34, .92, .018], [.46, .95, .012], [.15, .93, .016]].forEach(function(r){ var rr = r[2] * SH; ell(x, r[0] * RW, r[1] * SH, rr * 1.2, rr, P.rock[0]); ell(x, r[0] * RW - rr * .15, r[1] * SH - rr * .25, rr * .8, rr * .6, P.rock[1]); });
+    [[.64, .625, .03], [.74, .615, .025], [.9, .6, .035], [.78, .84, .04], [.93, .8, .05], [1.1, .62, .03], [1.15, .82, .05]].forEach(function(b){ if(b[0] * RW < SW + 30) bush(x, rn, b[0] * RW, b[1] * SH, b[2] * SH, P.bush); });
+    for(k = 0; k < SW * .5; k++){ var gx = rn() * SW, gy = SH * (.7 + rn() * .3), gh = 2 + Math.floor(rn() * 4); rc(x, rn() > .4 ? P.tuft : P.g3, gx, gy - gh, 1, gh); }
+    if(i > 0) for(k = 0; k < 40; k++){ rc(x, k % 3 ? '#ffe27a' : '#f4b1c4', rn() * SW, SH * (.7 + rn() * .25), 1, 1); }
+    // ön plan: alt köşeler koyu
+    x.globalAlpha = .55; for(Y = Math.round(SH * .9); Y < SH; Y += 2){ var q2 = (Y - SH * .9) / (SH * .1); x.globalAlpha = .15 + .5 * q2; rc(x, P.fgd, 0, Y, SW, 2); } x.globalAlpha = 1;
+    return c;
+  }
+
+  var cache = {}, thumbs = [];
+  function build(SW, SH){ var key = SW + 'x' + SH; return cache[key] || (cache[key] = [0, 1, 2, 3].map(function(i){ return scene(i, SW, SH); })); }
+  /* ana sayfa küçük resimleri */
+  function thumb(i){ return thumbs[i] || (thumbs[i] = build(192, 108)[i].toDataURL('image/png')); }
+
+  var BL = null;
   function blades(seed, n, hmin, hr, c1, c2){
     var c = mk(512, 60), x = c.getContext('2d'), rn = mulberry(seed);
     for(var k = 0; k < n; k++){ var bx = Math.floor(rn() * 512), h = hmin + Math.floor(rn() * hr), bend = rn() > .5 ? 1 : -1;
@@ -30,20 +161,13 @@ var Scene = (function(){
     var tw = tile.width, s = ((Math.round(off) % tw) + tw) % tw;
     for(var x = -s; x < W; x += tw) ctx.drawImage(tile, x, y);
   }
-  /* görseli ekranı kaplayacak şekilde çiz; c: yatay kamera konumu 0..1 (0 = sol ağaçlar), zoom pay bırakır */
-  function cover(ctx, im, W, H, c, zoom){
-    var iw = im.naturalWidth, ih = im.naturalHeight; if(!iw) return false;
-    var k = Math.max(W / iw, H / ih) * zoom, dw = iw * k, dh = ih * k;
-    ctx.drawImage(im, -(dw - W) * c, -(dh - H) * .8, dw, dh); return true;
-  }
-  /* o: p (0..3 rakım konumu), c (kamera), zoom, cam (ön plan kayması), t, speed, sparks, fg (ön plan otları) */
+  /* o: sc (manzara dizisi), p (0..3 rakım konumu), c (kamera 0..1), cam (ön plan kayması), t, speed, sparks, fg (ön plan otları) */
   function draw(ctx, W, H, o){
-    var p = o.p, t = o.t, i = Math.min(2, Math.floor(p)), f = p >= 3 ? 1 : p - i, rn, n;
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1;
-    rc(ctx, '#0a1729', 0, 0, W, H);
-    cover(ctx, imgs[i], W, H, o.c, o.zoom);
-    if(f > .003){ ctx.globalAlpha = f * f * (3 - 2 * f); cover(ctx, imgs[i + 1], W, H, o.c, o.zoom); ctx.globalAlpha = 1; }
-    ctx.imageSmoothingEnabled = false;
+    var p = o.p, t = o.t, i = Math.min(2, Math.floor(p)), f = p >= 3 ? 1 : p - i, rn, n, sc = o.sc;
+    ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1;
+    var ox = -Math.round((sc[0].width - W) * o.c);
+    ctx.drawImage(sc[i], ox, 0);
+    if(f > .003){ ctx.globalAlpha = f * f * (3 - 2 * f); ctx.drawImage(sc[i + 1], ox, 0); ctx.globalAlpha = 1; }
     // yıldızlar (yalnız geceye yakınken)
     n = Math.max(0, 1 - p * 1.25);
     if(n > 0){
@@ -77,12 +201,12 @@ var Scene = (function(){
     }
     if(o.sparks) o.sparks.forEach(function(q){ rc(ctx, q.c, Math.round(q.x), Math.round(q.y), q.s, q.s); });
   }
-  return { draw: draw, imgs: imgs };
+  return { draw: draw, build: build, thumb: thumb };
 })();
 
 var Stage = (function(){
   var host = $('stage'), cv = $('stageCv'), cx = cv.getContext('2d');
-  var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, raf = 0, last = 0, T = 0;
+  var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, raf = 0, last = 0, T = 0, scn = null;
   var SCR = [20, 45, 100, 170, 280];            // seviyeye göre kamera/ön plan kayma miktarı (mantıksal piksel)
   var s = { scroll: 0, sc0: 0, sc1: 0, bt0: 0, bdur: 1, burst: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false };
   function size(){
@@ -92,9 +216,10 @@ var Stage = (function(){
     SC = Math.max(2, Math.round(w / 640));
     W = Math.ceil(w / SC) + 2; H = Math.ceil(vh / SC) + 2;
     cv.width = W; cv.height = H; cv.style.width = (W * SC) + 'px'; cv.style.height = (H * SC) + 'px';
+    scn = Scene.build(Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H);
   }
   function pan(){ return 1 - Math.exp(-(s.scroll + s.alt * .6) / 700); }
-  function draw(){ Scene.draw(cx, W, H, { p: altP(s.alt), c: pan(), zoom: 1.12, cam: s.scroll, t: T, speed: s.speed, sparks: s.sparks, fg: true }); }
+  function draw(){ Scene.draw(cx, W, H, { sc: scn, p: altP(s.alt), c: pan(), cam: s.scroll, t: T, speed: s.speed, sparks: s.sparks, fg: true }); }
   function ease(p){ return p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); }
   function update(dt){
     if(s.burst){
@@ -139,25 +264,23 @@ var Stage = (function(){
   }
   function hide(){ if(!on) return; on = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } host.style.display = 'none'; document.body.classList.remove('ingame'); }
   window.addEventListener('resize', function(){ if(on){ size(); draw(); } });
-  Scene.imgs.forEach(function(im){ im.addEventListener('load', function(){ if(on) draw(); }); });
   return { show: show, hide: hide, burst: burst, sparkAt: sparkAt, setAlt: setAlt };
 })();
 
 /* ana sayfa bandı: 4 manzara arasında yavaşça yükselir (gece > şafak > sabah > zirve > geri); rakım yazısı canlı */
 var Banner = (function(){
-  var W = 480, VH = 224, raf = 0, cx = null, cv = null, lab = null, t = 0, last = 0, txt = '';
+  var W = 480, VH = 224, raf = 0, cx = null, cv = null, lab = null, t = 0, last = 0, txt = '', scn = null;
   function draw(){
-    var p, c;
-    if(reduced()){ p = 1; c = .3; } else { p = 1.5 - 1.5 * Math.cos(t / 28 * 6.2832); c = .5 - .5 * Math.cos(t / 70 * 6.2832); }
-    Scene.draw(cx, W, VH, { p: p, c: c, zoom: 1.1, cam: t * 14, t: t, speed: 0, fg: false });
+    var p = 1.5 - 1.5 * Math.cos(t / 28 * 6.2832), c = .5 - .5 * Math.cos(t / 70 * 6.2832);
+    Scene.draw(cx, W, VH, { sc: scn, p: p, c: c, cam: t * 14, t: t, speed: 0, fg: false });
     if(lab){ var m = Math.round(p / 3 * ALT_TOP), s = m + ' m · ' + altZone(m); if(s !== txt){ txt = s; lab.textContent = s; } }
   }
   function step(now){ raf = 0; if(!cv || !document.body.contains(cv)) return; var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; draw(); raf = requestAnimationFrame(step); }
   function start(c, label){
-    stop(); cv = c; lab = label; txt = ''; cx = c.getContext('2d'); c.width = W; c.height = VH; draw();
-    if(!reduced()){ last = performance.now(); raf = requestAnimationFrame(step); }
+    stop(); cv = c; lab = label; txt = ''; cx = c.getContext('2d'); c.width = W; c.height = VH;
+    scn = Scene.build(Math.max(Math.ceil(W * 1.1), Math.round(VH * 1.78)), VH); draw();
+    last = performance.now(); raf = requestAnimationFrame(step);
   }
-  Scene.imgs.forEach(function(im){ im.addEventListener('load', function(){ if(cv && cx) draw(); }); });
   function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } cv = null; }
   return { start: start, stop: stop };
 })();
