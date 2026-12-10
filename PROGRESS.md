@@ -8,6 +8,9 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Gereksiz dosyalar kaldırıldı (chore/gereksiz-dosyalari-kaldir)
+- `docs/konsept/` (tema konseptleri, ekran görüntüleri, derleme betiği) ve `docs/rakip-analizi.md` repodan çıkarıldı; ikisi de uygulamanın parçası değildi. Git geçmişinde duruyor.
+
 ### 2026-12-10 · Çark düğmesi ve ayarlar (feat/cark-ayarlar)
 - "MENÜ" yazısı kalktı; sağ üstte yalnızca çark simgesi var. Panel: AYARLAR (SES, DÜŞÜK GÜÇ MODU, CEVAP DÜZELTME, REDDEDİLEN GİRİŞİ TEMİZLE, PAYLAŞIM BAĞLANTISI; renk körlüğü yok) ve altında SAYFALAR listesi. Ayarlar sayfası artık yalnızca "Kayıtları sil".
 - Düşük güç modu animasyonları kapatmaz: tuval daha az piksel, ~25 kare/sn, daha az yaprak/ateşböceği/yıldız. Cevap düzeltme: bulanık eşleşen cevapta "Doğru mu?" onayı (süre işler; süre bitince olduğu gibi gider). Paylaşım bağlantısı: sonuç metnine Pages adresi eklenir.
@@ -50,7 +53,7 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ### 2026-12-10 · TİLKİ teması ve repo adı
 - Repo `metehancill/nadir` → `metehancill/tilki`; Pages adresi https://metehancill.github.io/tilki/ (eski adresler GitHub yönlendirmesiyle çalışır).
-- Arayüz deniz temasından TİLKİ temasına çevrildi (`docs/konsept/` konseptine göre): gece ormanı paleti (`--bg #06110d`, turuncu `--acc`), piksel tilki maskot ve logosu, ay/çam/patika sahnesi (`scene()`), baloncuk yerine ateşböcekleri, seviye adları Yaprak/Böğürtlen/Mantar/Ateşböceği (paylaşım emojileri 🍂🫐🍄✨), rütbeler Yolunu Kaybetmiş … Orman Ruhu, "dalış/derinlik" yerine "patika/mesafe".
+- Arayüz deniz temasından TİLKİ temasına çevrildi (tema konseptine göre): gece ormanı paleti (`--bg #06110d`, turuncu `--acc`), piksel tilki maskot ve logosu, ay/çam/patika sahnesi (`scene()`), baloncuk yerine ateşböcekleri, seviye adları Yaprak/Böğürtlen/Mantar/Ateşböceği (paylaşım emojileri 🍂🫐🍄✨), rütbeler Yolunu Kaybetmiş … Orman Ruhu, "dalış/derinlik" yerine "patika/mesafe".
 - Yalnızca görünüm ve metin: puanlar, eşleştirme, günlük seçim, sınıf/id'ler, `nadir.v1` anahtarı ve `'nadir|'` tohumu aynı (`tests/daily.js` 0 fark; `npm test` geçti; 420 px'te yatay kaydırma yok).
 - Konseptteki oyun içi yenilikler (patika haritası, "ine kalan", gece numarası, yüzdelik, gecelik seri) henüz yok: nadirlik sistemi belgesindeki aşamalara bağlı.
 - Alt bilgideki "Krillion'dan esinlenen hayran yapımı" cümlesi kaldırıldı (README'den de kaldırılmıştı).
@@ -62,8 +65,8 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 - CLAUDE.md içerik kurallarına kimlik kuralı eklendi.
 
 ### 2026-12-10 · Rakip analizi ve tema konsepti
-- `docs/rakip-analizi.md`: Krillion ve Targon Climb'da olup bizde olmayan özellikler (güven düzeyleriyle), korunacak güçlerimiz, üç aşamalı yol haritası önerisi. Kaynaklar web araması; resmi sitelere bu ortamdan erişilemedi, oynayarak teyit edilmeli.
-- `docs/konsept/`: SAFARİ (savanda cip, km) ve TİLKİ (gece ormanında patika, m) 8-bit tema konsepti; her tema için ana sayfa, cevap sonrası, sonuç ekranı. `node docs/konsept/build.js [hepsi|safari|tilki]` ile `tmp/` altına birleşik ya da tek temalı sayfa derlenir (iki ayrı özel artifact olarak da yayında). `tilki-site.html`: TİLKİ temasının web sitesi ana sayfa prototipi (yalnızca görsel; `build.js tilki-site`); ekran görüntüleri `safari.png`, `tilki.png`. Oyun koduna ve içeriğe dokunulmadı.
+- (Dosya sonradan repodan kaldırıldı; git geçmişinde.) Rakip analizi: Krillion ve Targon Climb'da olup bizde olmayan özellikler (güven düzeyleriyle), korunacak güçlerimiz, üç aşamalı yol haritası önerisi. Kaynaklar web araması; resmi sitelere bu ortamdan erişilemedi, oynayarak teyit edilmeli.
+- (Klasör sonradan repodan kaldırıldı; git geçmişinde.) Tema konsepti: SAFARİ (savanda cip, km) ve TİLKİ (gece ormanında patika, m) 8-bit tema konsepti; her tema için ana sayfa, cevap sonrası, sonuç ekranı. `node docs/konsept/build.js [hepsi|safari|tilki]` ile `tmp/` altına birleşik ya da tek temalı sayfa derlenir (iki ayrı özel artifact olarak da yayında). `tilki-site.html`: TİLKİ temasının web sitesi ana sayfa prototipi (yalnızca görsel; `build.js tilki-site`); ekran görüntüleri `safari.png`, `tilki.png`. Oyun koduna ve içeriğe dokunulmadı.
 
 ### 2026-12-10 · GitHub'a taşıma ve ekip iş akışı
 - İçerik paketlere bölündü: `content/data.json` → `content/packs.json` (paket sırası) + `content/packs/<id>.json`. Cevaplar değişmedi; derleme çıktısı bölmeden önceki ile bayt bayt aynı.
