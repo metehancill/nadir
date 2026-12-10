@@ -28,7 +28,8 @@ content/packs.json         Paket SIRASI (id listesi). Sıra günlük seçimi bel
 content/packs/<id>.json    Her biri tek paket: tüm soru/cevap içeriği (tek gerçek kaynak)
 src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/ /*@@STAGE@@*/ @@ICON@@
 src/match.js               Türkçe normalleştirme + eşleştirme (hem sayfada hem validate'de kullanılır)
-src/stage.js               Tam ekran orman sahnesi: katmanlı paralaks (kodla üretilir), bulut, yaprak, ateşböceği; Stage (oyun ekranı) ve Banner (ana sayfa bandı); hareket ayarı (`reduced()`). Tilki sahnede değil, popup'ın yanında buddy. Şablona gömülür
+src/stage.js               Tam ekran arka plan: 4 manzara görseli rakıma göre karışır (`altP`, `ALT_TOP`), üstüne yıldız, yaprak, ateşböceği, ön plan otu; Stage (oyun ekranı) ve Banner (ana sayfa bandı); hareket ayarı (`reduced()`). Tilki sahnede değil, popup'ın yanında buddy. Şablona gömülür
+src/assets/bg-0..3.webp    Arka plan manzaraları, karanlıktan aydınlığa: gece ormanı, şafak, sabah, zirve (1152x648); build base64 gömer (`/*@@BGIMG@@*/`). Sıra rakım bölgelerini belirler
 src/assets/tilki-icon.png  Tilki ikonu (128 px, şeffaf): favicon, logo; build base64 gömer
 src/assets/fox-*.png       Buddy tilki sprite'ları: sleep (cevap beklerken), walk (yaygın), run (tanıdık, nadir), sprint (çok nadir). Şeffaf PNG; build base64 + boyut gömer (`/*@@FOXIMG@@*/`)
 scripts/content.js         İçerik yükleyici (packs.json + packs/*.json -> { packs: [...] })
@@ -75,7 +76,7 @@ Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarı
 - Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı.
 - Hareket: sistem `prefers-reduced-motion` derse animasyonlar varsayılan kapalıdır; kullanıcı Ayarlar'dan ANİMASYON'u AÇIK yapabilir (`S.motion`: auto/on/off; JS `reduced()`, CSS `html.mo` / `html.calm`). Yeni animasyon eklersen bu iki yola da uy: CSS animasyonu sınıflar üzerinden kapanır, JS animasyonu `reduced()` kontrol eder. Not: Windows'ta "animasyon efektleri" kapalıysa tarayıcı da reduce bildirir; bu yüzden ana sayfada açma düğmesi var.
 - Soru süresi 25 sn (`QSEC`): süre dolunca yazılmış cevap gönderilir, yoksa 0 puan (`timeout`). Popup sağa çıkış/soldan giriş animasyonları ve buddy tilkinin yürüyüş hızı seviyeye göre `GAIT` tablosundadır. Odak halkası görünür kalmalı. Yatay kaydırma olmamalı (420 px'te dene).
-- Tek tema: **TİLKİ** (gece ormanı, koyu yeşil zemin, turuncu tilki, sarı ateşböcekleri; konsept `docs/konsept/`). Renkler `:root` jetonlarından (`--acc` turuncu vurgu). Seviye adları: Yaprak (yaygın), Böğürtlen (tanıdık), Mantar (nadir), Ateşböceği (çok nadir); mesafe metre cinsinden.
+- Tek tema: **TİLKİ** (gece ormanı, koyu yeşil zemin, turuncu tilki, sarı ateşböcekleri; konsept `docs/konsept/`). Renkler `:root` jetonlarından (`--acc` turuncu vurgu). Seviye adları: Yaprak (yaygın), Böğürtlen (tanıdık), Mantar (nadir), Ateşböceği (çok nadir); kazanılan metreler **rakım** olur (0–`ALT_TOP`=450 m): HUD'da RAKIM sayısı, geniş ekranda popup'ın solunda dikey, dar ekranda yatay rakım ölçer (`#rkm`), arka plan GECE (0) > ŞAFAK (150) > SABAH (300) > ZİRVE (450). Rakım değeri `depth` alanında saklanır (kayıt şeması aynı). İlk soruda "EN NADİR CEVABI YAZ!" ipucu kutusu görünür.
 - Marka Tilki oldu ama teknik adlar eski kaldı: `localStorage` anahtarı `nadir.v1` ve günlük seçim tohumu `'nadir|'+tarih` DEĞİŞMEZ (kayıtlar ve geçmiş günler bozulmasın).
 
 ## Yayın

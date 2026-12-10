@@ -8,6 +8,12 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Rakım ölçer, yükselen arka plan, ana sayfa anlatımı (feat/tilki-oyun-sahnesi, PR #9)
+- Kazanılan metre artık **rakım**: HUD'da RAKIM (bölge adıyla), geniş ekranda popup'ın solunda dikey, dar ekranda HUD altında yatay rakım ölçer. Sayı, ölçer ve arka plan cevaptan sonra 1,6 sn'de birlikte yükselir.
+- Arka plan 4 görselden oluşur (`src/assets/bg-0..3.webp`): gece ormanı (0 m), şafak (150), sabah (300), zirve (450). Rakım arttıkça çapraz geçişle karanlıktan aydınlığa gider; yıldızlar ve ateşböcekleri geceye, yapraklar her yere ait. Kamera rakıma ve tilkinin koşusuna göre yana kayar. Eski kodla üretilen orman kaldırıldı.
+- Ana sayfa: bant manzaraları gece > zirve arası dolaşır (canlı rakım yazısıyla), kahraman metni ve "NASIL OYNANIR" (3 kart + 4 bölge küçük görseli + puan/rakım tablosu) günlük patikanın hemen altına alındı.
+- İlk soruda ipucu: "EN NADİR CEVABI YAZ!" (kısa açıklamasıyla). `tests/altitude.py` eklendi. Kayıt şeması ve günlük seçim değişmedi (`depth` alanı rakımı tutar).
+
 ### 2026-12-10 · Buddy tilki, 25 sn süre, popup hareketi (feat/tilki-oyun-sahnesi, PR #9)
 - Oyun ekranı tam ekran orman (tilki ve cetvel sahneden çıktı). Tilki popup'ın üst kenarında "buddy": cevap beklerken uyur (zzz), cevaplanınca seviyeye göre yürür (yaprak), koşar (böğürtlen, mantar) ya da dili dışarda depar atar (ateşböceği). Dört sprite `src/assets/fox-*.png`.
 - Cevaptan sonra orman seviyeye göre kayar; "Sonraki soru"da popup ve tilki sağa doğru hızlanarak çıkar (yürüyüş 1,3 sn, depar 0,55 sn), yeni soru soldan girer ve tilki yine uyur. Nadirde kıvılcım, depar da hız çizgileri.

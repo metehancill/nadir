@@ -4,7 +4,7 @@ Sürüm: 0.1.0 · Tarih: 2026-12-10 · Durum: oynanabilir ilk sürüm yayında (
 
 ## 1. Özet
 
-**Tilki** (eski çalışma adı Nadir), Türkçe bir 8-bit günlük sözcük oyunudur. Oyuncuya soru sorulur, tek bir cevap yazar. Herkesin aklına gelen cevap az, az kişinin aklına gelen cevap çok puan kazandırır. Puanla birlikte yürünen mesafe (metre) artar; tema gece ormanında patikada ilerleyen tilkidir (önceki tema derin deniz dalışıydı).
+**Tilki** (eski çalışma adı Nadir), Türkçe bir 8-bit günlük sözcük oyunudur. Oyuncuya soru sorulur, tek bir cevap yazar. Herkesin aklına gelen cevap az, az kişinin aklına gelen cevap çok puan kazandırır. Puanla birlikte kazanılan metre (rakım) artar; oyuncu gece ormanından şafaktan ve sabahtan geçip güneşli zirveye tırmanır, arka plan rakıma göre karanlıktan aydınlığa değişir. Tilki popup'ın yanında buddy olarak durur: beklerken uyur, cevaba göre yürür, koşar ya da depar atar. Her soruya 25 saniye verilir (önceki tema derin deniz dalışıydı).
 
 İlham: Krillion (günlük, nadir cevap ödüllendiren sözcük oyunu). Nadir; ad, logo, metin ve içerik olarak bağımsız bir yorumdur. Krillion'un adı, kelime işareti ve metinleri kullanılmaz. Altbilgide "esinlenen, resmi olmayan hayran yapımı" notu bulunur.
 
