@@ -28,8 +28,9 @@ content/packs.json         Paket SIRASI (id listesi). Sıra günlük seçimi bel
 content/packs/<id>.json    Her biri tek paket: tüm soru/cevap içeriği (tek gerçek kaynak)
 src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/ /*@@STAGE@@*/ @@ICON@@
 src/match.js               Türkçe normalleştirme + eşleştirme (hem sayfada hem validate'de kullanılır)
-src/stage.js               Orman sahnesi: katmanlı paralaks (kodla üretilir), yürüyen tilki, ateşböcekleri, cetvel; Stage (oyun ekranı) ve Banner (ana sayfa bandı). Şablona gömülür
-src/assets/tilki-icon.png  Tilki ikonu (128 px, şeffaf): favicon, logo ve maskot; build base64 gömer
+src/stage.js               Tam ekran orman sahnesi: katmanlı paralaks (kodla üretilir), bulut, yaprak, ateşböceği; Stage (oyun ekranı) ve Banner (ana sayfa bandı); hareket ayarı (`reduced()`). Tilki sahnede değil, popup'ın yanında buddy. Şablona gömülür
+src/assets/tilki-icon.png  Tilki ikonu (128 px, şeffaf): favicon, logo; build base64 gömer
+src/assets/fox-*.png       Buddy tilki sprite'ları: sleep (cevap beklerken), walk (yaygın), run (tanıdık, nadir), sprint (çok nadir). Şeffaf PNG; build base64 + boyut gömer (`/*@@FOXIMG@@*/`)
 scripts/content.js         İçerik yükleyici (packs.json + packs/*.json -> { packs: [...] })
 scripts/build.js           Şablona yazı tiplerini (base64), veriyi ve match.js'i gömer -> dist/index.html
 scripts/validate.js        Veri doğrulayıcı
@@ -72,7 +73,8 @@ Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarı
 - `localStorage` anahtarı `nadir.v1`; her erişim `try/catch` içinde. Şemayı değiştirirsen eski kayıtlar yüklenmeli (GDD §11).
 - Günlük soru seçici (`pickSeven`, tohum `'nadir|'+tarih`) değişirse geçmiş günler değişir: değiştirme.
 - Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı.
-- `prefers-reduced-motion` kuralını koru. Odak halkası görünür kalmalı. Yatay kaydırma olmamalı (420 px'te dene).
+- Hareket: sistem `prefers-reduced-motion` derse animasyonlar varsayılan kapalıdır; kullanıcı Ayarlar'dan ANİMASYON'u AÇIK yapabilir (`S.motion`: auto/on/off; JS `reduced()`, CSS `html.mo` / `html.calm`). Yeni animasyon eklersen bu iki yola da uy: CSS animasyonu sınıflar üzerinden kapanır, JS animasyonu `reduced()` kontrol eder. Not: Windows'ta "animasyon efektleri" kapalıysa tarayıcı da reduce bildirir; bu yüzden ana sayfada açma düğmesi var.
+- Soru süresi 25 sn (`QSEC`): süre dolunca yazılmış cevap gönderilir, yoksa 0 puan (`timeout`). Popup sağa çıkış/soldan giriş animasyonları ve buddy tilkinin yürüyüş hızı seviyeye göre `GAIT` tablosundadır. Odak halkası görünür kalmalı. Yatay kaydırma olmamalı (420 px'te dene).
 - Tek tema: **TİLKİ** (gece ormanı, koyu yeşil zemin, turuncu tilki, sarı ateşböcekleri; konsept `docs/konsept/`). Renkler `:root` jetonlarından (`--acc` turuncu vurgu). Seviye adları: Yaprak (yaygın), Böğürtlen (tanıdık), Mantar (nadir), Ateşböceği (çok nadir); mesafe metre cinsinden.
 - Marka Tilki oldu ama teknik adlar eski kaldı: `localStorage` anahtarı `nadir.v1` ve günlük seçim tohumu `'nadir|'+tarih` DEĞİŞMEZ (kayıtlar ve geçmiş günler bozulmasın).
 

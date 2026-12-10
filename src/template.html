@@ -24,7 +24,8 @@ button,input{font:inherit;color:inherit}
 a{color:var(--acc)}
 :focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
 h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html:not(.mo) *,html:not(.mo) *::before,html:not(.mo) *::after{animation:none!important;transition:none!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -50,13 +51,27 @@ h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-
 /* tam ekran orman sahnesi (oyun sırasında) */
 .stage{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;background:#0a1729}
 .stage canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
-#ruler{position:absolute;left:0;top:0;pointer-events:none}
-#ruler span{position:absolute;transform:translateX(-50%);font-family:var(--f-body);font-size:18px;line-height:1;color:rgba(236,244,246,.85);text-shadow:1px 1px 0 #000}
 body.ingame{background:#0a1729}body.ingame .bubbles,body.ingame .foot{display:none}body.ingame .top{background:rgba(6,17,13,.8)}
 .ico{display:block;image-rendering:auto}
 .banner{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid var(--line);box-shadow:6px 6px 0 #000;background:#0a1729}
+body.ingame .wrap{overflow-x:clip}
+.bwrap{position:relative}.bfox{position:absolute;left:12%;bottom:12%;width:24%;height:auto;image-rendering:pixelated;animation:bobw .56s steps(2) infinite}
+/* buddy tilki: popup'ın üst kenarında oturur; durum sınıfı b-sleep | b-walk | b-run | b-sprint | b-rest */
+.buddy{position:absolute;left:8px;bottom:calc(100% - 8px);z-index:3;pointer-events:none;line-height:0;--k:.9}
+.buddy img{display:block;image-rendering:pixelated;max-width:none;transform-origin:50% 100%}
+@media(max-width:520px){.buddy{--k:.72}}
+.b-sleep img{animation:breath 2.4s steps(4) infinite}.b-walk img{animation:bobw .56s steps(2) infinite}.b-run img{animation:bobr .3s steps(2) infinite}.b-sprint img{animation:bobs .2s steps(2) infinite}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05)}}
+@keyframes bobw{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+@keyframes bobr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes bobs{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-9px) rotate(-3deg)}}
+.zzz{display:none;position:absolute;left:34%;top:-16px;width:40px;height:30px;font-family:var(--f-pix);font-size:12px;color:#cfe8ff;line-height:1}.b-sleep .zzz{display:block}
+.zzz i{position:absolute;left:0;top:14px;font-style:normal;opacity:0;animation:zz 2.4s steps(8) infinite}.zzz i:nth-child(2){animation-delay:.8s}.zzz i:nth-child(3){animation-delay:1.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(18px,-26px)}}
+.b-run::after,.b-sprint::after{content:"";position:absolute;left:-6px;bottom:8px;width:4px;height:4px;background:#d8c9a8;box-shadow:-8px -4px 0 #d8c9a8,-16px 2px 0 #b9a984,-24px -6px 0 #d8c9a8;animation:dust .24s steps(3) infinite}
+@keyframes dust{0%{opacity:.9;transform:translateX(0)}100%{opacity:0;transform:translateX(-14px)}}
 </style>
-<div class="stage" id="stage" aria-hidden="true"><canvas id="stageCv"></canvas><div id="ruler"></div></div>
+<div class="stage" id="stage" aria-hidden="true"><canvas id="stageCv"></canvas></div>
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="top"><div class="top-in">
   <button class="brand" id="brand" aria-label="Ana sayfa"><span id="logo"></span><b>TİLKİ</b></button>
@@ -119,7 +134,7 @@ var app = $('app');
 
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
-var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0 };
+var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, motion: 'auto' };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -197,6 +212,7 @@ function render(){
   if(!VIEWS[v]) v = 'ana';
   if(v === 'oyun' && !G) v = 'ana';
   closeMenu();
+  clearInterval(TM);
   if(v !== 'oyun') Stage.hide();
   if(v !== 'ana') Banner.stop();
   app.innerHTML = '';
@@ -255,10 +271,10 @@ VIEWS.ana = function(){
   '.dot{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px;border:2px solid #000}' +
   '.row2{display:flex;flex-wrap:wrap;gap:12px}' +
   '</style>';
-  h += '<section class="sec"><canvas id="banner" class="banner" role="img" aria-label="Gece ormanında patikada yürüyen tilki"></canvas></section>';
+  h += '<section class="sec"><div class="bwrap"><canvas id="banner" class="banner" role="img" aria-label="Patikalı orman"></canvas><img class="bfox" alt="" src="' + FOXIMG.walk.u + '" width="' + FOXIMG.walk.w + '" height="' + FOXIMG.walk.h + '"></div></section>';
   h += '<section class="hero"><div><img class="ico" src="' + ICON_URL + '" width="84" height="84" alt=""></div><div><h1>TİLKİ</h1><p>Herkes ana yoldan gider. Sen kimsenin bilmediği patikayı bul, ine ilk sen var.</p></div></section>';
   h += '<section class="sec"><div class="card daily"><h2>GÜNLÜK PATİKA</h2>' +
-    '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>7 soru · herkese aynı</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
+    '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>7 soru · her soruya 25 sn · herkese aynı</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
   if(done){
     h += '<div class="dres">BUGÜN TAMAMLADIN: ' + done.score + ' PUAN · ' + done.depth + ' m<br>' + done.tiers.map(function(t){ return TIEREMO[t]; }).join('') + '</div>' +
          '<div class="row2"><button class="pbtn" id="dSee">SONUCU GÖR</button><button class="pbtn alt" id="dGo">TEKRAR OYNA</button></div>';
@@ -266,9 +282,10 @@ VIEWS.ana = function(){
     h += '<div class="row2"><button class="pbtn" id="dGo">PATİKAYA GİR &gt;</button></div>';
   }
   h += '</div></section>';
+  if(SYSRED && S.motion === 'auto') h += '<section class="sec"><div class="card" style="border-color:var(--yellow)"><p class="muted" style="margin:0 0 12px">Sisteminde <b>hareketi azalt</b> modu açık olduğu için animasyonlar kapalı: tilki yürüyüşü, kart dönmesi, kayan orman. İstersen açabilirsin; Ayarlar\'dan değiştirilir.</p><button class="pbtn" id="motOn">ANİMASYONLARI AÇ</button></div></section>';
   h += '<section class="sec"><h2>KONU PAKETLERİ · GÜNLÜĞÜN ÖTESİNDE</h2>' + packCards() + '</section>';
   h += '<section class="sec"><h2>NASIL OYNANIR</h2><div class="how">' +
-    '<div class="card"><h3>1. SORU GELİR</h3><p>Her soruya tek bir cevap yazarsın. Büyük küçük harf, Türkçe karakter ve küçük yazım hataları sorun değil.</p></div>' +
+    '<div class="card"><h3>1. SORU GELİR</h3><p>Her soruya tek bir cevap yazarsın, 25 saniyen var. Büyük küçük harf, Türkçe karakter ve küçük yazım hataları sorun değil.</p></div>' +
     '<div class="card"><h3>2. NADİR OLAN KAZANIR</h3><p>Herkesin yazacağı cevap ana yoldan birkaç adımdır. Az kişinin aklına gelen cevap gizli bir kestirmedir: çok puan ve daha fazla metre kazandırır.</p></div>' +
     '<div class="card"><h3>3. İNE YAKLAŞ</h3><p>Yedi sorunun sonunda toplam puanın ve yürüdüğün mesafe rütben olur.</p></div></div>' +
     '<table class="tt"><tr><th>SEVİYE</th><th>PUAN</th><th>MESAFE</th></tr>' +
@@ -276,6 +293,7 @@ VIEWS.ana = function(){
     '<tr><td><span class="dot" style="background:' + TIERC[0] + '"></span>' + TIERI[0] + ' · ' + TIERN[0] + ' / PAS</td><td>0</td><td>+0 m</td></tr></table></section>';
   app.innerHTML = h;
   Banner.start($('banner'));
+  if($('motOn')) $('motOn').addEventListener('click', function(){ S.motion = 'on'; save(); applyMotion(); sfxClick(); render(); });
   $('dGo').addEventListener('click', function(){ sfxClick(); startDaily(ds); });
   if($('dSee')) $('dSee').addEventListener('click', function(){ sfxClick(); showStored(ds); });
   bindPacks();
@@ -354,6 +372,7 @@ VIEWS.sss = function(){
     ['Nadirlik seviyeleri nasıl belirlendi?', 'Bu sürümde seviyeler oyuncu verisinden değil, hazırlayanın tahmininden gelir: bir cevabın kaç kişinin aklına ilk gelebileceği düşünülerek yaygından çok nadire sıralanmıştır.'],
     ['Yazım hatası yapsam olur mu?', 'Büyük küçük harf, noktalı ve noktasız i, ş ğ ç ö ü gibi harfler ve boşluklar önemli değil. Uzun cevaplarda bir iki harflik hatalar da kabul edilir.'],
     ['Günlük patika herkese aynı mı?', 'Evet. Her gün İstanbul saatiyle gece yarısında yedi yeni soru seçilir ve o gün herkes aynı soruları görür.'],
+    ['Süre var mı?', 'Evet, her soruya 25 saniyen var. Süre dolarken tilki uyur; süre bitince yazdığın cevap gönderilir, hiçbir şey yazmadıysan o sorudan 0 puan alırsın.'],
     ['Kayıtlarım nerede duruyor?', 'Sonuçların, günlüğün ve açtığın cevaplar yalnızca bu tarayıcıda saklanır. Başka cihaza taşınmaz. Ayarlar sayfasından silebilirsin.'],
     ['Arkadaşlarla oynayabilir miyim?', 'Arkadaş listesi ve parti modu henüz yok, yakında.']
   ];
@@ -362,11 +381,12 @@ VIEWS.sss = function(){
 
 /* ayarlar */
 VIEWS.ayarlar = function(){
-  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div>' +
+  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div><div><button class="pbtn alt" id="mot"></button><p class="muted" style="margin:8px 0 0">Otomatik: sistemin hareketi azalt ayarına uyar. Açık: tilki, kart ve orman animasyonları hep çalışır.</p></div>' +
     '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
-  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); }
+  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); $('mot').textContent = 'ANİMASYON: ' + ({auto:'OTOMATİK', on:'AÇIK', off:'KAPALI'}[S.motion] || 'OTOMATİK'); }
   paint();
   $('snd').addEventListener('click', function(){ S.sound = !S.sound; save(); paint(); sfxClick(); });
+  $('mot').addEventListener('click', function(){ S.motion = {auto:'on', on:'off', off:'auto'}[S.motion] || 'on'; save(); applyMotion(); paint(); sfxClick(); });
   var armed = false;
   $('wipe').addEventListener('click', function(){
     if(!armed){ armed = true; $('wipe').textContent = 'EMİN MİSİN? TEKRAR BAS'; $('wipe').style.borderColor = 'var(--red)'; return; }
@@ -375,6 +395,7 @@ VIEWS.ayarlar = function(){
 };
 
 /* oyun */
+var QSEC = 25, TM = 0;
 var SLOG = [
   ['Sis çöktü, iz kayboldu.', 'Bu patika haritada yok.', 'Tilki bir an durup şaşırdı.'],
   ['Herkes bu yoldan gider.', 'Ana yol kalabalık!', 'Kalabalıkla yürüdün.', 'Bu izi herkes biliyor.'],
@@ -383,19 +404,54 @@ var SLOG = [
   ['Tilkinin aklına gelmez!', 'Bu patikayı kimse bilmiyordu!', 'Ateşböcekleri sana yol açtı!', 'Ormanın en nadir izi!']
 ];
 var SLOGPAS = ['Tilki bir adım geri durdu.', 'Pas geçtin, patika bekler.'];
-function slogan(a, i){ if(!a.input) return SLOGPAS[i % SLOGPAS.length]; var arr = SLOG[a.tier]; return arr[(i * 3 + a.input.length) % arr.length]; }
+var SLOGTIME = ['Süre doldu, tilki uyuyakaldı!', 'Tilki beklerken dalıp gitti.', 'Zaman tükendi, patika bekler.'];
+/* cevabın seviyesine göre tilkinin yürüyüşü: yürür, koşar, depar atar. rev: cevap gösterilirken, exit: popup sağa çıkarken (sn) */
+var GAIT = [
+  {st:'sleep', rev:0, exit:1.25},
+  {st:'walk', rev:1.4, exit:1.3},
+  {st:'run', rev:1.1, exit:.95},
+  {st:'run', rev:.95, exit:.75},
+  {st:'sprint', rev:.8, exit:.55}
+];
+function slogan(a, i){
+  if(a.timeout) return SLOGTIME[i % SLOGTIME.length];
+  if(!a.input) return SLOGPAS[i % SLOGPAS.length];
+  var arr = SLOG[a.tier]; return arr[(i * 3 + a.input.length) % arr.length];
+}
+function buddyHtml(st){
+  var f = FOXIMG[st === 'rest' ? 'walk' : st];
+  return '<div class="buddy b-' + st + '" id="buddy"><img alt="" src="' + f.u + '" style="width:calc(var(--k,.9) * ' + f.w + 'px)"><span class="zzz" aria-hidden="true"><i>Z</i><i>Z</i><i>Z</i></span></div>';
+}
+function setBuddy(st){
+  var b = $('buddy'); if(!b) return;
+  var f = FOXIMG[st === 'rest' ? 'walk' : st], im = b.firstChild;
+  im.src = f.u; im.style.width = 'calc(var(--k,.9) * ' + f.w + 'px)'; b.className = 'buddy b-' + st;
+}
 function countUp(el, from, to, suf){
   if(!el) return;
-  if(from === to || REDUCE){ el.textContent = to + suf; return; }
+  if(from === to || reduced()){ el.textContent = to + suf; return; }
   var t0 = performance.now();
   (function f(now){ var p = Math.min(1, (now - t0) / 700); el.textContent = Math.round(from + (to - from) * p) + suf; if(p < 1 && document.body.contains(el)) requestAnimationFrame(f); })(t0);
+}
+function startTimer(){
+  clearInterval(TM);
+  var tf = $('tf'), ts = $('ts'), my = G;
+  function tick(){
+    if(G !== my || !tf || !document.body.contains(tf)){ clearInterval(TM); return; }
+    var left = Math.max(0, G.dl - Date.now()), sec = Math.ceil(left / 1000);
+    tf.style.width = (left / (QSEC * 1000) * 100) + '%'; ts.textContent = sec;
+    tf.className = sec <= 5 ? 'low' : sec <= 10 ? 'mid' : '';
+    if(left <= 0){ clearInterval(TM); var i2 = $('ans'); submitAnswer(i2 ? i2.value : '', true); }
+  }
+  tick(); TM = setInterval(tick, 100);
 }
 VIEWS.oyun = function(){
   if(G.phase === 'done') return renderResult();
   var bp = G.prompts[G.i], pack = PACKS[bp.pack], col = pack.color;
   var review = G.phase === 'review', t = totals(G.ans), prev = review ? totals(G.ans.slice(0, -1)) : t;
-  var already = review && G.walked === G.i, hud = already ? t : prev;
-  Stage.show(prev.depth);
+  var already = review && G.walked === G.i, hud = already ? t : prev, ra = review ? G.ans[G.i] : null;
+  Stage.show();
+  if(!review && G.dlFor !== G.i){ G.dlFor = G.i; G.dl = Date.now() + QSEC * 1000; }
   var pips = '';
   for(var i = 0; i < 7; i++){ var pa = G.ans[i]; pips += '<span class="pip" style="background:' + (pa ? TIERC[pa.tier] : (i === G.i ? '#fff' : 'transparent')) + '"></span>'; }
   var h = STYLE_COMMON + '<style>' +
@@ -408,12 +464,20 @@ VIEWS.oyun = function(){
   '.pips{display:flex;gap:4px;justify-content:center}.pip{width:14px;height:14px;border:3px solid #2e5a52;background-color:rgba(7,20,31,.7)}' +
   '.gsub{display:flex;gap:10px;align-items:center;margin:10px 0 0;font-family:var(--f-pix);font-size:9px;line-height:1.5;color:#dfeee6;text-shadow:1px 1px 0 #000}' +
   '.gsub button{font-family:var(--f-pix);font-size:9px;background:rgba(7,20,31,.86);border:3px solid #2e5a52;color:var(--acc);cursor:pointer;padding:6px 8px;flex:none}' +
-  '.pops{margin:max(12px,calc(var(--sy,300px) - 190px)) auto 0;width:min(94vw,540px);padding:0 0 36px}' +
+  '.pops{margin:auto;width:min(94vw,540px);padding:112px 0 36px}' +
+  '.grp{position:relative}' +
+  '.grp.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
+  '.grp.enter{animation:enterl .6s cubic-bezier(.15,.7,.2,1) both}@keyframes enterl{from{transform:translateX(-125vw)}to{transform:none}}' +
+  '.grp.exit{animation:exitr var(--d,1s) cubic-bezier(.55,0,.95,.55) forwards}@keyframes exitr{to{transform:translateX(125vw)}}' +
   '.flip{perspective:1400px}.fi{display:grid;transform-style:preserve-3d;transition:transform .7s steps(9)}' +
   '.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:18px 16px;min-width:0}' +
   '.fc.back{transform:rotateY(180deg);border-color:var(--rc)}.flipped .fi{transform:rotateY(180deg)}' +
   '.flip:not(.flipped) .back,.flipped .front{pointer-events:none}' +
-  '.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
+  '.tm{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tbar{flex:1;height:14px;border:3px solid #2e5a52;background:#040a07}' +
+  '.tbar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--green) 0 6px,#2fb868 6px 12px)}' +
+  '.tbar i.mid{background:repeating-linear-gradient(90deg,var(--yellow) 0 6px,#d9b02f 6px 12px)}' +
+  '.tbar i.low{background:repeating-linear-gradient(90deg,var(--red) 0 6px,#d0475b 6px 12px);animation:tblink .5s steps(2) infinite}@keyframes tblink{50%{opacity:.55}}' +
+  '.tm b{font-family:var(--f-pix);font-size:12px;font-weight:400;color:#e6f2ee;min-width:2ch;text-align:right}' +
   '.qtag{font-family:var(--f-pix);font-size:10px;line-height:1.6;color:var(--qc);margin-bottom:12px}.qtxt{font-size:30px;line-height:1.2;margin:0 0 16px}' +
   '.hint{text-align:center;color:#9cc7a8;font-size:19px;margin:14px 0 0}' +
   '.yours{font-size:26px;color:#cfe3d8;border:3px dashed #2e5a52;padding:8px 10px;overflow-wrap:anywhere}' +
@@ -429,15 +493,15 @@ VIEWS.oyun = function(){
     '<div class="hc"><div class="pips" aria-label="Soru ' + (G.i + 1) + ' / 7">' + pips + '</div><div class="hs">SORU ' + (G.i + 1) + ' / 7</div></div>' +
     '<div class="hp r"><span class="hl">PUAN</span><b id="hScore">' + hud.score + '</b></div></div>' +
     '<div class="gsub"><button id="quit">&lt; ÇIK</button><span>' + esc(G.title) + ' · ' + esc(G.sub) + '</span></div></div>';
-  var front = '<div class="fc front card qbox" style="--qc:' + col + '"><div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>';
-  var back = '';
+  var front = '<div class="fc front card qbox" style="--qc:' + col + '">', back = '';
   if(!review){
-    front += '<form id="f" autocomplete="off"><label class="muted" for="ans" style="display:block;margin-bottom:6px">Cevabın</label><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
+    front += '<div class="tm" aria-label="Kalan süre"><div class="tbar"><i id="tf"></i></div><b id="ts">' + QSEC + '</b></div><div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>' +
+      '<form id="f" autocomplete="off"><label class="muted" for="ans" style="display:block;margin-bottom:6px">Cevabın</label><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
       '<div class="brow"><button class="pbtn" type="submit">CEVAPLA</button><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button></div></form>' +
       '<p class="hint">&gt; nadir cevaplar daha uzağa götürür &lt;</p></div>';
   } else {
-    var a = G.ans[G.i], e = a.entry;
-    front += '<div class="yours">' + (a.input ? esc(a.input) : 'pas geçtin') + '</div></div>';
+    var a = ra, e = a.entry;
+    front += '<div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p><div class="yours">' + (a.input ? esc(a.input) : (a.timeout ? 'süre doldu' : 'pas geçtin')) + '</div></div>';
     back = '<div class="fc back rev" style="--rc:' + TIERC[a.tier] + ';--qc:' + TIERC[a.tier] + '" role="status"><div class="rbadge">' + TIERI[a.tier] + ' · ' + TIERN[a.tier] + '</div><p class="slogan">' + esc(slogan(a, G.i)) + '</p>';
     if(e){
       back += '<p class="rname">' + esc(e.name) + '</p>' + (a.fuzzy ? '<p class="muted" style="margin:0 0 8px">"' + esc(a.input) + '" yazdın, bunu bu şekilde anladık.</p>' : '');
@@ -445,30 +509,44 @@ VIEWS.oyun = function(){
     } else if(a.input){
       back += '<p class="rname">' + esc(a.input) + '</p><p class="muted" style="margin:0 0 8px">Bu cevap listemizde yok. Doğru olsa bile bu sorunun listesinde yer almadığı için 0 puan.</p><div class="rpts">+0 PUAN</div>';
     } else {
-      back += '<p class="rname">Pas geçtin</p><div class="rpts">+0 PUAN</div>';
+      back += '<p class="rname">' + (a.timeout ? 'Süre doldu' : 'Pas geçtin') + '</p><div class="rpts">+0 PUAN</div>';
     }
     back += '<div class="muted">Başka cevaplar:</div><div class="others">' + otherAnswers(bp, e).map(function(o){ return '<span style="border-color:' + TIERC[o.tier] + '">' + esc(o.name) + '</span>'; }).join('') + '</div>' +
       '<button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
   }
-  h += '<div class="pops"><div class="flip' + (review ? (already ? ' flipped' : '') : ' pop-in') + '" id="flip"><div class="fi">' + front + back + '</div></div></div></div>';
+  var bst = !review ? 'sleep' : (!ra.tier ? 'sleep' : (already ? 'rest' : GAIT[ra.tier].st));
+  var gcls = 'grp' + (!review ? (G.i > 0 ? ' enter' : ' pop-in') : '');
+  h += '<div class="pops"><div class="' + gcls + '" id="grp">' + buddyHtml(bst) + '<div class="flip' + (already ? ' flipped' : '') + '" id="flip"><div class="fi">' + front + back + '</div></div></div></div></div>';
   app.innerHTML = h;
-  $('quit').addEventListener('click', function(){ var b = G.back; G = null; location.hash = b; });
+  $('quit').addEventListener('click', function(){ clearInterval(TM); var b = G.back; G = null; location.hash = b; });
   if(!review){
-    Stage.go(t.depth, 0, false);
-    var inp = $('ans'); inp.focus();
+    var inp = $('ans'); inp.focus({preventScroll:true});
     $('f').addEventListener('submit', function(ev){ ev.preventDefault(); if(!inp.value.trim()){ inp.focus(); return; } submitAnswer(inp.value); });
     $('skip').addEventListener('click', function(){ submitAnswer(''); });
+    startTimer();
   } else {
-    var ra = G.ans[G.i];
-    if(already){ Stage.go(t.depth, ra.tier, false); }
-    else {
-      G.walked = G.i; Stage.go(t.depth, ra.tier, true);
+    var my = G, gt = GAIT[ra.tier], nx = $('next');
+    if(!already){
+      G.walked = G.i;
+      if(ra.tier){
+        Stage.burst(ra.tier, gt.rev);
+        setTimeout(function(){ if(G === my && my.phase === 'review' && $('buddy') && !$('grp').classList.contains('exit')) setBuddy('rest'); }, gt.rev * 1000);
+        if(ra.tier >= 3){ var br = $('buddy').getBoundingClientRect(); Stage.sparkAt(br.left + br.width / 2, br.top + br.height * .4, ra.tier); }
+      }
       countUp($('hDist'), prev.depth, t.depth, ' m'); countUp($('hScore'), prev.score, t.score, '');
       var fl = $('flip'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ fl.classList.add('flipped'); }); });
     }
-    var nx = $('next'); nx.addEventListener('click', function(){ sfxClick(); if(G.i === 6){ finishGame(); } else { G.i++; G.phase = 'ask'; render(); } });
+    nx.addEventListener('click', function(){
+      sfxClick(); nx.disabled = true;
+      var grp = $('grp');
+      function go(){ if(G !== my) return; if(my.i === 6){ finishGame(); } else { my.i++; my.phase = 'ask'; render(); } }
+      if(reduced()){ go(); return; }
+      setBuddy(ra.tier ? gt.st : 'sleep'); Stage.burst(ra.tier, gt.exit);
+      grp.style.setProperty('--d', gt.exit + 's'); grp.classList.add('exit');
+      setTimeout(go, gt.exit * 1000 + 30);
+    });
     /* flip bitene kadar düğme pasif: dönen yüze yapılan tıklama kaybolmasın */
-    if(already || REDUCE){ nx.focus({preventScroll:true}); }
+    if(already || reduced()){ nx.focus({preventScroll:true}); }
     else { nx.disabled = true; setTimeout(function(){ nx.disabled = false; if(document.body.contains(nx)) nx.focus({preventScroll:true}); }, 780); }
   }
 };
@@ -478,10 +556,12 @@ function otherAnswers(bp, cur){
   [1,2,3,4].forEach(function(t){ if(by[t].length){ out.push(by[t][(bp.q.length + t * 3) % by[t].length]); } });
   return out;
 }
-function submitAnswer(txt){
+function submitAnswer(txt, timed){
+  if(!G || G.phase !== 'ask') return;
+  clearInterval(TM);
   var bp = G.prompts[G.i], r = txt.trim() ? matchAnswer(bp, txt) : null;
   var tier = r ? r.entry.tier : 0;
-  G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier]});
+  G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
   G.phase = 'review'; sfxTier(tier); render();
 }
 function finishGame(){
@@ -497,7 +577,7 @@ function finishGame(){
 }
 function renderResult(){
   var t = totals(G.ans), tiers = G.ans.map(function(a){ return a.tier; });
-  Stage.show(t.depth); Stage.go(t.depth, 0, false);
+  Stage.show();
   var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ARŞİV PATİKASI','Arşiv') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m · ' + t.score + ' puan · ' + rankOf(t.score);
   var h = STYLE_COMMON + '<style>.resw{margin-top:34vh}.big{display:flex;gap:16px;align-items:center;margin-bottom:16px}.big .n{font-family:var(--f-pix);font-size:26px;color:var(--yellow);line-height:1.4}.rk{font-family:var(--f-pix);font-size:12px;color:var(--acc);line-height:1.7}.rrow{display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--line);padding:10px 0}.rrow .sq{flex:none;width:18px;height:18px;margin-top:5px;border:2px solid #000}.rrow .q{color:var(--dim);font-size:20px}.rrow .a{font-size:24px}.shr{white-space:pre-wrap;background:#040a07;border:4px solid var(--line);padding:12px;margin:14px 0}</style>';
   h += '<section class="sec resw"><p class="crumb">' + (G.stored ? '<button id="back">&lt; GERİ</button>' : 'PATİKA TAMAMLANDI') + '</p>';

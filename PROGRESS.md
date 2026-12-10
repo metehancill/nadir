@@ -8,6 +8,13 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Buddy tilki, 25 sn süre, popup hareketi (feat/tilki-oyun-sahnesi, PR #9)
+- Oyun ekranı tam ekran orman (tilki ve cetvel sahneden çıktı). Tilki popup'ın üst kenarında "buddy": cevap beklerken uyur (zzz), cevaplanınca seviyeye göre yürür (yaprak), koşar (böğürtlen, mantar) ya da dili dışarda depar atar (ateşböceği). Dört sprite `src/assets/fox-*.png`.
+- Cevaptan sonra orman seviyeye göre kayar; "Sonraki soru"da popup ve tilki sağa doğru hızlanarak çıkar (yürüyüş 1,3 sn, depar 0,55 sn), yeni soru soldan girer ve tilki yine uyur. Nadirde kıvılcım, depar da hız çizgileri.
+- Her soruya 25 sn: sayaç çubuğu (yeşil, sarı, kırmızı). Süre bitince yazılmış cevap gönderilir; hiçbir şey yazılmadıysa 0 puan ("Süre doldu, tilki uyuyakaldı!"). `tests/timer.py` (sahte saatle) eklendi.
+- Animasyonlar sistem "hareketi azalt" modunda kapalıydı; bu yüzden Ayarlar'a ANİMASYON: OTOMATİK / AÇIK / KAPALI ve ana sayfaya "ANİMASYONLARI AÇ" notu eklendi (`S.motion`).
+- Ana sayfa bandı yalnızca orman + yürüyen tilki sprite'ı.
+
 ### 2026-12-10 · Oyun sahnesi: tilki mesafeyle ilerler
 - Oyun ekranı tam ekran orman sahnesine döndü (`src/stage.js`): gökyüzü, tepeler, çam katmanları, çayır, patika ve ön plan paralaksla kayar; alt yarıda karanlık orman (geyik, tavşan, baykuş siluetleri) ve ateşböcekleri. Görsellerin hepsi kodla üretilir, harici dosya yok.
 - Tilki cevabın seviyesine göre cetvelde (0–700 m) yürür: yaprak +10, böğürtlen +30, mantar +60, ateşböceği +100 m. Nadirde (mantar, ateşböceği) zıplar ve kıvılcım saçar. Üstte MESAFE / PUAN panelleri (sayarak artar) ve soru noktaları.
