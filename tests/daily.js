@@ -1,5 +1,5 @@
 /*
- * Günlük soru seçimi regresyon testi (GDD §6).
+ * Günlük soru seçimi regresyon testi.
  * dist/index.html içindeki gerçek kodu (veri + pickSeven) Node'da çalıştırır ve
  * tests/fixtures/daily.json içindeki kayıtlı günlük soru kimlikleriyle karşılaştırır.
  *
@@ -47,5 +47,5 @@ Object.keys(expected).forEach(ds => {
   if (a !== e) { bad++; if (bad <= 5) console.log('FARK', ds, '\n  beklenen:', e, '\n  çıkan   :', a); }
 });
 console.log(`günlük seçim: ${Object.keys(expected).length} gün, ${bad} fark`);
-if (bad) console.log('Günlük sorular kaydı. Bilerek yaptıysan: node tests/daily.js --write ve PROGRESS.md\'ye yaz (GDD §6).');
+if (bad) console.log('Günlük sorular kaydı. Bilerek yaptıysan: node tests/daily.js --write ve PR açıklamasına yaz.');
 process.exit(bad ? 1 : 0);

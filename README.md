@@ -91,11 +91,8 @@ tests/                       günlük seçim ve tarayıcı testleri
 
 ## 🤝 Katkı
 
-`main` korumalıdır: PR, 1 onay ve yeşil CI gerekir. Branch düzeni, commit biçimi ve içerik yazma kuralları için [`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasına bak.
+`main` korumalıdır: PR, 1 onay ve yeşil CI gerekir. Branch düzeni, commit biçimi ve içerik yazma kuralları [`CLAUDE.md`](CLAUDE.md) dosyasındadır.
 
-## 📖 Belgeler
+## 📖 Rehber
 
-- 🧭 [`docs/GDD.md`](docs/GDD.md): oyun tasarımı
-- 🤝 [`CONTRIBUTING.md`](CONTRIBUTING.md): branch düzeni, commit biçimi, yerel kurulum
-- 🤖 [`CLAUDE.md`](CLAUDE.md): Claude Code için proje rehberi ve kurallar
-- 📝 [`PROGRESS.md`](PROGRESS.md): ilerleme, son değişiklikler, yapılacaklar
+- 🤖 [`CLAUDE.md`](CLAUDE.md): proje rehberi, içerik yazma, kod ve branch kuralları
