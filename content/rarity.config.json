@@ -1,0 +1,15 @@
+{
+  "uc": "",
+  "guncellemeSaati": 6,
+  "pencereGun": 90,
+  "minOyuncu": 100,
+  "onAgirlik": 200,
+  "basamakSiniri": 1,
+  "esikler": [0.10, 0.03, 0.005],
+  "onPay": { "1": 0.20, "2": 0.06, "3": 0.015, "4": 0.004 },
+  "olcekCevap": 15,
+  "olcekTavan": 3,
+  "hamKayitGun": 90,
+  "eksikMinCihaz": 3,
+  "otoSinir": 0
+}

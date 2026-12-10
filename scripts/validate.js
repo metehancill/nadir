@@ -21,7 +21,8 @@ data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEac
   const names = new Set();
   bp.entries.forEach(e => {
     nAns++;
-    if (![1, 2, 3, 4].includes(e.tier)) err(`${id}: geçersiz seviye -> ${e.raw}`);
+    if (!/^[1-4][!=]?$/.test(e.head)) err(`${id}: geçersiz seviye ya da işaret -> ${e.raw} (1-4, isteğe bağlı ! ya da =)`);
+    else if (e.flag === '!' && e.tier !== 1) err(`${id}: "!" (bariz) yalnızca seviye 1 ile kullanılır -> ${e.raw}`);
     tiers[e.tier] = (tiers[e.tier] || 0) + 1;
     if (!e.name || !M.nKey(e.name)) err(`${id}: boş ad -> ${e.raw}`);
     const nk = M.nKey(e.name);
@@ -55,5 +56,26 @@ data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEac
   if (!tiers[1] || bp.entries.length < 8) warn(`${id}: az cevap (${bp.entries.length}) ya da 1. seviye yok`);
   if (process.env.V) console.log(`${id}: ${bp.entries.length} cevap`, JSON.stringify(tiers));
 })));
+// nadirlik ayarları (docs/nadirlik-sistemi.md §3)
+(function checkRarityConfig() {
+  const f = require('path').join(__dirname, '..', 'content', 'rarity.config.json');
+  let c;
+  try { c = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); }
+  catch (e) { return err('content/rarity.config.json okunamadı: ' + e.message); }
+  const int = (lo, hi) => v => Number.isInteger(v) && v >= lo && v <= hi;
+  const num = (lo, hi) => v => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
+  const pay = v => typeof v === 'number' && v > 0 && v < 1;
+  const R = {
+    uc: v => v === '' || (typeof v === 'string' && /^https:\/\/[^\s]+[^/\s]$/.test(v)),
+    guncellemeSaati: int(1, 168), pencereGun: int(7, 365), minOyuncu: int(1, 100000), onAgirlik: int(0, 100000),
+    basamakSiniri: int(1, 3),
+    esikler: v => Array.isArray(v) && v.length === 3 && v.every(pay) && v[0] > v[1] && v[1] > v[2],
+    onPay: v => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === '1,2,3,4' && Object.values(v).every(pay),
+    olcekCevap: int(1, 1000), olcekTavan: num(1, 10), hamKayitGun: v => Number.isInteger(v) && v >= c.pencereGun && v <= 3650,
+    eksikMinCihaz: int(1, 1000), otoSinir: int(0, 10000)
+  };
+  for (const k in R) if (!(k in c)) err(`rarity.config.json: "${k}" eksik`); else if (!R[k](c[k])) err(`rarity.config.json: "${k}" geçersiz -> ${JSON.stringify(c[k])}`);
+  for (const k in c) if (!(k in R)) err(`rarity.config.json: bilinmeyen anahtar "${k}"`);
+})();
 console.log(`\n${nPrompts} soru, ${nAns} cevap, ${errors} hata, ${warns} uyarı`);
 process.exit(errors ? 1 : 0);
