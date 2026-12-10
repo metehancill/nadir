@@ -1,0 +1,37 @@
+name: Yeni soru önerisi
+description: Bir pakete yeni soru öner.
+title: "[Soru] "
+labels: [yeni-soru]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kurallar: kalıcı bilgi (güncel teknik direktör, sezon sonucu, transfer, trend yok); şarkı sözü/alıntı yok; küfür ve siyaset yok. Ayrıntı: CLAUDE.md "İçerik yazma kuralları".
+  - type: dropdown
+    id: paket
+    attributes:
+      label: Paket
+      options: [Futbol Ağzı, Çevrimiçi, Mavi Ekran, Nota Kutusu, Yeni paket]
+    validations:
+      required: true
+  - type: input
+    id: soru
+    attributes:
+      label: Soru
+      placeholder: "Bir ... yaz."
+    validations:
+      required: true
+  - type: textarea
+    id: cevaplar
+    attributes:
+      label: Örnek cevaplar ve seviyeleri
+      description: "En az 8 cevap, en az biri 1. seviye. Biçim: seviye:Ad|takma ad"
+      placeholder: |
+        1:Galatasaray|gs|cimbom
+        3:Kasımpaşa
+    validations:
+      required: true
+  - type: textarea
+    id: kaynak
+    attributes:
+      label: Kaynaklar

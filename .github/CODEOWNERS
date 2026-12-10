@@ -1,0 +1,19 @@
+# Kod sahipleri. Son eşleşen kural geçerlidir.
+# Varsayılan: motor, betikler, belgeler, CI
+*                               @metehancill
+
+# Paket içerikleri: ikimizden biri onaylayabilir
+/content/packs/futbol.json      @metehancill @recepivedik1
+/content/packs/cevrimici.json   @metehancill @recepivedik1
+/content/packs/mavi-ekran.json  @metehancill @recepivedik1
+/content/packs/nota-kutusu.json @metehancill @recepivedik1
+
+# Paket sırası günlük seçimi belirler (GDD §6)
+/content/packs.json             @metehancill
+/tests/fixtures/                @metehancill
+
+/src/                           @metehancill
+/scripts/                       @metehancill
+/.github/                       @metehancill
+/docs/                          @metehancill
+/CLAUDE.md                      @metehancill

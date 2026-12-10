@@ -1,0 +1,42 @@
+name: Yanlış / eksik cevap
+description: Listede yanlış bir cevap var ya da doğru bir cevap listede yok.
+title: "[Cevap] "
+labels: [icerik-hatasi]
+body:
+  - type: dropdown
+    id: paket
+    attributes:
+      label: Paket
+      options: [Futbol Ağzı, Çevrimiçi, Mavi Ekran, Nota Kutusu]
+    validations:
+      required: true
+  - type: input
+    id: soru
+    attributes:
+      label: Soru
+      description: Sorunun metni (ya da bölüm adı ve sırası).
+    validations:
+      required: true
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Sorun
+      options:
+        - Listedeki bir cevap yanlış
+        - Doğru bir cevap listede yok
+        - Seviye (yaygın/nadir) bence yanlış
+        - Yazım / takma ad eşleşmiyor
+    validations:
+      required: true
+  - type: input
+    id: cevap
+    attributes:
+      label: Cevap
+      description: Söz konusu cevap (yazdığın biçimiyle).
+    validations:
+      required: true
+  - type: textarea
+    id: kaynak
+    attributes:
+      label: Kaynak / açıklama
+      description: Doğrulayan bir bağlantı ya da kısa açıklama.
