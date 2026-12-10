@@ -412,6 +412,7 @@ VIEWS.oyun = function(){
   '.flip{perspective:1400px}.fi{display:grid;transform-style:preserve-3d;transition:transform .7s steps(9)}' +
   '.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:18px 16px;min-width:0}' +
   '.fc.back{transform:rotateY(180deg);border-color:var(--rc)}.flipped .fi{transform:rotateY(180deg)}' +
+  '.flip:not(.flipped) .back,.flipped .front{pointer-events:none}' +
   '.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
   '.qtag{font-family:var(--f-pix);font-size:10px;line-height:1.6;color:var(--qc);margin-bottom:12px}.qtxt{font-size:30px;line-height:1.2;margin:0 0 16px}' +
   '.hint{text-align:center;color:#9cc7a8;font-size:19px;margin:14px 0 0}' +
@@ -466,8 +467,9 @@ VIEWS.oyun = function(){
       var fl = $('flip'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ fl.classList.add('flipped'); }); });
     }
     var nx = $('next'); nx.addEventListener('click', function(){ sfxClick(); if(G.i === 6){ finishGame(); } else { G.i++; G.phase = 'ask'; render(); } });
-    setTimeout(function(){ if($('next') && !REDUCE){ $('next').focus({preventScroll:true}); } }, 750);
-    if(REDUCE) nx.focus();
+    /* flip bitene kadar düğme pasif: dönen yüze yapılan tıklama kaybolmasın */
+    if(already || REDUCE){ nx.focus({preventScroll:true}); }
+    else { nx.disabled = true; setTimeout(function(){ nx.disabled = false; if(document.body.contains(nx)) nx.focus({preventScroll:true}); }, 780); }
   }
 };
 function otherAnswers(bp, cur){
