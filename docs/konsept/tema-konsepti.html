@@ -86,13 +86,16 @@ canvas.sc{display:block;width:100%;image-rendering:pixelated;image-rendering:cri
 
 .safari{--t-bg:#1c120b;--t-top:#140c07;--t-panel:#2b1b10;--t-panel2:#3b2616;--t-line:#7a4e26;--t-ink:#fff3dc;--t-dim:#d0ab7c;--t-acc:#ffc24a}
 .tilki{--t-bg:#06110d;--t-top:#040c09;--t-panel:#0c2018;--t-panel2:#123124;--t-line:#2f6b4a;--t-ink:#eafbe8;--t-dim:#9cc7a8;--t-acc:#ff8a3d}
+/* tek temalı derleme: html[data-only] öteki temayı ve tablo sütununu gizler */
+html[data-only=safari] .th-tilki,html[data-only=safari] .map tr>:nth-child(4){display:none}
+html[data-only=tilki] .th-safari,html[data-only=tilki] .map tr>:nth-child(3){display:none}
 </style>
 </head>
 <body>
 <div class="page">
 
 <section class="intro">
-  <h1>AYNI MOTOR, İKİ YENİ KOSTÜM</h1>
+  <h1>@@H1@@</h1>
   <p>Nadir'in oyun motoru (7 soru, tek cevap, nadir cevap = daha çok ilerleme) değişmeden kalıyor; değişen yalnızca ilerleme metaforu, renkler, maskot, seviye adları ve paylaşım emojileri. Aşağıdaki ekranlar canlı bir örnek değil, tasarım konseptidir. <b>YENİ</b> etiketli öğeler rakiplerde olup bizde olmayan, önerilen özelliklerdir (süre, seri, oyuncu yüzdesi, koleksiyon albümü).</p>
   <div class="tablewrap"><table class="map">
     <tr><th></th><th>NADİR (bugün)</th><th>SAFARİ</th><th>TİLKİ</th></tr>
@@ -106,7 +109,7 @@ canvas.sc{display:block;width:100%;image-rendering:pixelated;image-rendering:cri
 </section>
 
 <!-- ======================= SAFARİ ======================= -->
-<section class="theme">
+<section class="theme th-safari">
   <h2 style="color:#ffc24a">SAFARİ</h2>
   <p>Her doğru cevap cipi savanda biraz daha ileri götürür; nadir cevaplar daha nadir hayvanları görmeni sağlar. Günün sonunda rota haritası ve hayvan albümün dolar. Sıcak gün batımı paleti, akasya siluetleri, toprak yol.</p>
   <div class="phones">
@@ -197,7 +200,7 @@ canvas.sc{display:block;width:100%;image-rendering:pixelated;image-rendering:cri
 </section>
 
 <!-- ======================= TİLKİ ======================= -->
-<section class="theme">
+<section class="theme th-tilki">
   <h2 style="color:#ff8a3d">TİLKİ</h2>
   <p>Gece ormanında bir tilki patikada ilerler. Yaygın cevap ana yoldan birkaç adım, nadir cevap gizli bir kestirme demek. Her soruda patikaya bir iz düşer; sonunda tilki inine ne kadar yaklaştığın görünür. Soğuk yeşil-lacivert gece, turuncu tilki, sarı ateşböcekleri.</p>
   <div class="phones">
