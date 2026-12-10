@@ -8,6 +8,10 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Animasyonlar hep açık (fix/oyunda-animasyon-dugmesi)
+- Karar: animasyonlar kapatılamaz. Ayarlar'daki ANİMASYON seçeneği, ana sayfadaki "ANİMASYONLARI AÇ" notu ve CSS `prefers-reduced-motion` kuralı kaldırıldı; sistem "hareketi azalt" açık olsa da tilki, kart dönmesi, orman ve rakım geçişleri çalışır. Eski kayıttaki `motion` alanı yok sayılır (şema bozulmaz).
+- Çalışma düzeni: geliştirmeler önce kısa, basit bir liste olarak sunulur; kullanıcı onaylayınca yapılır.
+
 ### 2026-12-10 · Rakım ölçer, yükselen arka plan, ana sayfa anlatımı (feat/tilki-oyun-sahnesi, PR #9)
 - Kazanılan metre artık **rakım**: HUD'da RAKIM (bölge adıyla), geniş ekranda popup'ın solunda dikey, dar ekranda HUD altında yatay rakım ölçer. Sayı, ölçer ve arka plan cevaptan sonra 1,6 sn'de birlikte yükselir.
 - Arka plan 4 görselden oluşur (`src/assets/bg-0..3.webp`): gece ormanı (0 m), şafak (150), sabah (300), zirve (450). Rakım arttıkça çapraz geçişle karanlıktan aydınlığa gider; yıldızlar ve ateşböcekleri geceye, yapraklar her yere ait. Kamera rakıma ve tilkinin koşusuna göre yana kayar. Eski kodla üretilen orman kaldırıldı.

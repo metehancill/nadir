@@ -3,11 +3,8 @@
    görseller birbirine karışarak karanlıktan en parlak dağ manzarasına geçer. Üstüne yıldız, ateşböceği, düşen yaprak,
    ön plan otları, hız çizgileri ve kıvılcım çizilir. Tilki bu sahnede DEĞİL; popup'ın yanında "buddy" olarak durur.
    Canvas küçük çözünürlükte çizilip CSS ile (tam sayı katı) büyütülür: 8-bit görünüm. */
-/* hareket: sistem 'hareketi azalt' derse varsayılan kapalı; kullanıcı Ayarlar'dan açabilir (S.motion: auto | on | off) */
-var SYSRED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-function reduced(){ return S.motion === 'off' || (S.motion !== 'on' && SYSRED); }
-function applyMotion(){ var c = document.documentElement.classList; c.toggle('mo', S.motion === 'on'); c.toggle('calm', S.motion === 'off'); }
-applyMotion();
+/* animasyonlar HER ZAMAN açık (kapatma seçeneği yok); sistemin 'hareketi azalt' ayarı yok sayılır. reduced() eski çağrılar için sabit false */
+function reduced(){ return false; }
 var ICON_URL = '@@ICON@@';
 var FOXIMG = /*@@FOXIMG@@*/null;
 var BGIMG = /*@@BGIMG@@*/null;
