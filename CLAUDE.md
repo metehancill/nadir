@@ -26,8 +26,10 @@ Testler için: `pip install playwright` ve `python -m playwright install chromiu
 ```
 content/packs.json         Paket SIRASI (id listesi). Sıra günlük seçimi belirler: değiştirme.
 content/packs/<id>.json    Her biri tek paket: tüm soru/cevap içeriği (tek gerçek kaynak)
-src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/
+src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/ /*@@STAGE@@*/ @@ICON@@
 src/match.js               Türkçe normalleştirme + eşleştirme (hem sayfada hem validate'de kullanılır)
+src/stage.js               Orman sahnesi: katmanlı paralaks (kodla üretilir), yürüyen tilki, ateşböcekleri, cetvel; Stage (oyun ekranı) ve Banner (ana sayfa bandı). Şablona gömülür
+src/assets/tilki-icon.png  Tilki ikonu (128 px, şeffaf): favicon, logo ve maskot; build base64 gömer
 scripts/content.js         İçerik yükleyici (packs.json + packs/*.json -> { packs: [...] })
 scripts/build.js           Şablona yazı tiplerini (base64), veriyi ve match.js'i gömer -> dist/index.html
 scripts/validate.js        Veri doğrulayıcı

@@ -8,6 +8,13 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Oyun sahnesi: tilki mesafeyle ilerler
+- Oyun ekranı tam ekran orman sahnesine döndü (`src/stage.js`): gökyüzü, tepeler, çam katmanları, çayır, patika ve ön plan paralaksla kayar; alt yarıda karanlık orman (geyik, tavşan, baykuş siluetleri) ve ateşböcekleri. Görsellerin hepsi kodla üretilir, harici dosya yok.
+- Tilki cevabın seviyesine göre cetvelde (0–700 m) yürür: yaprak +10, böğürtlen +30, mantar +60, ateşböceği +100 m. Nadirde (mantar, ateşböceği) zıplar ve kıvılcım saçar. Üstte MESAFE / PUAN panelleri (sayarak artar) ve soru noktaları.
+- Soru popup'ı ortada; cevap verilince kart döner (flip), arka yüzde seviye rozeti, seviyeye göre slogan ("Tilkinin aklına gelmez!", "Gizli bir kestirme buldun!", "Herkes bu yoldan gider." …), cevap ve diğer cevaplar. Sloganlar `SLOG` dizisinde (`src/template.html`).
+- Yeni tilki ikonu (`src/assets/tilki-icon.png`): favicon, başlık logosu, ana sayfa ve sonuç maskotu. Ana sayfada yürüyen tilkili orman bandı.
+- `prefers-reduced-motion`: sahne tek kare çizilir, flip ve yürüyüş anlık olur. 420 px'te yatay kaydırma yok. Puanlama, eşleştirme, günlük seçim ve kayıt şeması değişmedi (`tests/daily.js` 0 fark).
+
 ### 2026-12-10 · TİLKİ teması ve repo adı
 - Repo `metehancill/nadir` → `metehancill/tilki`; Pages adresi https://metehancill.github.io/tilki/ (eski adresler GitHub yönlendirmesiyle çalışır).
 - Arayüz deniz temasından TİLKİ temasına çevrildi (`docs/konsept/` konseptine göre): gece ormanı paleti (`--bg #06110d`, turuncu `--acc`), piksel tilki maskot ve logosu, ay/çam/patika sahnesi (`scene()`), baloncuk yerine ateşböcekleri, seviye adları Yaprak/Böğürtlen/Mantar/Ateşböceği (paylaşım emojileri 🍂🫐🍄✨), rütbeler Yolunu Kaybetmiş … Orman Ruhu, "dalış/derinlik" yerine "patika/mesafe".

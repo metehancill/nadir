@@ -11,7 +11,10 @@ for(const [fam,pkg] of [['Press Start 2P','press-start-2p'],['VT323','vt323']])
   }
 let t=fs.readFileSync(path.join(root,'src/template.html'),'utf8');
 const data=JSON.stringify(require('./content.js').loadContent()).replace(/</g,'\\u003c');
-t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
+t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@STAGE@@*/',()=>fs.readFileSync(path.join(root,'src/stage.js'),'utf8')).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
+const icon='data:image/png;base64,'+fs.readFileSync(path.join(root,'src/assets/tilki-icon.png')).toString('base64');
+t=t.split('@@ICON@@').join(icon);
+if(/@@[A-Z]+@@/.test(t)){console.error('Doldurulmamış yer tutucu kaldı:',t.match(/@@[A-Z]+@@/)[0]);process.exit(1);}
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 fs.writeFileSync(path.join(root,'dist/index.html'),t);
 console.log('dist/index.html',(t.length/1024).toFixed(0)+' KB');
