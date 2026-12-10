@@ -8,6 +8,11 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Kodla manzara, büyük tilki, sade rakım ölçer (feat/kodla-manzara-sade-olcer)
+- Arka plan görselleri kaldırıldı; 4 manzara (gece, şafak, sabah, zirve) ilkindeki gibi kodla, keskin pikselle üretilir (`Scene` in `src/stage.js`). Kompozisyon aynı: solda uzun çamlar, ortada göl/çayır ve tepeler, altta patika, sağda dağ (zirvede karlı, güneşli). Rakıma göre çapraz geçiş mantığı aynı. Dosya 581 KB'den 355 KB'ye indi.
+- Buddy tilki ~%35 büyüdü (`--k` 1,2; mobil 0,95), popup üst boşluğu ayarlandı.
+- Rakım ölçer sadeleşti: ince, yarı saydam çizgi (geniş ekranda sol kenar, dar ekranda HUD altı), etiketsiz. Sayı ve bölge adı HUD'da.
+
 ### 2026-12-10 · Animasyonlar hep açık (fix/oyunda-animasyon-dugmesi)
 - Karar: animasyonlar kapatılamaz. Ayarlar'daki ANİMASYON seçeneği, ana sayfadaki "ANİMASYONLARI AÇ" notu ve CSS `prefers-reduced-motion` kuralı kaldırıldı; sistem "hareketi azalt" açık olsa da tilki, kart dönmesi, orman ve rakım geçişleri çalışır. Eski kayıttaki `motion` alanı yok sayılır (şema bozulmaz).
 - Çalışma düzeni: geliştirmeler önce kısa, basit bir liste olarak sunulur; kullanıcı onaylayınca yapılır.
