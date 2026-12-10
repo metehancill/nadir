@@ -72,6 +72,7 @@ Rota kuralı: artifact ortamı yalnızca düz `#ad` hash'ine izin verir (`#/yol`
 - Karıştırılmış havuzdan 7 soru alınır; **bir paketten en çok 2 soru**.
 - Bu algoritma değişirse geçmiş günlerin soruları da değişir (arşiv ve kayıtlı sonuçlar uyuşmaz). Değiştirme.
 - Havuza soru eklemek bile günlük seçimi kaydırır. Yayına alınmış günlük dalışlar için bunu bilerek yap.
+- Havuz sırası: `content/packs.json`'daki paket sırası, paket içinde bölüm ve soru sırası. `tests/daily.js` 426 günlük seçimi kayıtlı fixture ile karşılaştırır; kayma CI'da kırmızı olur.
 
 ## 7. Cevap eşleştirme
 
@@ -92,7 +93,7 @@ Cevaptan sonra "Başka cevaplar" altında her seviyeden birer örnek gösterilir
 
 ## 8. İçerik
 
-Dosya: `content/data.json`. Ayrıntılı yazım kuralları `CLAUDE.md` içindedir.
+Dosyalar: `content/packs/<paketId>.json` (her biri tek paket) ve paket sırasını sabitleyen `content/packs.json` (sıra günlük seçimi belirler, bkz. §6). Ayrıntılı yazım kuralları `CLAUDE.md` içindedir.
 
 ### Cevap biçimi
 `"seviye:Görünen Ad|takma ad|takma ad"` — örnek: `"3:Doksana takmak|doksana taktı"`.

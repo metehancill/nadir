@@ -8,6 +8,16 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · GitHub'a taşıma ve ekip iş akışı
+- İçerik paketlere bölündü: `content/data.json` → `content/packs.json` (paket sırası) + `content/packs/<id>.json`. Cevaplar değişmedi; derleme çıktısı bölmeden önceki ile bayt bayt aynı.
+- `scripts/content.js` (ortak yükleyici); `build.js` ve `validate.js` bunu kullanıyor.
+- `tests/daily.js`: günlük seçim regresyon testi (2026-11-01 – 2027-12-31, 426 gün; fixture `tests/fixtures/daily.json`). `npm run check` içinde.
+- Tarayıcı testleri `tests/browser.js` ile her işletim sisteminde çalışıyor (Windows `python`, diğerleri `python3`, `PYTHON` ile değiştirilebilir); hata olursa çıkış kodu 1.
+- `dist/` artık git'te değil: CI derliyor, GitHub Pages yayınlıyor.
+- `.github/`: CI (`check` + `browser`), Pages, CODEOWNERS, PR şablonu, issue şablonları (yanlış/eksik cevap, yeni soru).
+- `CONTRIBUTING.md` (branch düzeni: `main`, `pack/<id>`, `<ad>/<konu>`, `feat|fix/<konu>`); CLAUDE.md ve README güncellendi.
+- `.gitattributes`: satır sonları LF.
+
 ### 2026-12-10 · Projeyi Claude Code'a hazırlama
 - Dosyalar yeniden düzenlendi: `src/`, `content/`, `scripts/`, `tests/`, `docs/`, `dist/`.
 - `build.js` artık yazı tiplerini `node_modules/@fontsource` içinden okuyor (`npm install` yeterli); çıktı `dist/index.html`.
@@ -60,9 +70,9 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 ## Nasıl devam edilir
 
 ```
-git clone <repo> && cd nadir-tr
+git clone https://github.com/metehancill/nadir.git && cd nadir
 npm install
-npm run check            # doğrula + derle
-open dist/index.html     # tarayıcıda dene
+npm run check            # doğrula + derle + günlük seçim testi
+# dist/index.html dosyasını tarayıcıda aç
 ```
-Yeni içerik: `content/data.json` → `npm run validate` → `npm run build` → `dist/index.html` commit.
+Yeni içerik: `pack/<id>`'den branch aç → `content/packs/<id>.json` → `npm run check` → PR (ayrıntı: `CONTRIBUTING.md`).
