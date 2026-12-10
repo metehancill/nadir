@@ -8,6 +8,10 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Rakip analizi ve tema konsepti
+- `docs/rakip-analizi.md`: Krillion ve Targon Climb'da olup bizde olmayan özellikler (güven düzeyleriyle), korunacak güçlerimiz, üç aşamalı yol haritası önerisi. Kaynaklar web araması; resmi sitelere bu ortamdan erişilemedi, oynayarak teyit edilmeli.
+- `docs/konsept/`: SAFARİ (savanda cip, km) ve TİLKİ (gece ormanında patika, m) 8-bit tema konsepti; her tema için ana sayfa, cevap sonrası, sonuç ekranı. `node docs/konsept/build.js` ile `tmp/tema-konsepti.html` derlenir; ekran görüntüleri `safari.png`, `tilki.png`. Oyun koduna ve içeriğe dokunulmadı.
+
 ### 2026-12-10 · GitHub'a taşıma ve ekip iş akışı
 - İçerik paketlere bölündü: `content/data.json` → `content/packs.json` (paket sırası) + `content/packs/<id>.json`. Cevaplar değişmedi; derleme çıktısı bölmeden önceki ile bayt bayt aynı.
 - `scripts/content.js` (ortak yükleyici); `build.js` ve `validate.js` bunu kullanıyor.
