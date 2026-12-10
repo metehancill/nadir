@@ -33,7 +33,7 @@
       ]},
       { "q": "Bir Türk dizisinin ya da filminin karakterini yaz.", "a": [
         "1:Polat Alemdar|alemdar", "1:Memati Baş|memati", "1:Ezel Bayraktar|ezel", "1:Behzat Ç.|behzat", "1:İnek Şaban", "1:Recep İvedik",
-        "2:Ramiz Karaeski|ramiz dayı|ramiz", "2:Yamaç Koçovalı|yamaç", "2:Vartolu Sadettin|vartolu", "2:Hürrem Sultan|hürrem", "2:Kanuni Sultan Süleyman|kanuni", "2:Ertuğrul Gazi|ertuğrul bey|ertuğrul",
+        "2:Ramiz Karaeski|ramiz dayı|ramiz", "2:Yamaç Koçovalı|yamaç", "2:Vartolu Saadettin|vartolu sadettin|vartolu", "2:Hürrem Sultan|hürrem", "2:Kanuni Sultan Süleyman|kanuni", "2:Ertuğrul Gazi|ertuğrul bey|ertuğrul",
         "2:Bihter|bihter yöreoğlu", "2:Behlül|behlül haznedar", "2:Güdük Necmi|necmi", "2:Damat Ferit|ferit", "2:Badi Ekrem|ekrem", "2:Tosun Paşa|tosun", "2:Hayta İsmail",
         "3:Kibar Feyzo|feyzo", "3:Zübük", "3:Muhsin Bey", "3:Züğürt Ağa", "3:Kara Murat", "3:II. Abdülhamid|abdülhamid",
         "4:Malkoçoğlu", "4:Karaoğlan", "4:Battal Gazi"
@@ -63,7 +63,9 @@
       ]},
       { "q": "Şener Şen'in oynadığı bir film yaz.", "a": [
         "1:Eşkıya", "1:Muhsin Bey", "1:Züğürt Ağa",
-        "2:Çiçek Abbas", "2:Namuslu", "2:Selamsız Bandosu", "2:Amerikalı"
+        "2:Çiçek Abbas", "2:Namuslu", "2:Selamsız Bandosu", "2:Amerikalı", "2:Kibar Feyzo", "2:Banker Bilo", "2:Davaro", "2:Av Mevsimi", "2:Şekerpare", "2:Milyarder", "2:Hababam Sınıfı Sınıfta Kaldı|sınıfta kaldı", "2:Hababam Sınıfı Uyanıyor", "2:Hababam Sınıfı Tatilde", "2:Hababam Sınıfı Dokuz Doğuruyor", "2:Tosun Paşa",
+        "3:Şabanoğlu Şaban|şaban oğlu şaban", "3:Çöpçüler Kralı", "3:Gülen Gözler", "3:Sultan", "3:Erkek Güzeli Sefil Bilo|sefil bilo", "3:Gırgıriyede Şenlik Var", "3:Gırgıriyede Cümbüş Var", "3:Gırgıriyede Büyük Seçim", "3:Adile Teyze", "3:Dolap Beygiri", "3:Şalvar Davası", "3:Aşık Oldum", "3:Çıplak Vatandaş", "3:Değirmen", "3:Zengin Mutfağı", "3:Arabesk", "3:Gölge Oyunu", "3:Gönül Yarası", "3:Kabadayı", "3:Süt Kardeşler", "3:Neşeli Günler", "3:N'olacak Şimdi|nolacak şimdi",
+        "4:Aşk Filmlerinin Unutulmaz Yönetmeni", "4:Bak Yeşil Yeşil", "4:Bizim Aile", "4:Aptal Şampiyon", "4:Aşk Mahkumu", "4:Bitirimler Sosyetede", "4:Bir Demet Menekşe", "4:Yaşar Ne Yaşar Ne Yaşamaz", "4:Ayrı Dünyalar", "4:Sözde Kızlar", "4:Hizmetçi Dediğin Böyle Olur"
       ]},
       { "q": "Nuri Bilge Ceylan'ın bir filmini yaz.", "a": [
         "1:Kış Uykusu", "1:Bir Zamanlar Anadolu'da|bir zamanlar anadoluda",
