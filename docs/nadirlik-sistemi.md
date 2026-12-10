@@ -62,7 +62,7 @@ Tüm sayısal değerler tek dosyadadır: `content/rarity.config.json`. Kodda bu 
   "olcekTavan": 3,
   "hamKayitGun": 90,
   "eksikMinCihaz": 3,
-  "otoSinir": 20
+  "otoSinir": 0
 }
 ```
 
@@ -80,7 +80,7 @@ Tüm sayısal değerler tek dosyadadır: `content/rarity.config.json`. Kodda bu 
 | `olcekTavan` | sayı, 1–10 | Eşik ölçeğinin üst sınırı (§7.3). |
 | `hamKayitGun` | tam sayı, `pencereGun` ve üzeri | Ham kayıtların sunucuda tutulduğu gün sayısı. |
 | `eksikMinCihaz` | tam sayı, 1–1000 | Eksik cevap raporunda "öneri" sayılmak için gereken en az farklı cihaz sayısı (§11). |
-| `otoSinir` | tam sayı, 0–10000 | Bir hesaplama PR'ında seviyesi değişen cevap sayısı bunu aşmıyorsa PR kendiliğinden birleşebilir (§10.4). `0`: kendiliğinden birleştirme kapalı, her PR editör onayı ister. |
+| `otoSinir` | tam sayı, 0–10000 | Bir hesaplama PR'ında seviyesi değişen cevap sayısı bunu aşmıyorsa PR kendiliğinden birleşebilir (§10.4). `0`: kendiliğinden birleştirme kapalı, her PR editör onayı ister. Başlangıç değeri 0; §14'teki koşul sağlanınca ekip bir değer seçer (öneri: 20). |
 
 `npm run validate` bu dosyayı denetler: anahtar eksikse, fazladan anahtar varsa, tür ya da aralık yanlışsa hata verir (çıkış kodu 1).
 
@@ -492,8 +492,8 @@ Türkçe ek uyumu (`%4'ü`, `%10'u`, `%30'u`) sayının okunuşuna göre seçili
 - Saklama: ham kayıtlar `hamKayitGun` gün, sayımlar ve anlık görüntüler süresiz (kişisel veri içermez).
 - Silme: oyuncu, Ayarlar'da gösterilen cihaz kimliğini geri bildirim yoluyla gönderirse o kimliğin ham kayıtları silinir.
 - Veri konumu: Cloudflare D1, bölge ipucu `weur` (Batı Avrupa). Aydınlatma metninde belirtilir.
-- **Aydınlatma metni:** taslağı Claude yazar (`docs/kvkk-aydinlatma.md`, F1'in ilk işi). Taslak; veri sorumlusunu, toplanan alanları (§6.3), amacı, hukuki dayanağı, saklama süresini, yurt dışına aktarımı (Cloudflare), oyuncunun haklarını ve başvuru yolunu içerir. Taslağın hukuki doğruluğu Claude tarafından garanti edilmez.
-- **Ön koşul:** taslak bir hukuk uzmanına gösterilir ve uzmanın onayladığı metin yayına alınır. Bu onay alınmadan `uc` değeri doldurulmaz ve F1 yayına alınmaz. Onayın tarihi ve onaylayan kişi bu belgenin §17 tablosuna yazılır.
+- **Aydınlatma metni:** taslağı Claude yazar (`content/aydinlatma.md`; derlemede sayfanın `#gizlilik` görünümüne gömülür). Taslak; veri sorumlusunu, toplanan alanları (§6.3), amacı, hukuki dayanağı, saklama süresini, yurt dışına aktarımı (Cloudflare), oyuncunun haklarını ve başvuru yolunu içerir. Taslağın hukuki doğruluğu Claude tarafından garanti edilmez.
+- **Ön koşul:** taslak bir hukuk uzmanına gösterilir ve uzmanın onayladığı metin yayına alınır. Bu onay alınmadan ve metindeki `[DOLDUR]` alanları doldurulmadan `uc` değeri doldurulmaz ve F1 yayına alınmaz; `npm run validate`, `[DOLDUR]` varken `uc` doluysa hata verir. Onayın tarihi ve onaylayan kişi bu belgenin §17 tablosuna yazılır.
 
 ## 14. Aşamalar ve kabul ölçütleri
 
@@ -538,6 +538,7 @@ F0 ile birlikte `CLAUDE.md` şu şekilde güncellenir:
 | 2026-12-10 | `guncellemeSaati = 6`; Günlük Patika seviyeleri yalnızca gün sınırında değişir, diğer modlar her yeni görüntüyü kullanır. | §3, §8, §9 |
 | 2026-12-10 | Küçük seviye değişiklikleri (en çok 1 basamak, en çok `otoSinir` cevap) kendiliğinden birleşir; eksik cevaplar ve yeni cevaplar her zaman editör onayı ister. | §3, §10 |
 | 2026-12-10 | KVKK aydınlatma metni taslağını Claude yazar, hukuk uzmanı onaylar; onay olmadan F1 yayına girmez. | §13 |
+| 2026-12-10 | Ekip, hukuk onayının alındığını bildirdi. Taslak metin (`content/aydinlatma.md`) bu bildirimden sonra yazıldı; `uc` doldurulmadan önce hukuk uzmanının bu metni görmesi, onaylayan kişinin ve onay tarihinin buraya yazılması gerekir. | §13, §15 |
 
 ## Ek A: Rakip oyunlar (2026-12-10 tarihinde kendi sitelerinden okunmuştur)
 
