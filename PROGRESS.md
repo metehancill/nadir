@@ -48,9 +48,9 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 ## Bilinen sorunlar ve sınırlamalar
 
 - **Nadirlik seviyeleri tahmin.** Gerçek oyuncu verisi yok.
-- **İçerik internetten doğrulanmadı;** yazarın (Claude) bilgisine dayanıyor. Yayın öncesi bir insan gözden geçirmeli, özellikle: stadyum adları (Tüpraş Stadyumu), Eurovision katılımcıları, Pandora'nın Kutusu ödülü, Banker Bilo, Tarkan/Sezen Aksu şarkı adları, "Vartolu Sadettin" karakteri.
-- Kısa listeler: Şener Şen (7), Hababam/yeşilçam bazı (≈10) sorular. Doğru ama listede olmayan cevaplar 0 puan alır.
-- Doğrulayıcı 5 uyarı veriyor (zararsız): Hamit/Halil Altıntop, Demiral/Demirel, Counter-Strike/1.6, Ebru Gündeş/Burcu Güneş, Şener Şen listesi kısa. Bu çiftlerde bulanık (hatalı yazım) eşleşme çalışmaz, tam eşleşme çalışır.
+- **İçerik doğrulama (web kaynaklarıyla):** doğrulananlar: stadyum adları (Tüpraş, Kalyon, Timsah Arena, Çaykur Didi, Ankara 19 Mayıs), Eurovision katılımcıları (Wikipedia tablosu; Moğollar katılmadığı için çıkarıldı), Pandora'nın Kutusu (San Sebastián Altın Midye), Banker Bilo, Tarkan şarkıları, Vartolu (doğrusu "Vartolu Saadettin", Çukur). Doğrulanamayanlar: Sezen Aksu "Küçüğüm", "Seni Yerler", "Sev Kardeşim" (yayın öncesi elle bakılmalı).
+- Kısa listeler: Şener Şen genişletildi (7 -> 51); Hababam/yeşilçam bazı (≈10) sorular hâlâ kısa. Doğru ama listede olmayan cevaplar 0 puan alır.
+- Doğrulayıcı 5 uyarı veriyor (zararsız): Hamit/Halil Altıntop, Demiral/Demirel, Counter-Strike/1.6, Ebru Gündeş/Burcu Güneş (Şener Şen uyarısı giderildi). Bu çiftlerde bulanık (hatalı yazım) eşleşme çalışmaz, tam eşleşme çalışır.
 - Soru ekleyince günlük seçim kayar (bkz. GDD §6).
 - Pano kopyalama bazı gömülü görüntüleyicilerde engelli olabilir; hata mesajı gösterilir.
 - Ses: ilk dokunuştan sonra çalar; bazı tarayıcılarda `AudioContext` kısıtlıdır.
