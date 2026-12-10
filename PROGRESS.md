@@ -8,6 +8,12 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Kalıcı soru kimlikleri (nadirlik F0, ilk adım)
+- 56 sorunun her birine `kimlik` alanı eklendi (ör. `turk-dizisi`, `superlig-kulubu`). Nadirlik sistemi verileri bu kimlikle tutacak (`docs/nadirlik-sistemi.md` §4.1).
+- `npm run validate`: kimlik eksik, biçimi yanlış (`a-z0-9`, tek tire, en çok 40) ya da yinelenmişse hata.
+- Soru sırası değişmedi: günlük seçim aynı (`tests/daily.js` 0 fark). Sayfa ve localStorage şeması değişmedi.
+- CLAUDE.md içerik kurallarına kimlik kuralı eklendi.
+
 ### 2026-12-10 · GitHub'a taşıma ve ekip iş akışı
 - İçerik paketlere bölündü: `content/data.json` → `content/packs.json` (paket sırası) + `content/packs/<id>.json`. Cevaplar değişmedi; derleme çıktısı bölmeden önceki ile bayt bayt aynı.
 - `scripts/content.js` (ortak yükleyici); `build.js` ve `validate.js` bunu kullanıyor.
