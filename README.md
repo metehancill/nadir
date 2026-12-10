@@ -2,7 +2,7 @@
 
 Türkçe 8-bit günlük sözcük oyunu. Her gün yedi soru; herkesin yazacağı cevap az, az kişinin aklına gelen cevap çok puan ve daha fazla derinlik kazandırır.
 
-**Oyna:** https://metehancill.github.io/nadir/
+**Oyna:** https://metehancill.github.io/tilki/
 
 Paketler: Futbol Ağzı, Çevrimiçi (sosyal medya), Mavi Ekran (dizi/film), Nota Kutusu (müzik).
 

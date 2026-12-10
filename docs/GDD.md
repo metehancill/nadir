@@ -4,7 +4,7 @@ Sürüm: 0.1.0 · Tarih: 2026-12-10 · Durum: oynanabilir ilk sürüm yayında (
 
 ## 1. Özet
 
-**Nadir**, Türkçe bir 8-bit günlük sözcük oyunudur. Oyuncuya soru sorulur, tek bir cevap yazar. Herkesin aklına gelen cevap az, az kişinin aklına gelen cevap çok puan kazandırır. Puanla birlikte "derinlik" (metre) artar; tema derin deniz dalışıdır.
+**Tilki** (eski çalışma adı Nadir), Türkçe bir 8-bit günlük sözcük oyunudur. Oyuncuya soru sorulur, tek bir cevap yazar. Herkesin aklına gelen cevap az, az kişinin aklına gelen cevap çok puan kazandırır. Puanla birlikte yürünen mesafe (metre) artar; tema gece ormanında patikada ilerleyen tilkidir (önceki tema derin deniz dalışıydı).
 
 İlham: Krillion (günlük, nadir cevap ödüllendiren sözcük oyunu). Nadir; ad, logo, metin ve içerik olarak bağımsız bir yorumdur. Krillion'un adı, kelime işareti ve metinleri kullanılmaz. Altbilgide "esinlenen, resmi olmayan hayran yapımı" notu bulunur.
 
@@ -20,7 +20,7 @@ Sürüm: 0.1.0 · Tarih: 2026-12-10 · Durum: oynanabilir ilk sürüm yayında (
 2. **Hata yok.** Listedeki her cevap gerçekten geçerli olmalıdır. Emin olunmayan cevap listeye girmez.
 3. **Türkçe önce.** Türkçe karakter, büyük/küçük harf, noktalı/noktasız i, argo ve jargon doğal çalışır.
 4. **Her gün aynı sorular.** Günlük dalış herkese aynıdır; sonuç paylaşılabilir.
-5. **Piksel dünyası.** 8-bit görünüm ve ses, derin deniz teması.
+5. **Piksel dünyası.** 8-bit görünüm ve ses, gece ormanı teması.
 
 ## 3. Çekirdek döngü
 
@@ -122,10 +122,10 @@ Dosyalar: `content/packs/<paketId>.json` (her biri tek paket) ve paket sırasın
 
 ## 9. Sanat yönü
 
-- Zemin: derin deniz laciverti (`--bg #050a14`), yukarı çıkan piksel baloncuklar, 4 px koyu çerçeveli paneller, `4px 4px 0 #000` gölge.
+- Zemin: gece ormanı koyu yeşili (`--bg #06110d`), turuncu vurgu (`--acc #ff8a3d`), yanıp sönen sarı ateşböcekleri, 4 px koyu çerçeveli paneller, `4px 4px 0 #000` gölge.
 - Renk jetonları: `--cyan #3fd0ff`, `--yellow #ffd23f`, `--pink #ff6fb1`, `--green #3ddc84`, `--red #ff5d73`, `--blue #4aa3ff`.
 - Yazı tipleri: başlık/etiket **Press Start 2P**, gövde **VT323**. İkisi de `latin` + `latin-ext` alt kümeleriyle **base64 woff2** olarak sayfaya gömülür; Türkçe karakterler (ğ Ğ ş Ş İ ı) yalnızca iki alt küme birlikte olunca görünür. Fontlarda `→ ←` yok: oklar `>` ve `<` ile yazılır.
-- Sprite'lar: `pix()` ile harf haritasından SVG üretilir (`shape-rendering: crispEdges`): balık maskot (NADİR), paket ikonları (top, ekran, TV, nota), kilit.
+- Sprite'lar: `pix()` ile harf haritasından SVG üretilir (`shape-rendering: crispEdges`): tilki maskot (TİLKİ), gece ormanı sahnesi (`scene()`), paket ikonları (top, ekran, TV, nota), kilit.
 - Tek tema (koyu); açık tema yok.
 - Mobil öncelikli, 420 px'te tek sütun, ≥720 px'te paketler iki sütun. Yatay kaydırma yok.
 - Hareket: baloncuklar ve derinlik çubuğu `steps()` ile; `prefers-reduced-motion` açıksa hepsi kapanır.

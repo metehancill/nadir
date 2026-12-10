@@ -1,4 +1,4 @@
-# CLAUDE.md — Nadir (Türkçe 8-bit günlük sözcük oyunu)
+# CLAUDE.md — Tilki (Türkçe 8-bit günlük sözcük oyunu)
 
 Bu dosya Claude Code için proje rehberidir. Önce `docs/GDD.md` (tasarım) ve `PROGRESS.md` (durum ve son değişiklikler) dosyalarını oku.
 
@@ -6,7 +6,7 @@ Bu dosya Claude Code için proje rehberidir. Önce `docs/GDD.md` (tasarım) ve `
 
 Statik, tek dosyalık web oyunu. Derleme çıktısı `dist/index.html` (yazı tipleri, veri ve kod gömülü, harici bağımlılık yok). Dil: Türkçe. Ana kullanıcı Türkçe konuşur: kullanıcıyla Türkçe yaz.
 
-Repo: https://github.com/metehancill/nadir (iki kişilik ekip; katkı düzeni `CONTRIBUTING.md`).
+Repo: https://github.com/metehancill/tilki (iki kişilik ekip; katkı düzeni `CONTRIBUTING.md`).
 
 ## Komutlar
 
@@ -71,11 +71,12 @@ Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarı
 - Günlük soru seçici (`pickSeven`, tohum `'nadir|'+tarih`) değişirse geçmiş günler değişir: değiştirme.
 - Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı.
 - `prefers-reduced-motion` kuralını koru. Odak halkası görünür kalmalı. Yatay kaydırma olmamalı (420 px'te dene).
-- Tek tema (koyu). Renkler `:root` jetonlarından.
+- Tek tema: **TİLKİ** (gece ormanı, koyu yeşil zemin, turuncu tilki, sarı ateşböcekleri; konsept `docs/konsept/`). Renkler `:root` jetonlarından (`--acc` turuncu vurgu). Seviye adları: Yaprak (yaygın), Böğürtlen (tanıdık), Mantar (nadir), Ateşböceği (çok nadir); mesafe metre cinsinden.
+- Marka Tilki oldu ama teknik adlar eski kaldı: `localStorage` anahtarı `nadir.v1` ve günlük seçim tohumu `'nadir|'+tarih` DEĞİŞMEZ (kayıtlar ve geçmiş günler bozulmasın).
 
 ## Yayın
 
-- **GitHub Pages:** `main`'e her push `.github/workflows/pages.yml` ile derlenip https://metehancill.github.io/nadir/ adresine yayınlanır.
+- **GitHub Pages:** `main`'e her push `.github/workflows/pages.yml` ile derlenip https://metehancill.github.io/tilki/ adresine yayınlanır.
 - **Claude artifact (özel kopya):** `slug 7423bcd2-1ba8-4ccd-be1a-c87312d94a2b`, yalnızca sahibine açık. Güncellemek için önce yerelde `npm run build`, sonra `publish_files` (`dist/index.html` → `index.html`, `base_version` = son sürüm; `get_artifact` ile öğren).
 
 ## Yapılacaklar için bkz.
