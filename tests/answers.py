@@ -22,7 +22,7 @@ with sync_playwright() as p:
     print(pg.inner_text('#shr'))
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_result2.png'),full_page=True)
     pg.evaluate("location.hash='ana'"); pg.wait_for_timeout(200)
-    print(pg.inner_text('.daily')[:150])
+    print(pg.inner_text('.hbox')[:150])
     b.close()
 print('ERRS',errs)
 sys.exit(1 if errs else 0)

@@ -145,10 +145,8 @@ var Scene = (function(){
     return c;
   }
 
-  var cache = {}, thumbs = [];
+  var cache = {};
   function build(SW, SH){ var key = SW + 'x' + SH; return cache[key] || (cache[key] = [0, 1, 2, 3].map(function(i){ return scene(i, SW, SH); })); }
-  /* ana sayfa küçük resimleri */
-  function thumb(i){ return thumbs[i] || (thumbs[i] = build(192, 108)[i].toDataURL('image/png')); }
 
   var BL = null;
   function blades(seed, n, hmin, hr, c1, c2){
@@ -201,12 +199,12 @@ var Scene = (function(){
     }
     if(o.sparks) o.sparks.forEach(function(q){ rc(ctx, q.c, Math.round(q.x), Math.round(q.y), q.s, q.s); });
   }
-  return { draw: draw, build: build, thumb: thumb };
+  return { draw: draw, build: build };
 })();
 
 var Stage = (function(){
   var host = $('stage'), cv = $('stageCv'), cx = cv.getContext('2d');
-  var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, raf = 0, last = 0, T = 0, scn = null;
+  var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, home = false, auto = false, raf = 0, last = 0, T = 0, scn = null;
   var SCR = [20, 45, 100, 170, 280];            // seviyeye göre kamera/ön plan kayma miktarı (mantıksal piksel)
   var s = { scroll: 0, sc0: 0, sc1: 0, bt0: 0, bdur: 1, burst: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false };
   function size(){
@@ -221,7 +219,9 @@ var Stage = (function(){
   function pan(){ return 1 - Math.exp(-(s.scroll + s.alt * .6) / 700); }
   function draw(){ Scene.draw(cx, W, H, { sc: scn, p: altP(s.alt), c: pan(), cam: s.scroll, t: T, speed: s.speed, sparks: s.sparks, fg: true }); }
   function ease(p){ return p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); }
+  /* ana sayfada rakım kendiliğinden yavaşça gece > şafak > sabah > zirve > geri döner */
   function update(dt){
+    if(home && auto && !s.climb){ var hp = 1.5 - 1.5 * Math.cos(T / 28 * 6.2832); s.alt += (hp / 3 * ALT_TOP - s.alt) * Math.min(1, dt * 1.5); }
     if(s.burst){
       var p = Math.min(1, (T - s.bt0) / s.bdur), e = ease(p);
       s.scroll = s.sc0 + (s.sc1 - s.sc0) * e; s.speed = (s.sc1 - s.sc0) / s.bdur * (p < .5 ? 4 * p : 4 * (1 - p));
@@ -247,6 +247,7 @@ var Stage = (function(){
   }
   /* rakımı (metre) ayarla; dur verilirse o sürede yükselerek (arka plan karışır) */
   function setAlt(m, dur){
+    auto = false;
     if(!dur && s.climb && s.a1 === m) return;      // aynı hedefe zaten çıkıyor: sıçratma
     if(!dur || reduced()){ s.alt = m; s.climb = false; kick(); return; }
     s.a0 = s.alt; s.a1 = m; s.at0 = T; s.adur = dur; s.climb = true; kick();
@@ -258,29 +259,14 @@ var Stage = (function(){
     for(var i = 0; i < n; i++) s.sparks.push({ x: X + (Math.random() - .5) * 24, y: Y + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 30, vy: -16 - Math.random() * 28, life: .8 + Math.random() * .7, c: i % 2 ? '#ffe97a' : (tier >= 4 ? '#b6ff5a' : '#ffd23f'), s: i % 5 ? 1 : 2 });
     kick();
   }
-  function show(){
-    if(on) return;
-    on = true; s.scroll = 0; size(); host.style.display = 'block'; document.body.classList.add('ingame'); kick();
+  /* h: true = ana sayfa (kendiliğinden dönen manzara), yoksa oyun */
+  function show(h){
+    h = !!h; if(on && home === h) return;
+    var was = on; on = true; home = h; auto = h;
+    if(!was){ s.scroll = 0; size(); host.style.display = 'block'; }
+    document.body.classList.toggle('ingame', !h); document.body.classList.toggle('home', h); kick();
   }
-  function hide(){ if(!on) return; on = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } host.style.display = 'none'; document.body.classList.remove('ingame'); }
+  function hide(){ if(!on) return; on = false; home = false; auto = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } host.style.display = 'none'; document.body.classList.remove('ingame'); document.body.classList.remove('home'); }
   window.addEventListener('resize', function(){ if(on){ size(); draw(); } });
   return { show: show, hide: hide, burst: burst, sparkAt: sparkAt, setAlt: setAlt };
-})();
-
-/* ana sayfa bandı: 4 manzara arasında yavaşça yükselir (gece > şafak > sabah > zirve > geri); rakım yazısı canlı */
-var Banner = (function(){
-  var W = 480, VH = 224, raf = 0, cx = null, cv = null, lab = null, t = 0, last = 0, txt = '', scn = null;
-  function draw(){
-    var p = 1.5 - 1.5 * Math.cos(t / 28 * 6.2832), c = .5 - .5 * Math.cos(t / 70 * 6.2832);
-    Scene.draw(cx, W, VH, { sc: scn, p: p, c: c, cam: t * 14, t: t, speed: 0, fg: false });
-    if(lab){ var m = Math.round(p / 3 * ALT_TOP), s = m + ' m · ' + altZone(m); if(s !== txt){ txt = s; lab.textContent = s; } }
-  }
-  function step(now){ raf = 0; if(!cv || !document.body.contains(cv)) return; var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; draw(); raf = requestAnimationFrame(step); }
-  function start(c, label){
-    stop(); cv = c; lab = label; txt = ''; cx = c.getContext('2d'); c.width = W; c.height = VH;
-    scn = Scene.build(Math.max(Math.ceil(W * 1.1), Math.round(VH * 1.78)), VH); draw();
-    last = performance.now(); raf = requestAnimationFrame(step);
-  }
-  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } cv = null; }
-  return { start: start, stop: stop };
 })();

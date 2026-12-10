@@ -8,6 +8,11 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Sade ana menü (feat/sade-ana-menu)
+- Ana sayfa Krillion gibi sadeleşti: tam ekran manzara (gece>şafak>sabah>zirve yavaşça döner), ortada tek kutu (TİLKİ, "Herkes ana yoldan gider. Sen patikayı bul.", "7 soru · her soruya 25 sn · nadir cevap seni daha yükseğe çıkarır", tarih), tek büyük düğme, altta ESKİ PATİKALAR / FARKLI PATİKALAR / SINIRSIZ. Anlatım kartları, seviye tablosu, bölge resimleri ve paket kartları ana sayfadan çıktı.
+- GÜNLÜK PATİKAYA GİR'e basınca ana sayfa sağa kayar, rakım geceye iner, oyun soldan kayarak açılır.
+- Arşiv adı ESKİ PATİKALAR (son 30 gün), Konu paketleri adı FARKLI PATİKALAR oldu; rota adları (`#arsiv`, `#paketler`) aynı. Küçük bant (Banner) kaldırıldı, ana sayfa Stage'i kullanır.
+
 ### 2026-12-10 · Kodla manzara, büyük tilki, sade rakım ölçer (feat/kodla-manzara-sade-olcer)
 - Arka plan görselleri kaldırıldı; 4 manzara (gece, şafak, sabah, zirve) ilkindeki gibi kodla, keskin pikselle üretilir (`Scene` in `src/stage.js`). Kompozisyon aynı: solda uzun çamlar, ortada göl/çayır ve tepeler, altta patika, sağda dağ (zirvede karlı, güneşli). Rakıma göre çapraz geçiş mantığı aynı. Dosya 581 KB'den 355 KB'ye indi.
 - Buddy tilki ~%35 büyüdü (`--k` 1,2; mobil 0,95), popup üst boşluğu ayarlandı.
