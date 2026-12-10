@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tilki</title>
+<link rel="icon" type="image/png" href="@@ICON@@">
+<meta name="theme-color" content="#06110d">
 <meta name="claude:search" content="Tilki, Türkçe bir 8-bit sözcük oyunu. Gece ormanında patikada ilerleyen bir tilki: her gün yedi soru gelir, kullanıcı tek bir cevap yazar; yaygın cevap ana yoldan birkaç adım, nadir cevap gizli bir kestirme ve daha fazla metre kazandırır. Futbol jargonu, sosyal medya, dizi ve sinema, Türkçe müzik gibi konu paketleri vardır. Koyu yeşil gece temalı piksel arayüzü var; günlük patika, arşiv, sınırsız mod ve günlük kaydı içerir.">
 <style>
 /* Plan: gece ormanı (koyu yeşil) zemin, turuncu tilki vurgusu, sarı ateşböcekleri, piksel çerçeveli paneller, Press Start 2P başlık + VT323 gövde.
@@ -22,7 +24,8 @@ button,input{font:inherit;color:inherit}
 a{color:var(--acc)}
 :focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
 h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html:not(.mo) *,html:not(.mo) *::before,html:not(.mo) *::after{animation:none!important;transition:none!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -45,7 +48,32 @@ h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-
 .btn-menu{font-family:var(--f-pix);font-size:11px;background:var(--panel2);border:4px solid var(--line);padding:10px 12px;cursor:pointer;box-shadow:4px 4px 0 #000}
 .btn-menu:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:20px 16px 0}
+/* tam ekran orman sahnesi (oyun sırasında) */
+.stage{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;background:#0a1729}
+.stage canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+body.ingame{background:#0a1729}body.ingame .bubbles,body.ingame .foot{display:none}body.ingame .top{background:rgba(6,17,13,.8)}
+.ico{display:block;image-rendering:auto}
+.banner{display:block;width:100%;height:auto;border:4px solid var(--line);box-shadow:6px 6px 0 #000;background:#0a1729}
+body.ingame .wrap{overflow-x:clip}
+.bwrap{position:relative}.balt{position:absolute;right:10px;bottom:10px;font-family:var(--f-pix);font-size:9px;line-height:1.4;color:#fff;background:rgba(7,20,31,.8);border:3px solid #2e5a52;padding:5px 8px;text-shadow:1px 1px 0 #000}
+.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.zone{margin:0;border:3px solid var(--line);background:#040a07;min-width:0}.zone img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.zone figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;padding:5px 6px;font-family:var(--f-pix);font-size:7px;line-height:1.5;color:#e6f2ee}.zone figcaption span{color:var(--acc)}
+.bfox{position:absolute;left:12%;bottom:12%;width:24%;height:auto;image-rendering:pixelated;animation:bobw .56s steps(2) infinite}
+/* buddy tilki: popup'ın üst kenarında oturur; durum sınıfı b-sleep | b-walk | b-run | b-sprint | b-rest */
+.buddy{position:absolute;left:8px;bottom:calc(100% - 8px);z-index:3;pointer-events:none;line-height:0;--k:.9}
+.buddy img{display:block;image-rendering:pixelated;max-width:none;transform-origin:50% 100%}
+@media(max-width:520px){.buddy{--k:.72}}
+.b-sleep img{animation:breath 2.4s steps(4) infinite}.b-walk img{animation:bobw .56s steps(2) infinite}.b-run img{animation:bobr .3s steps(2) infinite}.b-sprint img{animation:bobs .2s steps(2) infinite}
+@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05)}}
+@keyframes bobw{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+@keyframes bobr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes bobs{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-9px) rotate(-3deg)}}
+.zzz{display:none;position:absolute;left:34%;top:-16px;width:40px;height:30px;font-family:var(--f-pix);font-size:12px;color:#cfe8ff;line-height:1}.b-sleep .zzz{display:block}
+.zzz i{position:absolute;left:0;top:14px;font-style:normal;opacity:0;animation:zz 2.4s steps(8) infinite}.zzz i:nth-child(2){animation-delay:.8s}.zzz i:nth-child(3){animation-delay:1.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(18px,-26px)}}
+.b-run::after,.b-sprint::after{content:"";position:absolute;left:-6px;bottom:8px;width:4px;height:4px;background:#d8c9a8;box-shadow:-8px -4px 0 #d8c9a8,-16px 2px 0 #b9a984,-24px -6px 0 #d8c9a8;animation:dust .24s steps(3) infinite}
+@keyframes dust{0%{opacity:.9;transform:translateX(0)}100%{opacity:0;transform:translateX(-14px)}}
 </style>
+<div class="stage" id="stage" aria-hidden="true"><canvas id="stageCv"></canvas></div>
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="top"><div class="top-in">
   <button class="brand" id="brand" aria-label="Ana sayfa"><span id="logo"></span><b>TİLKİ</b></button>
@@ -108,7 +136,7 @@ var app = $('app');
 
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
-var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0 };
+var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, motion: 'auto' };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -137,27 +165,7 @@ function pix(map, pal, sc){
   for(var y = 0; y < h; y++) for(var x = 0; x < w; x++){ var c = map[y][x]; if(c !== '.' && pal[c]) r += '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+pal[c]+'"/>'; }
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+(w*sc)+'" height="'+(h*sc)+'" shape-rendering="crispEdges" aria-hidden="true" focusable="false">'+r+'</svg>';
 }
-var FOX = ['..oo......oo..','.oooo....oooo.','.ooddo..oddoo.','.oooooooooooo.','oooooooooooooo','ookkooooookkoo','wwooooooooooww','wwwwoooooowwww','.wwwwwwwwwwww.','..wwwwnnwwww..','...wwwwwwww...','....wwwwww....'];
-var FOXP = {o:'#ff8a3d',d:'#b8481a',w:'#fff3e0',k:'#06110d',n:'#06110d'};
-var FOXS = ['........o.o.','.o....oooooo','oowoooooookk','.ooooooooow.','..o.o..o.o..','..k.k..k.k..'];
-/* gece ormanı sahnesi: ay, yıldızlar, çamlar, patika, yürüyen tilki, ateşböcekleri */
-function scene(){
-  var r = '', W = 96, H = 34;
-  function R(x, y, w, h, c){ r += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; }
-  R(0, 0, W, H, '#050d1a'); R(0, 14, W, 20, '#071a14');
-  [[5,3],[14,7],[30,2],[44,6],[58,3],[69,9],[82,2],[90,8],[22,10],[51,11]].forEach(function(s){ R(s[0], s[1], 1, 1, '#eafbe8'); });
-  R(77, 4, 6, 6, '#fff3b0'); R(78, 3, 4, 1, '#fff3b0'); R(78, 10, 4, 1, '#fff3b0'); R(76, 5, 1, 4, '#fff3b0'); R(83, 5, 1, 4, '#fff3b0');
-  [2,10,18,27,36,46,56,64,73,84,91].forEach(function(x, i){
-    var h = 12 + (x * 7) % 6, y0 = 24 - h, c = i % 2 ? '#0b2a1c' : '#0d3322';
-    for(var k = 0; k < h / 2; k++) R(x - k, y0 + k * 2, 2 * k + 1, 2, c);
-    R(x, 24, 1, 2, '#2a1a10');
-  });
-  R(0, 26, W, 8, '#0c2018'); R(0, 28, W, 5, '#4a2f1d');
-  for(var x = 2; x < W; x += 7) R(x, 30, 3, 1, '#6b4a2e');
-  for(var yy = 0; yy < FOXS.length; yy++) for(var xx = 0; xx < FOXS[yy].length; xx++){ var cc = FOXS[yy][xx]; if(cc !== '.') R(26 + xx, 22 + yy, 1, 1, FOXP[cc]); }
-  [[12,24],[34,20],[48,26],[60,18],[88,21]].forEach(function(s){ R(s[0], s[1], 1, 1, '#ffd23f'); });
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" shape-rendering="crispEdges" role="img" aria-label="Gece ormanında patikada yürüyen tilki" style="display:block;width:100%;height:auto;border:4px solid var(--line);box-shadow:6px 6px 0 #000">' + r + '</svg>';
-}
+/*@@STAGE@@*/
 var ICON = {
   futbol: ['..kkkkkk..','.kwwkkwwk.','kwwkkkkwwk','kwkkwwkkwk','kkkwwwwkkk','kkkwwwwkkk','kwkkwwkkwk','kwwkkkkwwk','.kwwkkwwk.','..kkkkkk..'],
   cevrimici: ['..........','.bbbbbbbb.','bwwwwwwwwb','bwkkkkkkwb','bwkwwwwkwb','bwkkkkkkwb','bwwwwwwwwb','.bbbbbbbb.','...bbbb...','..bbbbbb..'],
@@ -169,7 +177,7 @@ function packIcon(id, color, sc){
   var m = ICON[id] || ICON.futbol;
   return pix(m, {k:color,w:'#ffffff',b:color,c:'#06110d',y:color}, sc);
 }
-$('logo').innerHTML = pix(FOX, FOXP, 3);
+$('logo').innerHTML = '<img class="ico" src="' + ICON_URL + '" width="36" height="36" alt="">';
 
 /* ---------- tarih ve günlük seçim ---------- */
 function istDate(){ return new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Istanbul', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()); }
@@ -206,6 +214,9 @@ function render(){
   if(!VIEWS[v]) v = 'ana';
   if(v === 'oyun' && !G) v = 'ana';
   closeMenu();
+  clearInterval(TM);
+  if(v !== 'oyun') Stage.hide();
+  if(v !== 'ana') Banner.stop();
   app.innerHTML = '';
   VIEWS[v](h);
   window.scrollTo(0, 0);
@@ -253,7 +264,7 @@ function bindPacks(){
 VIEWS.ana = function(){
   var ds = istDate(), done = S.daily[ds];
   var h = STYLE_COMMON + STYLE_PACKS + '<style>' +
-  '.hero{display:flex;gap:18px;align-items:center;margin:4px 0 24px}.hero h1{font-size:22px;color:var(--acc)}.hero p{margin:8px 0 0;font-size:24px}' +
+  '.hero{display:flex;gap:18px;align-items:center;margin:4px 0 24px}.hero h1{font-size:22px;color:var(--acc)}.hero p{margin:8px 0 0;font-size:24px}.hero p.lead{font-size:21px;color:#9cc7a8}' +
   '.daily{display:grid;gap:14px;border-color:var(--acc)}.daily h2{font-size:14px;color:var(--yellow)}.dmeta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim)}' +
   '.dres{font-family:var(--f-pix);font-size:11px;line-height:1.7;color:var(--green)}' +
   '.how{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:720px){.how{grid-template-columns:repeat(3,1fr)}}' +
@@ -262,10 +273,10 @@ VIEWS.ana = function(){
   '.dot{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px;border:2px solid #000}' +
   '.row2{display:flex;flex-wrap:wrap;gap:12px}' +
   '</style>';
-  h += '<section class="sec">' + scene() + '</section>';
-  h += '<section class="hero"><div>' + pix(FOX, FOXP, 6) + '</div><div><h1>TİLKİ</h1><p>Herkes ana yoldan gider. Sen kimsenin bilmediği patikayı bul, ine ilk sen var.</p></div></section>';
+  h += '<section class="sec"><div class="bwrap"><canvas id="banner" class="banner" role="img" aria-label="Gece ormanından güneşli zirveye yükselen manzara"></canvas><span class="balt" id="balt" aria-hidden="true"></span><img class="bfox" alt="" src="' + FOXIMG.walk.u + '" width="' + FOXIMG.walk.w + '" height="' + FOXIMG.walk.h + '"></div></section>';
+  h += '<section class="hero"><div><img class="ico" src="' + ICON_URL + '" width="84" height="84" alt=""></div><div><h1>TİLKİ</h1><p>Herkes ana yoldan gider. Sen kimsenin bilmediği patikayı bul, ine ilk sen var.</p><p class="lead">Her soruya tek bir cevap yaz. Cevabın ne kadar nadirse o kadar çok puan ve rakım kazanırsın; gece ormanından güneşli zirveye tırman.</p></div></section>';
   h += '<section class="sec"><div class="card daily"><h2>GÜNLÜK PATİKA</h2>' +
-    '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>7 soru · herkese aynı</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
+    '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>7 soru · her soruya 25 sn · herkese aynı</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
   if(done){
     h += '<div class="dres">BUGÜN TAMAMLADIN: ' + done.score + ' PUAN · ' + done.depth + ' m<br>' + done.tiers.map(function(t){ return TIEREMO[t]; }).join('') + '</div>' +
          '<div class="row2"><button class="pbtn" id="dSee">SONUCU GÖR</button><button class="pbtn alt" id="dGo">TEKRAR OYNA</button></div>';
@@ -273,15 +284,19 @@ VIEWS.ana = function(){
     h += '<div class="row2"><button class="pbtn" id="dGo">PATİKAYA GİR &gt;</button></div>';
   }
   h += '</div></section>';
-  h += '<section class="sec"><h2>KONU PAKETLERİ · GÜNLÜĞÜN ÖTESİNDE</h2>' + packCards() + '</section>';
+  if(SYSRED && S.motion === 'auto') h += '<section class="sec"><div class="card" style="border-color:var(--yellow)"><p class="muted" style="margin:0 0 12px">Sisteminde <b>hareketi azalt</b> modu açık olduğu için animasyonlar kapalı: tilki yürüyüşü, kart dönmesi, kayan orman. İstersen açabilirsin; Ayarlar\'dan değiştirilir.</p><button class="pbtn" id="motOn">ANİMASYONLARI AÇ</button></div></section>';
   h += '<section class="sec"><h2>NASIL OYNANIR</h2><div class="how">' +
-    '<div class="card"><h3>1. SORU GELİR</h3><p>Her soruya tek bir cevap yazarsın. Büyük küçük harf, Türkçe karakter ve küçük yazım hataları sorun değil.</p></div>' +
-    '<div class="card"><h3>2. NADİR OLAN KAZANIR</h3><p>Herkesin yazacağı cevap ana yoldan birkaç adımdır. Az kişinin aklına gelen cevap gizli bir kestirmedir: çok puan ve daha fazla metre kazandırır.</p></div>' +
-    '<div class="card"><h3>3. İNE YAKLAŞ</h3><p>Yedi sorunun sonunda toplam puanın ve yürüdüğün mesafe rütben olur.</p></div></div>' +
-    '<table class="tt"><tr><th>SEVİYE</th><th>PUAN</th><th>MESAFE</th></tr>' +
+    '<div class="card"><h3>1. SORU GELİR</h3><p>Her soruya tek bir cevap yazarsın, 25 saniyen var. Büyük küçük harf, Türkçe karakter ve küçük yazım hataları sorun değil.</p></div>' +
+    '<div class="card"><h3>2. NADİR OLAN KAZANIR</h3><p>Herkesin yazacağı cevap ana yoldan birkaç adımdır. Az kişinin aklına gelen cevap gizli bir kestirmedir: çok puan ve daha fazla rakım kazandırır.</p></div>' +
+    '<div class="card"><h3>3. ZİRVEYE TIRMAN</h3><p>Kazandığın her metre seni yükseltir. Gece ormanında başlarsın, şafak ve sabahtan geçip ' + ALT_TOP + ' metrede güneşli zirveye ulaşırsın. Yedi sorunun sonunda puanın ve rakımın rütben olur.</p></div></div>' +
+    '<div class="zones" aria-label="Rakım bölgeleri">' + [0,1,2,3].map(function(i){ return '<figure class="zone"><img src="' + BGIMG[i] + '" alt="" width="288" height="162"><figcaption><b>' + ALT_NAMES[i] + '</b><span>' + Math.round(i * ALT_TOP / 3) + ' m</span></figcaption></figure>'; }).join('') + '</div>' +
+    '<table class="tt"><tr><th>SEVİYE</th><th>PUAN</th><th>RAKIM</th></tr>' +
     [1,2,3,4].map(function(t){ return '<tr><td><span class="dot" style="background:' + TIERC[t] + '"></span>' + TIERI[t] + ' · ' + TIERN[t] + '</td><td>' + PTS[t] + '</td><td>+' + MET[t] + ' m</td></tr>'; }).join('') +
     '<tr><td><span class="dot" style="background:' + TIERC[0] + '"></span>' + TIERI[0] + ' · ' + TIERN[0] + ' / PAS</td><td>0</td><td>+0 m</td></tr></table></section>';
+  h += '<section class="sec"><h2>KONU PAKETLERİ · GÜNLÜĞÜN ÖTESİNDE</h2>' + packCards() + '</section>';
   app.innerHTML = h;
+  Banner.start($('banner'), $('balt'));
+  if($('motOn')) $('motOn').addEventListener('click', function(){ S.motion = 'on'; save(); applyMotion(); sfxClick(); render(); });
   $('dGo').addEventListener('click', function(){ sfxClick(); startDaily(ds); });
   if($('dSee')) $('dSee').addEventListener('click', function(){ sfxClick(); showStored(ds); });
   bindPacks();
@@ -360,6 +375,7 @@ VIEWS.sss = function(){
     ['Nadirlik seviyeleri nasıl belirlendi?', 'Bu sürümde seviyeler oyuncu verisinden değil, hazırlayanın tahmininden gelir: bir cevabın kaç kişinin aklına ilk gelebileceği düşünülerek yaygından çok nadire sıralanmıştır.'],
     ['Yazım hatası yapsam olur mu?', 'Büyük küçük harf, noktalı ve noktasız i, ş ğ ç ö ü gibi harfler ve boşluklar önemli değil. Uzun cevaplarda bir iki harflik hatalar da kabul edilir.'],
     ['Günlük patika herkese aynı mı?', 'Evet. Her gün İstanbul saatiyle gece yarısında yedi yeni soru seçilir ve o gün herkes aynı soruları görür.'],
+    ['Süre var mı?', 'Evet, her soruya 25 saniyen var. Süre dolarken tilki uyur; süre bitince yazdığın cevap gönderilir, hiçbir şey yazmadıysan o sorudan 0 puan alırsın.'],
     ['Kayıtlarım nerede duruyor?', 'Sonuçların, günlüğün ve açtığın cevaplar yalnızca bu tarayıcıda saklanır. Başka cihaza taşınmaz. Ayarlar sayfasından silebilirsin.'],
     ['Arkadaşlarla oynayabilir miyim?', 'Arkadaş listesi ve parti modu henüz yok, yakında.']
   ];
@@ -368,11 +384,12 @@ VIEWS.sss = function(){
 
 /* ayarlar */
 VIEWS.ayarlar = function(){
-  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div>' +
+  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div><div><button class="pbtn alt" id="mot"></button><p class="muted" style="margin:8px 0 0">Otomatik: sistemin hareketi azalt ayarına uyar. Açık: tilki, kart ve orman animasyonları hep çalışır.</p></div>' +
     '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
-  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); }
+  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); $('mot').textContent = 'ANİMASYON: ' + ({auto:'OTOMATİK', on:'AÇIK', off:'KAPALI'}[S.motion] || 'OTOMATİK'); }
   paint();
   $('snd').addEventListener('click', function(){ S.sound = !S.sound; save(); paint(); sfxClick(); });
+  $('mot').addEventListener('click', function(){ S.motion = {auto:'on', on:'off', off:'auto'}[S.motion] || 'on'; save(); applyMotion(); paint(); sfxClick(); });
   var armed = false;
   $('wipe').addEventListener('click', function(){
     if(!armed){ armed = true; $('wipe').textContent = 'EMİN MİSİN? TEKRAR BAS'; $('wipe').style.borderColor = 'var(--red)'; return; }
@@ -381,53 +398,185 @@ VIEWS.ayarlar = function(){
 };
 
 /* oyun */
+var QSEC = 25, TM = 0;
+var SLOG = [
+  ['Sis çöktü, iz kayboldu.', 'Bu patika haritada yok.', 'Tilki bir an durup şaşırdı.'],
+  ['Herkes bu yoldan gider.', 'Ana yol kalabalık!', 'Kalabalıkla yürüdün.', 'Bu izi herkes biliyor.'],
+  ['Güzel iz, patika açılıyor.', 'Tanıdık bir koku geliyor.', 'Yoldasın, biraz daha kıvrıl.'],
+  ['Gizli bir kestirme buldun!', 'Az tilki bu yolu bilir.', 'Mantar gibi sürpriz çıktın!', 'Orman seni fark etti.'],
+  ['Tilkinin aklına gelmez!', 'Bu patikayı kimse bilmiyordu!', 'Ateşböcekleri sana yol açtı!', 'Ormanın en nadir izi!']
+];
+var SLOGPAS = ['Tilki bir adım geri durdu.', 'Pas geçtin, patika bekler.'];
+var SLOGTIME = ['Süre doldu, tilki uyuyakaldı!', 'Tilki beklerken dalıp gitti.', 'Zaman tükendi, patika bekler.'];
+/* cevabın seviyesine göre tilkinin yürüyüşü: yürür, koşar, depar atar. rev: cevap gösterilirken, exit: popup sağa çıkarken (sn) */
+var GAIT = [
+  {st:'sleep', rev:0, exit:1.25},
+  {st:'walk', rev:1.4, exit:1.3},
+  {st:'run', rev:1.1, exit:.95},
+  {st:'run', rev:.95, exit:.75},
+  {st:'sprint', rev:.8, exit:.55}
+];
+function slogan(a, i){
+  if(a.timeout) return SLOGTIME[i % SLOGTIME.length];
+  if(!a.input) return SLOGPAS[i % SLOGPAS.length];
+  var arr = SLOG[a.tier]; return arr[(i * 3 + a.input.length) % arr.length];
+}
+function buddyHtml(st){
+  var f = FOXIMG[st === 'rest' ? 'walk' : st];
+  return '<div class="buddy b-' + st + '" id="buddy"><img alt="" src="' + f.u + '" style="width:calc(var(--k,.9) * ' + f.w + 'px)"><span class="zzz" aria-hidden="true"><i>Z</i><i>Z</i><i>Z</i></span></div>';
+}
+function setBuddy(st){
+  var b = $('buddy'); if(!b) return;
+  var f = FOXIMG[st === 'rest' ? 'walk' : st], im = b.firstChild;
+  im.src = f.u; im.style.width = 'calc(var(--k,.9) * ' + f.w + 'px)'; b.className = 'buddy b-' + st;
+}
+function countUp(el, from, to, suf){
+  if(!el) return;
+  if(from === to || reduced()){ el.textContent = to + suf; return; }
+  var t0 = performance.now();
+  (function f(now){ var p = Math.min(1, (now - t0) / 700); el.textContent = Math.round(from + (to - from) * p) + suf; if(p < 1 && document.body.contains(el)) requestAnimationFrame(f); })(t0);
+}
+var CLIMB = 1.6;
+/* rakım sayısı, bölge adı ve ölçer birlikte yükselir (Stage arka planı aynı sürede karıştırır) */
+function climbUI(from, to, dur){
+  var alt = $('rkm'), hd = $('hDist'), hz = $('hZone');
+  function set(v){ if(hd) hd.textContent = Math.round(v) + ' m'; if(hz) hz.textContent = altZone(v); if(alt) alt.style.setProperty('--a', altFrac(v)); }
+  if(from === to || reduced()){ set(to); return; }
+  var t0 = performance.now();
+  (function f(now){ var q = Math.min(1, (now - t0) / (dur * 1000)), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; set(from + (to - from) * e); if(q < 1 && document.body.contains(hd)) requestAnimationFrame(f); })(t0);
+}
+function startTimer(){
+  clearInterval(TM);
+  var tf = $('tf'), ts = $('ts'), my = G;
+  function tick(){
+    if(G !== my || !tf || !document.body.contains(tf)){ clearInterval(TM); return; }
+    var left = Math.max(0, G.dl - Date.now()), sec = Math.ceil(left / 1000);
+    tf.style.width = (left / (QSEC * 1000) * 100) + '%'; ts.textContent = sec;
+    tf.className = sec <= 5 ? 'low' : sec <= 10 ? 'mid' : '';
+    if(left <= 0){ clearInterval(TM); var i2 = $('ans'); submitAnswer(i2 ? i2.value : '', true); }
+  }
+  tick(); TM = setInterval(tick, 100);
+}
 VIEWS.oyun = function(){
-    if(G.phase === 'done') return renderResult();
+  if(G.phase === 'done') return renderResult();
   var bp = G.prompts[G.i], pack = PACKS[bp.pack], col = pack.color;
-  var t = totals(G.ans);
+  var review = G.phase === 'review', t = totals(G.ans), prev = review ? totals(G.ans.slice(0, -1)) : t;
+  var already = review && G.walked === G.i, hud = already ? t : prev, ra = review ? G.ans[G.i] : null;
+  Stage.show(); Stage.setAlt(hud.depth, 0);
+  if(!review && G.dlFor !== G.i){ G.dlFor = G.i; G.dl = Date.now() + QSEC * 1000; }
   var pips = '';
-  for(var i = 0; i < 7; i++){ var a = G.ans[i]; pips += '<span class="pip" style="background:' + (a ? TIERC[a.tier] : (i === G.i ? '#fff' : 'transparent')) + '"></span>'; }
-  var pct = Math.min(100, Math.round(t.depth / 700 * 100));
+  for(var i = 0; i < 7; i++){ var pa = G.ans[i]; pips += '<span class="pip" style="background:' + (pa ? TIERC[pa.tier] : (i === G.i ? '#fff' : 'transparent')) + '"></span>'; }
   var h = STYLE_COMMON + '<style>' +
-  '.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.gtop button{font-family:var(--f-pix);font-size:10px;background:none;border:0;color:var(--acc);cursor:pointer;padding:0}' +
-  '.pips{display:flex;gap:6px}.pip{width:18px;height:18px;border:3px solid var(--line)}' +
-  '.gauge{margin-bottom:18px}.gl{display:flex;justify-content:space-between;font-family:var(--f-pix);font-size:10px;color:var(--dim);margin-bottom:6px}' +
-  '.gbar{height:22px;border:4px solid var(--line);background:#040a07;position:relative}.gfill{height:100%;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,#d9692a 8px 16px);transition:width .5s steps(8)}' +
-  '.qbox{border-color:' + col + ';padding:20px 16px}.qtag{font-family:var(--f-pix);font-size:10px;color:' + col + ';margin-bottom:12px}.qtxt{font-size:30px;line-height:1.2;margin:0 0 18px}' +
-  '.inp{width:100%;font-size:28px;background:#040a07;color:var(--ink);border:4px solid var(--line);padding:12px;border-radius:0;outline:none}.inp:focus{border-color:' + col + '}' +
+  '.game{display:flex;flex-direction:column;min-height:calc(100vh - 100px)}' +
+  '.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}' +
+  '.hp{background:rgba(7,20,31,.86);border:4px solid #2e5a52;box-shadow:4px 4px 0 rgba(0,0,0,.55);padding:7px 10px;min-width:0;justify-self:start}.hp.r{justify-self:end;text-align:right}' +
+  '.hl{display:block;font-family:var(--f-pix);font-size:8px;color:#9cc7a8;letter-spacing:1px;margin-bottom:5px}' +
+  '.hp b{font-family:var(--f-pix);font-size:16px;font-weight:400;color:var(--acc)}.hp.r b{color:#ff7a8a}' +
+  '.hc{text-align:center;padding-top:4px}.hs{font-family:var(--f-pix);font-size:8px;color:#e6f2ee;margin-top:6px;text-shadow:1px 1px 0 #000}' +
+  '.pips{display:flex;gap:4px;justify-content:center}.pip{width:14px;height:14px;border:3px solid #2e5a52;background-color:rgba(7,20,31,.7)}' +
+  '.gsub{display:flex;gap:10px;align-items:center;margin:10px 0 0;font-family:var(--f-pix);font-size:9px;line-height:1.5;color:#dfeee6;text-shadow:1px 1px 0 #000}' +
+  '.gsub button{font-family:var(--f-pix);font-size:9px;background:rgba(7,20,31,.86);border:3px solid #2e5a52;color:var(--acc);cursor:pointer;padding:6px 8px;flex:none}' +
+  '.pops{margin:auto;width:min(94vw,540px);padding:112px 0 36px}' +
+  '.grp{position:relative}' +
+  '.grp.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
+  '.grp.enter{animation:enterl .6s cubic-bezier(.15,.7,.2,1) both}@keyframes enterl{from{transform:translateX(-125vw)}to{transform:none}}' +
+  '.grp.exit{animation:exitr var(--d,1s) cubic-bezier(.55,0,.95,.55) forwards}@keyframes exitr{to{transform:translateX(125vw)}}' +
+  '.flip{perspective:1400px}.fi{display:grid;transform-style:preserve-3d;transition:transform .7s steps(9)}' +
+  '.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:18px 16px;min-width:0}' +
+  '.fc.back{transform:rotateY(180deg);border-color:var(--rc)}.flipped .fi{transform:rotateY(180deg)}' +
+  '.flip:not(.flipped) .back,.flipped .front{pointer-events:none}' +
+  '.tm{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tbar{flex:1;height:14px;border:3px solid #2e5a52;background:#040a07}' +
+  '.tbar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--green) 0 6px,#2fb868 6px 12px)}' +
+  '.tbar i.mid{background:repeating-linear-gradient(90deg,var(--yellow) 0 6px,#d9b02f 6px 12px)}' +
+  '.tbar i.low{background:repeating-linear-gradient(90deg,var(--red) 0 6px,#d0475b 6px 12px);animation:tblink .5s steps(2) infinite}@keyframes tblink{50%{opacity:.55}}' +
+  '.tm b{font-family:var(--f-pix);font-size:12px;font-weight:400;color:#e6f2ee;min-width:2ch;text-align:right}' +
+  '.qtag{font-family:var(--f-pix);font-size:10px;line-height:1.6;color:var(--qc);margin-bottom:12px}.qtxt{font-size:30px;line-height:1.2;margin:0 0 16px}' +
+  '.hint{text-align:center;color:#9cc7a8;font-size:19px;margin:14px 0 0}' +
+  '.yours{font-size:26px;color:#cfe3d8;border:3px dashed #2e5a52;padding:8px 10px;overflow-wrap:anywhere}' +
+  '.inp{width:100%;font-size:28px;background:#040a07;color:var(--ink);border:4px solid var(--line);padding:12px;border-radius:0;outline:none}.inp:focus{border-color:var(--qc)}' +
   '.brow{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}' +
-  '.rev{margin-top:18px;border:4px solid var(--rc);background:var(--panel);padding:16px;box-shadow:6px 6px 0 #000}.rbadge{display:inline-block;font-family:var(--f-pix);font-size:11px;color:#06110d;background:var(--rc);padding:8px 10px;margin-bottom:12px}' +
-  '.rname{font-size:30px;margin:0 0 6px}.rpts{font-family:var(--f-pix);font-size:12px;color:var(--yellow);line-height:1.8;margin-bottom:10px}.others{margin:10px 0 16px}.others span{display:inline-block;border:3px solid var(--line);padding:2px 8px;margin:0 8px 8px 0}' +
+  '.rbadge{display:inline-block;font-family:var(--f-pix);font-size:10px;line-height:1.5;color:#06110d;background:var(--rc);padding:8px 10px;margin-bottom:12px}' +
+  '.slogan{font-family:var(--f-pix);font-size:13px;line-height:1.7;color:var(--rc);margin:0 0 12px;text-shadow:2px 2px 0 #000;text-wrap:balance}' +
+  '.rname{font-size:30px;margin:0 0 6px;overflow-wrap:anywhere}.rpts{font-family:var(--f-pix);font-size:12px;color:var(--yellow);line-height:1.8;margin-bottom:10px}' +
+  '.others{margin:10px 0 16px}.others span{display:inline-block;border:3px solid var(--line);padding:2px 8px;margin:0 8px 8px 0}' +
+  '.hz{display:block;font-family:var(--f-pix);font-size:7px;line-height:1.4;color:#9cc7a8;margin-top:6px}' +
+  '.tip{border:3px solid var(--acc);background:rgba(255,138,43,.1);padding:8px 10px;margin:0 0 14px}.tip b{display:block;font-family:var(--f-pix);font-size:11px;line-height:1.6;font-weight:400;color:var(--acc)}.tip span{display:block;font-size:19px;line-height:1.15;color:#cfe3d8;margin-top:4px}' +
+  /* rakım ölçer: geniş ekranda popup'ın solunda dikey, dar ekranda HUD altında yatay */
+  '.rkm{--a:0;position:fixed;z-index:2;left:max(8px,calc(50% - 270px - 88px));top:50%;transform:translateY(-50%);height:min(52vh,340px);width:78px;pointer-events:none}' +
+  '.rkm-t{position:absolute;left:0;top:0;bottom:0;width:18px;border:3px solid #2e5a52;background:#060d18;box-shadow:3px 3px 0 rgba(0,0,0,.55)}' +
+  '.rkm-t i{position:absolute;inset:0;background:linear-gradient(0deg,#2c4a9a,#6f62b4 30%,#e8957c 55%,#f4d98a 80%,#fff6c4);clip-path:inset(calc((1 - var(--a)) * 100%) 0 0 0)}' +
+  '.rkm-t::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px calc(100% / 9))}' +
+  '.rkm-k{position:absolute;z-index:2;left:-6px;right:-6px;height:4px;bottom:calc(var(--a) * 100% - 2px);background:#fff;box-shadow:0 0 0 2px #000}' +
+  '.rkm-s{position:absolute;left:30px;bottom:calc(var(--p) * 100%);transform:translateY(50%);font-family:var(--f-pix);font-size:8px;line-height:1.4;color:#e6f2ee;text-shadow:1px 1px 0 #000;white-space:nowrap}.rkm-s em{display:block;font-style:normal;font-size:7px;color:var(--acc)}' +
+  '@media(max-width:819px){.rkm{position:relative;left:auto;top:auto;transform:none;height:44px;width:auto;margin:12px 4px 0}' +
+  '.rkm-t{right:0;bottom:auto;width:auto;height:14px}' +
+  '.rkm-t i{background:linear-gradient(90deg,#2c4a9a,#6f62b4 30%,#e8957c 55%,#f4d98a 80%,#fff6c4);clip-path:inset(0 calc((1 - var(--a)) * 100%) 0 0)}' +
+  '.rkm-t::before{background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 2px,transparent 2px calc(100% / 9))}' +
+  '.rkm-k{top:-6px;bottom:-6px;height:auto;width:4px;left:calc(var(--a) * 100% - 2px);right:auto}' +
+  '.rkm-s{left:calc(var(--p) * 100%);bottom:auto;top:20px;transform:translateX(-50%)}.rkm-s.s0{transform:none;left:0}.rkm-s.s3{transform:none;left:auto;right:0;text-align:right}}' +
   '</style>';
-  h += '<div class="gtop"><button id="quit">&lt; ÇIK</button><div class="tag muted">' + esc(G.title) + ' · ' + esc(G.sub) + '</div><div class="pips" aria-label="Soru ' + (G.i + 1) + ' / 7">' + pips + '</div></div>';
-  h += '<div class="gauge"><div class="gl"><span>MESAFE</span><span>' + t.depth + ' m · ' + t.score + ' PUAN</span></div><div class="gbar"><div class="gfill" style="width:' + pct + '%"></div></div></div>';
-  h += '<div class="card qbox"><div class="qtag">SORU ' + (G.i + 1) + ' / 7 · ' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>';
-  if(G.phase === 'ask'){
-    h += '<form id="f" autocomplete="off"><label class="muted" for="ans" style="display:block;margin-bottom:6px">Cevabın</label><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
-      '<div class="brow"><button class="pbtn" type="submit">CEVAPLA</button><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button></div></form></div>';
+  h += '<div class="game"><div><div class="hud">' +
+    '<div class="hp"><span class="hl">RAKIM</span><b id="hDist">' + hud.depth + ' m</b><span class="hz" id="hZone">' + altZone(hud.depth) + '</span></div>' +
+    '<div class="hc"><div class="pips" aria-label="Soru ' + (G.i + 1) + ' / 7">' + pips + '</div><div class="hs">SORU ' + (G.i + 1) + ' / 7</div></div>' +
+    '<div class="hp r"><span class="hl">PUAN</span><b id="hScore">' + hud.score + '</b></div></div>' +
+    '<div class="gsub"><button id="quit">&lt; ÇIK</button><span>' + esc(G.title) + ' · ' + esc(G.sub) + '</span></div>' +
+    '<div class="rkm" id="rkm" style="--a:' + altFrac(hud.depth) + '" role="img" aria-label="Rakım ölçer"><div class="rkm-t"><i></i><u class="rkm-k"></u></div>' +
+    ALT_NAMES.map(function(n, i){ return '<span class="rkm-s s' + i + '" style="--p:' + (i / 3) + '">' + n + '<em>' + Math.round(i * ALT_TOP / 3) + ' m</em></span>'; }).join('') + '</div></div>';
+  var front = '<div class="fc front card qbox" style="--qc:' + col + '">', back = '';
+  if(!review){
+    front += '<div class="tm" aria-label="Kalan süre"><div class="tbar"><i id="tf"></i></div><b id="ts">' + QSEC + '</b></div>' + (G.i === 0 ? '<div class="tip"><b>EN NADİR CEVABI YAZ!</b><span>Herkesin bildiği az, kimsenin aklına gelmeyen çok rakım kazandırır.</span></div>' : '') + '<div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>' +
+      '<form id="f" autocomplete="off"><label class="muted" for="ans" style="display:block;margin-bottom:6px">Cevabın</label><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
+      '<div class="brow"><button class="pbtn" type="submit">CEVAPLA</button><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button></div></form>' +
+      (G.i === 0 ? '' : '<p class="hint">&gt; nadir cevap seni daha yükseğe çıkarır &lt;</p>') + '</div>';
   } else {
-    var a = G.ans[G.i], e = a.entry;
-    h += '</div><div class="rev" style="--rc:' + TIERC[a.tier] + '" role="status"><div class="rbadge">' + TIERI[a.tier] + ' · ' + TIERN[a.tier] + '</div>';
+    var a = ra, e = a.entry;
+    front += '<div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p><div class="yours">' + (a.input ? esc(a.input) : (a.timeout ? 'süre doldu' : 'pas geçtin')) + '</div></div>';
+    back = '<div class="fc back rev" style="--rc:' + TIERC[a.tier] + ';--qc:' + TIERC[a.tier] + '" role="status"><div class="rbadge">' + TIERI[a.tier] + ' · ' + TIERN[a.tier] + '</div><p class="slogan">' + esc(slogan(a, G.i)) + '</p>';
     if(e){
-      h += '<p class="rname">' + esc(e.name) + '</p>' + (a.fuzzy ? '<p class="muted" style="margin:0 0 8px">"' + esc(a.input) + '" yazdın, bunu bu şekilde anladık.</p>' : '');
-      h += '<div class="rpts">+' + a.pts + ' PUAN · +' + a.m + ' m</div>';
+      back += '<p class="rname">' + esc(e.name) + '</p>' + (a.fuzzy ? '<p class="muted" style="margin:0 0 8px">"' + esc(a.input) + '" yazdın, bunu bu şekilde anladık.</p>' : '');
+      back += '<div class="rpts">+' + a.pts + ' PUAN · +' + a.m + ' m RAKIM</div>';
     } else if(a.input){
-      h += '<p class="rname">' + esc(a.input) + '</p><p class="muted" style="margin:0 0 8px">Bu cevap listemizde yok. Doğru olsa bile bu sorunun listesinde yer almadığı için 0 puan.</p><div class="rpts">+0 PUAN</div>';
+      back += '<p class="rname">' + esc(a.input) + '</p><p class="muted" style="margin:0 0 8px">Bu cevap listemizde yok. Doğru olsa bile bu sorunun listesinde yer almadığı için 0 puan.</p><div class="rpts">+0 PUAN</div>';
     } else {
-      h += '<p class="rname">Pas geçtin</p><div class="rpts">+0 PUAN</div>';
+      back += '<p class="rname">' + (a.timeout ? 'Süre doldu' : 'Pas geçtin') + '</p><div class="rpts">+0 PUAN</div>';
     }
-    h += '<div class="muted">Başka cevaplar:</div><div class="others">' + otherAnswers(bp, e).map(function(o){ return '<span style="border-color:' + TIERC[o.tier] + '">' + esc(o.name) + '</span>'; }).join('') + '</div>' +
+    back += '<div class="muted">Başka cevaplar:</div><div class="others">' + otherAnswers(bp, e).map(function(o){ return '<span style="border-color:' + TIERC[o.tier] + '">' + esc(o.name) + '</span>'; }).join('') + '</div>' +
       '<button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
   }
+  var bst = !review ? 'sleep' : (!ra.tier ? 'sleep' : (already ? 'rest' : GAIT[ra.tier].st));
+  var gcls = 'grp' + (!review ? (G.i > 0 ? ' enter' : ' pop-in') : '');
+  h += '<div class="pops"><div class="' + gcls + '" id="grp">' + buddyHtml(bst) + '<div class="flip' + (already ? ' flipped' : '') + '" id="flip"><div class="fi">' + front + back + '</div></div></div></div></div>';
   app.innerHTML = h;
-  $('quit').addEventListener('click', function(){ var b = G.back; G = null; location.hash = b; });
-  if(G.phase === 'ask'){
-    var inp = $('ans'); inp.focus();
+  $('quit').addEventListener('click', function(){ clearInterval(TM); var b = G.back; G = null; location.hash = b; });
+  if(!review){
+    var inp = $('ans'); inp.focus({preventScroll:true});
     $('f').addEventListener('submit', function(ev){ ev.preventDefault(); if(!inp.value.trim()){ inp.focus(); return; } submitAnswer(inp.value); });
     $('skip').addEventListener('click', function(){ submitAnswer(''); });
+    startTimer();
   } else {
-    var nx = $('next'); nx.focus();
-    nx.addEventListener('click', function(){ sfxClick(); if(G.i === 6){ finishGame(); } else { G.i++; G.phase = 'ask'; render(); } });
+    var my = G, gt = GAIT[ra.tier], nx = $('next');
+    if(!already){
+      G.walked = G.i;
+      if(ra.tier){
+        Stage.burst(ra.tier, gt.rev);
+        setTimeout(function(){ if(G === my && my.phase === 'review' && $('buddy') && !$('grp').classList.contains('exit')) setBuddy('rest'); }, gt.rev * 1000);
+        if(ra.tier >= 3){ var br = $('buddy').getBoundingClientRect(); Stage.sparkAt(br.left + br.width / 2, br.top + br.height * .4, ra.tier); }
+      }
+      Stage.setAlt(t.depth, CLIMB); climbUI(prev.depth, t.depth, CLIMB); countUp($('hScore'), prev.score, t.score, '');
+      var fl = $('flip'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ fl.classList.add('flipped'); }); });
+    }
+    nx.addEventListener('click', function(){
+      sfxClick(); nx.disabled = true;
+      var grp = $('grp');
+      function go(){ if(G !== my) return; if(my.i === 6){ finishGame(); } else { my.i++; my.phase = 'ask'; render(); } }
+      if(reduced()){ go(); return; }
+      setBuddy(ra.tier ? gt.st : 'sleep'); Stage.burst(ra.tier, gt.exit);
+      grp.style.setProperty('--d', gt.exit + 's'); grp.classList.add('exit');
+      setTimeout(go, gt.exit * 1000 + 30);
+    });
+    /* flip bitene kadar düğme pasif: dönen yüze yapılan tıklama kaybolmasın */
+    if(already || reduced()){ nx.focus({preventScroll:true}); }
+    else { nx.disabled = true; setTimeout(function(){ nx.disabled = false; if(document.body.contains(nx)) nx.focus({preventScroll:true}); }, 780); }
   }
 };
 function otherAnswers(bp, cur){
@@ -436,10 +585,12 @@ function otherAnswers(bp, cur){
   [1,2,3,4].forEach(function(t){ if(by[t].length){ out.push(by[t][(bp.q.length + t * 3) % by[t].length]); } });
   return out;
 }
-function submitAnswer(txt){
+function submitAnswer(txt, timed){
+  if(!G || G.phase !== 'ask') return;
+  clearInterval(TM);
   var bp = G.prompts[G.i], r = txt.trim() ? matchAnswer(bp, txt) : null;
   var tier = r ? r.entry.tier : 0;
-  G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier]});
+  G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
   G.phase = 'review'; sfxTier(tier); render();
 }
 function finishGame(){
@@ -455,10 +606,11 @@ function finishGame(){
 }
 function renderResult(){
   var t = totals(G.ans), tiers = G.ans.map(function(a){ return a.tier; });
-  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ARŞİV PATİKASI','Arşiv') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m · ' + t.score + ' puan · ' + rankOf(t.score);
-  var h = STYLE_COMMON + '<style>.big{display:flex;gap:16px;align-items:center;margin-bottom:16px}.big .n{font-family:var(--f-pix);font-size:26px;color:var(--yellow);line-height:1.4}.rk{font-family:var(--f-pix);font-size:12px;color:var(--acc);line-height:1.7}.rrow{display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--line);padding:10px 0}.rrow .sq{flex:none;width:18px;height:18px;margin-top:5px;border:2px solid #000}.rrow .q{color:var(--dim);font-size:20px}.rrow .a{font-size:24px}.shr{white-space:pre-wrap;background:#040a07;border:4px solid var(--line);padding:12px;margin:14px 0}</style>';
-  h += '<section class="sec"><p class="crumb">' + (G.stored ? '<button id="back">&lt; GERİ</button>' : 'PATİKA TAMAMLANDI') + '</p>';
-  h += '<div class="card"><div class="big"><div>' + pix(FOX, FOXP, 6) + '</div><div><div class="n">' + t.depth + ' m</div><div class="rk">' + t.score + ' / 70 PUAN<br>' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div></div></div>';
+  Stage.show(); Stage.setAlt(t.depth, 0);
+  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ARŞİV PATİKASI','Arşiv') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m rakım · ' + t.score + ' puan · ' + rankOf(t.score);
+  var h = STYLE_COMMON + '<style>.resw{margin-top:34vh}.big{display:flex;gap:16px;align-items:center;margin-bottom:16px}.big .n{font-family:var(--f-pix);font-size:26px;color:var(--yellow);line-height:1.4}.rk{font-family:var(--f-pix);font-size:12px;color:var(--acc);line-height:1.7}.rrow{display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--line);padding:10px 0}.rrow .sq{flex:none;width:18px;height:18px;margin-top:5px;border:2px solid #000}.rrow .q{color:var(--dim);font-size:20px}.rrow .a{font-size:24px}.shr{white-space:pre-wrap;background:#040a07;border:4px solid var(--line);padding:12px;margin:14px 0}</style>';
+  h += '<section class="sec resw"><p class="crumb">' + (G.stored ? '<button id="back">&lt; GERİ</button>' : 'PATİKA TAMAMLANDI') + '</p>';
+  h += '<div class="card"><div class="big"><div><img class="ico" src="' + ICON_URL + '" width="84" height="84" alt=""></div><div><div class="n">' + t.depth + ' m</div><div class="rk">RAKIM · ' + altZone(t.depth) + '<br>' + t.score + ' / 70 PUAN<br>' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div></div></div>';
   h += '<div class="tag muted">' + esc(G.title) + ' · ' + esc(G.sub) + '</div>';
   G.ans.forEach(function(a, i){
     h += '<div class="rrow"><span class="sq" style="background:' + TIERC[a.tier] + '"></span><div><div class="q">' + esc(G.prompts[i].q) + '</div><div class="a">' + (a.name ? esc(a.name) : (a.input ? esc(a.input) + ' <span class="muted">(listede yok)</span>' : '<span class="muted">pas</span>')) + ' <span class="muted">· ' + TIERN[a.tier].toLocaleLowerCase('tr-TR') + ' · ' + a.pts + ' puan</span></div></div></div>';

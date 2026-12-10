@@ -11,7 +11,20 @@ for(const [fam,pkg] of [['Press Start 2P','press-start-2p'],['VT323','vt323']])
   }
 let t=fs.readFileSync(path.join(root,'src/template.html'),'utf8');
 const data=JSON.stringify(require('./content.js').loadContent()).replace(/</g,'\\u003c');
-t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
+t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@STAGE@@*/',()=>fs.readFileSync(path.join(root,'src/stage.js'),'utf8')).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
+const icon='data:image/png;base64,'+fs.readFileSync(path.join(root,'src/assets/tilki-icon.png')).toString('base64');
+t=t.split('@@ICON@@').join(icon);
+// tilki sprite'ları (uyku, yürüme, koşma, depar): şeffaf PNG, base64 + piksel boyutu (PNG IHDR'dan)
+const fox={};
+for(const k of ['sleep','walk','run','sprint']){
+  const b=fs.readFileSync(path.join(root,`src/assets/fox-${k}.png`));
+  fox[k]={u:'data:image/png;base64,'+b.toString('base64'),w:b.readUInt32BE(16),h:b.readUInt32BE(20)};
+}
+t=t.replace('/*@@FOXIMG@@*/null',()=>JSON.stringify(fox));
+// arka plan manzaraları (rakım arttıkça gece > şafak > sabah > zirve): webp, base64
+const bg=[0,1,2,3].map(i=>'data:image/webp;base64,'+fs.readFileSync(path.join(root,`src/assets/bg-${i}.webp`)).toString('base64'));
+t=t.replace('/*@@BGIMG@@*/null',()=>JSON.stringify(bg));
+if(/@@[A-Z]+@@/.test(t)){console.error('Doldurulmamış yer tutucu kaldı:',t.match(/@@[A-Z]+@@/)[0]);process.exit(1);}
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 fs.writeFileSync(path.join(root,'dist/index.html'),t);
 console.log('dist/index.html',(t.length/1024).toFixed(0)+' KB');
