@@ -14,6 +14,10 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 - Soru sırası değişmedi: günlük seçim aynı (`tests/daily.js` 0 fark). Sayfa ve localStorage şeması değişmedi.
 - CLAUDE.md içerik kurallarına kimlik kuralı eklendi.
 
+### 2026-12-10 · Rakip analizi ve tema konsepti
+- `docs/rakip-analizi.md`: Krillion ve Targon Climb'da olup bizde olmayan özellikler (güven düzeyleriyle), korunacak güçlerimiz, üç aşamalı yol haritası önerisi. Kaynaklar web araması; resmi sitelere bu ortamdan erişilemedi, oynayarak teyit edilmeli.
+- `docs/konsept/`: SAFARİ (savanda cip, km) ve TİLKİ (gece ormanında patika, m) 8-bit tema konsepti; her tema için ana sayfa, cevap sonrası, sonuç ekranı. `node docs/konsept/build.js [hepsi|safari|tilki]` ile `tmp/` altına birleşik ya da tek temalı sayfa derlenir (iki ayrı özel artifact olarak da yayında). `tilki-site.html`: TİLKİ temasının web sitesi ana sayfa prototipi (yalnızca görsel; `build.js tilki-site`); ekran görüntüleri `safari.png`, `tilki.png`. Oyun koduna ve içeriğe dokunulmadı.
+
 ### 2026-12-10 · GitHub'a taşıma ve ekip iş akışı
 - İçerik paketlere bölündü: `content/data.json` → `content/packs.json` (paket sırası) + `content/packs/<id>.json`. Cevaplar değişmedi; derleme çıktısı bölmeden önceki ile bayt bayt aynı.
 - `scripts/content.js` (ortak yükleyici); `build.js` ve `validate.js` bunu kullanıyor.

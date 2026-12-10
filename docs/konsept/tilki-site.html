@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilki · Günlük patika: web sitesi prototipi</title>
+<meta name="claude:search" content="Türkçe 8-bit günlük sözcük oyunu TİLKİ için web sitesi prototipi. Gece ormanında patikada yürüyen tilkinin yer aldığı hareketli piksel sahne, nasıl oynanır adımları, seviyeler, konu paketleri, oyun modları, örnek sonuç kartı ve SSS bölümleri içerir. Yalnızca görsel bir açılış sayfası taslağıdır, oyun çalışmaz.">
+<style>
+/* VOICE: gece masalı gibi sakin, oyuncu; kısa Türkçe cümleler.
+   IDEA: sayfa ormanda bir patika: yukarıdan aşağı kaydırdıkça ine yaklaşırsın.
+   PICTURE: tam genişlikte hareketli piksel orman panoraması, tilki patikada.
+   COLOUR and TYPE: gece yeşili zemin, turuncu tilki vurgusu, sarı ateşböceği; Press Start 2P başlık + VT323 gövde.
+   LAYOUT: üst menü, kahraman sahne, bölümler en çok 1160 px, altbilgi. 600 px altında tek sütun. */
+/*@@FONTS@@*/
+:root{
+  --bg:#06110d; --bg2:#081812; --panel:#0c2018; --panel2:#123124; --line:#2f6b4a;
+  --ink:#eafbe8; --dim:#9cc7a8; --fox:#ff8a3d; --fox2:#c9541f; --fly:#e8ff6b; --moss:#7fdc6a;
+  --t0:#6b7a99; --t1:#c98a4a; --t2:#7f8cff; --t3:#ffd23f; --t4:#e8ff6b;
+  --f-pix:'Press Start 2P','Courier New',monospace; --f-body:'VT323','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:22px;line-height:1.3;overflow-x:clip}
+h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.45;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--fly);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.ico{display:inline-block;vertical-align:middle;line-height:0}
+.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%}
+
+/* menü */
+.nav{position:sticky;top:0;z-index:20;background:rgba(4,12,9,.96);border-bottom:4px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:var(--f-pix);font-weight:400;font-size:16px;letter-spacing:3px;color:var(--fox)}
+.links{display:flex;gap:20px;margin-left:auto;font-size:21px}
+.links a{text-decoration:none;color:var(--dim)}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on{border-bottom:3px solid var(--fox)}
+.btn{display:inline-block;font-family:var(--f-pix);font-size:11px;line-height:1.4;padding:13px 16px;border:4px solid #000;background:var(--fox);color:#1a0a04;box-shadow:4px 4px 0 #000;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#ffa05a}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.btn.ghost{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+.burger{display:none;font-family:var(--f-pix);font-size:9px;border:3px solid var(--line);background:var(--panel2);padding:8px}
+
+/* kahraman */
+.hero{position:relative;border-bottom:4px solid #000;background:#030812}
+.hero canvas{aspect-ratio:320/128;max-height:640px;object-fit:cover}
+.hcopy{position:absolute;left:max(20px,calc((100vw - 1160px)/2 + 20px));top:50%;transform:translateY(-50%);width:min(460px,42vw);background:rgba(4,12,9,.9);border:4px solid var(--line);box-shadow:6px 6px 0 #000;padding:22px}
+.kicker{font-family:var(--f-pix);font-size:9px;color:var(--fly);margin:0 0 12px}
+.hcopy h1{font-size:44px;letter-spacing:4px;color:var(--fox);line-height:1.1}
+.hcopy p{margin:12px 0 16px}
+.hmeta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--dim);font-size:19px;margin-top:14px}
+.streak{display:flex;gap:4px;align-items:center}
+.streak i{width:16px;height:16px;border:3px solid #000;background:var(--panel2)}
+.streak i.on{background:var(--fox)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* bölümler */
+.sec{padding:64px 0;border-bottom:4px solid #000}
+.sec.alt{background:var(--bg2)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.sh h2{font-size:22px}
+.sh p{margin:8px 0 0;color:var(--dim);max-width:620px}
+.marker{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-pix);font-size:9px;color:var(--dim);margin-bottom:10px}
+.marker b{font-weight:400;color:var(--fox)}
+.card{background:var(--panel);border:4px solid var(--line);box-shadow:5px 5px 0 #000;padding:18px}
+.card h3{font-size:12px;margin:12px 0 8px}
+.card p{margin:0;color:var(--dim)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.step .n{font-family:var(--f-pix);font-size:28px;color:var(--panel2);float:right;line-height:1}
+
+.tier{text-align:center;border-color:var(--tc)}
+.tier .nm{font-family:var(--f-pix);font-size:10px;color:var(--tc);margin:12px 0 6px}
+.tier .pt{font-size:20px}
+.tier .ex{font-size:18px;color:var(--dim);margin-top:4px}
+
+.pack{position:relative}
+.pack .top{display:flex;justify-content:space-between;align-items:flex-start}
+.pack .tag{font-size:17px;color:var(--dim)}
+.pack h3{font-size:11px;color:var(--pc)}
+.bar{height:12px;border:3px solid #000;background:#000;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--pc)}
+.pack.soon{opacity:.55}
+.pill{font-family:var(--f-pix);font-size:7px;padding:4px 5px;background:var(--panel2);border:2px solid var(--line);color:var(--dim)}
+
+.modes{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:20px}
+.mode.big{grid-row:span 2;display:flex;flex-direction:column}
+.mode.big canvas{border:4px solid #000;margin-top:auto}
+.mode .k{font-family:var(--f-pix);font-size:8px;color:var(--fly)}
+.mode ul{margin:8px 0 0;padding-left:20px;color:var(--dim)}
+
+.res{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+.res canvas{border:4px solid #000}
+.lrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dashed var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow span:last-child{color:var(--dim);white-space:nowrap}
+.share{white-space:pre-wrap;background:#000;border:3px dashed var(--line);padding:12px;font-size:21px;margin:10px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat{background:#000;border:3px solid var(--line);padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--f-pix);font-weight:400;font-size:18px;color:var(--fox)}
+.stat span{font-size:17px;color:var(--dim)}
+
+details{background:var(--panel);border:4px solid var(--line);margin-bottom:12px;box-shadow:4px 4px 0 #000}
+summary{cursor:pointer;padding:14px 16px;font-family:var(--f-pix);font-size:10px;line-height:1.6;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--fox)}
+details[open] summary::after{content:'-'}
+details p{margin:0;padding:0 16px 16px;color:var(--dim)}
+
+.cta-band{text-align:center;padding:56px 0;background:var(--panel)}
+.cta-band h2{font-size:20px;margin-bottom:14px}
+.cta-band p{color:var(--dim);margin:0 0 22px}
+
+.foot{padding:36px 0 50px;color:var(--dim);font-size:19px}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.foot h3{font-size:9px;color:var(--ink);margin-bottom:10px}
+.foot a{display:block;text-decoration:none;margin:4px 0}
+.foot a:hover{color:var(--ink)}
+.proto{display:inline-block;font-family:var(--f-pix);font-size:8px;background:#ff5d73;color:#000;padding:4px 6px;margin-top:14px}
+
+@media (max-width:980px){
+  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modes{grid-template-columns:1fr 1fr}.mode.big{grid-column:span 2;grid-row:auto}
+  .links{display:none}.burger{display:block;margin-left:auto}
+}
+@media (max-width:820px){
+  .hcopy{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-40px 16px 0}
+  .hero{padding-bottom:24px}
+  .res{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:20px}
+  .g3,.g4,.modes,.foot .cols{grid-template-columns:1fr}.mode.big{grid-column:auto}
+  .g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hcopy h1{font-size:32px}.sh h2{font-size:17px}
+  .hero canvas{aspect-ratio:5/4;object-position:72% 100%}
+  .hcopy{margin-top:-16px}
+  .nav .btn{display:none}
+  .sec{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#ust" aria-label="Tilki ana sayfa"><span class="ico" data-spr="foxhead" data-sc="3"></span><b>TİLKİ</b></a>
+  <nav class="links" aria-label="Ana menü">
+    <a class="on" href="#ust">Bugün</a><a href="#nasil">Nasıl oynanır</a><a href="#paketler">Paketler</a><a href="#modlar">Modlar</a><a href="#defter">Defterim</a><a href="#sss">SSS</a>
+  </nav>
+  <span class="burger" aria-hidden="true">MENÜ</span>
+  <a class="btn" href="#ust">OYNA &gt;</a>
+</div></header>
+
+<section class="hero" id="ust">
+  <canvas class="px" id="hero" width="320" height="128" role="img" aria-label="Gece ormanında, ateşböcekleri arasında patikada yürüyen turuncu bir tilki; patikanın sonunda tilki ini"></canvas>
+  <div class="hcopy">
+    <p class="kicker">GÜNLÜK PATİKA #148 · 10 ARALIK</p>
+    <h1>TİLKİ</h1>
+    <p>Herkes ana yoldan gider. Sen kimsenin aklına gelmeyen doğru cevabı bul, gizli kestirmeden ine ilk sen var.</p>
+    <div class="ctas"><a class="btn" href="#ust">PATİKAYA GİR &gt;</a><a class="btn ghost" href="#nasil">NASIL OYNANIR</a></div>
+    <div class="hmeta"><span>7 soru · 25 sn</span><span>yeni patikaya 14:22:05</span>
+      <span class="streak" aria-label="3 gecelik seri"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i>&nbsp;3 gece</span></div>
+  </div>
+</section>
+
+<section class="sec" id="nasil"><div class="wrap">
+  <div class="sh"><div><div class="marker"><b>0 m</b> · PATİKANIN BAŞI</div><h2>Üç adımda patika</h2><p>Her gün herkese aynı yedi soru. Doğru cevap yetmez: ilk akla gelmeyeni yazan daha ileri gider.</p></div></div>
+  <div class="g3">
+    <div class="card step"><span class="n">1</span><span class="ico" data-spr="sign" data-sc="5"></span><h3>Soruyu oku</h3><p>"Bir Türk dizisi yaz." Her soru için 25 saniyen var; listede olmayan cevap turu bitirmez, yalnızca süre yer.</p></div>
+    <div class="card step"><span class="n">2</span><span class="ico" data-spr="mush" data-sc="5"></span><h3>Kimsenin yazmayacağını yaz</h3><p>Ezel ana yoldur, birkaç adım götürür. Süper Baba gizli kestirmedir: tek seferde 100 m.</p></div>
+    <div class="card step"><span class="n">3</span><span class="ico" data-spr="foxhead" data-sc="5"></span><h3>İne yaklaş, paylaş</h3><p>Yedi sorunun sonunda patika haritan çıkar. Sonucunu arkadaşlarına gönder, kimin ine daha yakın olduğunu gör.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="seviyeler"><div class="wrap">
+  <div class="sh"><div><div class="marker"><b>120 m</b> · DERE KENARI</div><h2>Patikada ne bulursun</h2><p>Cevabın ne kadar nadirse, patikada o kadar değerli bir iz bırakır.</p></div></div>
+  <div class="g5">
+    <div class="card tier" style="--tc:var(--t0)"><span class="ico" data-spr="fog" data-sc="5"></span><div class="nm">SİS</div><div class="pt">0 puan · +0 m</div><div class="ex">listede yok ya da pas</div></div>
+    <div class="card tier" style="--tc:var(--t1)"><span class="ico" data-spr="leaf" data-sc="6"></span><div class="nm">YAPRAK</div><div class="pt">1 puan · +10 m</div><div class="ex">yaygın: Ezel</div></div>
+    <div class="card tier" style="--tc:var(--t2)"><span class="ico" data-spr="berry" data-sc="5"></span><div class="nm">BÖĞÜRTLEN</div><div class="pt">3 puan · +30 m</div><div class="ex">tanıdık: Çukur</div></div>
+    <div class="card tier" style="--tc:var(--t3)"><span class="ico" data-spr="mush" data-sc="5"></span><div class="nm">MANTAR</div><div class="pt">6 puan · +60 m</div><div class="ex">nadir: Bizimkiler</div></div>
+    <div class="card tier" style="--tc:var(--t4)"><span class="ico" data-spr="fly" data-sc="5"></span><div class="nm">ATEŞBÖCEĞİ</div><div class="pt">10 puan · +100 m</div><div class="ex">çok nadir: Süper Baba</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="paketler"><div class="wrap">
+  <div class="sh"><div><div class="marker"><b>260 m</b> · YAŞLI MEŞE</div><h2>Konu paketleri</h2><p>Her paket ormanın ayrı bir köşesi. Bölümleri bitirdikçe o köşenin haritası açılır.</p></div><a class="btn ghost" href="#paketler">TÜM PAKETLER</a></div>
+  <div class="g4">
+    <div class="card pack" style="--pc:#3ddc84"><div class="top"><span class="ico" data-spr="ball" data-sc="4"></span><span class="pill">2 BÖLÜM</span></div><h3>FUTBOL AĞZI</h3><div class="tag">Süper Lig ve tribün dili · Çayır patikası</div><div class="bar"><i style="width:50%"></i></div></div>
+    <div class="card pack" style="--pc:#3fd0ff"><div class="top"><span class="ico" data-spr="screen" data-sc="4"></span><span class="pill">2 BÖLÜM</span></div><h3>ÇEVRİMİÇİ</h3><div class="tag">Sosyal medya ve internet · Dere yatağı</div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="card pack" style="--pc:#ff6fb1"><div class="top"><span class="ico" data-spr="tv" data-sc="4"></span><span class="pill">2 BÖLÜM</span></div><h3>MAVİ EKRAN</h3><div class="tag">Dizi, film, televizyon · Kayın korusu</div><div class="bar"><i style="width:0%"></i></div></div>
+    <div class="card pack" style="--pc:#ffd23f"><div class="top"><span class="ico" data-spr="note" data-sc="4"></span><span class="pill">2 BÖLÜM</span></div><h3>NOTA KUTUSU</h3><div class="tag">Türkçe müzik · Baykuş tepesi</div><div class="bar"><i style="width:50%"></i></div></div>
+    <div class="card pack soon" style="--pc:#9cc7a8"><div class="top"><span class="ico" data-spr="lock" data-sc="4"></span><span class="pill">YAKINDA</span></div><h3>YEMEK VE MUTFAK</h3><div class="tag">Böğürtlen çalılığı</div></div>
+    <div class="card pack soon" style="--pc:#9cc7a8"><div class="top"><span class="ico" data-spr="lock" data-sc="4"></span><span class="pill">YAKINDA</span></div><h3>ŞEHİRLER VE COĞRAFYA</h3><div class="tag">Sisli vadi</div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="modlar"><div class="wrap">
+  <div class="sh"><div><div class="marker"><b>410 m</b> · AÇIKLIK</div><h2>Modlar</h2><p>Günlük patika herkese aynı. Bitirince ormanın geri kalanı açılır.</p></div></div>
+  <div class="modes">
+    <div class="card mode big"><span class="k">HER GÜN · ÜCRETSİZ</span><h3>GÜNLÜK PATİKA</h3><p>7 soru, 25 saniye, tek deneme. Sonuç seriye ve deftere yazılır.</p><canvas class="px" id="mini" width="160" height="64" role="img" aria-label="Patikada yürüyen tilki" style="margin-top:16px"></canvas></div>
+    <div class="card mode"><span class="k">GÜNLÜK BİTİNCE AÇILIR</span><h3>KESTİRME</h3><p>Bir soruya beş cevap, her biri 8 saniye, 3 can.</p><ul><li>beşini de bulana +250 m</li></ul></div>
+    <div class="card mode"><span class="k">TEK TELEFON · 2–6 KİŞİ</span><h3>KAMP ATEŞİ</h3><p>Telefonu elden ele geçirin. Kimsenin vermediği cevap +50 m.</p></div>
+    <div class="card mode"><span class="k">BAĞLANTIYLA</span><h3>MEYDAN OKUMA</h3><p>Aynı 7 soruyu bir arkadaşına gönder, sonuçlar yan yana çıksın.</p></div>
+    <div class="card mode"><span class="k">GEÇMİŞ GÜNLER</span><h3>ESKİ PATİKALAR</h3><p>Kaçırdığın günlük patikaları sırayla oyna.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="defter"><div class="wrap">
+  <div class="sh"><div><div class="marker"><b>580 m</b> · İNE AZ KALDI</div><h2>Dünün patikası</h2><p>Bir oyunun sonunda gördüğün ekran. Değerler örnektir.</p></div></div>
+  <div class="res">
+    <div><canvas class="px" id="map" width="160" height="110" role="img" aria-label="Yedi duraklı patika haritası; tilki ine yakın"></canvas>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>gece seri</span></div><div class="stat"><b>41</b><span>oyun</span></div><div class="stat"><b>338 m</b><span>ortalama</span></div><div class="stat"><b>12</b><span>ateşböceği</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">370 m · 37 PUAN · ORMAN GEZGİNİ</h3>
+      <div class="lrow"><span>1 · Bir Türk dizisi</span><span>🍂 Ezel</span></div>
+      <div class="lrow"><span>2 · Süper Lig kulübü</span><span>🍄 Boluspor</span></div>
+      <div class="lrow"><span>3 · Sosyal medya terimi</span><span>🫐 böğürtlen</span></div>
+      <div class="lrow"><span>4 · Türkçe şarkı</span><span>⬛ sis</span></div>
+      <div class="lrow"><span>5 · Yeşilçam filmi</span><span>✨ ateşböceği</span></div>
+      <div class="lrow"><span>6 · Tribün sözü</span><span>🍂 yaprak</span></div>
+      <div class="lrow"><span>7 · Sunucu</span><span>🍄 mantar</span></div>
+      <div class="share">TİLKİ · Gece #147 · 9 Aralık
+🍂🍄🫐⬛✨🍂🍄
+370 m · 37 puan · Orman Gezgini
+🔥 3 gece</div>
+      <div class="ctas"><a class="btn" href="#defter">SONUCU KOPYALA</a><a class="btn ghost" href="#defter">DEFTERİM</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="sss"><div class="wrap" style="max-width:860px">
+  <div class="sh"><div><div class="marker"><b>700 m</b> · TİLKİ İNİ</div><h2>Sık sorulanlar</h2></div></div>
+  <details open><summary>Nadirliği kim belirliyor?</summary><p>Her cevabın seviyesi editörler tarafından belirlenir. İleride oyuncu cevapları biriktikçe "bugün oyuncuların yüzde kaçı yazdı" bilgisi de görünecek.</p></details>
+  <details><summary>Doğru yazdım ama listede yok, neden?</summary><p>Liste her gün büyüyor. Süre bitmeden başka bir cevap deneyebilirsin; ayrıca sonuç ekranından "bu cevap listede olmalı" önerisi gönderebilirsin.</p></details>
+  <details><summary>Yazım hatası ya da Türkçe karakter sorun olur mu?</summary><p>Hayır. ı ve i, ğ ve g, boşluklar ve küçük yazım hataları tolere edilir. "bjk" ile "Beşiktaş" aynı cevaptır.</p></details>
+  <details><summary>Süre bana yetmiyor.</summary><p>Ayarlar'dan süresiz modu açabilirsin. Sonucun aynı şekilde sayılır.</p></details>
+  <details><summary>Hesap açmam gerekiyor mu?</summary><p>Hayır. Serin ve defterin bu tarayıcıda saklanır.</p></details>
+</div></section>
+
+<section class="cta-band"><div class="wrap">
+  <span class="ico" data-spr="foxhead" data-sc="6"></span>
+  <h2 style="margin-top:14px">Bu gecenin patikası açık</h2>
+  <p>7 soru, yaklaşık 3 dakika. İnde görüşürüz.</p>
+  <a class="btn" href="#ust">PATİKAYA GİR &gt;</a>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="#ust"><span class="ico" data-spr="foxhead" data-sc="2"></span><b style="font-size:12px">TİLKİ</b></a>
+      <p style="margin:12px 0 0">Türkçe günlük sözcük oyunu. Krillion'dan esinlenen, bağımsız ve resmi olmayan bir hayran yapımıdır. Soru ve cevap listeleri bu siteye aittir.</p>
+      <span class="proto">PROTOTİP · YALNIZCA GÖRSEL</span></div>
+    <div><h3>OYUN</h3><a href="#ust">Günlük patika</a><a href="#modlar">Kestirme</a><a href="#modlar">Kamp ateşi</a><a href="#modlar">Eski patikalar</a></div>
+    <div><h3>SİTE</h3><a href="#sss">SSS</a><a href="#defter">Defterim</a><a href="#sss">Ayarlar</a><a href="#sss">Cevap öner</a></div>
+  </div>
+</div></footer>
+
+<script>
+{
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const S = {
+  fox:{m:['...........d.d..','...........ooo..','..........oooko.','.oo......oooooom','oooo....ooooocck','ooooooooooocccc.','ccoooooooooocc..','cc..ooooooooc...','....o.o....o.o..','....d.d....d.d..'],p:{o:'#ff8a3d',d:'#7a3410',k:'#1a0a04',c:'#ffe9c8',m:'#ff8a3d'}},
+  fox2:{m:['...........d.d..','...........ooo..','..........oooko.','.oo......oooooom','oooo....ooooocck','ooooooooooocccc.','ccoooooooooocc..','cc..ooooooooc...','.....oo....oo...','.....dd....dd...'],p:{o:'#ff8a3d',d:'#7a3410',k:'#1a0a04',c:'#ffe9c8',m:'#ff8a3d'}},
+  foxhead:{m:['d........d','oo......oo','ooo....ooo','oooooooooo','okoooooko.','oooooooooo','cooooooooc','.cccookcc.','..cccccc..','....cc....'],p:{o:'#ff8a3d',d:'#7a3410',k:'#1a0a04',c:'#ffe9c8'}},
+  mush:{m:['..rrrr..','.rwrrrr.','rrrrrwrr','rrwrrrrr','..cccc..','..cccc..','..cccc..'],p:{r:'#ffd23f',w:'#fff8d8',c:'#e8dcc0'}},
+  berry:{m:['...gg...','..g.....','.bb.bb..','bbbbbbb.','bwbbbwb.','.bbbbb..','..bbb...'],p:{g:'#7fdc6a',b:'#7f8cff',w:'#d8dcff'}},
+  leaf:{m:['....oo','..oooo','.oooo.','oooo..','o.o...','o.....'],p:{o:'#c98a4a'}},
+  fly:{m:['..g.g..','...g...','.wwkww.','wwykyww','..yyy..','...y...'],p:{g:'#9cc7a8',w:'#cfe8ff',k:'#2a2a10',y:'#e8ff6b'}},
+  fog:{m:['...gggg....','.gggggggg..','gggggggggg.','...ggggggggg','.gggggg.....'],p:{g:'#6b7a99'}},
+  owl:{m:['k....k','kkkkkk','kykkyk','kkkkkk','.kkkk.','..kk..'],p:{k:'#1c2a26',y:'#ffd23f'}},
+  sign:{m:['wwwwwww.','wlllllww','wwwwwww.','...w....','...w....','...w....'],p:{w:'#7a5230',l:'#c8a070'}},
+  ball:{m:['..kkkkkk..','.kwwkkwwk.','kwwkkkkwwk','kwkkwwkkwk','kkkwwwwkkk','kkkwwwwkkk','kwkkwwkkwk','kwwkkkkwwk','.kwwkkwwk.','..kkkkkk..'],p:{k:'#3ddc84',w:'#ffffff'}},
+  screen:{m:['..........','.bbbbbbbb.','bwwwwwwwwb','bwkkkkkkwb','bwkwwwwkwb','bwkkkkkkwb','bwwwwwwwwb','.bbbbbbbb.','...bbbb...','..bbbbbb..'],p:{b:'#3fd0ff',w:'#ffffff',k:'#3fd0ff'}},
+  tv:{m:['.k......k.','..k....k..','...k..k...','bbbbbbbbbb','bwwwwwwwwb','bwccccccwb','bwccccccwb','bwwwwwwwwb','bbbbbbbbbb','..bb..bb..'],p:{k:'#ff6fb1',b:'#ff6fb1',w:'#ffffff',c:'#06110d'}},
+  note:{m:['....kkkkk.','....kkkkk.','....k...k.','....k...k.','....k...k.','..kkk.kkk.','.kkkk.kkk.','.kkk..kk..'],p:{k:'#ffd23f'}},
+  lock:{m:['...kkkk...','..k....k..','..k....k..','.kkkkkkkk.','.kyyyyyyk.','.kyykkyyk.','.kyykkyyk.','.kyyyyyyk.','.kkkkkkkk.'],p:{k:'#9cc7a8',y:'#123124'}}
+};
+const R = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+function spr(c, n, x, y){ const s = S[n]; s.m.forEach((row, r) => { for(let i = 0; i < row.length; i++){ const ch = row[i]; if(ch !== '.' && s.p[ch]) R(c, x + i, y + r, 1, 1, s.p[ch]); } }); }
+function circ(c, cx, cy, r, col){ for(let y = -r; y <= r; y++) for(let x = -r; x <= r; x++) if(x*x + y*y <= r*r + r) R(c, cx + x, cy + y, 1, 1, col); }
+function rnd(s){ return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function bands(c, W, cols, bh){ cols.forEach((col, i) => { R(c, 0, i*bh, W, bh, col); if(cols[i+1]) for(let x = 0; x < W; x += 2) R(c, x, (i+1)*bh - 1, 1, 1, cols[i+1]); }); }
+function pine(c, x, base, h, col){ R(c, x, base - 3, 1, 3, '#1a120c'); for(let i = 0; i < h; i++){ const w = Math.min(1 + Math.floor(i * .55) + i % 5, 13); R(c, x - Math.floor(w/2), base - h - 3 + i, w, 1, col); } }
+const py = (x, amp, per, base) => base + Math.round(amp * Math.sin(x / per));
+
+/* tam genişlik kahraman sahnesi */
+function hero(cv, f){
+  const c = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(11);
+  bands(c, W, ['#030812','#050d1a','#081424','#0b1b2e','#0e2234','#12293a','#16303e'], 10);
+  for(let i = 0; i < 90; i++){ const x = Math.floor(r()*W), y = Math.floor(r()*56), tw = (i + f) % 7 === 0; R(c, x, y, 1, 1, tw ? '#33415a' : (r() < .3 ? '#ffffff' : '#7f9ab8')); }
+  circ(c, 252, 24, 11, '#2a3440'); circ(c, 252, 24, 9, '#f4f1c8'); R(c, 248, 20, 3, 2, '#d8d4a0'); R(c, 255, 27, 2, 2, '#d8d4a0'); R(c, 250, 29, 2, 1, '#d8d4a0');
+  for(let x = 0; x < W; x++){ const h = 10 + Math.round(6*Math.sin(x/31) + 4*Math.sin(x/11)); R(c, x, 70 - h, 1, h, '#0d2230'); }
+  for(let a = -4; a < W + 8; a += 8) pine(c, a, 74 + a % 3, 24 + (a * 7) % 11, '#0f2a2c');
+  R(c, 0, 74, W, 54, '#0b2020');
+  for(let b = 3; b < W + 8; b += 13) pine(c, b, 86, 30 + (b * 5) % 13, '#0a1c18');
+  R(c, 0, 86, W, 42, '#0b1a12');
+  /* in: sağda tepe ve oyuk */
+  circ(c, 292, 98, 20, '#0d2418'); R(c, 272, 98, 48, 30, '#0b1a12'); circ(c, 290, 98, 7, '#1a120c'); circ(c, 290, 99, 5, '#000'); R(c, 283, 99, 15, 3, '#0b1a12');
+  /* patika */
+  for(let x = 0; x < 288; x++){ const y = py(x, 4, 26, 104) - Math.max(0, Math.round((x - 250) * .1)); R(c, x, y, 1, 10, '#3a2a1c'); R(c, x, y, 1, 1, '#5a4330'); R(c, x, y + 10, 1, 1, '#24180e'); }
+  for(let t = 6; t < 280; t += 12){ const y = py(t, 4, 26, 107) - Math.max(0, Math.round((t - 250) * .1)); R(c, t, y, 3, 2, '#6b5a48'); }
+  for(let g = 0; g < 120; g++){ const x = Math.floor(r()*W), y = 88 + Math.floor(r()*40); if(Math.abs(y - py(x, 4, 26, 108)) > 7) R(c, x, y, 2, 1, '#1d4a2c'); }
+  spr(c, 'sign', 238, 88); spr(c, 'mush', 168, 92); spr(c, 'berry', 70, 112); spr(c, 'leaf', 120, 116); spr(c, 'owl', 44, 52);
+  /* ön plan gövdeleri ve dallar */
+  R(c, 0, 0, 9, H, '#040b08'); R(c, 9, 30, 14, 3, '#040b08'); R(c, 16, 27, 3, 3, '#040b08');
+  R(c, 306, 0, 8, 80, '#040b08');
+  /* tilki: yürüyerek ilerler */
+  const fx = 148 + (f % 64), fy = py(fx + 8, 4, 26, 104) - 10;
+  spr(c, f % 2 ? 'fox2' : 'fox', fx, fy);
+  for(let s = 1; s < 5; s++){ const sx = fx - s * 9; R(c, sx, py(sx, 4, 26, 104) + 6, 1, 1, '#8a6a4a'); }
+  const fr = rnd(5); for(let i = 0; i < 18; i++){ const x = 14 + Math.floor(fr()*290), y = 46 + Math.floor(fr()*56), ph = Math.floor(fr()*5); if((f + ph) % 5 === 0) continue; const xx = x + ((f + i) % 3) - 1; R(c, xx - 1, y, 3, 1, '#3a4a14'); R(c, xx, y - 1, 1, 3, '#3a4a14'); R(c, xx, y, 1, 1, '#e8ff6b'); }
+}
+
+/* küçük mod sahnesi */
+function mini(cv, f){
+  const c = cv.getContext('2d'), W = cv.width;
+  bands(c, W, ['#050d1a','#0b1b2e','#12293a'], 12);
+  for(let a = -2; a < W + 6; a += 9) pine(c, a, 40, 18 + (a * 7) % 9, '#0f2a2c');
+  R(c, 0, 40, W, 24, '#0b1a12');
+  for(let x = 0; x < W; x++){ const y = py(x, 2, 16, 48); R(c, x, y, 1, 7, '#3a2a1c'); R(c, x, y, 1, 1, '#5a4330'); }
+  const fx = 10 + (f * 3) % (W - 30); spr(c, f % 2 ? 'fox2' : 'fox', fx, py(fx + 8, 2, 16, 48) - 9);
+  [[30,24],[90,18],[130,28]].forEach((p, i) => { if((f + i) % 3) R(c, p[0], p[1], 1, 1, '#e8ff6b'); });
+}
+
+/* patika haritası */
+function map(cv){
+  const c = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(21);
+  R(c, 0, 0, W, H, '#0b1f16');
+  for(let i = 0; i < 300; i++) R(c, Math.floor(r()*W), Math.floor(r()*H), 1, 1, '#123124');
+  for(let x = 0; x < W; x++){ const y = 30 + Math.round(8*Math.sin(x/20)); R(c, x, y, 1, 4, '#1f4a6a'); if(x % 5 === 0) R(c, x, y + 1, 2, 1, '#4a8ab0'); }
+  const pts = []; for(let t = 0; t <= 100; t++){ const u = t / 100; pts.push([Math.round(10 + u*138), Math.round(100 - u*84 + 16*Math.sin(u*9))]); }
+  pts.forEach(p => R(c, p[0], p[1], 3, 3, '#3a2a1c'));
+  for(let k = 0; k < 34; k++){ const tx = Math.floor(r()*W), ty = Math.floor(r()*H); if(pts.some(p => Math.abs(p[0]-tx) < 7 && Math.abs(p[1]-ty) < 7)) continue; circ(c, tx, ty, 4, '#0a1c14'); circ(c, tx, ty, 3, '#1d4a2c'); R(c, tx-1, ty-1, 1, 1, '#3a7a4a'); }
+  const tc = ['#c98a4a','#ffd23f','#7f8cff','#6b7a99','#e8ff6b','#c98a4a','#ffd23f'];
+  for(let s = 1; s <= 7; s++){ const p = pts[Math.round(s*100/8)]; R(c, p[0]-2, p[1]-2, 7, 7, '#000'); R(c, p[0]-1, p[1]-1, 5, 5, tc[s-1]); }
+  const e = pts[100]; circ(c, e[0]-2, e[1]-4, 6, '#3a2a1c'); circ(c, e[0]-2, e[1]-3, 3, '#000');
+  const fp = pts[Math.round(700/8)]; spr(c, 'foxhead', fp[0]-4, fp[1]-14);
+}
+
+document.querySelectorAll('[data-spr]').forEach(el => {
+  const s = S[el.dataset.spr], sc = +el.dataset.sc || 2, w = s.m[0].length, h = s.m.length; let out = '';
+  s.m.forEach((row, y) => { for(let x = 0; x < row.length; x++){ const ch = row[x]; if(ch !== '.' && s.p[ch]) out += `<rect x="${x}" y="${y}" width="1" height="1" fill="${s.p[ch]}"/>`; } });
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w*sc}" height="${h*sc}" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
+});
+
+const hc = document.getElementById('hero'), mc = document.getElementById('mini');
+let f = 0; hero(hc, f); mini(mc, f); map(document.getElementById('map'));
+if(!RM) setInterval(() => { f++; hero(hc, f); mini(mc, f); }, 260);
+}
+</script>
+</body>
+</html>
