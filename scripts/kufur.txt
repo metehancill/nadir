@@ -1,0 +1,33 @@
+# Eksik cevap raporuna yazılmayacak anahtarlar (docs/nadirlik-sistemi.md §11).
+# Her satırda bir nKey (küçük harf, Türkçe harfler sadeleşmiş, boşluksuz). "#" ile başlayan satırlar yorumdur.
+# Eşleşme: tam eşleşme; 5 ve daha uzun girdiler anahtarın içinde geçerse de sayılır.
+amk
+aq
+amq
+amina
+aminakoyim
+aminakoyayim
+amcik
+orospu
+orospucocugu
+oc
+pic
+pezevenk
+siktir
+sikerim
+sikeyim
+sikik
+sikis
+yarrak
+yarak
+dalyarak
+gotveren
+got
+ibne
+kahpe
+kaltak
+yavsak
+serefsiz
+pust
+godos
+gavat

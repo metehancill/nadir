@@ -8,6 +8,12 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Nadirlik F2 + F3: seviye hesabı, eksik cevap raporu, oyunda kullanım
+- `scripts/rarity.js`: §7 kuralları (oran, ölçek, `!`/`=`, `minOyuncu`, basamak sınırı, `eskiAd`), §8 anlık görüntü ekleme, §10.4 birleştirme kararı, §11 eksik cevap raporu (Wikidata durumu, `scripts/kufur.txt` süzgeci). Birim testleri `tests/rarity.js`.
+- `scripts/wikidata.js` + `scripts/wikidata/turk-dizisi.rq`: deneme betiği genelleştirildi; `"kaynak": {"wikidata": "turk-dizisi"}` Türk dizisi sorusuna eklendi. Doğrulayıcı `kaynak` ve `eskiAd` alanlarını denetler.
+- `.github/workflows/rarity.yml` + `scripts/rarity-yayinla.sh`: saat başı denetim, `guncellemeSaati` geçtiyse sayım > hesap > `npm run check` > `bot/nadirlik` PR'ı + `nadirlik-raporu` issue'su; koşullar sağlanırsa GitHub otomatik birleştirme. `uc` boşken hiçbir şey yapmaz. Kurulum: `worker/README.md`.
+- Sayfa (F3): `content/rarity.json` derlemede gömülür; Günlük Patika yürürlükteki görüntüyü, diğer modlar en yenisini kullanır; `n >= minOyuncu` ise "oyuncuların %X'i bunu yazdı" metni (Türkçe ek). Dosya yokken 0.1.0 davranışı. Tarayıcı testi `tests/rarity.py`.
+
 ### 2026-12-10 · Nadirlik F1: kayıt toplama (kod hazır, kapalı)
 - `worker/`: Cloudflare Worker + D1 toplayıcısı (`POST /api/c`, `GET /api/sayim`, günlük temizlik), şema, `wrangler.toml`, kurulum adımları (`worker/README.md`). Birim testleri `worker/test.mjs` (node:sqlite ile aynı SQL), `npm run check` içinde.
 - Sayfa: her soru bitince tek kayıt (`navigator.sendBeacon`); yalnızca `uc` dolu, izin açık ve sayfa `uc` alan adındaysa. Ayarlar'da gönderim anahtarı (varsayılan açık), cihaz kimliği, aydınlatma metni; ana sayfada bir kerelik bilgi notu; SSS'de "Hangi verileri topluyorsunuz?"; `#gizlilik` görünümü. `nadir.v1`'e `veriIzni`, `cihaz`, `bilgiNotu` eklendi (eski kayıtlar yükleniyor). Toplama kapalıyken arayüz değişmez.

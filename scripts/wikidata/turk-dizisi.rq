@@ -1,0 +1,10 @@
+# "Bir Türk dizisi yaz." (kimlik: turk-dizisi). docs/nadirlik-sistemi.md §11.1
+# TV dizisi / mini dizi / pembe dizi; menşe ülke Türkiye. Özgün dili Türkçe olanlar
+# yalnızca hiç menşe ülkesi yazılmamışsa sayılır (Türkçe bölümü olan yabancı diziler girmesin).
+SELECT ?s ?tr ?al WHERE {
+  VALUES ?type { wd:Q5398426 wd:Q1259759 wd:Q581714 }
+  ?s wdt:P31 ?type .
+  { ?s wdt:P495 wd:Q43 } UNION { ?s wdt:P364 wd:Q256 . FILTER NOT EXISTS { ?s wdt:P495 [] } }
+  OPTIONAL { ?s rdfs:label ?tr FILTER(LANG(?tr) = "tr") }
+  OPTIONAL { ?s skos:altLabel ?al FILTER(LANG(?al) = "tr") }
+}

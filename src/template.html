@@ -197,7 +197,9 @@ function untilMidnight(){
 
 /* ---------- oyun durumu ---------- */
 var G = null;
-function startGame(o){ G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana' }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
+function startGame(o){ G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana' };
+  /* nadirlik anlık görüntüsü (§9): Günlük Patika bugünün yürürlükteki görüntüsünü, diğer modlar en yenisini kullanır */
+  G.anlik = anlikSec(RC, o.mode === 'gunluk' && o.date === istDate() ? o.date : null); if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
 function totals(ans){ var s = 0, m = 0; ans.forEach(function(a){ s += a.pts; m += a.m; }); return {score:s, depth:m}; }
 
 /* ---------- görünümler ---------- */
@@ -369,7 +371,7 @@ VIEWS.sss = function(){
   var q = [
     ['Puan nasıl hesaplanır?', 'Her cevabın bir nadirlik seviyesi vardır: yaygın 1, tanıdık 3, nadir 6, çok nadir 10 puan. Cevabın listede yoksa ya da pas geçersen 0 puan alırsın. Yedi sorunun toplamı en çok 70 puandır.'],
     ['Cevabım doğru ama "listede yok" dedi. Neden?', 'Her sorunun elle hazırlanmış bir cevap listesi var. Doğru olup listede bulunmayan cevaplar 0 puan alır. Cevap listeleri zamanla genişletilir.'],
-    ['Nadirlik seviyeleri nasıl belirlendi?', 'Bu sürümde seviyeler oyuncu verisinden değil, hazırlayanın tahmininden gelir: bir cevabın kaç kişinin aklına ilk gelebileceği düşünülerek yaygından çok nadire sıralanmıştır.'],
+    ['Nadirlik seviyeleri nasıl belirlendi?', (RC.anliklar && RC.anliklar.length) ? 'Her cevap, hazırlayanın tahminiyle bir seviyeden başlar; oyuncuların gerçekte ne yazdığına göre düzenli olarak güncellenir. Bariz cevaplar hep yaygın kalır. Günlük dalışta seviyeler gün içinde değişmez; yeni seviyeler gece yarısı gelir.' : 'Bu sürümde seviyeler oyuncu verisinden değil, hazırlayanın tahmininden gelir: bir cevabın kaç kişinin aklına ilk gelebileceği düşünülerek yaygından çok nadire sıralanmıştır.'],
     ['Yazım hatası yapsam olur mu?', 'Büyük küçük harf, noktalı ve noktasız i, ş ğ ç ö ü gibi harfler ve boşluklar önemli değil. Uzun cevaplarda bir iki harflik hatalar da kabul edilir.'],
     ['Günlük dalış herkese aynı mı?', 'Evet. Her gün İstanbul saatiyle gece yarısında yedi yeni soru seçilir ve o gün herkes aynı soruları görür.'],
     ['Kayıtlarım nerede duruyor?', 'Sonuçların, günlüğün ve açtığın cevaplar yalnızca bu tarayıcıda saklanır. Başka cihaza taşınmaz. Ayarlar sayfasından silebilirsin.' + (TOPLAMA ? ' Nadirlik hesabı için gönderilen cevaplar için bir sonraki soruya bak.' : '')],
@@ -441,6 +443,8 @@ VIEWS.oyun = function(){
     if(e){
       h += '<p class="rname">' + esc(e.name) + '</p>' + (a.fuzzy ? '<p class="muted" style="margin:0 0 8px">"' + esc(a.input) + '" yazdın, bunu bu şekilde anladık.</p>' : '');
       h += '<div class="rpts">+' + a.pts + ' PUAN · +' + a.m + ' m</div>';
+      var orn = oranMetni(G.anlik, bp.kimlik, e, RC.minOyuncu);
+      if(orn) h += '<p class="muted oran" style="margin:0 0 10px">' + esc(orn) + '</p>';
     } else if(a.input){
       h += '<p class="rname">' + esc(a.input) + '</p><p class="muted" style="margin:0 0 8px">Bu cevap listemizde yok. Doğru olsa bile bu sorunun listesinde yer almadığı için 0 puan.</p><div class="rpts">+0 PUAN</div>';
     } else {
@@ -462,13 +466,13 @@ VIEWS.oyun = function(){
 };
 function otherAnswers(bp, cur){
   var out = [], by = {1:[],2:[],3:[],4:[]};
-  bp.entries.forEach(function(e){ if(e !== cur) by[e.tier].push(e); });
+  bp.entries.forEach(function(e){ if(e !== cur) by[etkinSeviye(G.anlik, bp.kimlik, e)].push(e); });
   [1,2,3,4].forEach(function(t){ if(by[t].length){ out.push(by[t][(bp.q.length + t * 3) % by[t].length]); } });
   return out;
 }
 function submitAnswer(txt){
   var bp = G.prompts[G.i], r = txt.trim() ? matchAnswer(bp, txt) : null;
-  var tier = r ? r.entry.tier : 0;
+  var tier = r ? etkinSeviye(G.anlik, bp.kimlik, r.entry) : 0;
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier]});
   kayitGonder(bp, G.ans[G.ans.length - 1]);
   G.phase = 'review'; sfxTier(tier); render();
@@ -492,7 +496,7 @@ function renderResult(){
   h += '<div class="card"><div class="big"><div>' + pix(FISH, FISHP, 6) + '</div><div><div class="n">' + t.depth + ' m</div><div class="rk">' + t.score + ' / 70 PUAN<br>' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div></div></div>';
   h += '<div class="tag muted">' + esc(G.title) + ' · ' + esc(G.sub) + '</div>';
   G.ans.forEach(function(a, i){
-    h += '<div class="rrow"><span class="sq" style="background:' + TIERC[a.tier] + '"></span><div><div class="q">' + esc(G.prompts[i].q) + '</div><div class="a">' + (a.name ? esc(a.name) : (a.input ? esc(a.input) + ' <span class="muted">(listede yok)</span>' : '<span class="muted">pas</span>')) + ' <span class="muted">· ' + TIERN[a.tier].toLocaleLowerCase('tr-TR') + ' · ' + a.pts + ' puan</span></div></div></div>';
+    h += '<div class="rrow"><span class="sq" style="background:' + TIERC[a.tier] + '"></span><div><div class="q">' + esc(G.prompts[i].q) + '</div><div class="a">' + (a.name ? esc(a.name) : (a.input ? esc(a.input) + ' <span class="muted">(listede yok)</span>' : '<span class="muted">pas</span>')) + ' <span class="muted">· ' + TIERN[a.tier].toLocaleLowerCase('tr-TR') + ' · ' + a.pts + ' puan</span></div>' + (function(){ var o = a.entry ? oranMetni(G.anlik, G.prompts[i].kimlik, a.entry, RC.minOyuncu) : ''; return o ? '<div class="muted oran">' + esc(o) + '</div>' : ''; })() + '</div></div>';
   });
   h += '<div class="shr" id="shr">' + esc(share) + '</div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="pbtn" id="copy">SONUCU KOPYALA</button><button class="pbtn alt" id="again">' + (G.mode === 'sinirsiz' ? 'YENİ DALIŞ' : 'ANA SAYFA') + '</button></div><p class="muted" id="cmsg" style="margin:10px 0 0"></p></div></section>';
   app.innerHTML = h;

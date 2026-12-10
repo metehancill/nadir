@@ -2,6 +2,7 @@
  * src + content -> dist/index.html (tek dosya).
  * Kullanım: node scripts/build.js [çıktı yolu]
  * NADIR_UC ortam değişkeni verilirse rarity.config.json "uc" değerinin yerine o gömülür (yalnızca testler için).
+ * NADIR_RARITY verilirse content/rarity.json yerine o dosya gömülür (yalnızca testler için).
  */
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
@@ -19,11 +20,13 @@ const A=require('./aydinlatma.js');
 const rc=JSON.parse(fs.readFileSync(path.join(root,'content/rarity.config.json'),'utf8').replace(/^﻿/,''));
 if(process.env.NADIR_UC!==undefined) rc.uc=process.env.NADIR_UC;
 // sayfa yalnızca kendine gerekenleri alır (docs/nadirlik-sistemi.md §6.1)
-const rarity={uc:rc.uc,hamKayitGun:rc.hamKayitGun,aydinlatma:A.toHtml(A.read())};
+const rjFile=process.env.NADIR_RARITY||path.join(root,'content/rarity.json'); // NADIR_RARITY: yalnızca testler için
+const rj=fs.existsSync(rjFile)?JSON.parse(fs.readFileSync(rjFile,'utf8').replace(/^\uFEFF/,'')):{v:1,anliklar:[]};
+const rarity={uc:rc.uc,hamKayitGun:rc.hamKayitGun,minOyuncu:rc.minOyuncu,anliklar:rj.anliklar,aydinlatma:A.toHtml(A.read())};
 let t=fs.readFileSync(path.join(root,'src/template.html'),'utf8');
 const data=json(require('./content.js').loadContent());
 t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@RARITY@@*/null',()=>json(rarity))
-  .replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
+  .replace('/*@@MATCH@@*/',()=>['src/match.js','src/rarity.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8').replace(/if \(typeof module[\s\S]*$/,'')).join('\n'));
 const out=process.argv[2]?path.resolve(process.argv[2]):path.join(root,'dist/index.html');
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,t);

@@ -41,3 +41,15 @@ Oyuncu cihaz kimliğini gönderirse:
 ```
 npx wrangler d1 execute tilki-nadirlik --remote --command "DELETE FROM kayit WHERE cihaz = '<32 haneli kimlik>'"
 ```
+
+## Hesaplama botu (GitHub, F2)
+
+`.github/workflows/rarity.yml` saat başı çalışır; `uc` boşken hiçbir şey yapmaz. Çalışması için bir kez:
+
+1. **GitHub App** (depo sahibi; github.com > Settings > Developer settings > GitHub Apps > New): ad `tilki-nadirlik-bot`, webhook kapalı. Depo izinleri: Contents **Read and write**, Pull requests **Read and write**, Issues **Read and write**. Yalnızca `metehancill/nadir` deposuna kurulur.
+2. App sayfasındaki **App ID** → depo gizli değişkeni `NADIR_BOT_APP_ID`; "Generate a private key" ile inen `.pem` dosyasının içeriği → `NADIR_BOT_KEY`. Dosya sohbete ya da depoya konmaz.
+3. **Depo > Settings > General:** "Allow auto-merge" açılır.
+4. **`main` kuralı (Settings > Rules > Rulesets):** "Require a pull request before merging" (1 onay) için Bypass list'e `tilki-nadirlik-bot` eklenir, mod **For pull requests only**. Zorunlu denetimler (`check`, `browser`) bypass dışında kalır.
+5. Deneme: Actions > Nadirlik > Run workflow. `bot/nadirlik` PR'ı ve `nadirlik-raporu` etiketli issue açılmalı.
+
+`content/rarity.config.json` içindeki `otoSinir` 0 olduğu sürece PR'lar editör onayı bekler (`editor-onayi` etiketi). İlk 3 PR elle incelendikten sonra `otoSinir` ayrı bir PR ile artırılabilir (docs/nadirlik-sistemi.md §14).

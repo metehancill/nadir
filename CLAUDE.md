@@ -14,7 +14,7 @@ Repo: https://github.com/metehancill/nadir (iki kişilik ekip; katkı düzeni `C
 npm install          # yalnızca yazı tipi paketleri (devDependency)
 npm run validate     # cevap listesi ve Türkçe eşleştirme doğrulaması (hata = çıkış kodu 1)
 npm run build        # src + content -> dist/index.html
-npm run check        # validate + build + günlük seçim testi (tests/daily.js) + toplayıcı testleri (worker/test.mjs)
+npm run check        # validate + build + günlük seçim testi (tests/daily.js) + nadirlik hesabı (tests/rarity.js) + toplayıcı testleri (worker/test.mjs)
 npm test             # check + tarayıcı testleri (Python + playwright gerekir)
 node tests/daily.js --write   # günlük seçimi BİLEREK kaydırdıysan fixture'ı yeniden üret
 ```
@@ -29,13 +29,17 @@ content/packs/<id>.json    Her biri tek paket: tüm soru/cevap içeriği (tek ge
 content/rarity.config.json Nadirlik sistemi ayarları (docs/nadirlik-sistemi.md §3; validate denetler)
 content/aydinlatma.md      KVKK aydınlatma metni; derlemede #gizlilik görünümüne gömülür (scripts/aydinlatma.js)
 worker/                    Nadirlik toplayıcısı: Cloudflare Worker + D1 (kurulum worker/README.md)
+content/rarity.json        Nadirlik anlık görüntüleri: BOT ÜRETİR, elle düzenleme (yoksa editör seviyeleri kullanılır)
+src/rarity.js              Sayfada etkin seviye ve oran metni (match.js gibi gömülür)
+scripts/rarity.js          Seviye hesabı, eksik cevap raporu, birleştirme kararı (.github/workflows/rarity.yml çalıştırır)
+scripts/wikidata.js        Soru "kaynak.wikidata" ise scripts/wikidata/<ad>.rq sorgusu (eksik cevap raporu için)
 src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/
 src/match.js               Türkçe normalleştirme + eşleştirme (hem sayfada hem validate'de kullanılır)
 scripts/content.js         İçerik yükleyici (packs.json + packs/*.json -> { packs: [...] })
 scripts/build.js           Şablona yazı tiplerini (base64), veriyi ve match.js'i gömer -> dist/index.html
 scripts/validate.js        Veri doğrulayıcı
 tests/daily.js             Günlük seçim regresyon testi (dist'teki gerçek kodla; fixture: tests/fixtures/daily.json)
-tests/browser.js           Python tarayıcı testlerini çalıştırır: answers.py (eşleştirme), smoke.py (tüm akış), beacon.py (nadirlik kaydı)
+tests/browser.js           Python tarayıcı testlerini çalıştırır: answers.py (eşleştirme), smoke.py (tüm akış), beacon.py (nadirlik kaydı), rarity.py (etkin seviye)
 .github/                   CI (ci.yml), GitHub Pages (pages.yml), CODEOWNERS, PR/issue şablonları
 dist/index.html            DERLEME ÇIKTISI: git'e girmez, elle düzenleme
 docs/GDD.md                Oyun tasarım belgesi
@@ -95,6 +99,7 @@ Ayrıntı ve diyagram: `CONTRIBUTING.md`.
 - `pack/<id>` (futbol, cevrimici, mavi-ekran, nota-kutusu): paketin birleştirme branch'i; `main`'e PR ile girer, `main`'den düzenli güncellenir (PR ile). Korumalı: PR + yeşil CI.
 - `<ad>/<konu>` (ör. `recep/futbol-lakaplar`): kısa ömürlü içerik branch'i; `pack/<id>`'den açılır, oraya PR ile girer, birleşince silinir.
 - `feat/<konu>`, `fix/<konu>`: motor/arayüz işi; `main`'den açılır, `main`'e PR.
+- `bot/nadirlik`: yalnızca nadirlik botu yazar; elle commit yapma.
 - Kişi başına kalıcı branch açma. Korumalı branch'lere doğrudan commit/push yapma: önce uygun iş branch'ini aç.
 - Commit mesajı: `tür(kapsam): özet`, Türkçe (`icerik`, `feat`, `fix`, `docs`, `test`, `ci`, `chore`).
 - Commit öncesi: `npm run check`.

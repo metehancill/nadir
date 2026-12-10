@@ -1,0 +1,69 @@
+# Nadirlik hesaplama turu (docs/nadirlik-sistemi.md §10).
+# Saat başı çalışır; tur yalnızca "uc" doluysa ve son turdan bu yana guncellemeSaati geçtiyse yapılır.
+# Gerekli gizli değişkenler: NADIR_SAYIM_TOKEN, NADIR_BOT_APP_ID, NADIR_BOT_KEY (kurulum: worker/README.md).
+name: Nadirlik
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nadirlik
+  cancel-in-progress: false
+
+jobs:
+  tur:
+    name: tur
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Açık bot PR'ındaki son tur
+        run: |
+          mkdir -p tmp
+          if git fetch --depth=1 origin bot/nadirlik 2>/dev/null; then git show FETCH_HEAD:content/rarity.json > tmp/bot-rarity.json 2>/dev/null || true; fi
+      - name: Tur zamanı mı
+        id: d
+        run: node scripts/rarity.js denetle --ek tmp/bot-rarity.json ${{ github.event_name == 'workflow_dispatch' && '--elle' || '' }}
+      - if: steps.d.outputs.calis == 'true'
+        run: npm ci
+      - name: Sayım
+        if: steps.d.outputs.calis == 'true'
+        env:
+          TOKEN: ${{ secrets.NADIR_SAYIM_TOKEN }}
+        run: |
+          UC=$(node -p "require('./content/rarity.config.json').uc")
+          PENCERE=$(node -p "require('./content/rarity.config.json').pencereGun")
+          curl -sS --fail --max-time 120 -H "Authorization: Bearer $TOKEN" "$UC/sayim?pencere=$PENCERE" -o tmp/sayim.json
+      - name: Hesapla
+        if: steps.d.outputs.calis == 'true'
+        run: node scripts/rarity.js hesapla --sayim tmp/sayim.json
+      - name: Denetim
+        if: steps.d.outputs.calis == 'true'
+        run: |
+          npm run check
+          CHANGED=$(git status --porcelain --untracked-files=all | awk '{print $2}')
+          if [ "$CHANGED" != "content/rarity.json" ]; then echo "Beklenmeyen değişiklik: $CHANGED"; exit 1; fi
+      - name: Bot token
+        if: steps.d.outputs.calis == 'true'
+        id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.NADIR_BOT_APP_ID }}
+          private-key: ${{ secrets.NADIR_BOT_KEY }}
+      - name: Commit, PR ve rapor
+        if: steps.d.outputs.calis == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: bash scripts/rarity-yayinla.sh

@@ -2,7 +2,7 @@
   "id": "mavi-ekran", "name": "MAVİ EKRAN", "tag": "DİZİ, FİLM VE TELEVİZYON", "line": "Yeşilçam'dan dijitale perde açık", "cta": "PERDEYİ AÇ", "color": "#ff6fb1",
   "sections": [
     { "title": "Mavi Ekran", "prompts": [
-      { "kimlik": "turk-dizisi", "q": "Bir Türk dizisi yaz.", "a": [
+      { "kimlik": "turk-dizisi", "kaynak": { "wikidata": "turk-dizisi" }, "q": "Bir Türk dizisi yaz.", "a": [
         "1:Kurtlar Vadisi", "1:Muhteşem Yüzyıl", "1:Çocuklar Duymasın", "1:Ezel", "1:Aşk-ı Memnu|aşkı memnu", "1:Behzat Ç.|behzat", "1:Arka Sokaklar", "1:Avrupa Yakası",
         "2:Yaprak Dökümü", "2:Leyla ile Mecnun", "2:Çukur", "2:Diriliş Ertuğrul|diriliş", "2:Kuzey Güney", "2:Fatmagül'ün Suçu Ne?|fatmagül|fatmagülün suçu ne", "2:Sihirli Annem",
         "2:Yalan Dünya", "2:İstanbullu Gelin", "2:Kara Sevda", "2:Gönül Dağı", "2:Bir Zamanlar Çukurova|çukurova", "2:Sen Çal Kapımı", "2:Bizim Hikaye", "2:Elveda Rumeli",
