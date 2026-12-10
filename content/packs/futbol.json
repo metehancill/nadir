@@ -49,10 +49,11 @@
       { "q": "Türkiye'de bir futbol stadyumunun adını yaz (şimdiki ya da eski).", "a": [
         "1:Ali Sami Yen", "1:Şükrü Saracoğlu|saracoğlu", "1:İnönü Stadı|inönü",
         "2:Atatürk Olimpiyat Stadı|atatürk olimpiyat", "2:Rams Park|türk telekom arena", "2:Vodafone Park|vodafone arena", "2:Hüseyin Avni Aker|avni aker",
-        "2:Mithatpaşa", "2:Tüpraş Stadyumu|tüpraş",
-        "3:Kalyon Stadyumu|kalyon", "3:Gürsel Aksel", "3:Timsah Arena", "3:Kadir Has Stadyumu|kadir has",
-        "3:Recep Tayyip Erdoğan Stadyumu", "3:Çaykur Didi Stadyumu|didi", "3:Konya Büyükşehir Stadyumu|konya büyükşehir",
-        "4:Ankara 19 Mayıs Stadyumu|19 mayıs", "4:Alsancak Stadyumu|alsancak"
+        "2:Mithatpaşa", "2:Tüpraş Stadyumu|tüpraş|beşiktaş park|beşiktaş stadyumu",
+        "3:Kalyon Stadyumu|kalyon|gaziantep stadyumu|gaziantep arena", "3:Gürsel Aksel", "3:Timsah Arena|timsah park|bitci timsah park", "3:Kadir Has Stadyumu|kadir has",
+        "3:Recep Tayyip Erdoğan Stadyumu", "3:Çaykur Didi Stadyumu|didi|rize şehir stadyumu", "3:Konya Büyükşehir Stadyumu|konya büyükşehir",
+        "3:Şenol Güneş Spor Kompleksi|şenol güneş", "3:Eryaman Stadyumu|eryaman", "3:Kazım Karabekir Stadyumu|kazım karabekir",
+        "4:Ankara 19 Mayıs Stadyumu|19 mayıs", "4:Alsancak Stadyumu|alsancak|alsancak mustafa denizli", "4:Dolmabahçe Stadyumu|dolmabahçe", "4:Kocaeli Stadyumu", "4:Diyarbakır Stadyumu", "4:Yeni Malatya Stadyumu|yeni malatya", "4:Yeni Adana Stadyumu|yeni adana", "4:Antalya Stadyumu", "4:Samsun 19 Mayıs Stadyumu", "4:Zeytinburnu Stadyumu", "4:Başakşehir Fatih Terim Stadyumu|fatih terim stadyumu"
       ]}
     ]},
     { "title": "Teknik Direktör Masası", "prompts": [
