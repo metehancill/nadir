@@ -36,22 +36,25 @@
       ]},
       { "q": "Eurovision'da Türkiye'yi temsil etmiş bir sanatçı ya da grup yaz.", "a": [
         "1:Sertab Erener", "1:Hadise", "1:Mor ve Ötesi", "1:maNga|manga",
-        "2:Kenan Doğulu", "2:Athena", "2:Ajda Pekkan", "2:Yüksek Sadakat", "2:Can Bonomo", "2:Moğollar",
-        "3:Nilüfer", "3:Semiha Yankı", "3:Gülseren",
-        "4:Sedat Yüce", "4:Pınar Ayhan", "4:Buket Bengisu"
+        "2:Kenan Doğulu", "2:Athena", "2:Ajda Pekkan", "2:Yüksek Sadakat", "2:Can Bonomo", "2:MFÖ|mfö", "2:Kayahan", "2:Şebnem Paker",
+        "3:Nilüfer", "3:Semiha Yankı", "3:Gülseren", "3:Tüzmen", "3:Pan", "3:Sibel Tüzün", "3:Aylin Vatankoş", "3:Seyyal Taner", "3:Neco", "3:Arzu Ece", "3:Tuba Önal",
+        "4:Sedat Yüce", "4:Pınar Ayhan|pınar and the sos", "4:Buket Bengisu", "4:Modern Folk Trio", "4:Çetin Alp", "4:Klips ve Onlar", "4:Beş Yıl Önce On Yıl Sonra", "4:Can Uğurluer", "4:Reyhan Karaca", "4:İzel Çeliköz", "4:Burak Aydos", "4:Öztürk Baybora", "4:Serter"
       ]}
     ]},
     { "title": "Müzik Kutusu", "prompts": [
       { "q": "Tarkan'ın bir şarkısını yaz.", "a": [
         "1:Şımarık", "1:Kuzu Kuzu",
         "2:Hepsi Senin mi?|hepsi senin mi", "2:Dudu", "2:Hüp", "2:Yolla", "2:Gülümse Kaderine", "2:Ölürüm Sana",
-        "3:Kır Zincirlerini", "3:Adımı Kalbine Yaz", "3:Geççek", "3:Bir Oluruz Yolunda", "3:Şıkıdım", "3:Aacayipsin", "3:Yine Sensiz",
-        "4:Bounce"
+        "3:Kır Zincirlerini|bu gece", "3:Adımı Kalbine Yaz", "3:Geççek", "3:Bir Oluruz Yolunda", "3:Şıkıdım", "3:Aacayipsin", "3:Yine Sensiz",
+        "3:Unut Beni", "3:İnci Tanem", "3:Salına Salına Sinsice", "3:İkimizin Yerine", "3:Gül Döktüm Yollarına", "3:Başına Bela Olurum", "3:Vay Anam Vay", "3:Pare Pare", "3:Dilli Düdük", "3:Öp", "3:Ayrılık Zor", "3:Hadi O Zaman", "3:Kedi Gibi", "3:Yap Bi Güzellik", "3:Sen Rahat Uyu", "3:Beni Çok Sev", "3:Şerbetli", "3:Start the Fire", "3:Kıl Oldum", "3:Unutmamalı", "3:Acımayacak", "3:Kara Toprak", "3:Aşk Gitti Bizden", "3:Çok Ağladım", "3:Sevdanın Son Vuruşu", "3:Hop De",
+        "4:Bounce", "4:Delikanlı Çağlarım", "4:Taş", "4:Uyan", "4:Arada Bir", "4:Kayıp", "4:O Sevişmeler", "4:Hodri Meydan"
       ]},
       { "q": "Sezen Aksu'nun bir şarkısını yaz.", "a": [
         "1:Gülümse", "1:Firuze",
         "2:Hadi Bakalım", "2:Git", "2:Kaybolan Yıllar", "2:Sen Ağlama",
-        "3:Küçüğüm", "3:Seni Yerler", "3:Sev Kardeşim"
+        "2:Haydi Şansım|haydi şansım gel bana", "2:Allahaısmarladık", "2:Kusura Bakma", "2:Olmaz Olsun", "2:Küçük Bir Aşk Masalı", "2:Gölge Etme", "2:Tutsak", "2:Vazgeçtim", "2:Her Şeyi Yak",
+        "3:Küçüğüm", "3:Seni Yerler", "3:Sev Kardeşim", "3:Heyamola", "3:Güllerim Soldu", "3:Namus", "3:Seni Kimler Aldı", "3:Tutuklu", "3:Kaderim", "3:Hazan", "3:Adı Bende Saklı", "3:Ruhuma Asla", "3:Şimal Yıldızı", "3:Onu Alma Beni Al", "3:Allah Aşkına", "3:Cumartesi Türküsü", "3:Erkekler", "3:Unuttun Mu Beni|unuttun mu beni", "3:Vay", "3:Ah Felek Yordun Beni", "3:Ballı", "3:Çakkıdı", "3:Aşka Şükrederim", "3:Yeni ve Yeni Kalanlar", "3:Tanrının Gözyaşları|tanrının gözyaşları",
+        "4:Gözlerindeki Bulut", "4:Uzun Lafın Kısası", "4:Ne Kavgam Bitti Ne Sevdam", "4:Değer mi", "4:Kibir", "4:Yok Ki", "4:Sayım", "4:Canımsın Sen", "4:Her Şeye Rağmen", "4:Ne Şahane Bir Şey Yaşamak", "4:Erkek Güzeli", "4:Ben Sevdalı Sen Belalı"
       ]},
       { "q": "Bir müzik radyosu ya da müzik kanalı yaz.", "a": [
         "1:Kral FM", "1:Power FM|power türk|powertürk", "1:Metro FM", "1:Number1|number one|number1 fm",
