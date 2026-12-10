@@ -141,12 +141,13 @@ var Scene = (function(){
     for(k = 0; k < SW * .5; k++){ var gx = rn() * SW, gy = SH * (.7 + rn() * .3), gh = 2 + Math.floor(rn() * 4); rc(x, rn() > .4 ? P.tuft : P.g3, gx, gy - gh, 1, gh); }
     if(i > 0) for(k = 0; k < 40; k++){ rc(x, k % 3 ? '#ffe27a' : '#f4b1c4', rn() * SW, SH * (.7 + rn() * .25), 1, 1); }
     // ön plan: alt köşeler koyu
-    x.globalAlpha = .55; for(Y = Math.round(SH * .9); Y < SH; Y += 2){ var q2 = (Y - SH * .9) / (SH * .1); x.globalAlpha = .15 + .5 * q2; rc(x, P.fgd, 0, Y, SW, 2); } x.globalAlpha = 1;
+    for(Y = Math.round(SH * .9); Y < SH; Y += 2){ var q2 = (Y - SH * .9) / (SH * .1); x.globalAlpha = .15 + .5 * q2; rc(x, P.fgd, 0, Y, SW, 2); } x.globalAlpha = 1;
     return c;
   }
 
-  var cache = {};
-  function build(SW, SH){ var key = SW + 'x' + SH; return cache[key] || (cache[key] = [0, 1, 2, 3].map(function(i){ return scene(i, SW, SH); })); }
+  /* yalnız son boyut tutulur: pencere boyutu değiştikçe eski tuvaller birikmesin */
+  var cache = null, cacheKey = '';
+  function build(SW, SH){ var key = SW + 'x' + SH; if(key !== cacheKey){ cache = [0, 1, 2, 3].map(function(i){ return scene(i, SW, SH); }); cacheKey = key; } return cache; }
 
   var BL = null;
   function blades(seed, n, hmin, hr, c1, c2){
