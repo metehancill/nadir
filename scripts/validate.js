@@ -1,0 +1,51 @@
+const fs = require('fs');
+const M = require('../src/match.js');
+const data = JSON.parse(fs.readFileSync(process.argv[2] || require('path').join(__dirname, '../content/data.json'), 'utf8'));
+let errors = 0, warns = 0, nPrompts = 0, nAns = 0;
+const err = (m) => { errors++; console.log('HATA  ', m); };
+const warn = (m) => { warns++; console.log('uyarı ', m); };
+data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEach((p, pi) => {
+  const id = `${pack.id}/${si + 1}.${pi + 1} "${p.q.slice(0, 40)}"`;
+  nPrompts++;
+  if (!p.q || !p.a || !p.a.length) return err(id + ' soru ya da cevap yok');
+  const bp = M.buildPrompt(p);
+  const tiers = {};
+  const names = new Set();
+  bp.entries.forEach(e => {
+    nAns++;
+    if (![1, 2, 3, 4].includes(e.tier)) err(`${id}: geçersiz seviye -> ${e.raw}`);
+    tiers[e.tier] = (tiers[e.tier] || 0) + 1;
+    if (!e.name || !M.nKey(e.name)) err(`${id}: boş ad -> ${e.raw}`);
+    const nk = M.nKey(e.name);
+    if (names.has(nk)) err(`${id}: aynı ad iki kez -> ${e.name}`); names.add(nk);
+    if (e.name.length > 48) warn(`${id}: ad çok uzun -> ${e.name}`);
+  });
+  // kendi anahtarlarını bulmalı + çakışma yok
+  const seen = {};
+  bp.entries.forEach(e => e.keys.forEach(k => {
+    if (seen[k] && seen[k] !== e) err(`${id}: "${k}" hem "${seen[k].name}" hem "${e.name}" için kullanılıyor`);
+    seen[k] = e;
+    const r = M.matchAnswer(bp, k);
+    if (!r || r.entry !== e) err(`${id}: "${k}" kendi cevabını bulamadı (${e.name})`);
+  }));
+  // özgün biçimlerin (yazıldığı gibi) eşleşmesi
+  bp.entries.forEach(e => [e.name, ...e.aliases].forEach(x => {
+    [x, x.toUpperCase(), x.toLocaleUpperCase('tr-TR'), x.toLocaleLowerCase('tr-TR')].forEach(v => {
+      const r = M.matchAnswer(bp, v);
+      if (!r || r.entry !== e) err(`${id}: "${v}" -> ${r ? r.entry.name : 'eşleşmedi'} (beklenen ${e.name})`);
+    });
+  }));
+  // bulanık eşleşme belirsizliği: farklı cevapların anahtarları birbirine çok yakın mı
+  const flat = [];
+  bp.entries.forEach(e => e.keys.forEach(k => flat.push([k, e])));
+  for (let i = 0; i < flat.length; i++) for (let j = i + 1; j < flat.length; j++) {
+    const [a, ea] = flat[i], [b, eb] = flat[j];
+    if (ea === eb) continue;
+    const tol = Math.max(M.nTol(a.length), M.nTol(b.length));
+    if (tol && M.nLev(a, b, tol) <= tol) warn(`${id}: "${a}" (${ea.name}) ve "${b}" (${eb.name}) birbirine çok yakın`);
+  }
+  if (!tiers[1] || bp.entries.length < 8) warn(`${id}: az cevap (${bp.entries.length}) ya da 1. seviye yok`);
+  if (process.env.V) console.log(`${id}: ${bp.entries.length} cevap`, JSON.stringify(tiers));
+})));
+console.log(`\n${nPrompts} soru, ${nAns} cevap, ${errors} hata, ${warns} uyarı`);
+process.exit(errors ? 1 : 0);
