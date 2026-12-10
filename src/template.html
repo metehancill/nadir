@@ -44,7 +44,7 @@ h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-
 .top-in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
 .brand b{font-family:var(--f-pix);font-weight:400;font-size:18px;letter-spacing:2px;color:var(--acc)}
-.btn-menu{font-family:var(--f-pix);font-size:11px;background:var(--panel2);border:4px solid var(--line);padding:10px 12px;cursor:pointer;box-shadow:4px 4px 0 #000}
+.btn-menu{display:flex;align-items:center;justify-content:center;background:var(--panel2);border:4px solid var(--line);padding:4px;cursor:pointer;box-shadow:4px 4px 0 #000;line-height:0}.btn-menu:hover{border-color:var(--acc)}
 .btn-menu:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
 .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:20px 16px 0}
 /* tam ekran orman sahnesi (oyun sırasında) */
@@ -73,7 +73,7 @@ body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="top"><div class="top-in">
   <button class="brand" id="brand" aria-label="Ana sayfa"><span id="logo"></span><b>TİLKİ</b></button>
-  <button class="btn-menu" id="menuBtn" aria-haspopup="dialog" aria-expanded="false">MENÜ</button>
+  <button class="btn-menu" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Ayarlar ve menü"></button>
 </div></header>
 
 <style>
@@ -87,10 +87,15 @@ body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6
 .mi:hover{background:var(--panel2);border-color:var(--acc)}
 .mi[disabled]{opacity:.5;cursor:not-allowed}
 .mi small{font-family:var(--f-body);font-size:20px;color:var(--yellow)}
+#optList{clear:both}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px}.opt b{display:block;font-family:var(--f-pix);font-weight:400;font-size:11px;line-height:1.5}.opt small{display:block;font-size:19px;line-height:1.15;color:var(--dim);margin-top:4px}
+.sw{flex:none;width:86px;font-family:var(--f-pix);font-size:10px;padding:11px 0;border:4px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer}.sw.on{background:var(--acc);border-color:#000;color:#1a0b00}
 </style>
-<div class="ovl" id="ovl" role="dialog" aria-modal="true" aria-label="Menü"><div class="ovl-in">
+<div class="ovl" id="ovl" role="dialog" aria-modal="true" aria-label="Ayarlar ve menü"><div class="ovl-in">
   <button class="ovl-x" id="ovlX">KAPAT</button>
-  <h2>PATİKAYA GİR</h2>
+  <h2>AYARLAR</h2>
+  <div id="optList"></div>
+  <h2 style="margin-top:26px">SAYFALAR</h2>
   <div id="menuList"></div>
 </div></div>
 
@@ -132,8 +137,11 @@ var app = $('app');
 
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
-var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0 };
+var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, opt: {} };
+var OPT0 = { low: false, fix: true, clr: false, link: false };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
+if(!S.opt || typeof S.opt !== 'object') S.opt = {};
+for(var ok in OPT0) if(typeof S.opt[ok] !== 'boolean') S.opt[ok] = OPT0[ok];
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
 /* ---------- ses ---------- */
@@ -173,6 +181,8 @@ function packIcon(id, color, sc){
   var m = ICON[id] || ICON.futbol;
   return pix(m, {k:color,w:'#ffffff',b:color,c:'#06110d',y:color}, sc);
 }
+var GEAR = ['.....kkk.....','.kk..kkk..kk.','.kkkkkkkkkkk.','..kkkkkkkkk..','..kkk...kkk..','kkkk.....kkkk','kkkk.....kkkk','kkkk.....kkkk','..kkk...kkk..','..kkkkkkkkk..','.kkkkkkkkkkk.','.kk..kkk..kk.','.....kkk.....'];
+$('menuBtn').innerHTML = pix(GEAR, {k:'#eafbe8'}, 2);
 $('logo').innerHTML = '<img class="ico" src="' + ICON_URL + '" width="36" height="36" alt="">';
 
 /* ---------- tarih ve günlük seçim ---------- */
@@ -377,14 +387,10 @@ VIEWS.sss = function(){
   app.innerHTML = STYLE_COMMON + '<style>.faq{margin-bottom:14px}.faq h3{font-size:11px;color:var(--yellow);margin-bottom:8px}.faq p{margin:0}</style><section class="sec"><h2>SIK SORULAN SORULAR</h2>' + q.map(function(x){ return '<div class="card faq"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</section>';
 };
 
-/* ayarlar */
+/* kayıtlar (menüdeki "Kayıtları sil") */
 VIEWS.ayarlar = function(){
-  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div>' +
-    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
-  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); }
-  paint();
-  $('snd').addEventListener('click', function(){ S.sound = !S.sound; save(); paint(); sfxClick(); });
-
+  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>KAYITLAR</h2><div class="card" style="display:grid;gap:16px">' +
+    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler. Ayarların korunur.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
   var armed = false;
   $('wipe').addEventListener('click', function(){
     if(!armed){ armed = true; $('wipe').textContent = 'EMİN MİSİN? TEKRAR BAS'; $('wipe').style.borderColor = 'var(--red)'; return; }
@@ -575,10 +581,23 @@ function otherAnswers(bp, cur){
   [1,2,3,4].forEach(function(t){ if(by[t].length){ out.push(by[t][(bp.q.length + t * 3) % by[t].length]); } });
   return out;
 }
-function submitAnswer(txt, timed){
+/* yazım hatalı cevap: ayar açıksa puanlamadan önce "şunu mu demek istedin?" diye sorar (süre işlemeye devam eder; süre bitince olduğu gibi gönderilir) */
+function offerFix(txt, r){
+  var f = $('f'); if(!f || $('fix')) return;
+  f.style.display = 'none';
+  var d = document.createElement('div'); d.id = 'fix'; d.style.marginTop = '4px';
+  d.innerHTML = '<p class="muted" style="margin:0 0 6px">Cevabını şöyle anladık:</p><p class="rname">' + esc(r.entry.name) + '</p><p class="muted" style="margin:0">Sen "' + esc(txt.trim()) + '" yazdın. Doğru mu?</p>' +
+    '<div class="brow"><button class="pbtn" id="fyes" type="button">EVET</button><button class="pbtn alt" id="fno" type="button">HAYIR, DÜZENLE</button></div>';
+  f.parentNode.insertBefore(d, f.nextSibling);
+  $('fyes').addEventListener('click', function(){ submitAnswer(txt, false, true); });
+  $('fno').addEventListener('click', function(){ d.remove(); f.style.display = ''; var i = $('ans'); if(S.opt.clr) i.value = ''; i.focus(); });
+  $('fyes').focus();
+}
+function submitAnswer(txt, timed, force){
   if(!G || G.phase !== 'ask') return;
-  clearInterval(TM);
   var bp = G.prompts[G.i], r = txt.trim() ? matchAnswer(bp, txt) : null;
+  if(r && r.fuzzy && S.opt.fix && !timed && !force){ offerFix(txt, r); return; }
+  clearInterval(TM);
   var tier = r ? r.entry.tier : 0;
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
   G.phase = 'review'; sfxTier(tier); render();
@@ -597,7 +616,7 @@ function finishGame(){
 function renderResult(){
   var t = totals(G.ans), tiers = G.ans.map(function(a){ return a.tier; });
   Stage.show(); Stage.setAlt(t.depth, 0);
-  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ESKİ PATİKA','Eski patika') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m rakım · ' + t.score + ' puan · ' + rankOf(t.score);
+  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ESKİ PATİKA','Eski patika') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m rakım · ' + t.score + ' puan · ' + rankOf(t.score) + (S.opt.link ? '\nhttps://metehancill.github.io/tilki/' : '');
   var h = STYLE_COMMON + '<style>.resw{margin-top:34vh}.big{display:flex;gap:16px;align-items:center;margin-bottom:16px}.big .n{font-family:var(--f-pix);font-size:26px;color:var(--yellow);line-height:1.4}.rk{font-family:var(--f-pix);font-size:12px;color:var(--acc);line-height:1.7}.rrow{display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--line);padding:10px 0}.rrow .sq{flex:none;width:18px;height:18px;margin-top:5px;border:2px solid #000}.rrow .q{color:var(--dim);font-size:20px}.rrow .a{font-size:24px}.shr{white-space:pre-wrap;background:#040a07;border:4px solid var(--line);padding:12px;margin:14px 0}</style>';
   h += '<section class="sec resw"><p class="crumb">' + (G.stored ? '<button id="back">&lt; GERİ</button>' : 'PATİKA TAMAMLANDI') + '</p>';
   h += '<div class="card"><div class="big"><div><img class="ico" src="' + ICON_URL + '" width="84" height="84" alt=""></div><div><div class="n">' + t.depth + ' m</div><div class="rk">RAKIM · ' + altZone(t.depth) + '<br>' + t.score + ' / 70 PUAN<br>' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div></div></div>';
@@ -625,7 +644,7 @@ function startUnlimited(fromHome){
 /* ---------- menü ---------- */
 var MENU = [
   ['Günlük patika', 'ana', ''], ['Eski patikalar', 'arsiv', ''], ['Farklı patikalar', 'paketler', ''], ['Sınırsız', '*unl', 'karışık 7 soru'],
-  ['Parti', null, 'yakında'], ['Günlüğüm', 'gunluk', ''], ['Arkadaşlar', null, 'yakında'], ['Ayarlar', 'ayarlar', ''], ['SSS', 'sss', '']
+  ['Parti', null, 'yakında'], ['Günlüğüm', 'gunluk', ''], ['Arkadaşlar', null, 'yakında'], ['Kayıtları sil', 'ayarlar', ''], ['SSS', 'sss', '']
 ];
 $('menuList').innerHTML = MENU.map(function(m, i){ return '<button class="mi" data-i="' + i + '"' + (m[1] ? '' : ' disabled') + '><span>' + esc(m[0]) + '</span>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</button>'; }).join('');
 $('menuList').addEventListener('click', function(ev){
@@ -633,7 +652,27 @@ $('menuList').addEventListener('click', function(ev){
   var m = MENU[+b.getAttribute('data-i')]; sfxClick();
   if(m[1] === '*unl'){ closeMenu(); startUnlimited(); } else { if(location.hash.slice(1) === m[1]) render(); else location.hash = m[1]; closeMenu(); }
 });
-function openMenu(){ $('ovl').classList.add('on'); $('menuBtn').setAttribute('aria-expanded', 'true'); var f = $('menuList').querySelector('button:not([disabled])'); if(f) f.focus(); }
+/* ayar anahtarları */
+var OPTS = [
+  ['snd', 'SES', 'Oyun sesleri ve efektler.'],
+  ['low', 'DÜŞÜK GÜÇ MODU', 'Daha hafif arka plan: daha az piksel, daha az parçacık. Tilki ve soru animasyonları açık kalır.'],
+  ['fix', 'CEVAP DÜZELTME', 'Yazım hatalı cevabı puanlamadan önce sana gösterir. Kapalıyken hemen kabul edilir.'],
+  ['clr', 'REDDEDİLEN GİRİŞİ TEMİZLE', 'Önerilen düzeltmeyi reddedince cevap kutusunu boşaltır.'],
+  ['link', 'PAYLAŞIM BAĞLANTISI', 'Paylaştığın sonucun altına Tilki bağlantısı ekler.']
+];
+function optOn(k){ return k === 'snd' ? S.sound : S.opt[k]; }
+function paintOpts(){
+  $('optList').innerHTML = OPTS.map(function(o){ var on = optOn(o[0]); return '<div class="opt"><div><b>' + o[1] + '</b><small>' + o[2] + '</small></div><button class="sw' + (on ? ' on' : '') + '" data-opt="' + o[0] + '" role="switch" aria-checked="' + on + '" aria-label="' + o[1] + '">' + (on ? 'AÇIK' : 'KAPALI') + '</button></div>'; }).join('');
+}
+$('optList').addEventListener('click', function(ev){
+  var b = ev.target.closest('.sw'); if(!b) return;
+  var k = b.getAttribute('data-opt');
+  if(k === 'snd') S.sound = !S.sound; else S.opt[k] = !S.opt[k];
+  save(); paintOpts(); sfxClick(); if(k === 'low') Stage.refresh();
+  var nb = $('optList').querySelector('[data-opt="' + k + '"]'); if(nb) nb.focus();
+});
+paintOpts();
+function openMenu(){ $('ovl').classList.add('on'); $('menuBtn').setAttribute('aria-expanded', 'true'); var f = $('optList').querySelector('button'); if(f) f.focus(); }
 function closeMenu(){ $('ovl').classList.remove('on'); $('menuBtn').setAttribute('aria-expanded', 'false'); }
 $('menuBtn').addEventListener('click', openMenu);
 $('ovlX').addEventListener('click', closeMenu);

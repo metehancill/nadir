@@ -8,6 +8,12 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Çark düğmesi ve ayarlar (feat/cark-ayarlar)
+- "MENÜ" yazısı kalktı; sağ üstte yalnızca çark simgesi var. Panel: AYARLAR (SES, DÜŞÜK GÜÇ MODU, CEVAP DÜZELTME, REDDEDİLEN GİRİŞİ TEMİZLE, PAYLAŞIM BAĞLANTISI; renk körlüğü yok) ve altında SAYFALAR listesi. Ayarlar sayfası artık yalnızca "Kayıtları sil".
+- Düşük güç modu animasyonları kapatmaz: tuval daha az piksel, ~25 kare/sn, daha az yaprak/ateşböceği/yıldız. Cevap düzeltme: bulanık eşleşen cevapta "Doğru mu?" onayı (süre işler; süre bitince olduğu gibi gider). Paylaşım bağlantısı: sonuç metnine Pages adresi eklenir.
+- Ayarlar `opt` alanında kayıtlı (eski kayıtlar varsayılanla yüklenir). Yeni test: `tests/settings.py`.
+- Birleşmiş eski dallar silindi.
+
 ### 2026-12-10 · Sade ana menü (feat/sade-ana-menu)
 - Ana sayfa Krillion gibi sadeleşti: tam ekran manzara (gece>şafak>sabah>zirve yavaşça döner), ortada tek kutu (TİLKİ, "Herkes ana yoldan gider. Sen patikayı bul.", "7 soru · her soruya 25 sn · nadir cevap seni daha yükseğe çıkarır", tarih), tek büyük düğme, altta ESKİ PATİKALAR / FARKLI PATİKALAR / SINIRSIZ. Anlatım kartları, seviye tablosu, bölge resimleri ve paket kartları ana sayfadan çıktı.
 - GÜNLÜK PATİKAYA GİR'e basınca ana sayfa sağa kayar, rakım geceye iner, oyun soldan kayarak açılır.

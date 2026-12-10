@@ -55,7 +55,7 @@ Sürüm: 0.1.0 · Tarih: 2026-12-10 · Durum: oynanabilir ilk sürüm yayında (
 | `#oyun` | Oyun / sonuç | oyun yoksa ana sayfaya döner |
 | `#arsiv` | Eski Patikalar | son 30 günün günlük patikaları, oynanabilir |
 | `#gunluk` | Günlüğüm | istatistik, bulunan nadir cevaplar, son oyunlar |
-| `#ayarlar` | Ayarlar | ses aç/kapat, kayıtları sil (çift tıkla onay) |
+| `#ayarlar` | Kayıtlar | kayıtları sil (çift tıkla onay). Ayarlar sağ üstteki çark panelindedir: SES, DÜŞÜK GÜÇ MODU, CEVAP DÜZELTME (yazım hatalı cevabı puanlamadan önce sorar, varsayılan açık), REDDEDİLEN GİRİŞİ TEMİZLE, PAYLAŞIM BAĞLANTISI; altında sayfa listesi |
 | `#sss` | SSS | puanlama, liste, yazım toleransı, depolama |
 
 - **Günlük dalış:** 7 soru, İstanbul tarihine göre sabit tohumla seçilir. Gün için ilk tamamlanan sonuç kaydedilir, tekrar oynanabilir.

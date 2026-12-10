@@ -16,6 +16,7 @@ with sync_playwright() as p:
     # Q1 of section 0 is kulüp
     for i,t in enumerate(['FENERBAHCE','HAKAN ŞÜKÜR','rovesata','Kaleci','Sarı kart','CİMBOM','ali sami yen']):
         pg.fill('#ans',t); pg.press('#ans','Enter'); pg.wait_for_timeout(120)
+        if pg.query_selector('#fyes'): pg.click('#fyes'); pg.wait_for_timeout(120)   # cevap düzeltme onayı
         print(t,'->',pg.inner_text('.rbadge'),'|',pg.inner_text('.rname'))
         pg.click('#next'); pg.wait_for_timeout(100)
     print(pg.inner_text('.big'))
