@@ -8,7 +8,7 @@
 - [ ] Yeni cevapları kaynakla doğruladım (emin olmadığımı eklemedim)
 - [ ] Güncel / çabuk eskiyen bilgi yok (güncel teknik direktör, sezon sonucu, transfer, trend)
 - [ ] Şarkı sözü / şiir / alıntı yok (yalnızca eser adı)
-- [ ] Soru ekledim: günlük seçimin kayacağını biliyorum (`node tests/daily.js --write` çalıştırdım, PROGRESS.md'ye yazdım)
+- [ ] Soru ekledim: günlük seçimin kayacağını biliyorum (`node tests/daily.js --write` çalıştırdım, bu PR'ın açıklamasına yazdım)
 - [ ] Ekran görüntüsü ekledim (arayüz değiştiyse)
 
 ## Kaynaklar (içerik değişikliklerinde)

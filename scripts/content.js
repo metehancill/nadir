@@ -1,7 +1,7 @@
 /*
  * İçerik yükleyici: content/packs.json (paket sırası) + content/packs/<id>.json (her biri tek paket).
  * build.js ve validate.js aynı yükleyiciyi kullanır. Dönüş: { packs: [...] } (eski data.json ile aynı biçim).
- * Paket sırası günlük soru seçimini belirler (GDD §6): packs.json'daki sırayı değiştirme.
+ * Paket sırası günlük soru seçimini belirler: packs.json'daki sırayı değiştirme.
  */
 const fs = require('fs'), path = require('path');
 // Windows editörlerinin eklediği BOM'u atla
