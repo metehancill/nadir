@@ -1,4 +1,4 @@
-# PROGRESS — Nadir
+# PROGRESS — Tilki (eski ad: Nadir)
 
 Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
@@ -7,6 +7,13 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 **v0.1.0 — oynanabilir ilk sürüm.** Tüm modlar çalışıyor, 56 soru / 1146 cevap, doğrulayıcı 0 hata. Özel bir Claude artifact olarak yayında; henüz herkese açık değil.
 
 ## Son değişiklikler (en yenisi üstte)
+
+### 2026-12-10 · TİLKİ teması ve repo adı
+- Repo `metehancill/nadir` → `metehancill/tilki`; Pages adresi https://metehancill.github.io/tilki/ (eski adresler GitHub yönlendirmesiyle çalışır).
+- Arayüz deniz temasından TİLKİ temasına çevrildi (`docs/konsept/` konseptine göre): gece ormanı paleti (`--bg #06110d`, turuncu `--acc`), piksel tilki maskot ve logosu, ay/çam/patika sahnesi (`scene()`), baloncuk yerine ateşböcekleri, seviye adları Yaprak/Böğürtlen/Mantar/Ateşböceği (paylaşım emojileri 🍂🫐🍄✨), rütbeler Yolunu Kaybetmiş … Orman Ruhu, "dalış/derinlik" yerine "patika/mesafe".
+- Yalnızca görünüm ve metin: puanlar, eşleştirme, günlük seçim, sınıf/id'ler, `nadir.v1` anahtarı ve `'nadir|'` tohumu aynı (`tests/daily.js` 0 fark; `npm test` geçti; 420 px'te yatay kaydırma yok).
+- Konseptteki oyun içi yenilikler (patika haritası, "ine kalan", gece numarası, yüzdelik, gecelik seri) henüz yok: nadirlik sistemi belgesindeki aşamalara bağlı.
+- Alt bilgideki "Krillion'dan esinlenen hayran yapımı" cümlesi kaldırıldı (README'den de kaldırılmıştı).
 
 ### 2026-12-10 · Kalıcı soru kimlikleri (nadirlik F0, ilk adım)
 - 56 sorunun her birine `kimlik` alanı eklendi (ör. `turk-dizisi`, `superlig-kulubu`). Nadirlik sistemi verileri bu kimlikle tutacak (`docs/nadirlik-sistemi.md` §4.1).

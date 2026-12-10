@@ -7,7 +7,7 @@ Bu belge, Nadir'i birlikte nasıl geliştirdiğimizi anlatır: yerel kurulum, br
 Gerekenler: Git, Node.js 20+ ve (tarayıcı testleri için) Python 3 ile Playwright.
 
 ```
-git clone https://github.com/metehancill/nadir.git
+git clone https://github.com/metehancill/tilki.git
 cd nadir
 npm install
 npm run check        # doğrula + derle + günlük seçim testi
