@@ -161,7 +161,7 @@ var Scene = (function(){
   }
   /* o: sc (manzara dizisi), p (0..3 rakım konumu), c (kamera 0..1), cam (ön plan kayması), t, speed, sparks, fg (ön plan otları) */
   function draw(ctx, W, H, o){
-    var p = o.p, t = o.t, i = Math.min(2, Math.floor(p)), f = p >= 3 ? 1 : p - i, rn, n, sc = o.sc;
+    var p = o.p, t = o.t, i = Math.min(2, Math.floor(p)), f = p >= 3 ? 1 : p - i, rn, n, sc = o.sc, low = !!o.low;
     ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1;
     var ox = -Math.round((sc[0].width - W) * o.c);
     ctx.drawImage(sc[i], ox, 0);
@@ -170,20 +170,20 @@ var Scene = (function(){
     n = Math.max(0, 1 - p * 1.25);
     if(n > 0){
       rn = mulberry(808); ctx.globalAlpha = n;
-      for(i = 0; i < 40; i++){ var sx = Math.floor(rn() * W), sy = Math.floor(rn() * H * .34), ph = rn() * 6.28;
+      for(i = 0; i < (low ? 16 : 40); i++){ var sx = Math.floor(rn() * W), sy = Math.floor(rn() * H * .34), ph = rn() * 6.28;
         if(Math.sin(t * 1.6 + ph) > -.3) rc(ctx, '#e8f1ff', sx, sy, 1, 1); }
       ctx.globalAlpha = 1;
     }
     // düşen yapraklar
     rn = mulberry(505);
-    for(i = 0; i < 10; i++){ var lx0 = rn() * W, sp = 6 + rn() * 8, lp = rn() * 6.28, ly0 = rn() * H;
+    for(i = 0; i < (low ? 4 : 10); i++){ var lx0 = rn() * W, sp = 6 + rn() * 8, lp = rn() * 6.28, ly0 = rn() * H;
       var lx = ((lx0 - o.cam * .6 + Math.sin(t * 1.2 + lp) * 8) % W + W) % W, ly = ((ly0 + t * sp) % (H + 10)) - 5;
       rc(ctx, i % 3 ? '#c9772e' : '#d9a441', Math.round(lx), Math.round(ly), 2, 1); }
     // ateşböcekleri (gece ve şafakta)
     n = Math.max(0, Math.min(1, 1.9 - p));
     if(n > 0){
       rn = mulberry(404); ctx.globalAlpha = n;
-      for(i = 0; i < 24; i++){
+      for(i = 0; i < (low ? 8 : 24); i++){
         var bx = rn() * W * 1.2, by = H * .5 + rn() * H * .36, ph2 = rn() * 6.28;
         var fx = ((bx + Math.sin(t * .6 + ph2) * 7 - o.cam * .3) % (W + 20) + (W + 20)) % (W + 20) - 10, fy = by + Math.sin(t * .9 + ph2 * 2) * 5;
         if(Math.sin(t * 1.8 + ph2 * 3) > -.2){ rc(ctx, 'rgba(255,233,122,.28)', Math.round(fx) - 1, Math.round(fy) - 1, 3, 3); rc(ctx, '#ffe97a', Math.round(fx), Math.round(fy), 1, 1); }
@@ -191,9 +191,9 @@ var Scene = (function(){
       ctx.globalAlpha = 1;
     }
     if(o.fg){ BL = BL || { a: blades(3, 170, 4, 14, '#12301f', '#2f5e3d'), b: blades(8, 70, 10, 26, '#07150f', '#12301f') };
-      blit(ctx, BL.a, o.cam * 1.6, H - 60, W); blit(ctx, BL.b, o.cam * 2.2, H - 60, W); }
+      blit(ctx, BL.a, o.cam * 1.6, H - 60, W); if(!low) blit(ctx, BL.b, o.cam * 2.2, H - 60, W); }
     // hız çizgileri (hızlı koşuda)
-    if(o.speed > 70){
+    if(o.speed > 70 && !low){
       rn = mulberry(77 + Math.floor(t * 12));
       for(i = 0; i < 9; i++){ var ln = 10 + o.speed / 12, sxl = W - ((t * o.speed * 1.4 + rn() * W) % (W + ln)); rc(ctx, 'rgba(255,255,255,.3)', Math.round(sxl), Math.floor(H * .3 + rn() * H * .55), Math.round(ln), 1); }
     }
@@ -211,13 +211,13 @@ var Stage = (function(){
     var w = window.innerWidth, h = window.innerHeight;
     if(W && w === vw && h <= vh) return;      // yalnız genişlik değişince ya da ekran uzayınca yeniden kur (mobilde adres çubuğu oynar)
     if(w !== vw) vh = 0; vw = w; vh = Math.max(vh, h);
-    SC = Math.max(2, Math.round(w / 640));
+    SC = Math.max(2, Math.round(w / 640)) + (S.opt.low ? 1 : 0);   // düşük güç: daha az piksel
     W = Math.ceil(w / SC) + 2; H = Math.ceil(vh / SC) + 2;
     cv.width = W; cv.height = H; cv.style.width = (W * SC) + 'px'; cv.style.height = (H * SC) + 'px';
     scn = Scene.build(Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H);
   }
   function pan(){ return 1 - Math.exp(-(s.scroll + s.alt * .6) / 700); }
-  function draw(){ Scene.draw(cx, W, H, { sc: scn, p: altP(s.alt), c: pan(), cam: s.scroll, t: T, speed: s.speed, sparks: s.sparks, fg: true }); }
+  function draw(){ Scene.draw(cx, W, H, { sc: scn, p: altP(s.alt), c: pan(), cam: s.scroll, t: T, speed: s.speed, sparks: s.sparks, fg: true, low: S.opt.low }); }
   function ease(p){ return p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); }
   /* ana sayfada rakım kendiliğinden yavaşça gece > şafak > sabah > zirve > geri döner */
   function update(dt){
@@ -235,6 +235,7 @@ var Stage = (function(){
   }
   function step(now){
     raf = 0; if(!on) return;
+    if(S.opt.low && now - last < 40){ raf = requestAnimationFrame(step); return; }   // düşük güç: ~25 kare/sn
     var dt = Math.min(.05, (now - last) / 1000); last = now; T += dt; update(dt); draw();
     raf = requestAnimationFrame(step);
   }
@@ -267,6 +268,8 @@ var Stage = (function(){
     document.body.classList.toggle('ingame', !h); document.body.classList.toggle('home', h); kick();
   }
   function hide(){ if(!on) return; on = false; home = false; auto = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } host.style.display = 'none'; document.body.classList.remove('ingame'); document.body.classList.remove('home'); }
+  /* düşük güç ayarı değişince yeniden kur */
+  function refresh(){ vw = -1; if(on){ size(); draw(); } }
   window.addEventListener('resize', function(){ if(on){ size(); draw(); } });
-  return { show: show, hide: hide, burst: burst, sparkAt: sparkAt, setAlt: setAlt };
+  return { show: show, hide: hide, burst: burst, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh };
 })();
