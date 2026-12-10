@@ -1,0 +1,84 @@
+{
+  "id": "nota-kutusu", "name": "NOTA KUTUSU", "tag": "TÜRKÇE MÜZİK", "line": "radyodan sahneye, plak çevrilir", "cta": "PLAĞI TAK", "color": "#ffd23f",
+  "sections": [
+    { "title": "Radyo Dinlemek", "prompts": [
+      { "q": "Bir Türk pop sanatçısı yaz.", "names": true, "a": [
+        "1:Tarkan", "1:Sezen Aksu", "1:Ajda Pekkan", "1:Sertab Erener", "1:Hadise", "1:Kenan Doğulu", "1:Mustafa Sandal", "1:Gülşen",
+        "2:Demet Akalın", "2:Hande Yener", "2:Sıla", "2:Murat Boz", "2:Yıldız Tilbe", "2:Mabel Matiz", "2:Ebru Gündeş", "2:Serdar Ortaç", "2:Bengü", "2:Burcu Güneş",
+        "2:Rafet El Roman", "2:Emre Aydın", "2:Zeynep Bastık", "2:Aleyna Tilki", "2:Edis", "2:Irmak Arıcı", "2:Işın Karaca", "2:Nilüfer", "2:Levent Yüksel", "2:Mirkelam", "2:Seda Sayan",
+        "3:Yonca Evcimik", "3:Sibel Can", "3:Petek Dinçöz", "3:Hakan Peker", "3:Funda Arar", "3:Ziynet Sali", "3:Gökhan Özen", "3:Mehmet Erdem", "3:Ümit Besen",
+        "4:Nükhet Duru", "4:Ayten Alpman", "4:Neşe Karaböcek", "4:Ahmet Selçuk İlkan", "4:Kayahan"
+      ]},
+      { "q": "Bir Türk rap sanatçısı yaz.", "names": true, "a": [
+        "1:Ceza", "1:Sagopa Kajmer|sagopa", "1:Ezhel", "1:Norm Ender", "1:Killa Hakan", "1:Sansar Salvo", "1:Şanışer", "1:Gazapizm",
+        "2:Ben Fero", "2:Lvbel C5", "2:Uzi", "2:Heijan", "2:Anıl Piyancı", "2:Mero", "2:Motive", "2:Hidra", "2:Allame", "2:Contra"
+      ]},
+      { "q": "Bir Türk rock ya da pop-rock grubu yaz.", "a": [
+        "1:Mor ve Ötesi", "1:Duman", "1:maNga|manga",
+        "2:Athena", "2:Pinhani", "2:Yüksek Sadakat", "2:MFÖ|mazhar fuat özkan", "2:Moğollar", "2:Gripin", "2:Model", "2:Pentagram|mezarkabul",
+        "3:Kurban", "3:Redd", "3:Replikas", "3:Bulutsuzluk Özlemi", "3:Kargo", "3:Barış Manço ve Kurtalan Ekspres|kurtalan ekspres"
+      ]},
+      { "q": "Bir arabesk ya da Türk halk müziği sanatçısı yaz.", "names": true, "a": [
+        "1:İbrahim Tatlıses|tatlıses", "1:Orhan Gencebay", "1:Müslüm Gürses", "1:Ferdi Tayfur",
+        "2:Bergen", "2:Neşet Ertaş", "2:Aşık Veysel|veysel", "2:Ahmet Kaya", "2:Küçük Emrah", "2:Selda Bağcan", "2:Mahsun Kırmızıgül",
+        "3:Hakkı Bulut", "3:Kibariye", "3:Muharrem Ertaş"
+      ]},
+      { "q": "Bir Türk müzik aleti yaz.", "a": [
+        "1:Bağlama|saz", "2:Ud", "2:Kanun", "2:Ney", "2:Darbuka", "2:Zurna", "2:Davul",
+        "3:Kemençe", "3:Cura", "3:Cümbüş", "3:Kaval", "3:Tef", "3:Tanbur", "3:Def",
+        "4:Kudüm", "4:Bendir", "4:Mey", "4:Tulum", "4:Kabak kemane"
+      ]},
+      { "q": "Bir Türk halk oyunu ya da halk dansı yaz.", "a": [
+        "1:Zeybek", "1:Halay", "1:Horon",
+        "2:Bar", "2:Kaşık oyunu", "2:Karşılama", "2:Çiftetelli",
+        "3:Harmandalı", "3:Kolbastı", "3:Teke zortlatması",
+        "4:Roman havası"
+      ]},
+      { "q": "Eurovision'da Türkiye'yi temsil etmiş bir sanatçı ya da grup yaz.", "a": [
+        "1:Sertab Erener", "1:Hadise", "1:Mor ve Ötesi", "1:maNga|manga",
+        "2:Kenan Doğulu", "2:Athena", "2:Ajda Pekkan", "2:Yüksek Sadakat", "2:Can Bonomo", "2:Moğollar",
+        "3:Nilüfer", "3:Semiha Yankı", "3:Gülseren",
+        "4:Sedat Yüce", "4:Pınar Ayhan", "4:Buket Bengisu"
+      ]}
+    ]},
+    { "title": "Müzik Kutusu", "prompts": [
+      { "q": "Tarkan'ın bir şarkısını yaz.", "a": [
+        "1:Şımarık", "1:Kuzu Kuzu",
+        "2:Hepsi Senin mi?|hepsi senin mi", "2:Dudu", "2:Hüp", "2:Yolla", "2:Gülümse Kaderine", "2:Ölürüm Sana",
+        "3:Kır Zincirlerini", "3:Adımı Kalbine Yaz", "3:Geççek", "3:Bir Oluruz Yolunda", "3:Şıkıdım", "3:Aacayipsin", "3:Yine Sensiz",
+        "4:Bounce"
+      ]},
+      { "q": "Sezen Aksu'nun bir şarkısını yaz.", "a": [
+        "1:Gülümse", "1:Firuze",
+        "2:Hadi Bakalım", "2:Git", "2:Kaybolan Yıllar", "2:Sen Ağlama",
+        "3:Küçüğüm", "3:Seni Yerler", "3:Sev Kardeşim"
+      ]},
+      { "q": "Bir müzik radyosu ya da müzik kanalı yaz.", "a": [
+        "1:Kral FM", "1:Power FM|power türk|powertürk", "1:Metro FM", "1:Number1|number one|number1 fm",
+        "2:Slow Türk", "2:Radyo D", "2:Virgin Radio", "2:Kral TV|kral pop", "2:TRT FM", "2:Joy FM",
+        "3:Best FM", "3:Süper FM", "3:Alem FM", "3:Radyo Eksen", "3:TRT Nağme", "3:Dream TV"
+      ]},
+      { "q": "Bilinen bir türkü ya da halk şarkısının adını yaz.", "a": [
+        "1:Sarı Gelin",
+        "2:Çemberimde Gül Oya", "2:Uzun İnce Bir Yoldayım", "2:Yemen Türküsü", "2:Çanakkale İçinde",
+        "3:Kara Toprak", "3:Haydar Haydar", "3:Dere Geliyor Dere", "3:Sarı Kız", "3:Ağlama Yar Ağlama",
+        "4:Gesi Bağları", "4:Kalenin Bedenleri", "4:Bahçada Yeşil Çınar", "4:Mihriban", "4:Ankara'nın Taşına Bak"
+      ]},
+      { "q": "Bir Türk sanat müziği sanatçısı yaz.", "names": true, "a": [
+        "1:Zeki Müren", "1:Bülent Ersoy",
+        "2:Müzeyyen Senar", "2:Muazzez Ersoy", "2:Ahmet Özhan",
+        "3:Münir Nurettin Selçuk", "3:Safiye Ayla", "3:Bekir Ünlüer",
+        "4:Hamiyet Yüceses", "4:Kani Karaca"
+      ]},
+      { "q": "Bir müzik türü ya da tarzı yaz.", "a": [
+        "1:Pop", "1:Rap", "1:Rock", "1:Arabesk", "1:Türk halk müziği|halk müziği",
+        "2:Türk sanat müziği|sanat müziği", "2:Fantezi", "2:Elektronik", "2:Caz", "2:Klasik Türk müziği|klasik müzik",
+        "3:Damar", "3:Alaturka", "3:Oyun havası", "3:Anadolu rock", "3:Slow", "3:Özgün müzik", "3:Mehter", "3:Taverna", "3:Roman havası"
+      ]},
+      { "q": "Bir Türk sanatçıya verilen lakap ya da unvanı yaz.", "a": [
+        "1:Megastar", "2:Minik Serçe", "2:Süperstar", "2:Sanat Güneşi", "2:Diva", "2:İmparator",
+        "3:Müslüm Baba", "3:Ferdi Baba", "3:Orhan Baba"
+      ]}
+    ]}
+  ]
+}

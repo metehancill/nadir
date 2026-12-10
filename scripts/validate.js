@@ -1,6 +1,8 @@
 const fs = require('fs');
 const M = require('../src/match.js');
-const data = JSON.parse(fs.readFileSync(process.argv[2] || require('path').join(__dirname, '../content/data.json'), 'utf8'));
+let data;
+try { data = require('./content.js').loadContent(process.argv[2]); } // isteğe bağlı: başka bir content klasörü
+catch (e) { console.log('HATA  ', e.message); process.exit(1); }
 let errors = 0, warns = 0, nPrompts = 0, nAns = 0;
 const err = (m) => { errors++; console.log('HATA  ', m); };
 const warn = (m) => { warns++; console.log('uyarı ', m); };

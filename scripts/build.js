@@ -10,7 +10,7 @@ for(const [fam,pkg] of [['Press Start 2P','press-start-2p'],['VT323','vt323']])
     css+=`@font-face{font-family:'${fam}';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${b}) format('woff2');unicode-range:${R[sub]}}\n`;
   }
 let t=fs.readFileSync(path.join(root,'src/template.html'),'utf8');
-const data=JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'content/data.json'),'utf8')).packs?{packs:JSON.parse(fs.readFileSync(path.join(root,'content/data.json'),'utf8')).packs}:null).replace(/</g,'\\u003c');
+const data=JSON.stringify(require('./content.js').loadContent()).replace(/</g,'\\u003c');
 t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 fs.writeFileSync(path.join(root,'dist/index.html'),t);

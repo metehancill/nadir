@@ -1,0 +1,104 @@
+{
+  "id": "futbol", "name": "FUTBOL AĞZI", "tag": "SÜPER LİG VE TRİBÜN DİLİ", "line": "sahadan tribüne, kırk yılın jargonu", "cta": "SAHAYA ÇIK", "color": "#3ddc84",
+  "sections": [
+    { "title": "Tribün Dili", "prompts": [
+      { "q": "Süper Lig'de en az bir sezon oynamış bir kulüp yaz.", "a": [
+        "1:Galatasaray|gs|cimbom|gala", "1:Fenerbahçe|fb|fener|kanarya", "1:Beşiktaş|bjk|kartal", "1:Trabzonspor|ts|trabzon",
+        "2:Başakşehir|istanbul başakşehir|ibfk", "2:Bursaspor|bursa", "2:Konyaspor|konya", "2:Antalyaspor|antalya", "2:Kayserispor|kayseri", "2:Sivasspor|sivas",
+        "2:Gaziantep FK|gaziantep", "2:Alanyaspor|alanya", "2:Kasımpaşa", "2:Göztepe", "2:Ankaragücü|mke ankaragücü", "2:Gençlerbirliği",
+        "2:Adana Demirspor|demirspor", "2:Samsunspor|samsun", "2:Çaykur Rizespor|rizespor|rize", "2:Eskişehirspor|eskişehir",
+        "3:Hatayspor|hatay", "3:Fatih Karagümrük|karagümrük", "3:Altay", "3:Denizlispor|denizli", "3:Yeni Malatyaspor|malatyaspor|malatya",
+        "3:Kocaelispor|kocaeli", "3:Sakaryaspor|sakarya", "3:Manisaspor|manisa", "3:Akhisarspor|akhisar", "3:Kardemir Karabükspor|karabükspor|karabük",
+        "3:Boluspor|bolu", "3:Mersin İdmanyurdu|mersin idman yurdu|mersin", "3:Gaziantepspor",
+        "4:Orduspor|ordu", "4:Elazığspor|elazığ", "4:Diyarbakırspor|diyarbakır", "4:Giresunspor|giresun", "4:Ümraniyespor|ümraniye",
+        "4:Pendikspor|pendik", "4:Eyüpspor|eyüp", "4:Bodrum FK|bodrumspor|bodrum", "4:Osmanlıspor|osmanlı"
+      ]},
+      { "q": "Türkiye A Milli Takımı'nda forma giymiş bir futbolcu yaz.", "names": true, "a": [
+        "1:Hakan Şükür", "1:Arda Turan", "1:Emre Belözoğlu|emre", "1:Rüştü Reçber|rüştü", "1:Burak Yılmaz", "1:Hakan Çalhanoğlu", "1:Arda Güler",
+        "2:Nihat Kahveci", "2:Tuncay Şanlı|tuncay", "2:Hamit Altıntop", "2:Halil Altıntop", "2:Tugay Kerimoğlu|tugay", "2:Alpay Özalan|alpay",
+        "2:Bülent Korkmaz", "2:Hasan Şaş", "2:İlhan Mansız", "2:Ümit Davala", "2:Okan Buruk", "2:Sergen Yalçın", "2:Yıldıray Baştürk",
+        "2:Cenk Tosun", "2:Caner Erkin", "2:Merih Demiral", "2:Çağlar Söyüncü", "2:Kenan Yıldız", "2:Ozan Kabak", "2:Ferdi Kadıoğlu",
+        "2:Orkun Kökçü", "2:Mert Müldür",
+        "3:Mehmet Topal", "3:Volkan Demirel", "3:Servet Çetin", "3:Semih Şentürk", "3:Selçuk İnan", "3:Gökhan Gönül", "3:Sabri Sarıoğlu",
+        "3:Rıdvan Dilmen", "3:Tanju Çolak", "3:Arif Erdem", "3:Oğuz Çetin", "3:Fatih Terim",
+        "4:Metin Oktay", "4:Lefter Küçükandonyadis|lefter", "4:Can Bartu", "4:Feyyaz Uçar", "4:Hami Mandıralı", "4:Turgay Şeren"
+      ]},
+      { "q": "Futbolda bir vuruş, pas ya da hareket adı yaz.", "a": [
+        "1:Şut", "1:Pas", "1:Penaltı", "1:Frikik|serbest vuruş", "1:Korner|köşe vuruşu",
+        "2:Kafa vuruşu|kafa|kafa golü", "2:Röveşata", "2:Plase|plase şut|plase vuruş", "2:Çalım", "2:Orta", "2:Taç atışı|taç",
+        "3:Falso|falsolu şut", "3:Vole", "3:Topuk pası|topuk", "3:Duvar pası", "3:Ara pası", "3:Uzun top", "3:Dribling|top sürme"
+      ]},
+      { "q": "Futbolda bir oyuncu mevkii ya da görevi yaz.", "a": [
+        "1:Kaleci", "1:Forvet|golcü", "1:Defans|savunma", "1:Orta saha", "1:Bek|sağ bek|sol bek", "1:Stoper",
+        "2:Kanat|kanat oyuncusu", "2:Santrfor|santrafor", "2:Libero", "2:Kaptan",
+        "3:On numara|10 numara", "3:Ön libero|ön alan", "3:Kanat bek|wingback", "3:Hücum orta saha", "3:Defansif orta saha",
+        "4:Tek forvet", "4:Yedek kaleci", "4:Sahte dokuz|sahte 9"
+      ]},
+      { "q": "Futbolda hakemin ya da disiplin kurulunun verdiği bir karar veya ceza yaz.", "a": [
+        "1:Sarı kart", "1:Kırmızı kart", "1:Penaltı", "1:Ofsayt",
+        "2:Faul", "2:Frikik", "2:VAR kararı|var", "2:Avantaj", "2:Gol iptali|golü iptal etmek",
+        "3:El ile oynama|elle oynama|el", "3:İkinci sarı|çift sarı", "3:Direkt kırmızı", "3:Para cezası", "3:Men cezası",
+        "4:Saha kapatma|saha kapama|saha cezası", "4:PFDK sevki|pfdk", "4:Tribün kapatma"
+      ]},
+      { "q": "Bir Süper Lig takımının lakabını ya da takma adını yaz.", "a": [
+        "1:Cimbom", "1:Sarı Kanarya|kanarya|kanaryalar|sarı kanaryalar", "1:Kara Kartal|kartal|kara kartallar",
+        "2:Aslan|aslanlar", "2:Fırtına|karadeniz fırtınası", "2:Bordo Mavililer|bordo mavi", "2:Sarı Lacivertliler|sarı lacivert",
+        "2:Sarı Kırmızılılar|sarı kırmızı", "2:Siyah Beyazlılar|siyah beyaz",
+        "3:Timsah|timsahlar|yeşil timsahlar", "3:Mavi Şimşekler"
+      ]},
+      { "q": "Türkiye'de bir futbol stadyumunun adını yaz (şimdiki ya da eski).", "a": [
+        "1:Ali Sami Yen", "1:Şükrü Saracoğlu|saracoğlu", "1:İnönü Stadı|inönü",
+        "2:Atatürk Olimpiyat Stadı|atatürk olimpiyat", "2:Rams Park|türk telekom arena", "2:Vodafone Park|vodafone arena", "2:Hüseyin Avni Aker|avni aker",
+        "2:Mithatpaşa", "2:Tüpraş Stadyumu|tüpraş",
+        "3:Kalyon Stadyumu|kalyon", "3:Gürsel Aksel", "3:Timsah Arena", "3:Kadir Has Stadyumu|kadir has",
+        "3:Recep Tayyip Erdoğan Stadyumu", "3:Çaykur Didi Stadyumu|didi", "3:Konya Büyükşehir Stadyumu|konya büyükşehir",
+        "4:Ankara 19 Mayıs Stadyumu|19 mayıs", "4:Alsancak Stadyumu|alsancak"
+      ]}
+    ]},
+    { "title": "Teknik Direktör Masası", "prompts": [
+      { "q": "Bir futbolcunun gol atmasını anlatan bir ifade yaz.", "a": [
+        "1:Fileleri havalandırmak|fileleri havalandırdı", "1:Ağları sarsmak|ağları sarstı", "1:Topu ağlara göndermek|topu ağlara gönderdi", "1:Fileleri sarsmak|fileleri sarstı",
+        "2:Gol atmak|gol attı", "2:Topu filelerle buluşturmak|filelerle buluşturdu", "2:Ağlara takmak|ağlara taktı|topu ağlara taktı|topu ağlara yolladı",
+        "3:Doksana takmak|doksana taktı", "3:Kaleyi bulmak|kaleyi buldu",
+        "4:Siftah yapmak|siftah yaptı", "4:Gol sesini duyurmak"
+      ]},
+      { "q": "Lig tablosunda ya da puan hesabında geçen bir terim yaz.", "a": [
+        "1:Puan|puan durumu", "1:Averaj", "1:Galibiyet", "1:Beraberlik", "1:Mağlubiyet", "1:Lider|liderlik",
+        "2:Fikstür", "2:Gol farkı", "2:Şampiyonluk|şampiyon", "2:Küme düşmek|düşme hattı|küme", "2:Play-off|playoff", "2:Deplasman", "2:Rövanş",
+        "3:Atılan gol", "3:Yenilen gol", "3:Haftanın maçı", "3:Avrupa kupası|avrupa kupaları", "3:Puan cetveli|cetvel", "3:Sıralama|lig sıralaması",
+        "4:Gol krallığı|gol kralı", "4:Fair play puanı|fair play"
+      ]},
+      { "q": "Transfer döneminde duyulan bir terim ya da ifade yaz.", "a": [
+        "1:Transfer", "1:Sözleşme|kontrat", "1:Bonservis", "1:Kiralık",
+        "2:Menajer", "2:Serbest kalma bedeli", "2:Sağlık kontrolü|sağlık testi", "2:İmza töreni|imza", "2:Takas", "2:Satın alma opsiyonu|opsiyon", "2:Ön sözleşme",
+        "3:Lisans", "3:Prim", "3:Transfer penceresi|pencere", "3:Bedelsiz transfer|bedelsiz", "3:Transfer yasağı",
+        "4:Bomba transfer", "4:Transfer görüşmesi"
+      ]},
+      { "q": "Futbolda bir taktik ya da oyun dizilişi yaz.", "a": [
+        "1:4-4-2|442", "1:4-3-3|433", "1:Pres",
+        "2:3-5-2|352", "2:4-2-3-1|4231", "2:Kontra atak|kontratak|kontra", "2:Adam adama|adam adama savunma", "2:Alan savunması|bölge savunması", "2:Ofsayt taktiği", "2:Duran top",
+        "3:3-4-3|343", "3:5-3-2|532", "3:Yüksek pres|yüksek baskı", "3:Orta blok", "3:Geriden oyun kurma", "3:Kanat organizasyonu",
+        "4:Çift forvet|iki forvet", "4:Libero sistemi"
+      ]},
+      { "q": "Bir Türk teknik direktör yaz.", "names": true, "a": [
+        "1:Fatih Terim", "1:Şenol Güneş", "1:Okan Buruk",
+        "2:Mustafa Denizli", "2:Abdullah Avcı", "2:Ersun Yanal", "2:Sergen Yalçın", "2:Hamza Hamzaoğlu", "2:Bülent Korkmaz", "2:Aykut Kocaman", "2:Ertuğrul Sağlam",
+        "3:Samet Aybaba", "3:Rıza Çalımbay", "3:Ünal Karaman", "3:Yılmaz Vural", "3:Bülent Uygun", "3:Tolunay Kafkas", "3:Mehmet Özdilek", "3:Mustafa Reşit Akçay", "3:Nuri Şahin",
+        "4:Sadi Tekelioğlu"
+      ]},
+      { "q": "Türkiye'de oynamış yabancı bir futbolcu yaz.", "names": true, "a": [
+        "1:Didier Drogba", "1:Wesley Sneijder", "1:Gheorghe Hagi", "1:Roberto Carlos", "1:Alex de Souza|alex", "1:Nicolas Anelka", "1:Robin van Persie|van persie", "1:Radamel Falcao",
+        "2:Ricardo Quaresma", "2:Mauro Icardi", "2:Edin Džeko|edin dzeko|dzeko", "2:Dirk Kuyt", "2:Felipe Melo", "2:Lukas Podolski", "2:Jay-Jay Okocha|okocha",
+        "2:Mario Gomez", "2:Dries Mertens", "2:Victor Osimhen", "2:Pepe", "2:Hugo Almeida",
+        "3:Pascal Nouma", "3:Emmanuel Emenike", "3:Bafétimbi Gomis", "3:Gica Popescu", "3:Fernando Muslera",
+        "4:Mateja Kežman|kezman", "4:Pierre van Hooijdonk|van hooijdonk", "4:Stephen Appiah"
+      ]},
+      { "q": "Bir spor gazetesi, kanalı ya da yayıncısı yaz.", "a": [
+        "1:Fanatik", "1:Fotomaç", "1:beIN Sports|bein sports|bein", "1:TRT Spor",
+        "2:A Spor", "2:S Sport", "2:Tivibu Spor|tivibu", "2:Fotospor", "2:Ajansspor",
+        "3:Skorer", "3:NTV Spor", "3:Lig TV", "3:Digiturk",
+        "4:TRT Spor Yıldız"
+      ]}
+    ]}
+  ]
+}
