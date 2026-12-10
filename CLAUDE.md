@@ -14,7 +14,7 @@ Repo: https://github.com/metehancill/nadir (iki kişilik ekip; katkı düzeni `C
 npm install          # yalnızca yazı tipi paketleri (devDependency)
 npm run validate     # cevap listesi ve Türkçe eşleştirme doğrulaması (hata = çıkış kodu 1)
 npm run build        # src + content -> dist/index.html
-npm run check        # validate + build + günlük seçim testi (tests/daily.js)
+npm run check        # validate + build + günlük seçim testi (tests/daily.js) + toplayıcı testleri (worker/test.mjs)
 npm test             # check + tarayıcı testleri (Python + playwright gerekir)
 node tests/daily.js --write   # günlük seçimi BİLEREK kaydırdıysan fixture'ı yeniden üret
 ```
@@ -27,13 +27,15 @@ Testler için: `pip install playwright` ve `python -m playwright install chromiu
 content/packs.json         Paket SIRASI (id listesi). Sıra günlük seçimi belirler: değiştirme.
 content/packs/<id>.json    Her biri tek paket: tüm soru/cevap içeriği (tek gerçek kaynak)
 content/rarity.config.json Nadirlik sistemi ayarları (docs/nadirlik-sistemi.md §3; validate denetler)
+content/aydinlatma.md      KVKK aydınlatma metni; derlemede #gizlilik görünümüne gömülür (scripts/aydinlatma.js)
+worker/                    Nadirlik toplayıcısı: Cloudflare Worker + D1 (kurulum worker/README.md)
 src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/
 src/match.js               Türkçe normalleştirme + eşleştirme (hem sayfada hem validate'de kullanılır)
 scripts/content.js         İçerik yükleyici (packs.json + packs/*.json -> { packs: [...] })
 scripts/build.js           Şablona yazı tiplerini (base64), veriyi ve match.js'i gömer -> dist/index.html
 scripts/validate.js        Veri doğrulayıcı
 tests/daily.js             Günlük seçim regresyon testi (dist'teki gerçek kodla; fixture: tests/fixtures/daily.json)
-tests/browser.js           Python tarayıcı testlerini çalıştırır: answers.py (eşleştirme), smoke.py (tüm akış)
+tests/browser.js           Python tarayıcı testlerini çalıştırır: answers.py (eşleştirme), smoke.py (tüm akış), beacon.py (nadirlik kaydı)
 .github/                   CI (ci.yml), GitHub Pages (pages.yml), CODEOWNERS, PR/issue şablonları
 dist/index.html            DERLEME ÇIKTISI: git'e girmez, elle düzenleme
 docs/GDD.md                Oyun tasarım belgesi
@@ -71,7 +73,8 @@ Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarı
 - Rotalar yalnızca düz `#ad`; `#/yol`, sorgu dizesi yok. Ayrılmış adlar: settings, sidebar, customize, upgrade, downloads, comment-*.
 - `localStorage` anahtarı `nadir.v1`; her erişim `try/catch` içinde. Şemayı değiştirirsen eski kayıtlar yüklenmeli (GDD §11).
 - Günlük soru seçici (`pickSeven`, tohum `'nadir|'+tarih`) değişirse geçmiş günler değişir: değiştirme.
-- Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı.
+- Tek dış istek nadirlik kaydıdır: `navigator.sendBeacon` ile `rarity.config.json` içindeki `uc` adresine, yalnızca `uc` doluysa, oyuncunun izni açıksa ve sayfa o alan adında açıldıysa (`docs/nadirlik-sistemi.md` §6). Başarısız olması oyunu etkilemez; sayfa sunucudan veri okumaz. Başka fetch/CDN yok. Tek HTML dosyası kalmalı.
+- `uc`, `content/aydinlatma.md` hukuk onayı almadan ve `[DOLDUR]` alanları dolmadan doldurulmaz (doğrulayıcı hata verir).
 - `prefers-reduced-motion` kuralını koru. Odak halkası görünür kalmalı. Yatay kaydırma olmamalı (420 px'te dene).
 - Tek tema (koyu). Renkler `:root` jetonlarından.
 

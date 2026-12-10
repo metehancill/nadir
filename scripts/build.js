@@ -1,3 +1,8 @@
+/*
+ * src + content -> dist/index.html (tek dosya).
+ * Kullanım: node scripts/build.js [çıktı yolu]
+ * NADIR_UC ortam değişkeni verilirse rarity.config.json "uc" değerinin yerine o gömülür (yalnızca testler için).
+ */
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
 const dir=path.join(root,'node_modules/@fontsource')+'/';
@@ -9,9 +14,17 @@ for(const [fam,pkg] of [['Press Start 2P','press-start-2p'],['VT323','vt323']])
     const b=fs.readFileSync(`${dir}${pkg}/files/${pkg}-${sub}-400-normal.woff2`).toString('base64');
     css+=`@font-face{font-family:'${fam}';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${b}) format('woff2');unicode-range:${R[sub]}}\n`;
   }
+const json=o=>JSON.stringify(o).replace(/</g,'\\u003c');
+const A=require('./aydinlatma.js');
+const rc=JSON.parse(fs.readFileSync(path.join(root,'content/rarity.config.json'),'utf8').replace(/^﻿/,''));
+if(process.env.NADIR_UC!==undefined) rc.uc=process.env.NADIR_UC;
+// sayfa yalnızca kendine gerekenleri alır (docs/nadirlik-sistemi.md §6.1)
+const rarity={uc:rc.uc,hamKayitGun:rc.hamKayitGun,aydinlatma:A.toHtml(A.read())};
 let t=fs.readFileSync(path.join(root,'src/template.html'),'utf8');
-const data=JSON.stringify(require('./content.js').loadContent()).replace(/</g,'\\u003c');
-t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
-fs.mkdirSync(path.join(root,'dist'),{recursive:true});
-fs.writeFileSync(path.join(root,'dist/index.html'),t);
-console.log('dist/index.html',(t.length/1024).toFixed(0)+' KB');
+const data=json(require('./content.js').loadContent());
+t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@RARITY@@*/null',()=>json(rarity))
+  .replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
+const out=process.argv[2]?path.resolve(process.argv[2]):path.join(root,'dist/index.html');
+fs.mkdirSync(path.dirname(out),{recursive:true});
+fs.writeFileSync(out,t);
+console.log(path.relative(root,out),(t.length/1024).toFixed(0)+' KB');

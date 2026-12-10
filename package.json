@@ -6,7 +6,7 @@
   "scripts": {
     "validate": "node scripts/validate.js",
     "build": "node scripts/build.js",
-    "check": "npm run validate && npm run build && node tests/daily.js",
+    "check": "npm run validate && npm run build && node tests/daily.js && node --no-warnings worker/test.mjs",
     "test": "npm run check && node tests/browser.js"
   },
   "devDependencies": {

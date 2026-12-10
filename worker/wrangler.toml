@@ -1,0 +1,18 @@
+# Nadirlik toplayıcısı (docs/nadirlik-sistemi.md §5.1, §6). Kurulum: worker/README.md
+name = "tilki-nadirlik"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "tilkigame.com/api/*", zone_name = "tilkigame.com" }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tilki-nadirlik"
+database_id = "DOLDUR-wrangler-d1-create-ciktisi"
+
+[vars]
+KOKEN = "https://tilkigame.com"
+# content/rarity.config.json "hamKayitGun" ile aynı olmalı (worker/test.mjs denetler)
+HAM_KAYIT_GUN = "90"
+
+[triggers]
+crons = ["0 3 * * *"]

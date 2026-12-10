@@ -8,6 +8,13 @@ Son güncelleme: 2026-12-10 (Europe/Istanbul)
 
 ## Son değişiklikler (en yenisi üstte)
 
+### 2026-12-10 · Nadirlik F1: kayıt toplama (kod hazır, kapalı)
+- `worker/`: Cloudflare Worker + D1 toplayıcısı (`POST /api/c`, `GET /api/sayim`, günlük temizlik), şema, `wrangler.toml`, kurulum adımları (`worker/README.md`). Birim testleri `worker/test.mjs` (node:sqlite ile aynı SQL), `npm run check` içinde.
+- Sayfa: her soru bitince tek kayıt (`navigator.sendBeacon`); yalnızca `uc` dolu, izin açık ve sayfa `uc` alan adındaysa. Ayarlar'da gönderim anahtarı (varsayılan açık), cihaz kimliği, aydınlatma metni; ana sayfada bir kerelik bilgi notu; SSS'de "Hangi verileri topluyorsunuz?"; `#gizlilik` görünümü. `nadir.v1`'e `veriIzni`, `cihaz`, `bilgiNotu` eklendi (eski kayıtlar yükleniyor). Toplama kapalıyken arayüz değişmez.
+- `content/aydinlatma.md`: KVKK aydınlatma metni TASLAĞI (veri sorumlusu, başvuru adresi, yurt dışı aktarım dayanağı ve tarih `[DOLDUR]`). Doğrulayıcı: `[DOLDUR]` varken `uc` doluysa hata.
+- `tests/beacon.py`: `uc` boşken ve başka alan adındayken istek yok; koşullar sağlanınca soru başına tek kayıt, alanlar doğru; izin kapalıyken istek yok; eski kayıt yükleniyor.
+- `uc` hâlâ boş: Cloudflare kurulumu (`worker/README.md`) ve onaylı, doldurulmuş aydınlatma metni bekleniyor.
+
 ### 2026-12-10 · Nadirlik F0: soru kimlikleri, ayar dosyası, cevap işaretleri
 - 56 sorunun her birine `kimlik` alanı eklendi (ör. `turk-dizisi`, `superlig-kulubu`). Nadirlik sistemi verileri bu kimlikle tutacak (`docs/nadirlik-sistemi.md` §4.1).
 - `npm run validate`: kimlik eksik, biçimi yanlış (`a-z0-9`, tek tire, en çok 40) ya da yinelenmişse hata.

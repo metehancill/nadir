@@ -78,10 +78,11 @@ h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-
 </style>
 <footer class="foot">
   <p>Nadir, günlük sözcük oyunu Krillion'dan esinlenen, bağımsız ve resmi olmayan bir hayran yapımıdır. Soru ve cevap listeleri bu sayfaya aittir.</p>
-  <p>Kayıtların yalnızca bu tarayıcıda tutulur.</p>
+  <p id="ayak">Kayıtların yalnızca bu tarayıcıda tutulur.</p>
 </footer>
 
 <script type="application/json" id="data">/*@@DATA@@*/null</script>
+<script type="application/json" id="rarity">/*@@RARITY@@*/null</script>
 <script>
 /*@@MATCH@@*/
 </script>
@@ -91,6 +92,11 @@ h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-
 /* ---------- veri ---------- */
 var DATA = JSON.parse(document.getElementById('data').textContent);
 var PROMPTS = [], PACKS = DATA.packs;
+/* nadirlik kaydı yalnızca uc doluysa ve sayfa uc ile aynı alan adında açıldıysa (docs/nadirlik-sistemi.md §6.1) */
+var RC = JSON.parse(document.getElementById('rarity').textContent) || {uc:'', aydinlatma:''};
+var UC = RC.uc || '', TOPLAMA = false;
+try { TOPLAMA = !!UC && location.hostname === new URL(UC).hostname; } catch(e){}
+if(TOPLAMA) document.getElementById('ayak').textContent = 'Kayıtların bu tarayıcıda tutulur. Cevapların, Ayarlar\'dan kapatmadıysan, adın olmadan nadirlik hesabına gönderilir.';
 PACKS.forEach(function(pk, pi){ pk.sections.forEach(function(sec, si){ sec.bps = sec.prompts.map(function(p, qi){
   var bp = buildPrompt(p); bp.pack = pi; bp.sec = si; bp.qi = qi; bp.id = pk.id + ':' + si + ':' + qi; PROMPTS.push(bp); return bp; }); }); });
 var PTS = [0,1,3,6,10], MET = [0,10,30,60,100];
@@ -107,9 +113,25 @@ var app = $('app');
 
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
-var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0 };
+var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, veriIzni: true, cihaz: '', bilgiNotu: false };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- nadirlik kaydı (docs/nadirlik-sistemi.md §6) ---------- */
+function cihazId(){
+  if(!/^[0-9a-f]{32}$/.test(S.cihaz)){ var b = new Uint8Array(16); crypto.getRandomValues(b); S.cihaz = Array.prototype.map.call(b, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join(''); save(); }
+  return S.cihaz;
+}
+function kayitGonder(bp, a){
+  if(!TOPLAMA || S.veriIzni === false || !bp.kimlik || !navigator.sendBeacon) return;
+  try {
+    var bugun = istDate(), gunluk = G.mode === 'gunluk';
+    var o = {v:1, gun:gunluk ? G.date : bugun, soru:bp.kimlik, mod:gunluk ? (G.date === bugun ? 'gunluk' : 'arsiv') : G.mode,
+      anahtar:nKey(a.input).slice(0, 60), cevap:a.entry ? nKey(a.entry.name) : '', seviye:a.tier,
+      sure:Math.min(600, Math.max(0, Math.round((Date.now() - (G.t0 || Date.now())) / 100) / 10)), cihaz:cihazId()};
+    navigator.sendBeacon(UC + '/c', new Blob([JSON.stringify(o)], {type:'text/plain'}));
+  } catch(e){}
+}
 
 /* ---------- ses ---------- */
 var AC = null;
@@ -243,6 +265,11 @@ VIEWS.ana = function(){
   '.row2{display:flex;flex-wrap:wrap;gap:12px}' +
   '</style>';
   h += '<section class="hero"><div>' + pix(FISH, FISHP, 6) + '</div><div><h1>NADİR</h1><p>Herkesin bildiğini yazma. Binde bir olanı bul, derine in.</p></div></section>';
+  if(TOPLAMA && !S.bilgiNotu){
+    h += '<section class="sec" id="bilgi"><div class="card" style="border-color:var(--cyan);display:grid;gap:12px"><h2 style="font-size:12px;color:var(--cyan)">NADİRLİK HESABI</h2>' +
+      '<p style="margin:0">Yazdığın cevaplar adın olmadan sayılır ve hangi cevabın ne kadar nadir olduğunu bulmak için kullanılır. İstersen Ayarlar\'dan kapatabilirsin; oyun aynen çalışır.</p>' +
+      '<div class="row2"><button class="pbtn" id="bTamam">TAMAM</button><button class="pbtn alt" id="bAyar">AYARLAR</button><button class="pbtn alt" id="bMetin">AYDINLATMA METNİ</button></div></div></section>';
+  }
   h += '<section class="sec"><div class="card daily"><h2>GÜNLÜK DALIŞ</h2>' +
     '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>7 soru · herkese aynı</span><span>yeni dalışa ' + untilMidnight() + '</span></div>';
   if(done){
@@ -262,6 +289,12 @@ VIEWS.ana = function(){
     '<tr><td><span class="dot" style="background:' + TIERC[0] + '"></span>' + TIERN[0] + ' / PAS</td><td>0</td><td>+0 m</td></tr></table></section>';
   app.innerHTML = h;
   $('dGo').addEventListener('click', function(){ sfxClick(); startDaily(ds); });
+  if($('bTamam')){
+    var notKapat = function(){ S.bilgiNotu = true; save(); };
+    $('bTamam').addEventListener('click', function(){ sfxClick(); notKapat(); var b = $('bilgi'); if(b) b.parentNode.removeChild(b); $('dGo').focus(); });
+    $('bAyar').addEventListener('click', function(){ sfxClick(); notKapat(); location.hash = 'ayarlar'; });
+    $('bMetin').addEventListener('click', function(){ sfxClick(); notKapat(); location.hash = 'gizlilik'; });
+  }
   if($('dSee')) $('dSee').addEventListener('click', function(){ sfxClick(); showStored(ds); });
   bindPacks();
 };
@@ -339,23 +372,40 @@ VIEWS.sss = function(){
     ['Nadirlik seviyeleri nasıl belirlendi?', 'Bu sürümde seviyeler oyuncu verisinden değil, hazırlayanın tahmininden gelir: bir cevabın kaç kişinin aklına ilk gelebileceği düşünülerek yaygından çok nadire sıralanmıştır.'],
     ['Yazım hatası yapsam olur mu?', 'Büyük küçük harf, noktalı ve noktasız i, ş ğ ç ö ü gibi harfler ve boşluklar önemli değil. Uzun cevaplarda bir iki harflik hatalar da kabul edilir.'],
     ['Günlük dalış herkese aynı mı?', 'Evet. Her gün İstanbul saatiyle gece yarısında yedi yeni soru seçilir ve o gün herkes aynı soruları görür.'],
-    ['Kayıtlarım nerede duruyor?', 'Sonuçların, günlüğün ve açtığın cevaplar yalnızca bu tarayıcıda saklanır. Başka cihaza taşınmaz. Ayarlar sayfasından silebilirsin.'],
+    ['Kayıtlarım nerede duruyor?', 'Sonuçların, günlüğün ve açtığın cevaplar yalnızca bu tarayıcıda saklanır. Başka cihaza taşınmaz. Ayarlar sayfasından silebilirsin.' + (TOPLAMA ? ' Nadirlik hesabı için gönderilen cevaplar için bir sonraki soruya bak.' : '')],
     ['Arkadaşlarla oynayabilir miyim?', 'Arkadaş listesi ve parti modu henüz yok, yakında.']
   ];
+  if(TOPLAMA) q.push(['Hangi verileri topluyorsunuz?', 'Bir soruyu bitirdiğinde şunlar gönderilir: gün, sorunun kimliği, oyun modu, yazdığın cevabın sadeleştirilmiş hâli (küçük harf ve rakam), eşleştiği cevap, seviyesi, cevaplama süren ve tarayıcında rastgele üretilen bir cihaz kimliği. Adın, e-postan, konumun gönderilmez; hesap yoktur. Tek tek kayıtlar ' + (RC.hamKayitGun || 90) + ' gün saklanır. Gönderimi Ayarlar\'dan kapatabilirsin. Kayıtlarının silinmesini istersen Ayarlar\'daki cihaz kimliğini aydınlatma metnindeki adrese gönder. Ayrıntılar: Ayarlar > Aydınlatma metni.']);
   app.innerHTML = STYLE_COMMON + '<style>.faq{margin-bottom:14px}.faq h3{font-size:11px;color:var(--yellow);margin-bottom:8px}.faq p{margin:0}</style><section class="sec"><h2>SIK SORULAN SORULAR</h2>' + q.map(function(x){ return '<div class="card faq"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</section>';
+};
+
+/* aydınlatma metni (content/aydinlatma.md, derlemede güvenli HTML'e çevrilir) */
+VIEWS.gizlilik = function(){
+  app.innerHTML = STYLE_COMMON + '<style>.yasal h2{font-size:12px;color:var(--yellow);margin:0 0 14px;line-height:1.6}.yasal h3{font-size:11px;color:var(--cyan);margin:18px 0 8px}.yasal p{margin:0 0 10px}.yasal ul{margin:0 0 10px;padding-left:22px}</style>' +
+    '<section class="sec"><p class="crumb"><button id="geri">&lt; AYARLAR</button></p><div class="card yasal">' + (RC.aydinlatma || '<p>Metin yok.</p>') + '</div></section>';
+  $('geri').addEventListener('click', function(){ location.hash = 'ayarlar'; });
 };
 
 /* ayarlar */
 VIEWS.ayarlar = function(){
-  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div>' +
-    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
-  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); }
+  var veri = TOPLAMA ? '<div><p style="margin:0 0 6px">Cevaplarımı nadirlik hesabına gönder</p><p class="muted" style="margin:0 0 10px">Yazdığın cevaplar adın olmadan sayılır ve hangi cevabın ne kadar nadir olduğunu bulmak için kullanılır. Kapatırsan oyun aynen çalışır.</p>' +
+    '<button class="pbtn alt" id="veri" aria-pressed="false"></button><p class="muted" style="margin:10px 0 0">Cihaz kimliği: <span id="cid"></span></p><p style="margin:6px 0 0"><button class="pbtn alt" id="metin">AYDINLATMA METNİ</button></p></div>' : '';
+  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div>' + veri +
+    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler.' + (TOPLAMA ? ' Cihaz kimliğin de silinir.' : '') + '</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
+  function paint(){
+    $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI');
+    if(TOPLAMA){ var on = S.veriIzni !== false; $('veri').textContent = 'GÖNDERİM: ' + (on ? 'AÇIK' : 'KAPALI'); $('veri').setAttribute('aria-pressed', on ? 'true' : 'false'); $('cid').textContent = S.cihaz || 'henüz yok'; }
+  }
   paint();
   $('snd').addEventListener('click', function(){ S.sound = !S.sound; save(); paint(); sfxClick(); });
+  if(TOPLAMA){
+    $('veri').addEventListener('click', function(){ S.veriIzni = S.veriIzni === false; S.bilgiNotu = true; save(); paint(); sfxClick(); });
+    $('metin').addEventListener('click', function(){ sfxClick(); location.hash = 'gizlilik'; });
+  }
   var armed = false;
   $('wipe').addEventListener('click', function(){
     if(!armed){ armed = true; $('wipe').textContent = 'EMİN MİSİN? TEKRAR BAS'; $('wipe').style.borderColor = 'var(--red)'; return; }
-    S.daily = {}; S.best = {}; S.games = []; S.found = {}; S.nGames = 0; save(); $('wipe').textContent = 'SİLİNDİ'; armed = false;
+    S.daily = {}; S.best = {}; S.games = []; S.found = {}; S.nGames = 0; S.cihaz = ''; save(); paint(); $('wipe').textContent = 'SİLİNDİ'; armed = false;
   });
 };
 
@@ -382,6 +432,7 @@ VIEWS.oyun = function(){
   h += '<div class="gauge"><div class="gl"><span>DERİNLİK</span><span>' + t.depth + ' m · ' + t.score + ' PUAN</span></div><div class="gbar"><div class="gfill" style="width:' + pct + '%"></div></div></div>';
   h += '<div class="card qbox"><div class="qtag">SORU ' + (G.i + 1) + ' / 7 · ' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>';
   if(G.phase === 'ask'){
+    if(G.t0i !== G.i){ G.t0i = G.i; G.t0 = Date.now(); }
     h += '<form id="f" autocomplete="off"><label class="muted" for="ans" style="display:block;margin-bottom:6px">Cevabın</label><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
       '<div class="brow"><button class="pbtn" type="submit">CEVAPLA</button><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button></div></form></div>';
   } else {
@@ -419,6 +470,7 @@ function submitAnswer(txt){
   var bp = G.prompts[G.i], r = txt.trim() ? matchAnswer(bp, txt) : null;
   var tier = r ? r.entry.tier : 0;
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier]});
+  kayitGonder(bp, G.ans[G.ans.length - 1]);
   G.phase = 'review'; sfxTier(tier); render();
 }
 function finishGame(){

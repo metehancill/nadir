@@ -76,6 +76,13 @@ data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEac
   };
   for (const k in R) if (!(k in c)) err(`rarity.config.json: "${k}" eksik`); else if (!R[k](c[k])) err(`rarity.config.json: "${k}" geçersiz -> ${JSON.stringify(c[k])}`);
   for (const k in c) if (!(k in R)) err(`rarity.config.json: bilinmeyen anahtar "${k}"`);
+  // aydınlatma metni (docs/nadirlik-sistemi.md §13): yer tutucular doldurulmadan kayıt toplanmaz
+  const A = require('./aydinlatma.js');
+  let md = '';
+  try { md = A.read(); } catch (e) { return err('content/aydinlatma.md okunamadı: ' + e.message); }
+  const eksik = A.eksikler(md);
+  if (eksik.length && c.uc) err(`content/aydinlatma.md doldurulmamış (${eksik.length} yer tutucu) ama "uc" dolu: önce metni tamamla (§13)`);
+  else if (eksik.length) warn(`content/aydinlatma.md: ${eksik.length} [DOLDUR] yer tutucusu var ("uc" boş olduğu için kayıt gönderilmiyor)`);
 })();
 console.log(`\n${nPrompts} soru, ${nAns} cevap, ${errors} hata, ${warns} uyarı`);
 process.exit(errors ? 1 : 0);
