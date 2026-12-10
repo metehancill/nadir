@@ -1,0 +1,68 @@
+# PROGRESS — Nadir
+
+Son güncelleme: 2026-12-10 (Europe/Istanbul)
+
+## Durum
+
+**v0.1.0 — oynanabilir ilk sürüm.** Tüm modlar çalışıyor, 56 soru / 1146 cevap, doğrulayıcı 0 hata. Özel bir Claude artifact olarak yayında; henüz herkese açık değil.
+
+## Son değişiklikler (en yenisi üstte)
+
+### 2026-12-10 · Projeyi Claude Code'a hazırlama
+- Dosyalar yeniden düzenlendi: `src/`, `content/`, `scripts/`, `tests/`, `docs/`, `dist/`.
+- `build.js` artık yazı tiplerini `node_modules/@fontsource` içinden okuyor (`npm install` yeterli); çıktı `dist/index.html`.
+- `package.json` komutları: `validate`, `build`, `check`, `test`.
+- Tarayıcı testleri `tests/` altına taşındı (yol bağımsız, `CHROME` ortam değişkeni destekli).
+- `docs/GDD.md`, `CLAUDE.md`, `PROGRESS.md`, `README.md` yazıldı; git deposu oluşturuldu.
+
+### 2026-12-10 · İlk yayın (artifact)
+- Türkçe büyük/küçük harf: `toUpperCase/LowerCase` yerine `tr-TR` sürümleri ("SIĞ SU TURİSTİ" doğru çıkıyor).
+- Pixel yazı tipinde bulunmayan `→ ←` okları `>` `<` ile değiştirildi.
+- Paylaşım metnindeki tarih sadeleştirildi (gün adı çıkarıldı); kullanılmayan değişken temizlendi.
+- İçerik düzeltmeleri (emin olunamayan cevaplar çıkarıldı): Şener Şen listesinden Hababam Sınıfı, arabesk/halk listesinden Cem Karaca, rap listesinden Defkhan, Eurovision listesinden Mustafa Sandal (yerine Yüksek Sadakat, Can Bonomo, Moğollar, Gülseren, Sedat Yüce, Pınar Ayhan, Buket Bengisu), yabancı futbolculardan Mario Jardel, hocalardan Coşkun Özarı, Tarkan'dan "Start the Fire", komedi filmlerinden "Her Şey Çok Güzel Olacak". "Danla Bilic" → "Danla Biliç".
+- Yazı tipleri: Press Start 2P ve VT323, `latin` + `latin-ext` alt kümeleri base64 olarak gömüldü (ğ ş İ ı doğrulandı).
+- Türkçe eşleştirme: `nFold/nKey`, bulanık eşleşme (Levenshtein), otomatik soyadı takma adı; doğrulayıcı betik eklendi.
+- Uygulama: ana sayfa, günlük dalış, 4 paket (8 bölüm), sınırsız, arşiv (14 gün), günlüğüm, ayarlar, SSS, menü katmanı, ses, sonuç paylaşım metni, localStorage kaydı.
+
+## Yapılanlar (özellik listesi)
+
+- [x] Günlük 7 soru (İstanbul tarihi, tohumlu seçim, paket başına en çok 2 soru)
+- [x] Puan + derinlik + rütbe, sonuç ekranı, paylaşım metni (emoji kareleri)
+- [x] Paketler: Futbol Ağzı, Çevrimiçi, Mavi Ekran, Nota Kutusu
+- [x] Sınırsız mod, arşiv, günlük defteri (nadir cevap listesi), en iyi skorlar
+- [x] Türkçe girdi toleransı (harf biçimi, boşluk, yazım hatası)
+- [x] Piksel arayüz, balık maskotu, baloncuk animasyonu, bip sesleri
+- [x] Mobil öncelikli düzen, klavye ve odak erişilebilirliği, `prefers-reduced-motion`
+- [x] "Yakında" kartları: Parti, Arkadaşlar, Yemek ve Mutfak, Şehirler ve Coğrafya
+
+## Bilinen sorunlar ve sınırlamalar
+
+- **Nadirlik seviyeleri tahmin.** Gerçek oyuncu verisi yok.
+- **İçerik internetten doğrulanmadı;** yazarın (Claude) bilgisine dayanıyor. Yayın öncesi bir insan gözden geçirmeli, özellikle: stadyum adları (Tüpraş Stadyumu), Eurovision katılımcıları, Pandora'nın Kutusu ödülü, Banker Bilo, Tarkan/Sezen Aksu şarkı adları, "Vartolu Sadettin" karakteri.
+- Kısa listeler: Şener Şen (7), Hababam/yeşilçam bazı (≈10) sorular. Doğru ama listede olmayan cevaplar 0 puan alır.
+- Doğrulayıcı 5 uyarı veriyor (zararsız): Hamit/Halil Altıntop, Demiral/Demirel, Counter-Strike/1.6, Ebru Gündeş/Burcu Güneş, Şener Şen listesi kısa. Bu çiftlerde bulanık (hatalı yazım) eşleşme çalışmaz, tam eşleşme çalışır.
+- Soru ekleyince günlük seçim kayar (bkz. GDD §6).
+- Pano kopyalama bazı gömülü görüntüleyicilerde engelli olabilir; hata mesajı gösterilir.
+- Ses: ilk dokunuştan sonra çalar; bazı tarayıcılarda `AudioContext` kısıtlıdır.
+- Gerçek cihaz testi yapılmadı; yalnızca headless Chrome (420×900) ile denendi. Ekran okuyucu testi yok.
+
+## Sıradaki işler (öneri, öncelik sırasıyla)
+
+1. İçeriği insan gözüyle gözden geçir ve listeleri genişlet (özellikle kısa listeler).
+2. Her paketi 2 bölümden 4+ bölüme çıkar; Yemek ve Mutfak ile Şehirler ve Coğrafya paketlerini yaz.
+3. Herkese açık yayın: statik barındırma (GitHub Pages / Netlify), alan adı, sosyal paylaşım görseli.
+4. Gerçek nadirlik: cevapları toplayan hafif bir sunucu/DB; seviyeleri veriden hesapla.
+5. Kullanıcıdan "listeye ekle" önerisi.
+6. Arkadaşlar, parti modu, kayıt geri yükleme.
+7. PWA / çevrimdışı oynama.
+8. Otomatik testlere veri-bütünlüğü ve görsel regresyon (ekran görüntüsü karşılaştırma) eklemek.
+
+## Nasıl devam edilir
+
+```
+git clone <repo> && cd nadir-tr
+npm install
+npm run check            # doğrula + derle
+open dist/index.html     # tarayıcıda dene
+```
+Yeni içerik: `content/data.json` → `npm run validate` → `npm run build` → `dist/index.html` commit.
