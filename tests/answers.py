@@ -1,4 +1,4 @@
-import os
+import os, sys, pathlib
 from playwright.sync_api import sync_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..'))
 # CHROME=/yol/chrome ile sistem Chrome'u kullanılabilir; yoksa playwright'ın kendi Chromium'u
@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':420,'height':900})
     pg.on('pageerror',lambda e: errs.append(str(e)))
     pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
-    pg.goto('file://'+ROOT+'/dist/index.html'); pg.wait_for_timeout(300)
+    pg.goto(pathlib.Path(ROOT,'dist','index.html').as_uri()); pg.wait_for_timeout(300)
     pg.evaluate("location.hash='paket-futbol'"); pg.wait_for_timeout(200)
     pg.click('[data-sec="0"]'); pg.wait_for_timeout(200)
     tests=['FENERBAHCE','beşiktas','TRABZONSPOR','Hakan sukur','kasimpasa','xyz']
@@ -25,3 +25,4 @@ with sync_playwright() as p:
     print(pg.inner_text('.daily')[:150])
     b.close()
 print('ERRS',errs)
+sys.exit(1 if errs else 0)

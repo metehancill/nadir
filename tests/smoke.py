@@ -1,4 +1,4 @@
-import os
+import os, pathlib
 from playwright.sync_api import sync_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..'))
 # CHROME=/yol/chrome ile sistem Chrome'u kullanılabilir; yoksa playwright'ın kendi Chromium'u
@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':420,'height':900})
     pg.on('console',lambda m: errs.append(('console',m.type,m.text)) if m.type in('error','warning') else None)
     pg.on('pageerror',lambda e: errs.append(('pageerror',str(e))))
-    pg.goto('file://'+ROOT+'/dist/index.html'); pg.wait_for_timeout(500)
+    pg.goto(pathlib.Path(ROOT,'dist','index.html').as_uri()); pg.wait_for_timeout(500)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_home.png'),full_page=False)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_home_full.png'),full_page=True)
     pg.click('#dGo'); pg.wait_for_timeout(300)
@@ -38,3 +38,4 @@ with sync_playwright() as p:
     pg.click('#menuBtn'); pg.wait_for_timeout(100); pg.screenshot(path=os.path.join(ROOT,'tmp','s_menu.png'))
     b.close()
 print('ERRS',errs)
+sys.exit(1 if errs else 0)
