@@ -24,8 +24,7 @@ button,input{font:inherit;color:inherit}
 a{color:var(--acc)}
 :focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
 h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){html:not(.mo) *,html:not(.mo) *::before,html:not(.mo) *::after{animation:none!important;transition:none!important}}
-html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+
 </style>
 </head>
 <body>
@@ -136,7 +135,7 @@ var app = $('app');
 
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
-var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, motion: 'auto' };
+var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0 };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -284,7 +283,6 @@ VIEWS.ana = function(){
     h += '<div class="row2"><button class="pbtn" id="dGo">PATİKAYA GİR &gt;</button></div>';
   }
   h += '</div></section>';
-  if(SYSRED && S.motion === 'auto') h += '<section class="sec"><div class="card" style="border-color:var(--yellow)"><p class="muted" style="margin:0 0 12px">Sisteminde <b>hareketi azalt</b> modu açık olduğu için animasyonlar kapalı: tilki yürüyüşü, kart dönmesi, kayan orman. İstersen açabilirsin; Ayarlar\'dan değiştirilir.</p><button class="pbtn" id="motOn">ANİMASYONLARI AÇ</button></div></section>';
   h += '<section class="sec"><h2>NASIL OYNANIR</h2><div class="how">' +
     '<div class="card"><h3>1. SORU GELİR</h3><p>Her soruya tek bir cevap yazarsın, 25 saniyen var. Büyük küçük harf, Türkçe karakter ve küçük yazım hataları sorun değil.</p></div>' +
     '<div class="card"><h3>2. NADİR OLAN KAZANIR</h3><p>Herkesin yazacağı cevap ana yoldan birkaç adımdır. Az kişinin aklına gelen cevap gizli bir kestirmedir: çok puan ve daha fazla rakım kazandırır.</p></div>' +
@@ -296,7 +294,6 @@ VIEWS.ana = function(){
   h += '<section class="sec"><h2>KONU PAKETLERİ · GÜNLÜĞÜN ÖTESİNDE</h2>' + packCards() + '</section>';
   app.innerHTML = h;
   Banner.start($('banner'), $('balt'));
-  if($('motOn')) $('motOn').addEventListener('click', function(){ S.motion = 'on'; save(); applyMotion(); sfxClick(); render(); });
   $('dGo').addEventListener('click', function(){ sfxClick(); startDaily(ds); });
   if($('dSee')) $('dSee').addEventListener('click', function(){ sfxClick(); showStored(ds); });
   bindPacks();
@@ -384,12 +381,12 @@ VIEWS.sss = function(){
 
 /* ayarlar */
 VIEWS.ayarlar = function(){
-  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div><div><button class="pbtn alt" id="mot"></button><p class="muted" style="margin:8px 0 0">Otomatik: sistemin hareketi azalt ayarına uyar. Açık: tilki, kart ve orman animasyonları hep çalışır.</p></div>' +
+  app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>AYARLAR</h2><div class="card" style="display:grid;gap:16px"><div><button class="pbtn alt" id="snd"></button></div>' +
     '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
-  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); $('mot').textContent = 'ANİMASYON: ' + ({auto:'OTOMATİK', on:'AÇIK', off:'KAPALI'}[S.motion] || 'OTOMATİK'); }
+  function paint(){ $('snd').textContent = 'SES: ' + (S.sound ? 'AÇIK' : 'KAPALI'); }
   paint();
   $('snd').addEventListener('click', function(){ S.sound = !S.sound; save(); paint(); sfxClick(); });
-  $('mot').addEventListener('click', function(){ S.motion = {auto:'on', on:'off', off:'auto'}[S.motion] || 'on'; save(); applyMotion(); paint(); sfxClick(); });
+
   var armed = false;
   $('wipe').addEventListener('click', function(){
     if(!armed){ armed = true; $('wipe').textContent = 'EMİN MİSİN? TEKRAR BAS'; $('wipe').style.borderColor = 'var(--red)'; return; }
@@ -519,7 +516,7 @@ VIEWS.oyun = function(){
     '<div class="hp"><span class="hl">RAKIM</span><b id="hDist">' + hud.depth + ' m</b><span class="hz" id="hZone">' + altZone(hud.depth) + '</span></div>' +
     '<div class="hc"><div class="pips" aria-label="Soru ' + (G.i + 1) + ' / 7">' + pips + '</div><div class="hs">SORU ' + (G.i + 1) + ' / 7</div></div>' +
     '<div class="hp r"><span class="hl">PUAN</span><b id="hScore">' + hud.score + '</b></div></div>' +
-    '<div class="gsub"><button id="quit">&lt; ÇIK</button><span>' + esc(G.title) + ' · ' + esc(G.sub) + '</span></div>' +
+    '<div class="gsub"><button id="quit">&lt; ÇIK</button><span>' + esc(G.title) + ' · ' + esc(G.sub) + '</span>' + '</div>' +
     '<div class="rkm" id="rkm" style="--a:' + altFrac(hud.depth) + '" role="img" aria-label="Rakım ölçer"><div class="rkm-t"><i></i><u class="rkm-k"></u></div>' +
     ALT_NAMES.map(function(n, i){ return '<span class="rkm-s s' + i + '" style="--p:' + (i / 3) + '">' + n + '<em>' + Math.round(i * ALT_TOP / 3) + ' m</em></span>'; }).join('') + '</div></div>';
   var front = '<div class="fc front card qbox" style="--qc:' + col + '">', back = '';
@@ -548,6 +545,7 @@ VIEWS.oyun = function(){
   h += '<div class="pops"><div class="' + gcls + '" id="grp">' + buddyHtml(bst) + '<div class="flip' + (already ? ' flipped' : '') + '" id="flip"><div class="fi">' + front + back + '</div></div></div></div></div>';
   app.innerHTML = h;
   $('quit').addEventListener('click', function(){ clearInterval(TM); var b = G.back; G = null; location.hash = b; });
+
   if(!review){
     var inp = $('ans'); inp.focus({preventScroll:true});
     $('f').addEventListener('submit', function(ev){ ev.preventDefault(); if(!inp.value.trim()){ inp.focus(); return; } submitAnswer(inp.value); });
