@@ -6,9 +6,15 @@ catch (e) { console.log('HATA  ', e.message); process.exit(1); }
 let errors = 0, warns = 0, nPrompts = 0, nAns = 0;
 const err = (m) => { errors++; console.log('HATA  ', m); };
 const warn = (m) => { warns++; console.log('uyarı ', m); };
+// kalıcı soru kimliği (docs/nadirlik-sistemi.md §4.1): zorunlu, biçimli, tüm paketlerde benzersiz
+const KIMLIK = /^[a-z0-9]+(-[a-z0-9]+)*$/, kimlikler = new Map();
 data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEach((p, pi) => {
   const id = `${pack.id}/${si + 1}.${pi + 1} "${p.q.slice(0, 40)}"`;
   nPrompts++;
+  if (typeof p.kimlik !== 'string' || !p.kimlik) err(id + ' kimlik yok');
+  else if (!KIMLIK.test(p.kimlik) || p.kimlik.length > 40) err(`${id}: kimlik biçimi yanlış -> ${p.kimlik} (a-z, 0-9, tek tire; en çok 40)`);
+  else if (kimlikler.has(p.kimlik)) err(`${id}: kimlik "${p.kimlik}" zaten ${kimlikler.get(p.kimlik)} için kullanılıyor`);
+  else kimlikler.set(p.kimlik, id);
   if (!p.q || !p.a || !p.a.length) return err(id + ' soru ya da cevap yok');
   const bp = M.buildPrompt(p);
   const tiers = {};

@@ -50,6 +50,7 @@ Cevap biçimi: `"seviye:Görünen Ad|takma ad|takma ad"`. Seviye: 1 yaygın, 2 t
 - Soruları kalıcı tut: güncel teknik direktör, sezon sonucu, transfer, bu haftanın trendi yok.
 - Şarkı sözü, şiir, kitap/makale alıntısı yok; yalnızca eser/başlık adı.
 - Küfür, hakaret, siyasi yönlendirme yok.
+- Her sorunun benzersiz ve kalıcı bir `kimlik` alanı vardır (`a-z0-9` ve tek tire, en çok 40 karakter). Yeni soruya yeni kimlik ver; var olan kimliği değiştirme, silinen sorunun kimliğini yeniden kullanma (`docs/nadirlik-sistemi.md` §4.1). Soru metni düzeltilirse kimlik aynı kalır.
 - `"names": true` ekle (soruya) kişi adı soruluyorsa: soyadı otomatik takma ad olur. Soyadı iki kişide aynıysa otomatik atlanır (ör. Altıntop).
 - Takma adlar boşluk/ek/harf farkı için; ayrı bir cevabı kapsayan kısa takma ad ekleme (çakışma doğrulayıcıda hata verir).
 - Bir soruda en az ~8 cevap ve en az bir 1. seviye olsun; doğrulayıcı uyarır.
