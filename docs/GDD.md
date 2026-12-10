@@ -49,11 +49,11 @@ Sürüm: 0.1.0 · Tarih: 2026-12-10 · Durum: oynanabilir ilk sürüm yayında (
 
 | Rota (hash) | Ekran | Not |
 |---|---|---|
-| `#ana` | Ana sayfa | günlük kart, paket ızgarası, nasıl oynanır, seviye tablosu |
-| `#paketler` | Konu paketleri | 4 paket + 2 "yakında" kartı |
+| `#ana` | Ana sayfa | tam ekran manzara üstünde tek kutu (başlık, tek satır anlatım, tarih), tek büyük düğme (Günlük Patikaya Gir), altta üç küçük bağlantı: Eski Patikalar, Farklı Patikalar, Sınırsız. Düğmeye basınca sayfa sağa kayar, oyun soldan gelir |
+| `#paketler` | Farklı Patikalar | konu paketleri: 4 paket + 2 "yakında" kartı |
 | `#paket-<id>` | Paket ayrıntısı | bölüm listesi, en iyi skor |
 | `#oyun` | Oyun / sonuç | oyun yoksa ana sayfaya döner |
-| `#arsiv` | Arşiv | son 14 gün, oynanabilir |
+| `#arsiv` | Eski Patikalar | son 30 günün günlük patikaları, oynanabilir |
 | `#gunluk` | Günlüğüm | istatistik, bulunan nadir cevaplar, son oyunlar |
 | `#ayarlar` | Ayarlar | ses aç/kapat, kayıtları sil (çift tıkla onay) |
 | `#sss` | SSS | puanlama, liste, yazım toleransı, depolama |

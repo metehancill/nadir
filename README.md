@@ -20,7 +20,7 @@ Türkçe, 8-bit, günlük bir kelime ve bilgi oyunu. 🌲
 3. 🏔️ **Zirveye tırman.** Kazandığın her metre seni yükseltir. Gece ormanında başlarsın, şafak ve sabahtan geçip güneşli zirveye ulaşırsın.
 4. 🏆 **Rütbeni al.** Yedi sorunun sonunda puanın ve rakımın rütben olur: *Yolunu Kaybetmiş*'ten *Orman Ruhu*'na.
 
-Her gün herkes için aynı yedi soru gelir: **Günlük Patika** 📅. İstersen konu paketlerinde ya da sınırsız modda da oynayabilirsin.
+Her gün herkes için aynı yedi soru gelir: **Günlük Patika** 📅. İstersen **Farklı Patikalar**'da (konu paketleri), **Eski Patikalar**'da (geçmiş günler) ya da sınırsız modda da oynayabilirsin.
 
 ## 🍂 Nadirlik seviyeleri
 
@@ -53,7 +53,7 @@ Tilki popup'ın üstünde seninle birlikte durur:
 - 💨 Çok nadir cevapta dili dışarda **depar atar**.
 - ⏱️ Süre dolarsa o sorudan **0 puan** alırsın; yazdığın cevap varsa süre bitince gönderilir.
 
-## 📚 Konu paketleri
+## 📚 Farklı Patikalar (konu paketleri)
 
 | | Paket | Konu |
 |---|---|---|

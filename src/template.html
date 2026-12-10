@@ -6,7 +6,7 @@
 <title>Tilki</title>
 <link rel="icon" type="image/png" href="@@ICON@@">
 <meta name="theme-color" content="#06110d">
-<meta name="claude:search" content="Tilki, Türkçe bir 8-bit sözcük oyunu. Gece ormanında patikada ilerleyen bir tilki: her gün yedi soru gelir, kullanıcı tek bir cevap yazar; yaygın cevap ana yoldan birkaç adım, nadir cevap gizli bir kestirme ve daha fazla metre kazandırır. Futbol jargonu, sosyal medya, dizi ve sinema, Türkçe müzik gibi konu paketleri vardır. Koyu yeşil gece temalı piksel arayüzü var; günlük patika, arşiv, sınırsız mod ve günlük kaydı içerir.">
+<meta name="claude:search" content="Tilki, Türkçe bir 8-bit sözcük oyunu. Gece ormanında patikada ilerleyen bir tilki: her gün yedi soru gelir, kullanıcı tek bir cevap yazar; yaygın cevap ana yoldan birkaç adım, nadir cevap gizli bir kestirme ve daha fazla metre kazandırır. Futbol jargonu, sosyal medya, dizi ve sinema, Türkçe müzik gibi konu paketleri vardır. Koyu yeşil gece temalı piksel arayüzü var; günlük patika, eski patikalar, farklı patikalar (konu paketleri), sınırsız mod ve günlük kaydı içerir.">
 <style>
 /* Plan: gece ormanı (koyu yeşil) zemin, turuncu tilki vurgusu, sarı ateşböcekleri, piksel çerçeveli paneller, Press Start 2P başlık + VT323 gövde.
    Düzen: tek sütun, geniş ekranda iki sütunlu paket ızgarası. */
@@ -52,11 +52,8 @@ h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-
 .stage canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
 body.ingame{background:#0a1729}body.ingame .bubbles,body.ingame .foot{display:none}body.ingame .top{background:rgba(6,17,13,.8)}
 .ico{display:block;image-rendering:auto}
-.banner{display:block;width:100%;height:auto;border:4px solid var(--line);box-shadow:6px 6px 0 #000;background:#0a1729}
-body.ingame .wrap{overflow-x:clip}
-.bwrap{position:relative}.balt{position:absolute;right:10px;bottom:10px;font-family:var(--f-pix);font-size:9px;line-height:1.4;color:#fff;background:rgba(7,20,31,.8);border:3px solid #2e5a52;padding:5px 8px;text-shadow:1px 1px 0 #000}
-.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.zone{margin:0;border:3px solid var(--line);background:#040a07;min-width:0}.zone img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}.zone figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;padding:5px 6px;font-family:var(--f-pix);font-size:7px;line-height:1.5;color:#e6f2ee}.zone figcaption span{color:var(--acc)}
-.bfox{position:absolute;left:12%;bottom:12%;width:24%;height:auto;image-rendering:pixelated;animation:bobw .56s steps(2) infinite}
+body.ingame .wrap,body.home .wrap{overflow-x:clip}
+body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6,17,13,.6);border-bottom-color:rgba(47,107,74,.6)}
 /* buddy tilki: popup'ın üst kenarında oturur; durum sınıfı b-sleep | b-walk | b-run | b-sprint | b-rest */
 .buddy{position:absolute;left:8px;bottom:calc(100% - 8px);z-index:3;pointer-events:none;line-height:0;--k:1.2}
 .buddy img{display:block;image-rendering:pixelated;max-width:none;transform-origin:50% 100%}
@@ -202,7 +199,7 @@ function untilMidnight(){
 
 /* ---------- oyun durumu ---------- */
 var G = null;
-function startGame(o){ G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana' }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
+function startGame(o){ G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
 function totals(ans){ var s = 0, m = 0; ans.forEach(function(a){ s += a.pts; m += a.m; }); return {score:s, depth:m}; }
 
 /* ---------- görünümler ---------- */
@@ -214,8 +211,7 @@ function render(){
   if(v === 'oyun' && !G) v = 'ana';
   closeMenu();
   clearInterval(TM);
-  if(v !== 'oyun') Stage.hide();
-  if(v !== 'ana') Banner.stop();
+  if(v !== 'oyun' && v !== 'ana') Stage.hide();
   app.innerHTML = '';
   VIEWS[v](h);
   window.scrollTo(0, 0);
@@ -259,46 +255,48 @@ function bindPacks(){
   app.querySelectorAll('[data-pack]').forEach(function(b){ b.addEventListener('click', function(){ sfxClick(); location.hash = 'paket-' + b.getAttribute('data-pack'); }); });
 }
 
-/* ana sayfa */
+/* ana sayfa: tam ekran manzara üstünde tek kutu, tek büyük düğme, üç küçük bağlantı */
 VIEWS.ana = function(){
+  Stage.show(true);
   var ds = istDate(), done = S.daily[ds];
-  var h = STYLE_COMMON + STYLE_PACKS + '<style>' +
-  '.hero{display:flex;gap:18px;align-items:center;margin:4px 0 24px}.hero h1{font-size:22px;color:var(--acc)}.hero p{margin:8px 0 0;font-size:24px}.hero p.lead{font-size:21px;color:#9cc7a8}' +
-  '.daily{display:grid;gap:14px;border-color:var(--acc)}.daily h2{font-size:14px;color:var(--yellow)}.dmeta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim)}' +
-  '.dres{font-family:var(--f-pix);font-size:11px;line-height:1.7;color:var(--green)}' +
-  '.how{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:720px){.how{grid-template-columns:repeat(3,1fr)}}' +
-  '.how .card h3{font-size:11px;color:var(--yellow);margin-bottom:8px}.how .card p{margin:0}' +
-  '.tt{width:100%;border-collapse:collapse;margin-top:12px}.tt td,.tt th{border:3px solid var(--line);padding:8px 10px;text-align:left;font-weight:400}.tt th{font-family:var(--f-pix);font-size:10px;color:var(--dim)}' +
-  '.dot{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px;border:2px solid #000}' +
-  '.row2{display:flex;flex-wrap:wrap;gap:12px}' +
+  var h = STYLE_COMMON + '<style>' +
+  '.hm{min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:96px 0 20px}' +
+  '.hm.out{animation:hmout .55s cubic-bezier(.55,0,.95,.55) forwards}@keyframes hmout{to{transform:translateX(125vw)}}' +
+  '.hbox{position:relative;width:min(94vw,540px);background:rgba(7,20,31,.88);border:4px solid #2e5a52;box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:24px 18px 20px}' +
+  '.hbox h1{font-size:30px;color:var(--acc);letter-spacing:3px;text-shadow:3px 3px 0 #000}' +
+  '.hbox .l1{font-size:26px;margin:12px 0 4px}.hbox .l2{font-size:21px;color:#9cc7a8;margin:0}' +
+  '.dmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;color:var(--dim);font-size:19px;margin:12px 0 16px}' +
+  '.dres{font-family:var(--f-pix);font-size:10px;line-height:1.8;color:var(--green);margin:0 0 14px}' +
+  '.hbtn{width:100%;font-size:14px;padding:18px 16px}' +
+  '.hlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(94vw,540px)}' +
+  '.hlinks .pbtn{font-size:10px;padding:11px 12px;background:rgba(7,20,31,.88)}.hlinks .pbtn:hover{background:var(--panel2)}' +
   '</style>';
-  h += '<section class="sec"><div class="bwrap"><canvas id="banner" class="banner" role="img" aria-label="Gece ormanından güneşli zirveye yükselen manzara"></canvas><span class="balt" id="balt" aria-hidden="true"></span><img class="bfox" alt="" src="' + FOXIMG.walk.u + '" width="' + FOXIMG.walk.w + '" height="' + FOXIMG.walk.h + '"></div></section>';
-  h += '<section class="hero"><div><img class="ico" src="' + ICON_URL + '" width="84" height="84" alt=""></div><div><h1>TİLKİ</h1><p>Herkes ana yoldan gider. Sen kimsenin bilmediği patikayı bul, ine ilk sen var.</p><p class="lead">Her soruya tek bir cevap yaz. Cevabın ne kadar nadirse o kadar çok puan ve rakım kazanırsın; gece ormanından güneşli zirveye tırman.</p></div></section>';
-  h += '<section class="sec"><div class="card daily"><h2>GÜNLÜK PATİKA</h2>' +
-    '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>7 soru · her soruya 25 sn · herkese aynı</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
+  h += '<section class="hm" id="hm"><div class="hbox">' + buddyHtml('walk') + '<h1>TİLKİ</h1>' +
+    '<p class="l1">Herkes ana yoldan gider. Sen patikayı bul.</p>' +
+    '<p class="l2">7 soru · her soruya 25 sn · nadir cevap seni daha yükseğe çıkarır</p>' +
+    '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
   if(done){
-    h += '<div class="dres">BUGÜN TAMAMLADIN: ' + done.score + ' PUAN · ' + done.depth + ' m<br>' + done.tiers.map(function(t){ return TIEREMO[t]; }).join('') + '</div>' +
-         '<div class="row2"><button class="pbtn" id="dSee">SONUCU GÖR</button><button class="pbtn alt" id="dGo">TEKRAR OYNA</button></div>';
+    h += '<div class="dres">BUGÜN TAMAMLADIN: ' + done.score + ' PUAN · ' + done.depth + ' m<br>' + done.tiers.map(function(x){ return TIEREMO[x]; }).join('') + '</div><button class="pbtn hbtn" id="dSee">SONUCU GÖR</button>';
   } else {
-    h += '<div class="row2"><button class="pbtn" id="dGo">PATİKAYA GİR &gt;</button></div>';
+    h += '<button class="pbtn hbtn" id="dGo">GÜNLÜK PATİKAYA GİR &gt;</button>';
   }
-  h += '</div></section>';
-  h += '<section class="sec"><h2>NASIL OYNANIR</h2><div class="how">' +
-    '<div class="card"><h3>1. SORU GELİR</h3><p>Her soruya tek bir cevap yazarsın, 25 saniyen var. Büyük küçük harf, Türkçe karakter ve küçük yazım hataları sorun değil.</p></div>' +
-    '<div class="card"><h3>2. NADİR OLAN KAZANIR</h3><p>Herkesin yazacağı cevap ana yoldan birkaç adımdır. Az kişinin aklına gelen cevap gizli bir kestirmedir: çok puan ve daha fazla rakım kazandırır.</p></div>' +
-    '<div class="card"><h3>3. ZİRVEYE TIRMAN</h3><p>Kazandığın her metre seni yükseltir. Gece ormanında başlarsın, şafak ve sabahtan geçip ' + ALT_TOP + ' metrede güneşli zirveye ulaşırsın. Yedi sorunun sonunda puanın ve rakımın rütben olur.</p></div></div>' +
-    '<div class="zones" aria-label="Rakım bölgeleri">' + [0,1,2,3].map(function(i){ return '<figure class="zone"><img src="' + Scene.thumb(i) + '" alt="" width="288" height="162"><figcaption><b>' + ALT_NAMES[i] + '</b><span>' + Math.round(i * ALT_TOP / 3) + ' m</span></figcaption></figure>'; }).join('') + '</div>' +
-    '<table class="tt"><tr><th>SEVİYE</th><th>PUAN</th><th>RAKIM</th></tr>' +
-    [1,2,3,4].map(function(t){ return '<tr><td><span class="dot" style="background:' + TIERC[t] + '"></span>' + TIERI[t] + ' · ' + TIERN[t] + '</td><td>' + PTS[t] + '</td><td>+' + MET[t] + ' m</td></tr>'; }).join('') +
-    '<tr><td><span class="dot" style="background:' + TIERC[0] + '"></span>' + TIERI[0] + ' · ' + TIERN[0] + ' / PAS</td><td>0</td><td>+0 m</td></tr></table></section>';
-  h += '<section class="sec"><h2>KONU PAKETLERİ · GÜNLÜĞÜN ÖTESİNDE</h2>' + packCards() + '</section>';
+  h += '</div><div class="hlinks">' + (done ? '<button class="pbtn alt" id="dGo">TEKRAR OYNA</button>' : '') +
+    '<button class="pbtn alt" data-go="arsiv">ESKİ PATİKALAR</button><button class="pbtn alt" data-go="paketler">FARKLI PATİKALAR</button><button class="pbtn alt" id="dUnl">SINIRSIZ</button></div></section>';
   app.innerHTML = h;
-  Banner.start($('banner'), $('balt'));
-  $('dGo').addEventListener('click', function(){ sfxClick(); startDaily(ds); });
+  /* oyuna girerken ana sayfa sağa kayar, rakım geceye iner; oyun soldan kayarak gelir */
+  function slideOut(fn){
+    var hm = $('hm'); sfxClick();
+    if(!hm || hm.classList.contains('out')) return;
+    hm.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+    hm.classList.add('out'); Stage.setAlt(0, .55);
+    setTimeout(function(){ if(document.body.contains(hm)) fn(); }, 570);
+  }
+  $('dGo').addEventListener('click', function(){ slideOut(function(){ startDaily(ds, true); }); });
   if($('dSee')) $('dSee').addEventListener('click', function(){ sfxClick(); showStored(ds); });
-  bindPacks();
+  $('dUnl').addEventListener('click', function(){ slideOut(function(){ startUnlimited(true); }); });
+  app.querySelectorAll('[data-go]').forEach(function(x){ x.addEventListener('click', function(){ sfxClick(); location.hash = x.getAttribute('data-go'); }); });
 };
-function startDaily(ds){ startGame({mode:'gunluk', title:'GÜNLÜK PATİKA', sub:fmtDate(ds, true), prompts:dailyPrompts(ds), key:'d:' + ds, date:ds, back:'ana'}); }
+function startDaily(ds, fromHome){ startGame({mode:'gunluk', title:'GÜNLÜK PATİKA', sub:fmtDate(ds, true), prompts:dailyPrompts(ds), key:'d:' + ds, date:ds, back:'ana', fromHome:fromHome}); }
 function showStored(ds){
   var d = S.daily[ds]; if(!d) return;
   var ps = dailyPrompts(ds);
@@ -309,7 +307,7 @@ function showStored(ds){
 
 /* paketler */
 VIEWS.paketler = function(){
-  app.innerHTML = STYLE_COMMON + STYLE_PACKS + '<section class="sec"><h2>KONU PAKETLERİ · GÜNLÜĞÜN ÖTESİNDE</h2>' + packCards() + '</section>';
+  app.innerHTML = STYLE_COMMON + STYLE_PACKS + '<section class="sec"><h2>FARKLI PATİKALAR</h2><p class="muted" style="margin-top:0">Günlüğün dışında konuya göre patikalar.</p>' + packCards() + '</section>';
   bindPacks();
 };
 VIEWS.paket = function(h){
@@ -318,7 +316,7 @@ VIEWS.paket = function(h){
   if(pi < 0){ location.hash = 'paketler'; return; }
   var pk = PACKS[pi];
   var out = STYLE_COMMON + '<style>.sgrid{display:grid;gap:16px}.scard{border-color:' + pk.color + '}.scard h3{font-size:14px;margin:6px 0 8px}.scard .row2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}.bestl{font-family:var(--f-pix);font-size:10px;color:var(--green);line-height:1.7}</style>';
-  out += '<p class="crumb"><button id="cb">&lt; PAKETLER</button></p>' +
+  out += '<p class="crumb"><button id="cb">&lt; FARKLI PATİKALAR</button></p>' +
     '<section class="sec"><div style="display:flex;gap:16px;align-items:center;margin-bottom:18px">' + packIcon(pk.id, pk.color, 6) +
     '<div><div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h1 style="font-size:20px;margin-top:8px">' + esc(pk.name) + '</h1><p class="muted" style="margin:6px 0 0">' + esc(pk.line) + '</p></div></div><div class="sgrid">';
   pk.sections.forEach(function(sec, si){
@@ -339,14 +337,14 @@ VIEWS.paket = function(h){
 
 /* arşiv */
 VIEWS.arsiv = function(){
-  var today = istDate(), h = STYLE_COMMON + '<style>.arow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.arow .pbtn{font-size:10px;padding:10px 12px}.ad{font-size:22px}</style><section class="sec"><h2>ARŞİV · GEÇMİŞ PATİKALAR</h2><p class="muted" style="margin-top:0">Son 14 günün patikalarını yeniden yürü. Her gün için ilk tamamlanan sonuç kaydedilir.</p>';
-  for(var n = 1; n <= 14; n++){
+  var today = istDate(), h = STYLE_COMMON + '<style>.arow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.arow .pbtn{font-size:10px;padding:10px 12px}.ad{font-size:22px}</style><section class="sec"><h2>ESKİ PATİKALAR</h2><p class="muted" style="margin-top:0">Geçmiş günlerin patikalarını yeniden yürü. Her gün için ilk tamamlanan sonuç kaydedilir.</p>';
+  for(var n = 1; n <= 30; n++){
     var ds = addDays(today, -n), d = S.daily[ds];
     h += '<div class="card arow"><div><div class="ad">' + esc(fmtDate(ds, true)) + '</div><div class="muted">' + (d ? d.tiers.map(function(t){ return TIEREMO[t]; }).join('') + ' ' + d.score + ' puan · ' + d.depth + ' m' : 'henüz oynanmadı') + '</div></div>' +
       '<div style="display:flex;gap:8px">' + (d ? '<button class="pbtn alt" data-see="' + ds + '">SONUÇ</button>' : '') + '<button class="pbtn" data-play="' + ds + '">' + (d ? 'TEKRAR' : 'OYNA') + '</button></div></div>';
   }
   app.innerHTML = h + '</section>';
-  app.querySelectorAll('[data-play]').forEach(function(b){ b.addEventListener('click', function(){ sfxClick(); var ds = b.getAttribute('data-play'); startGame({mode:'gunluk', title:'ARŞİV PATİKASI', sub:fmtDate(ds, true), prompts:dailyPrompts(ds), key:'d:' + ds, date:ds, back:'arsiv'}); }); });
+  app.querySelectorAll('[data-play]').forEach(function(b){ b.addEventListener('click', function(){ sfxClick(); var ds = b.getAttribute('data-play'); startGame({mode:'gunluk', title:'ESKİ PATİKA', sub:fmtDate(ds, true), prompts:dailyPrompts(ds), key:'d:' + ds, date:ds, back:'arsiv'}); }); });
   app.querySelectorAll('[data-see]').forEach(function(b){ b.addEventListener('click', function(){ sfxClick(); showStored(b.getAttribute('data-see')); if(G) G.back = 'arsiv'; }); });
 };
 
@@ -535,7 +533,7 @@ VIEWS.oyun = function(){
       '<button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
   }
   var bst = !review ? 'sleep' : (!ra.tier ? 'sleep' : (already ? 'rest' : GAIT[ra.tier].st));
-  var gcls = 'grp' + (!review ? (G.i > 0 ? ' enter' : ' pop-in') : '');
+  var gcls = 'grp' + (!review ? ((G.i > 0 || G.fromHome) ? ' enter' : ' pop-in') : ''); G.fromHome = false;
   h += '<div class="pops"><div class="' + gcls + '" id="grp">' + buddyHtml(bst) + '<div class="flip' + (already ? ' flipped' : '') + '" id="flip"><div class="fi">' + front + back + '</div></div></div></div></div>';
   app.innerHTML = h;
   $('quit').addEventListener('click', function(){ clearInterval(TM); var b = G.back; G = null; location.hash = b; });
@@ -599,7 +597,7 @@ function finishGame(){
 function renderResult(){
   var t = totals(G.ans), tiers = G.ans.map(function(a){ return a.tier; });
   Stage.show(); Stage.setAlt(t.depth, 0);
-  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ARŞİV PATİKASI','Arşiv') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m rakım · ' + t.score + ' puan · ' + rankOf(t.score);
+  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ESKİ PATİKA','Eski patika') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m rakım · ' + t.score + ' puan · ' + rankOf(t.score);
   var h = STYLE_COMMON + '<style>.resw{margin-top:34vh}.big{display:flex;gap:16px;align-items:center;margin-bottom:16px}.big .n{font-family:var(--f-pix);font-size:26px;color:var(--yellow);line-height:1.4}.rk{font-family:var(--f-pix);font-size:12px;color:var(--acc);line-height:1.7}.rrow{display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--line);padding:10px 0}.rrow .sq{flex:none;width:18px;height:18px;margin-top:5px;border:2px solid #000}.rrow .q{color:var(--dim);font-size:20px}.rrow .a{font-size:24px}.shr{white-space:pre-wrap;background:#040a07;border:4px solid var(--line);padding:12px;margin:14px 0}</style>';
   h += '<section class="sec resw"><p class="crumb">' + (G.stored ? '<button id="back">&lt; GERİ</button>' : 'PATİKA TAMAMLANDI') + '</p>';
   h += '<div class="card"><div class="big"><div><img class="ico" src="' + ICON_URL + '" width="84" height="84" alt=""></div><div><div class="n">' + t.depth + ' m</div><div class="rk">RAKIM · ' + altZone(t.depth) + '<br>' + t.score + ' / 70 PUAN<br>' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div></div></div>';
@@ -618,16 +616,16 @@ function renderResult(){
     if(!ok){ $('cmsg').textContent = 'Kopyalanamadı. Yukarıdaki metni seçip kopyalayabilirsin.'; }
   });
 }
-function startUnlimited(){
+function startUnlimited(fromHome){
   var rnd = Math.random, sh = shuffle(PROMPTS, rnd), cnt = {}, out = [];
   for(var i = 0; i < sh.length && out.length < 7; i++){ var p = sh[i]; if((cnt[p.pack] || 0) < 2){ cnt[p.pack] = (cnt[p.pack] || 0) + 1; out.push(p); } }
-  startGame({mode:'sinirsiz', title:'SINIRSIZ', sub:'karışık 7 soru', prompts:out, key:'u', back:'ana'});
+  startGame({mode:'sinirsiz', title:'SINIRSIZ', sub:'karışık 7 soru', prompts:out, key:'u', back:'ana', fromHome:fromHome});
 }
 
 /* ---------- menü ---------- */
 var MENU = [
-  ['Günlük patika', 'ana', ''], ['∞ Sınırsız', '*unl', 'karışık 7 soru'], ['Parti', null, 'yakında'], ['Arşiv', 'arsiv', ''],
-  ['Konu paketleri', 'paketler', ''], ['Günlüğüm', 'gunluk', ''], ['Arkadaşlar', null, 'yakında'], ['Ayarlar', 'ayarlar', ''], ['SSS', 'sss', '']
+  ['Günlük patika', 'ana', ''], ['Eski patikalar', 'arsiv', ''], ['Farklı patikalar', 'paketler', ''], ['Sınırsız', '*unl', 'karışık 7 soru'],
+  ['Parti', null, 'yakında'], ['Günlüğüm', 'gunluk', ''], ['Arkadaşlar', null, 'yakında'], ['Ayarlar', 'ayarlar', ''], ['SSS', 'sss', '']
 ];
 $('menuList').innerHTML = MENU.map(function(m, i){ return '<button class="mi" data-i="' + i + '"' + (m[1] ? '' : ' disabled') + '><span>' + esc(m[0]) + '</span>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</button>'; }).join('');
 $('menuList').addEventListener('click', function(ev){

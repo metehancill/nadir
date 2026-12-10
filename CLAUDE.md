@@ -28,7 +28,7 @@ content/packs.json         Paket SIRASI (id listesi). Sıra günlük seçimi bel
 content/packs/<id>.json    Her biri tek paket: tüm soru/cevap içeriği (tek gerçek kaynak)
 src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/ /*@@STAGE@@*/ @@ICON@@
 src/match.js               Türkçe normalleştirme + eşleştirme (hem sayfada hem validate'de kullanılır)
-src/stage.js               Tam ekran arka plan: 4 manzara (gece, şafak, sabah, zirve) KODLA üretilir (`Scene`, paletler `PAL`; harici görsel yok) ve rakıma göre karışır (`altP`, `ALT_TOP`); üstüne yıldız, yaprak, ateşböceği, ön plan otu; Stage (oyun ekranı) ve Banner (ana sayfa bandı). Manzaralar ekranın mantıksal çözünürlüğünde çizilir (keskin piksel). Tilki sahnede değil, popup'ın yanında buddy. Şablona gömülür
+src/stage.js               Tam ekran arka plan: 4 manzara (gece, şafak, sabah, zirve) KODLA üretilir (`Scene`, paletler `PAL`; harici görsel yok) ve rakıma göre karışır (`altP`, `ALT_TOP`); üstüne yıldız, yaprak, ateşböceği, ön plan otu; Stage (tek tuval: oyun ekranı ve ana sayfa; ana sayfada rakım kendiliğinden gece>zirve>geri döner). Manzaralar ekranın mantıksal çözünürlüğünde çizilir (keskin piksel). Tilki sahnede değil, popup'ın yanında buddy. Şablona gömülür
 src/assets/tilki-icon.png  Tilki ikonu (128 px, şeffaf): favicon, logo; build base64 gömer
 src/assets/fox-*.png       Buddy tilki sprite'ları: sleep (cevap beklerken), walk (yaygın), run (tanıdık, nadir), sprint (çok nadir). Şeffaf PNG; build base64 + boyut gömer (`/*@@FOXIMG@@*/`)
 scripts/content.js         İçerik yükleyici (packs.json + packs/*.json -> { packs: [...] })
