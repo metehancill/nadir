@@ -1,5 +1,5 @@
 // Konsept sayfasını yazı tipleri gömülü tek dosya olarak derler.
-// Kullanım: node docs/konsept/build.js [hepsi|safari|tilki] [çıktı yolu]
+// Kullanım: node docs/konsept/build.js [hepsi|safari|tilki|tilki-site] [çıktı yolu]
 // Varsayılan çıktı: tmp/tema-konsepti.html, tmp/tema-safari.html, tmp/tema-tilki.html
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..', '..');
@@ -11,12 +11,13 @@ const THEMES = {
   safari: { file: 'tema-safari.html', h1: 'SAFARİ: NADİR İÇİN TEMA KONSEPTİ', title: 'Nadir · Tema konsepti: SAFARİ',
     search: 'Türkçe 8-bit günlük sözcük oyunu Nadir için SAFARİ tema konsepti: gün batımında savanda ilerleyen cip, nadir cevaplarla görülen nadir hayvanlar. Ana sayfa, cevap sonrası ve sonuç ekranını gösteren telefon çerçeveli piksel ekranlar, rota haritası, hayvan albümü, seviye ve rütbe tabloları. Retro oyun arayüzü taslağı.' },
   tilki: { file: 'tema-tilki.html', h1: 'TİLKİ: NADİR İÇİN TEMA KONSEPTİ', title: 'Nadir · Tema konsepti: TİLKİ',
-    search: 'Türkçe 8-bit günlük sözcük oyunu Nadir için TİLKİ tema konsepti: gece ormanında patikada yürüyen tilki, ateşböcekleri, nadir cevaplarla gizli kestirmeler. Ana sayfa, cevap sonrası ve sonuç ekranını gösteren telefon çerçeveli piksel ekranlar, patika haritası, seviye ve rütbe tabloları. Retro oyun arayüzü taslağı.' }
+    search: 'Türkçe 8-bit günlük sözcük oyunu Nadir için TİLKİ tema konsepti: gece ormanında patikada yürüyen tilki, ateşböcekleri, nadir cevaplarla gizli kestirmeler. Ana sayfa, cevap sonrası ve sonuç ekranını gösteren telefon çerçeveli piksel ekranlar, patika haritası, seviye ve rütbe tabloları. Retro oyun arayüzü taslağı.' },
+  'tilki-site': { src: 'tilki-site.html', file: 'tilki-site.html' }
 };
 
 const which = process.argv[2] || 'hepsi';
 const th = THEMES[which];
-if (!th) { console.error('tema: hepsi | safari | tilki'); process.exit(1); }
+if (!th) { console.error('tema: hepsi | safari | tilki | tilki-site'); process.exit(1); }
 
 let css = '';
 for (const [fam, pkg] of [['Press Start 2P', 'press-start-2p'], ['VT323', 'vt323']])
@@ -25,11 +26,9 @@ for (const [fam, pkg] of [['Press Start 2P', 'press-start-2p'], ['VT323', 'vt323
     css += `@font-face{font-family:'${fam}';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${b}) format('woff2');unicode-range:${R[sub]}}\n`;
   }
 
-let t = fs.readFileSync(path.join(__dirname, 'tema-konsepti.html'), 'utf8')
-  .replace('/*@@FONTS@@*/', () => css)
-  .replace('@@H1@@', th.h1)
-  .replace(/<title>[^<]*<\/title>/, `<title>${th.title}</title>`);
-if (which !== 'hepsi') {
+let t = fs.readFileSync(path.join(__dirname, th.src || 'tema-konsepti.html'), 'utf8').replace('/*@@FONTS@@*/', () => css);
+if (!th.src) t = t.replace('@@H1@@', th.h1).replace(/<title>[^<]*<\/title>/, `<title>${th.title}</title>`);
+if (th.search) {
   t = t.replace('<html lang="tr">', `<html lang="tr" data-only="${which}">`)
     .replace(/<meta name="claude:search" content="[^"]*">/, `<meta name="claude:search" content="${th.search}">`);
 }
