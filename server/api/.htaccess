@@ -1,0 +1,9 @@
+# /api/c ve /api/sayim adreslerini PHP dosyalarına bağlar
+RewriteEngine On
+RewriteRule ^c$ c.php [L]
+RewriteRule ^sayim$ sayim.php [L]
+# bazı Apache/PHP kurulumları Authorization başlığını PHP'ye geçirmez
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+<FilesMatch "^(config|config\.example|ortak)\.php$">
+  Require all denied
+</FilesMatch>

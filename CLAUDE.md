@@ -35,7 +35,8 @@ scripts/content.js         İçerik yükleyici (packs.json + packs/*.json -> { p
 scripts/build.js           Şablona yazı tiplerini (base64), veriyi ve match.js'i gömer -> dist/index.html
 scripts/validate.js        Veri doğrulayıcı
 tests/daily.js             Günlük seçim regresyon testi (dist'teki gerçek kodla; fixture: tests/fixtures/daily.json)
-tests/browser.js           Python tarayıcı testlerini çalıştırır: answers.py (eşleştirme), smoke.py (tüm akış)
+tests/browser.js           Python tarayıcı testlerini çalıştırır: answers.py (eşleştirme), smoke.py (tüm akış), toplama.py (cevap kaydı)
+server/                    Cevap toplama sunucusu (Turhost PHP 8.3 + MySQL): api/c.php (kayıt), api/sayim.php (sayım, token), schema.sql, test.php. Henüz yayında DEĞİL
 .github/                   CI (ci.yml), GitHub Pages (pages.yml), CODEOWNERS, PR/issue şablonları
 dist/index.html            DERLEME ÇIKTISI: git'e girmez, elle düzenleme
 ```
@@ -67,9 +68,9 @@ Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarı
 - Yazı tipleri `latin` **ve** `latin-ext` alt kümeleriyle gömülmeli; yalnızca `latin` ile ğ ş İ görünmez.
 - Kullanıcı girdisi ve veri `esc()` ile kaçırılmadan `innerHTML`'e yazılmaz.
 - Rotalar yalnızca düz `#ad`; `#/yol`, sorgu dizesi yok. Ayrılmış adlar: settings, sidebar, customize, upgrade, downloads, comment-*.
-- `localStorage` anahtarı `nadir.v1`; her erişim `try/catch` içinde. Şemayı değiştirirsen eski kayıtlar yüklenmeli. Ayarlar `opt` alanındadır (`low`, `fix`, `clr`, `link`); eksik anahtar varsayılanla dolar. Ses `sound` alanında kalır.
+- `localStorage` anahtarı `nadir.v1`; her erişim `try/catch` içinde. Şemayı değiştirirsen eski kayıtlar yüklenmeli. Ayarlar `opt` alanındadır (`low`, `fix`, `clr`, `link`, `veri`); eksik anahtar varsayılanla dolar. Ses `sound` alanında kalır. Anonim cihaz kimliği `cihaz` alanında (Kayıtları sil onu da siler).
 - Günlük soru seçici (`pickSeven`, tohum `'nadir|'+tarih`) değişirse geçmiş günler değişir: değiştirme.
-- Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı.
+- Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı. Tek istisna cevap toplama: `sendRecord` (`src/template.html`) her soru sonunda bir `navigator.sendBeacon` gönderir; yalnızca `UC` doluysa, sayfa `UC` ile aynı alan adındaysa ve VERİ PAYLAŞIMI açıksa. Sayfa sunucudan hiçbir şey okumaz. **`UC` boş kalır**: KVKK aydınlatma metni hukukçuya onaylatılıp site `tilkigame.com`a taşınmadan doldurma. Kayıt biçimi değişirse `server/api/ortak.php` (`kayitDogrula`) ve `tests/toplama.py` birlikte güncellenir.
 - Hareket: **animasyonlar her zaman açıktır, kapatma seçeneği yoktur** (ürün sahibinin kararı). Sistemin `prefers-reduced-motion` ayarı bilinçli olarak yok sayılır; CSS'te reduce kuralı, ayar ya da düğme ekleme. `reduced()` eski çağrılar için sabit `false` döner. Çark panelindeki DÜŞÜK GÜÇ MODU animasyonları kapatmaz; yalnızca arka planı hafifletir (daha az piksel, ~25 kare/sn, daha az parçacık). Tilki ve soru animasyonları açık kalır.
 - Soru süresi 25 sn (`QSEC`): süre dolunca yazılmış cevap gönderilir, yoksa 0 puan (`timeout`). Popup sağa çıkış/soldan giriş animasyonları ve buddy tilkinin yürüyüş hızı seviyeye göre `GAIT` tablosundadır. Odak halkası görünür kalmalı. Yatay kaydırma olmamalı (420 px'te dene).
 - Tek tema: **TİLKİ** (gece ormanı, koyu yeşil zemin, turuncu tilki, sarı ateşböcekleri). Renkler `:root` jetonlarından (`--acc` turuncu vurgu). Seviye adları: Yaprak (yaygın), Böğürtlen (tanıdık), Mantar (nadir), Ateşböceği (çok nadir); kazanılan metreler **rakım** olur (0–`ALT_TOP`=450 m): HUD'da RAKIM sayısı, sade, ince ve yarı saydam rakım ölçer (`#rkm`; geniş ekranda sol kenarda dikey, dar ekranda yatay; etiketsiz, çok ön planda olmasın), arka plan GECE (0) > ŞAFAK (150) > SABAH (300) > ZİRVE (450). Rakım değeri `depth` alanında saklanır (kayıt şeması aynı). İlk soruda "EN NADİR CEVABI YAZ!" ipucu kutusu görünür.
@@ -79,6 +80,7 @@ Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarı
 
 - **GitHub Pages:** `main`'e her push `.github/workflows/pages.yml` ile derlenip https://metehancill.github.io/tilki/ adresine yayınlanır.
 - **Claude artifact (özel kopya):** `slug 7423bcd2-1ba8-4ccd-be1a-c87312d94a2b`, yalnızca sahibine açık. Güncellemek için önce yerelde `npm run build`, sonra `publish_files` (`dist/index.html` → `index.html`, `base_version` = son sürüm; `get_artifact` ile öğren).
+- **Cevap toplama sunucusu (Turhost, henüz kurulmadı):** cPanel > Veritabanları ile veritabanı ve kullanıcı aç; phpMyAdmin ile `server/schema.sql` içe aktar; `server/api/*` (`.htaccess` dahil) dosyalarını `public_html/api/` altına yükle; orada `config.example.php` dosyasını `config.php` olarak kopyala, veritabanı bilgisini ve uzun rastgele bir `token` yaz. `UC` doldurulmadan önce: gerçek SSL sertifikası (şu an kendinden imzalı), hukukçu onaylı KVKK metni ve oyunda görünür bir bilgi notu. Gönderim yalnızca sayfa ile `UC` aynı alan adındayken olur: oyun da Turhost'a (`public_html/index.html`) taşınmalı ya da `ucOn` değişmeli. `www.tilkigame.com` hem bu koşulu hem sunucunun `origin` kontrolünü geçmez (www'yi köke yönlendir).
 
 ## Git
 

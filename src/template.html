@@ -121,7 +121,7 @@ body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6
 var DATA = JSON.parse(document.getElementById('data').textContent);
 var PROMPTS = [], PACKS = DATA.packs;
 PACKS.forEach(function(pk, pi){ pk.sections.forEach(function(sec, si){ sec.bps = sec.prompts.map(function(p, qi){
-  var bp = buildPrompt(p); bp.pack = pi; bp.sec = si; bp.qi = qi; bp.id = pk.id + ':' + si + ':' + qi; PROMPTS.push(bp); return bp; }); }); });
+  var bp = buildPrompt(p); bp.pack = pi; bp.sec = si; bp.qi = qi; bp.id = pk.id + ':' + si + ':' + qi; bp.kimlik = p.kimlik; PROMPTS.push(bp); return bp; }); }); });
 var PTS = [0,1,3,6,10], MET = [0,10,30,60,100];
 var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR'];
 var TIERI = ['SİS','YAPRAK','BÖĞÜRTLEN','MANTAR','ATEŞBÖCEĞİ'];
@@ -137,12 +137,28 @@ var app = $('app');
 
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
-var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, opt: {} };
-var OPT0 = { low: false, fix: true, clr: false, link: false };
+var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, opt: {}, cihaz: '' };
+var OPT0 = { low: false, fix: true, clr: false, link: false, veri: true };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
 if(!S.opt || typeof S.opt !== 'object') S.opt = {};
 for(var ok in OPT0) if(typeof S.opt[ok] !== 'boolean') S.opt[ok] = OPT0[ok];
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- cevap toplama (gerçek nadirlik) ----------
+ * UC boşken hiç istek gitmez. Hukuk (KVKK) onayı alınmadan doldurma. Sunucu: server/ (Turhost PHP + MySQL).
+ * Gönderim yalnızca sayfa UC ile aynı alan adındayken (tilkigame.com) ve oyuncu VERİ PAYLAŞIMI'nı kapatmadıysa olur. */
+var UC = ''; /* toplama ucu, ör. https://tilkigame.com/api */
+function ucOn(){ try { return !!UC && location.hostname === new URL(UC).hostname; } catch(e){ return false; } }
+function cihaz(){
+  if(!/^[0-9a-f]{32}$/.test(S.cihaz || '')){ var b = new Uint8Array(16); crypto.getRandomValues(b); S.cihaz = Array.prototype.map.call(b, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join(''); save(); }
+  return S.cihaz;
+}
+function sendRecord(bp, input, entry, sec){
+  if(!ucOn() || !S.opt.veri || !bp.kimlik || !navigator.sendBeacon) return;
+  var md = G.mode === 'gunluk' ? (G.date === istDate() ? 'gunluk' : 'arsiv') : G.mode;
+  var rec = { v:1, gun:G.date || istDate(), soru:bp.kimlik, mod:md, anahtar:nKey(input).slice(0, 60), cevap:entry ? nKey(entry.name) : '', seviye:entry ? entry.tier : 0, sure:Math.round(Math.min(600, Math.max(0, sec)) * 10) / 10, cihaz:cihaz() };
+  try { navigator.sendBeacon(UC + '/c', JSON.stringify(rec)); } catch(e){}
+}
 
 /* ---------- ses ---------- */
 var AC = null;
@@ -390,11 +406,11 @@ VIEWS.sss = function(){
 /* kayıtlar (menüdeki "Kayıtları sil") */
 VIEWS.ayarlar = function(){
   app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>KAYITLAR</h2><div class="card" style="display:grid;gap:16px">' +
-    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler. Ayarların korunur.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
+    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü, en iyi puanlarını ve anonim cihaz kimliğini bu tarayıcıdan siler. Ayarların korunur.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
   var armed = false;
   $('wipe').addEventListener('click', function(){
     if(!armed){ armed = true; $('wipe').textContent = 'EMİN MİSİN? TEKRAR BAS'; $('wipe').style.borderColor = 'var(--red)'; return; }
-    S.daily = {}; S.best = {}; S.games = []; S.found = {}; S.nGames = 0; save(); $('wipe').textContent = 'SİLİNDİ'; armed = false;
+    S.daily = {}; S.best = {}; S.games = []; S.found = {}; S.nGames = 0; S.cihaz = ''; save(); $('wipe').textContent = 'SİLİNDİ'; armed = false;
   });
 };
 
@@ -600,6 +616,7 @@ function submitAnswer(txt, timed, force){
   clearInterval(TM);
   var tier = r ? r.entry.tier : 0;
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
+  sendRecord(bp, txt, r ? r.entry : null, QSEC - (G.dl - Date.now()) / 1000);
   G.phase = 'review'; sfxTier(tier); render();
 }
 function finishGame(){
@@ -659,7 +676,7 @@ var OPTS = [
   ['fix', 'CEVAP DÜZELTME', 'Yazım hatalı cevabı puanlamadan önce sana gösterir. Kapalıyken hemen kabul edilir.'],
   ['clr', 'REDDEDİLEN GİRİŞİ TEMİZLE', 'Önerilen düzeltmeyi reddedince cevap kutusunu boşaltır.'],
   ['link', 'PAYLAŞIM BAĞLANTISI', 'Paylaştığın sonucun altına Tilki bağlantısı ekler.']
-];
+].concat(ucOn() ? [['veri', 'VERİ PAYLAŞIMI', 'Cevapların adsız olarak sayılır; gerçek nadirlik bundan hesaplanır. Ad, e-posta ya da konum gönderilmez.']] : []);
 function optOn(k){ return k === 'snd' ? S.sound : S.opt[k]; }
 function paintOpts(){
   $('optList').innerHTML = OPTS.map(function(o){ var on = optOn(o[0]); return '<div class="opt"><div><b>' + o[1] + '</b><small>' + o[2] + '</small></div><button class="sw' + (on ? ' on' : '') + '" data-opt="' + o[0] + '" role="switch" aria-checked="' + on + '" aria-label="' + o[1] + '">' + (on ? 'AÇIK' : 'KAPALI') + '</button></div>'; }).join('');

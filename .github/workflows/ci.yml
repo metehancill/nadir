@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       # validate (içerik) + build (dist/index.html) + günlük seçim regresyon testi
       - run: npm run check
+      # sunucu (Turhost PHP): sözdizimi + kayıt doğrulayıcı testi
+      - run: for f in server/api/*.php server/test.php; do php -l "$f" || exit 1; done && php server/test.php
 
   browser:
     name: browser
