@@ -8,6 +8,11 @@ const err = (m) => { errors++; console.log('HATA  ', m); };
 const warn = (m) => { warns++; console.log('uyarı ', m); };
 // kalıcı soru kimliği: zorunlu, biçimli, tüm paketlerde benzersiz
 const KIMLIK = /^[a-z0-9]+(-[a-z0-9]+)*$/, kimlikler = new Map();
+// oyun 7 soru sürer: bölümlü pakette her bölüm tam 7 soru; tema paketi ("gunluk": false) tüm paketten rastgele 7 çeker, en az 7 soru
+data.packs.forEach(pack => {
+  if (pack.gunluk === false) { const n = pack.sections.reduce((a, s) => a + s.prompts.length, 0); if (n < 7) err(`${pack.id}: tema paketinde en az 7 soru olmalı (${n})`); }
+  else pack.sections.forEach((sec, si) => { if (sec.prompts.length !== 7) err(`${pack.id}/${si + 1}: bölümde tam 7 soru olmalı (${sec.prompts.length})`); });
+});
 data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEach((p, pi) => {
   const id = `${pack.id}/${si + 1}.${pi + 1} "${String(p.q || '').slice(0, 40)}"`;
   nPrompts++;
