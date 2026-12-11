@@ -1,16 +1,17 @@
 /* ---------- orman sahnesi ----------
    Tam ekran arka plan: 4 manzara KODLA üretilir (piksel çizim, harici görsel yok): gece ormanı, şafak, sabah, zirve.
    Dördü aynı kompozisyondur (solda uzun çamlar, ortada göl/çayır ve tepeler, altta patika, sağda dağ); yalnız renk ve ışık
-   değişir. Oyuncunun rakımı (kazandığı metre) arttıkça manzaralar birbirine karışarak karanlıktan en parlak zirveye geçer.
+   değişir. Oyuncunun yolu (kazandığı metre) arttıkça manzaralar birbirine karışarak geceden öğleye geçer.
+   Patika ve altındaki zemin ayrı, yatayda tekrarlanan bir şerittir (gr): kamerayla birebir kayar, uzak manzara (bg) yol ilerledikçe yavaşça kayar.
    Üstüne yıldız, ateşböceği, düşen yaprak, ön plan otları, hız çizgileri ve kıvılcım çizilir.
-   Tilki bu sahnede DEĞİL; popup'ın yanında "buddy" olarak durur.
+   Tilki (#fox) DOM'da bir sprite'tır; Stage onu patikada yürütür, kamera onu gecikmeli izler, soru kartlarını (#track) kamerayla kaydırır.
    Manzaralar ekranın mantıksal çözünürlüğünde (CSS'te tam sayı katı büyütülür) üretilir: keskin 8-bit görünüm. */
 /* animasyonlar HER ZAMAN açık (kapatma seçeneği yok); sistemin 'hareketi azalt' ayarı yok sayılır. reduced() eski çağrılar için sabit false */
 function reduced(){ return false; }
 var ICON_URL = '@@ICON@@';
 var FOXIMG = /*@@FOXIMG@@*/null;
-/* rakım: 0 m = gece ormanı, ALT_TOP m = zirve. Bölgeler eşit aralıklı: gece, şafak, sabah, zirve */
-var ALT_TOP = 450, ALT_NAMES = ['GECE', 'ŞAFAK', 'SABAH', 'ZİRVE'];
+/* yol: 0 m = başlangıç (gece), ALT_TOP m = bitiş (öğle) = 7 sorunun hepsi en nadir. Bölgeler eşit aralıklı */
+var ALT_TOP = 7 * MET[MET.length - 1], ALT_NAMES = ['GECE', 'ŞAFAK', 'SABAH', 'ÖĞLE'];
 function altP(m){ return Math.max(0, Math.min(3, m / ALT_TOP * 3)); }
 function altZone(m){ return ALT_NAMES[Math.min(3, Math.floor(altP(m)))]; }
 function altFrac(m){ return Math.max(0, Math.min(1, m / ALT_TOP)); }
@@ -128,20 +129,29 @@ var Scene = (function(){
     // sağ kıyı ve tepede küçük ağaçlar
     rn = mulberry(88);
     [[.845, .17], [.9, .1], [.935, .12], [.965, .09], [.99, .11], [1.04, .1], [1.1, .12], [1.2, .1]].forEach(function(t){ var px = Math.round(t[0] * RW); if(px < SW + 20) pine(x, rn, px, hy(px) + 2, Math.round(t[1] * SH), Math.round(t[1] * SH * .34), P.p1, P.p2, P.p3, P.trunk, 0); });
-    // patika
-    rn = mulberry(77);
-    var yP = Math.round(SH * .795), th2 = Math.round(SH * .05);
-    for(X = 0; X < SW; X++){ var w1 = Math.round(Math.sin(X / RW * 9) * SH * .008 + Math.sin(X / RW * 23) * SH * .004), t0 = yP + w1;
-      rc(x, P.path[0], X, t0, 1, th2 * .3); rc(x, P.path[1], X, t0 + th2 * .3, 1, th2 * .45); rc(x, P.path[2], X, t0 + th2 * .75, 1, th2 * .25); }
-    for(k = 0; k < SW / 2; k++){ rc(x, rn() > .5 ? mix(P.path[0], '#ffffff', .25) : P.path[2], rn() * SW, yP + rn() * th2, 2, 1); }
-    // kayalar, çalılar, çimen öbekleri
+    // patikanın üstündeki kayalar, çalılar, çimen öbekleri (patika ve altı ayrı şeritte: ground)
     rn = mulberry(3);
-    [[.2, .735, .018], [.255, .75, .012], [.085, .725, .012], [.34, .92, .018], [.46, .95, .012], [.15, .93, .016]].forEach(function(r){ var rr = r[2] * SH; ell(x, r[0] * RW, r[1] * SH, rr * 1.2, rr, P.rock[0]); ell(x, r[0] * RW - rr * .15, r[1] * SH - rr * .25, rr * .8, rr * .6, P.rock[1]); });
-    [[.64, .625, .03], [.74, .615, .025], [.9, .6, .035], [.78, .84, .04], [.93, .8, .05], [1.1, .62, .03], [1.15, .82, .05]].forEach(function(b){ if(b[0] * RW < SW + 30) bush(x, rn, b[0] * RW, b[1] * SH, b[2] * SH, P.bush); });
-    for(k = 0; k < SW * .5; k++){ var gx = rn() * SW, gy = SH * (.7 + rn() * .3), gh = 2 + Math.floor(rn() * 4); rc(x, rn() > .4 ? P.tuft : P.g3, gx, gy - gh, 1, gh); }
-    if(i > 0) for(k = 0; k < 40; k++){ rc(x, k % 3 ? '#ffe27a' : '#f4b1c4', rn() * SW, SH * (.7 + rn() * .25), 1, 1); }
-    // ön plan: alt köşeler koyu
-    for(Y = Math.round(SH * .9); Y < SH; Y += 2){ var q2 = (Y - SH * .9) / (SH * .1); x.globalAlpha = .15 + .5 * q2; rc(x, P.fgd, 0, Y, SW, 2); } x.globalAlpha = 1;
+    [[.2, .735, .018], [.255, .75, .012], [.085, .725, .012]].forEach(function(r){ rock(x, r[0] * RW, r[1] * SH, r[2] * SH, P); });
+    [[.64, .625, .03], [.74, .615, .025], [.9, .6, .035], [1.1, .62, .03]].forEach(function(b){ if(b[0] * RW < SW + 30) bush(x, rn, b[0] * RW, b[1] * SH, b[2] * SH, P.bush); });
+    for(k = 0; k < SW * .3; k++){ var gx = rn() * SW, gy = SH * (.7 + rn() * .1), gh = 2 + Math.floor(rn() * 4); rc(x, rn() > .4 ? P.tuft : P.g3, gx, gy - gh, 1, gh); }
+    return { bg: c, gr: ground(P, i, RW, SH), fgd: P.fgd };
+  }
+  function rock(x, cx, cy, rr, P){ ell(x, cx, cy, rr * 1.2, rr, P.rock[0]); ell(x, cx - rr * .15, cy - rr * .25, rr * .8, rr * .6, P.rock[1]); }
+  /* patika + altındaki zemin: RW genişliğinde, yatayda kesintisiz tekrarlanan şerit. Üst kenarı (GM) patikanın en yüksek dalgası */
+  var GM = .013, GTH = .05;
+  function ground(P, i, RW, SH){
+    var gh = Math.ceil(SH * .54), c = mk(RW, gh), x = c.getContext('2d'), m = Math.ceil(SH * GM), th2 = Math.round(SH * GTH), X, k, rn = mulberry(77), TAU = 6.2832;
+    function wrap(fn){ fn(0); fn(-RW); fn(RW); }
+    for(X = 0; X < RW; X++){ var w1 = Math.round(Math.sin(X / RW * TAU * 2) * SH * .008 + Math.sin(X / RW * TAU * 5) * SH * .004), t0 = m + w1, gt = t0 + th2;
+      rc(x, P.path[0], X, t0, 1, th2 * .3); rc(x, P.path[1], X, t0 + th2 * .3, 1, th2 * .45); rc(x, P.path[2], X, t0 + th2 * .75, 1, th2 * .25);
+      rc(x, P.g2, X, gt, 1, SH * .1); rc(x, mix(P.g2, P.g3, .5), X, gt + SH * .1, 1, SH * .06); rc(x, P.g3, X, gt + SH * .16, 1, gh); }
+    for(k = 0; k < RW / 2; k++) rc(x, rn() > .5 ? mix(P.path[0], '#ffffff', .25) : P.path[2], rn() * RW, m + rn() * th2, 2, 1);
+    for(k = 0; k < RW * gh / 55; k++){ var tx = Math.floor(rn() * RW), ty = m + th2 + 2 + Math.floor(rn() * gh); rc(x, rn() > .5 ? P.tuft : P.g3, tx, ty, rn() > .6 ? 2 : 1, 1); }
+    rn = mulberry(3);
+    [[.34, .125, .018], [.46, .155, .012], [.15, .135, .016], [.7, .2, .014]].forEach(function(r){ wrap(function(o){ rock(x, r[0] * RW + o, m + r[1] * SH, r[2] * SH, P); }); });
+    [[.78, .09, .04], [.93, .12, .05], [.55, .22, .045], [.1, .28, .05]].forEach(function(b){ wrap(function(o){ bush(x, mulberry(b[0] * 1e3),b[0] * RW + o, m + b[1] * SH, b[2] * SH, P.bush); }); });
+    for(k = 0; k < RW * .4; k++){ var gx = rn() * RW, gy = m + th2 + 4 + rn() * gh, h3 = 2 + Math.floor(rn() * 4); rc(x, rn() > .4 ? P.tuft : P.g3, gx, gy - h3, 1, h3); }
+    if(i > 0) for(k = 0; k < 40; k++) rc(x, k % 3 ? '#ffe27a' : '#f4b1c4', rn() * RW, m + th2 + 4 + rn() * SH * .25, 1, 1);
     return c;
   }
 
@@ -160,13 +170,17 @@ var Scene = (function(){
     var tw = tile.width, s = ((Math.round(off) % tw) + tw) % tw;
     for(var x = -s; x < W; x += tw) ctx.drawImage(tile, x, y);
   }
-  /* o: sc (manzara dizisi), p (0..3 rakım konumu), c (kamera 0..1), cam (ön plan kayması), t, speed, sparks, fg (ön plan otları) */
+  /* o: sc (manzara dizisi), p (0..3 yol konumu), c (uzak manzara kayması 0..1), cam (kamera: patika ve ön plan kayması), py (patikanın ekrandaki satırı),
+     t, speed, blur (hareket bulanıklığı, mantıksal px), sparks, fg (ön plan otları) */
   function draw(ctx, W, H, o){
-    var p = o.p, t = o.t, i = Math.min(2, Math.floor(p)), f = p >= 3 ? 1 : p - i, rn, n, sc = o.sc, low = !!o.low;
+    var p = o.p, t = o.t, i = Math.min(2, Math.floor(p)), f = p >= 3 ? 1 : p - i, rn, n, sc = o.sc, low = !!o.low, fa = f * f * (3 - 2 * f);
     ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1;
-    var ox = -Math.round((sc[0].width - W) * o.c);
-    ctx.drawImage(sc[i], ox, 0);
-    if(f > .003){ ctx.globalAlpha = f * f * (3 - 2 * f); ctx.drawImage(sc[i + 1], ox, 0); ctx.globalAlpha = 1; }
+    var ox = -Math.round((sc[0].bg.width - W) * o.c), dy = o.py - Math.round(H * .795), gy = o.py - Math.ceil(H * GM);
+    ctx.drawImage(sc[i].bg, ox, dy);
+    if(f > .003){ ctx.globalAlpha = fa; ctx.drawImage(sc[i + 1].bg, ox, dy); ctx.globalAlpha = 1; }
+    blit(ctx, sc[i].gr, o.cam, gy, W);
+    if(f > .003){ ctx.globalAlpha = fa; blit(ctx, sc[i + 1].gr, o.cam, gy, W); ctx.globalAlpha = 1; }
+    for(var Y = Math.round(H * .9); Y < H; Y += 2){ ctx.globalAlpha = .15 + .5 * (Y - H * .9) / (H * .1); rc(ctx, sc[i].fgd, 0, Y, W, 2); } ctx.globalAlpha = 1;
     // yıldızlar (yalnız geceye yakınken)
     n = Math.max(0, 1 - p * 1.25);
     if(n > 0){
@@ -194,43 +208,77 @@ var Scene = (function(){
     if(o.fg){ BL = BL || { a: blades(3, 170, 4, 14, '#12301f', '#2f5e3d'), b: blades(8, 70, 10, 26, '#07150f', '#12301f') };
       blit(ctx, BL.a, o.cam * 1.6, H - 60, W); if(!low) blit(ctx, BL.b, o.cam * 2.2, H - 60, W); }
     // hız çizgileri (hızlı koşuda)
-    if(o.speed > 70 && !low){
+    if(o.speed > W * 1.4 && !low){
       rn = mulberry(77 + Math.floor(t * 12));
-      for(i = 0; i < 9; i++){ var ln = 10 + o.speed / 12, sxl = W - ((t * o.speed * 1.4 + rn() * W) % (W + ln)); rc(ctx, 'rgba(255,255,255,.3)', Math.round(sxl), Math.floor(H * .3 + rn() * H * .55), Math.round(ln), 1); }
+      for(i = 0; i < 9; i++){ var ln = 10 + Math.min(o.speed, 900) / 12, sxl = W - ((t * o.speed * 1.4 + rn() * W) % (W + ln)); rc(ctx, 'rgba(255,255,255,.3)', Math.round(sxl), Math.floor(H * .3 + rn() * H * .55), Math.round(ln), 1); }
     }
+    // hafif hareket bulanıklığı: kare kendi üstüne, hareketin tersine birkaç piksel kaydırılıp saydam basılır
+    if(o.blur >= 1){ ctx.globalAlpha = .3; ctx.drawImage(ctx.canvas, Math.round(o.blur), 0); ctx.drawImage(ctx.canvas, -Math.round(o.blur), 0); ctx.globalAlpha = 1; }
     if(o.sparks) o.sparks.forEach(function(q){ rc(ctx, q.c, Math.round(q.x), Math.round(q.y), q.s, q.s); });
   }
   return { draw: draw, build: build };
 })();
 
 var Stage = (function(){
-  var host = $('stage'), cv = $('stageCv'), cx = cv.getContext('2d');
-  var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, home = false, auto = false, raf = 0, last = 0, T = 0, scn = null;
-  var SCR = [20, 45, 100, 170, 280];            // seviyeye göre kamera/ön plan kayma miktarı (mantıksal piksel)
-  var s = { scroll: 0, sc0: 0, sc1: 0, bt0: 0, bdur: 1, burst: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false };
+  var host = $('stage'), cv = $('stageCv'), cx = cv.getContext('2d'), foxEl = $('fox'), track = $('track'), mbg = $('mbg');
+  var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, home = false, auto = false, raf = 0, last = 0, T = 0, scn = null, PY = 0, mb = -1;
+  /* seviyeye göre tilkinin yolu (ekran genişliği katı; en az bir ekran: eski kart çıkar, yenisi girer), süresi (sn) ve yürüyüşü.
+     Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir */
+  var GO = [[1.1, 2, 'walk'], [1.2, 1.7, 'walk'], [1.5, 1.35, 'run'], [1.85, 1.1, 'run'], [2.3, .9, 'sprint']];
+  var s = { cam: 0, camv: 0, fox: 0, f0: 0, f1: 0, ft0: 0, fdur: 1, walk: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false, py: 0 };
   function size(){
     var w = window.innerWidth, h = window.innerHeight;
-    if(W && w === vw && h <= vh) return;      // yalnız genişlik değişince ya da ekran uzayınca yeniden kur (mobilde adres çubuğu oynar)
+    /* oyunda patika ekranın altına yakın, altındaki cevap kutusu ve yol ölçerine yer kalacak kadar yukarıda (CSS: --py, --pth) */
+    PY = Math.round(Math.max(h * .5, h - 290) / SC);
+    if(W && w === vw && h <= vh){ layout(); return; }      // yalnız genişlik değişince ya da ekran uzayınca yeniden kur (mobilde adres çubuğu oynar)
     if(w !== vw) vh = 0; vw = w; vh = Math.max(vh, h);
     SC = Math.max(2, Math.round(w / 640)) + (S.opt.low ? 1 : 0);   // düşük güç: daha az piksel
     W = Math.ceil(w / SC) + 2; H = Math.ceil(vh / SC) + 2;
     cv.width = W; cv.height = H; cv.style.width = (W * SC) + 'px'; cv.style.height = (H * SC) + 'px';
     scn = Scene.build(Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H);
+    PY = Math.round(Math.max(h * .5, h - 290) / SC); layout();
   }
-  function pan(){ return 1 - Math.exp(-(s.scroll + s.alt * .6) / 700); }
-  function draw(){ Scene.draw(cx, W, H, { sc: scn, p: altP(s.alt), c: pan(), cam: s.scroll, t: T, speed: s.speed, sparks: s.sparks, fg: true, low: S.opt.low }); }
-  function ease(p){ return p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); }
-  /* ana sayfada rakım kendiliğinden yavaşça gece > şafak > sabah > zirve > geri döner */
+  function layout(){
+    var r = document.documentElement.style;
+    r.setProperty('--py', (PY * SC) + 'px'); r.setProperty('--pth', (Math.round(H * .05) * SC) + 'px');
+  }
+  function homeY(){ return Math.round(H * .795); }
+  function draw(){
+    var bl = S.opt.low ? 0 : Math.min(2, Math.abs(s.camv) / (W * 1.1));
+    Scene.draw(cx, W, H, { sc: scn, p: altP(s.alt), c: Math.max(0, Math.min(1, s.alt / ALT_TOP)), cam: s.cam, py: Math.round(s.py), t: T, speed: Math.abs(s.camv), blur: bl, sparks: s.sparks, fg: true, low: S.opt.low });
+    place();
+  }
+  /* tilki ve soru kartları: dünya konumu (mantıksal px) - kamera = ekranın ortasından uzaklık. Kartlar hızla orantılı, yatay bulanıklaşır */
+  function place(){
+    var half = W * SC / 2;
+    foxEl.style.transform = 'translateX(' + Math.round((s.fox - s.cam) * SC) + 'px)';
+    for(var c = track.firstElementChild; c; ){
+      var nx = c.nextElementSibling, off = (+c.getAttribute('data-wx') - s.cam) * SC;
+      if(off < -half * 2) track.removeChild(c);   /* ekranın tamamen solunda: sil */ else c.style.transform = 'translateX(' + Math.round(off) + 'px)';
+      c = nx;
+    }
+    var b = Math.round(Math.min(4, Math.abs(s.camv) * SC / 700) * 2) / 2;
+    if(b !== mb){ mb = b; mbg.setAttribute('stdDeviation', b + ' 0'); track.style.filter = b ? 'url(#mbf)' : ''; }
+  }
+  function ease(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  /* ana sayfada yol kendiliğinden yavaşça gece > şafak > sabah > öğle > geri döner */
   function update(dt){
     if(home && auto && !s.climb){ var hp = 1.5 - 1.5 * Math.cos(T / 28 * 6.2832); s.alt += (hp / 3 * ALT_TOP - s.alt) * Math.min(1, dt * 1.5); }
-    if(s.burst){
-      var p = Math.min(1, (T - s.bt0) / s.bdur), e = ease(p);
-      s.scroll = s.sc0 + (s.sc1 - s.sc0) * e; s.speed = (s.sc1 - s.sc0) / s.bdur * (p < .5 ? 4 * p : 4 * (1 - p));
-      if(p >= 1){ s.burst = false; s.speed = 0; s.scroll = s.sc1; }
+    s.py += ((home ? homeY() : PY) - s.py) * Math.min(1, dt * 4);
+    var fv = 0;
+    if(s.walk){
+      var p = Math.min(1, (T - s.ft0) / s.fdur), nf = s.f0 + (s.f1 - s.f0) * ease(p);
+      fv = (nf - s.fox) / (dt || 1); s.fox = nf;
+      if(p >= 1){ s.walk = false; s.fox = s.f1; fox('rest'); }
     }
+    /* kamera tilkiyi gecikmeli izler (kritik sönümlü yay); tilki ekranın ortasından en çok %22 öne geçebilir */
+    var w0 = 3.2, lead = W * .22;
+    s.camv += (w0 * w0 * (s.fox - s.cam) - 2 * w0 * s.camv) * dt; s.cam += s.camv * dt;
+    if(s.cam < s.fox - lead){ s.cam = s.fox - lead; s.camv = Math.max(s.camv, fv); }
+    if(Math.abs(s.fox - s.cam) < .05 && Math.abs(s.camv) < 1 && !s.walk){ s.cam = s.fox; s.camv = 0; }
     if(s.climb){
-      var q = Math.min(1, (T - s.at0) / s.adur), e2 = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
-      s.alt = s.a0 + (s.a1 - s.a0) * e2; if(q >= 1){ s.climb = false; s.alt = s.a1; }
+      var q = Math.min(1, (T - s.at0) / s.adur);
+      s.alt = s.a0 + (s.a1 - s.a0) * ease(q); if(q >= 1){ s.climb = false; s.alt = s.a1; }
     }
     for(var i = s.sparks.length - 1; i >= 0; i--){ var k = s.sparks[i]; k.life -= dt; k.x += k.vx * dt; k.y += k.vy * dt; k.vy += 40 * dt; if(k.life <= 0) s.sparks.splice(i, 1); }
   }
@@ -240,37 +288,46 @@ var Stage = (function(){
     var dt = Math.min(.05, (now - last) / 1000); last = now; T += dt; update(dt); draw();
     raf = requestAnimationFrame(step);
   }
-  function kick(){ if(!on) return; if(reduced()){ draw(); return; } if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } }
-  /* seviyeye göre kamera kayar: yürüyüşte yavaş, depar da hızlı; dur: saniye */
-  function burst(tier, dur){
-    var d = SCR[tier] || 0; if(!d) return;
-    if(reduced()){ s.scroll += d; kick(); return; }
-    s.sc0 = s.scroll; s.sc1 = s.scroll + d; s.bt0 = T; s.bdur = dur; s.burst = true; kick();
+  function kick(){ if(!on) return; if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } }
+  /* tilkinin sprite'ı: walk | run | sprint | rest (yürüme karesi, kıpırtısız) */
+  function fox(st){
+    var f = FOXIMG[st === 'rest' ? 'walk' : st], im = foxEl.firstElementChild;
+    if(im.getAttribute('data-st') !== st){ im.src = f.u; im.style.width = 'calc(var(--k,1.2) * ' + f.w + 'px)'; im.setAttribute('data-st', st); foxEl.className = 'fox b-' + st; }
   }
-  /* rakımı (metre) ayarla; dur verilirse o sürede yükselerek (arka plan karışır) */
+  /* cevabın seviyesine göre tilki patikada ilerler; dönen değer süre (sn). Kamera arkadan gelir */
+  function travel(tier){
+    var g = GO[tier] || GO[0];
+    s.f0 = s.fox; s.f1 = (s.walk ? s.f1 : s.fox) + Math.round(W * g[0]); s.ft0 = T; s.fdur = g[1]; s.walk = true; fox(g[2]); kick();
+    return g[1];
+  }
+  /* tilkinin vardığı (ya da varacağı) dünya konumu: yeni soru kartı buraya konur */
+  function target(){ return s.walk ? s.f1 : s.fox; }
+  /* yeni oyun: tilki ve kamera başa, eski kartlar silinir */
+  function reset(){ s.fox = s.cam = s.camv = s.f0 = s.f1 = 0; s.walk = false; track.innerHTML = ''; fox('rest'); }
+  /* yolu (metre) ayarla; dur verilirse o sürede ilerleyerek (arka plan karışır) */
   function setAlt(m, dur){
     auto = false;
-    if(!dur && s.climb && s.a1 === m) return;      // aynı hedefe zaten çıkıyor: sıçratma
-    if(!dur || reduced()){ s.alt = m; s.climb = false; kick(); return; }
+    if(!dur && s.climb && s.a1 === m) return;      // aynı hedefe zaten gidiyor: sıçratma
+    if(!dur){ s.alt = m; s.climb = false; kick(); return; }
     s.a0 = s.alt; s.a1 = m; s.at0 = T; s.adur = dur; s.climb = true; kick();
   }
   /* ekran koordinatında (CSS px) kıvılcım patlaması */
   function sparkAt(px, py, tier){
-    if(reduced()) return;
     var n = tier >= 4 ? 28 : 16, X = px / SC, Y = py / SC;
     for(var i = 0; i < n; i++) s.sparks.push({ x: X + (Math.random() - .5) * 24, y: Y + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 30, vy: -16 - Math.random() * 28, life: .8 + Math.random() * .7, c: i % 2 ? '#ffe97a' : (tier >= 4 ? '#b6ff5a' : '#ffd23f'), s: i % 5 ? 1 : 2 });
     kick();
   }
-  /* h: true = ana sayfa (kendiliğinden dönen manzara), yoksa oyun */
+  /* h: true = ana sayfa (kendiliğinden dönen manzara), yoksa oyun. Soru ekranı (qview) sınıfını VIEWS.oyun ekler */
   function show(h){
-    h = !!h; if(on && home === h) return;
+    h = !!h; document.body.classList.remove('qview');
+    if(on && home === h) return;
     var was = on; on = true; home = h; auto = h;
-    if(!was){ s.scroll = 0; size(); host.style.display = 'block'; }
+    if(!was){ size(); s.py = h ? homeY() : PY; host.style.display = 'block'; }
     document.body.classList.toggle('ingame', !h); document.body.classList.toggle('home', h); kick();
   }
-  function hide(){ if(!on) return; on = false; home = false; auto = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } host.style.display = 'none'; document.body.classList.remove('ingame'); document.body.classList.remove('home'); }
+  function hide(){ document.body.classList.remove('qview'); if(!on) return; on = false; home = false; auto = false; if(raf){ cancelAnimationFrame(raf); raf = 0; } host.style.display = 'none'; document.body.classList.remove('ingame'); document.body.classList.remove('home'); }
   /* düşük güç ayarı değişince yeniden kur */
   function refresh(){ vw = -1; if(on){ size(); draw(); } }
   window.addEventListener('resize', function(){ if(on){ size(); draw(); } });
-  return { show: show, hide: hide, burst: burst, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh };
+  return { show: show, hide: hide, travel: travel, target: target, reset: reset, fox: fox, place: place, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh };
 })();

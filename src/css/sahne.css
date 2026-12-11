@@ -23,17 +23,21 @@ body.ingame{background:#0a1729}body.ingame .bubbles,body.ingame .foot{display:no
 .ico{display:block;image-rendering:auto}
 body.ingame .wrap,body.home .wrap{overflow-x:clip}
 body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6,17,13,.6);border-bottom-color:rgba(47,107,74,.6)}
-/* buddy tilki: popup'ın üst kenarında oturur; durum sınıfı b-sleep | b-walk | b-run | b-sprint | b-rest */
+/* buddy tilki: ana sayfa kutusunun üst kenarında oturur; durum sınıfı b-walk | b-run | b-sprint | b-rest */
 .buddy{position:absolute;left:8px;bottom:calc(100% - 8px);z-index:3;pointer-events:none;line-height:0;--k:1.2}
-.buddy img{display:block;image-rendering:pixelated;max-width:none;transform-origin:50% 100%}
-@media(max-width:520px){.buddy{--k:.95}}
-.b-sleep img{animation:breath 2.4s steps(4) infinite}.b-walk img{animation:bobw .56s steps(2) infinite}.b-run img{animation:bobr .3s steps(2) infinite}.b-sprint img{animation:bobs .2s steps(2) infinite}
-@keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.05)}}
+.buddy img,.fox img{display:block;image-rendering:pixelated;max-width:none;transform-origin:50% 100%}
+:root{--k:1.2}@media(max-width:520px){:root,.buddy{--k:.95}}
+/* soru ekranı (qview): sayfa kaymaz; tilki patikada (Stage yürütür), kartlar #track'te kamerayla kayar, kenarlara yaklaşınca solar */
+body.qview{overflow:hidden}
+.fox{display:none;position:absolute;left:50%;bottom:calc(100% - var(--py,500px) - var(--pth,40px) * .7);width:0;justify-content:center;line-height:0;pointer-events:none}
+body.qview .fox{display:flex}
+.track{display:none;position:fixed;inset:0;z-index:1;pointer-events:none;--fz:clamp(6px,calc((100vw - 540px) / 2),20vw);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent)}
+body.qview .track{display:block}
+.b-walk img{animation:bobw .56s steps(2) infinite}.b-run img{animation:bobr .3s steps(2) infinite}.b-sprint img{animation:bobs .2s steps(2) infinite}
 @keyframes bobw{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
 @keyframes bobr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-6px) rotate(-1.5deg)}}
 @keyframes bobs{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-9px) rotate(-3deg)}}
-.zzz{display:none;position:absolute;left:34%;top:-16px;width:40px;height:30px;font-family:var(--f-pix);font-size:12px;color:#cfe8ff;line-height:1}.b-sleep .zzz{display:block}
-.zzz i{position:absolute;left:0;top:14px;font-style:normal;opacity:0;animation:zz 2.4s steps(8) infinite}.zzz i:nth-child(2){animation-delay:.8s}.zzz i:nth-child(3){animation-delay:1.6s}
-@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(18px,-26px)}}
 .b-run::after,.b-sprint::after{content:"";position:absolute;left:-6px;bottom:8px;width:4px;height:4px;background:#d8c9a8;box-shadow:-8px -4px 0 #d8c9a8,-16px 2px 0 #b9a984,-24px -6px 0 #d8c9a8;animation:dust .24s steps(3) infinite}
+.fox.b-run::after,.fox.b-sprint::after{left:calc(var(--k) * -66px)}
 @keyframes dust{0%{opacity:.9;transform:translateX(0)}100%{opacity:0;transform:translateX(-14px)}}

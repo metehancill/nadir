@@ -50,20 +50,20 @@ with sync_playwright() as p:
     # 1) gerçek derleme (UC boş): kayıt yok, ayar görünmez
     pg = page(b, pathlib.Path(ROOT, 'dist', 'index.html').as_uri(), None)
     pg.click('#menuBtn'); ok('VERİ PAYLAŞIMI' not in pg.inner_text('#optList'), 'UC boş: VERİ PAYLAŞIMI ayarı yok'); pg.click('#ovlX')
-    pg.click('#dGo'); pg.wait_for_selector('.qtxt'); answer(pg, 'zzzqqq'); answer(pg, '')
+    pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); answer(pg, 'zzzqqq'); answer(pg, '')
     ok(recs(pg) == [], 'UC boş: kayıt gönderilmez')
     pg.close()
     # 2) UC dolu ama sayfa başka alan adında (GitHub Pages): kayıt yok
     pg = page(b, 'https://metehancill.github.io/tilki/', HTML_UC)
-    pg.click('#dGo'); pg.wait_for_selector('.qtxt'); answer(pg, 'zzzqqq')
+    pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); answer(pg, 'zzzqqq')
     ok(recs(pg) == [], 'başka alan adı: kayıt gönderilmez')
     ok(pg.istek == [], 'başka alan adı: seviye.json okunmaz')
     pg.close()
     # 3) tilkigame.com: her soru sonunda tek kayıt
     pg = page(b, 'https://tilkigame.com/', HTML_UC)
     pg.click('#menuBtn'); ok(pg.get_attribute('[data-opt="veri"]', 'aria-checked') == 'true', 'VERİ PAYLAŞIMI var, varsayılan açık'); pg.click('#ovlX')
-    pg.click('#dGo'); pg.wait_for_selector('.qtxt')
-    kim, ad = Q[pg.inner_text('.qtxt').strip()]
+    pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt')
+    kim, ad = Q[pg.inner_text('.qc:last-child .qtxt').strip()]
     answer(pg, ad)
     r = recs(pg)
     ok(len(r) == 1 and r[0]['u'] == 'https://tilkigame.com/api/c', 'eşleşen cevap: tek kayıt, doğru uç')
@@ -86,7 +86,7 @@ with sync_playwright() as p:
     # 4) eski günün seviye.json'u: bugünün günlük patikası başlarken yeniden okunur
     pg = page(b, 'https://tilkigame.com/', HTML_UC)
     ok(len(pg.istek) == 1, 'açılışta bir okuma')
-    pg.click('#dGo'); pg.wait_for_selector('.qtxt'); pg.wait_for_timeout(200)
+    pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); pg.wait_for_timeout(200)
     ok(len(pg.istek) == 2, f'seviye.json eski günlü: günlük başlarken yeniden okunur ({len(pg.istek)})')
     pg.close()
     b.close()
