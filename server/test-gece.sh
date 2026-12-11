@@ -15,7 +15,9 @@ read -r SORU CEVAP <<<"$(node -e "
 const L=require('$D/cevaplar.json');
 for (const [k,v] of Object.entries(L)) for (const [c,[t,kl]] of Object.entries(v)) if (t===4&&!kl) { console.log(k+' '+c); process.exit(0); }")"
 node -e "let s='INSERT INTO oy (soru,cihaz,cevap,alindi) VALUES ';const r=[];for(let i=0;i<100;i++)r.push(\"('$SORU','\"+i.toString(16).padStart(32,'0')+\"','$CEVAP',UTC_TIMESTAMP())\");console.log(s+r.join(',')+';')" | $M
-php "$D/gece.php" | tee /dev/stderr | grep -q ': 1 cevabın seviyesi değişti'
+# beklenen: oylanan cevap (4>3) + aynı sorudaki oysuz, kilitsiz, 4 olmayan her cevap (pay 0, hedef 4: bir basamak iner)
+BEK=$(node -e "const v=require('$D/cevaplar.json')['$SORU'];console.log(1+Object.values(v).filter(([t,k])=>!k&&t<4).length)")
+php "$D/gece.php" | tee /dev/stderr | grep -q ": $BEK cevabın seviyesi değişti"
 [ "$($M -N -e "SELECT seviye FROM seviye WHERE soru='$SORU' AND cevap='$CEVAP'")" = 3 ] || { echo 'FAIL seviye 3 olmalı'; exit 1; }
 node -e "const d=require('$D/seviye.json'); if (d.sorular['$SORU']['$CEVAP']!==3) process.exit(1)" || { echo 'FAIL seviye.json'; exit 1; }
 php "$D/gece.php" | tee /dev/stderr | grep -q 'zaten çalıştı'
