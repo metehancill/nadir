@@ -22,12 +22,13 @@ with sync_playwright() as p:
     ok('CEVAP DÜZELTME' not in txt and 'REDDEDİLEN' not in txt, 'eski cevap düzeltme ayarları kalktı')
     # düşük güç: tuval küçülür, animasyonlar (tilki) açık kalır
     pg.click('#ovlX'); pg.wait_for_timeout(50)
-    pg.click('#dGo'); pg.wait_for_selector('.qtxt'); pg.wait_for_timeout(900)
+    pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); pg.wait_for_timeout(900)
     w0=pg.evaluate("document.getElementById('stageCv').width")
     pg.click('#menuBtn'); pg.click('[data-opt="low"]'); pg.wait_for_timeout(150); pg.click('#ovlX')
     w1=pg.evaluate("document.getElementById('stageCv').width")
     ok(w1<w0, f'düşük güçte tuval daha küçük ({w0} > {w1})')
-    ok(pg.evaluate("getComputedStyle(document.querySelector('.b-sleep img')).animationName")!='none', 'düşük güçte tilki animasyonu açık')
+    pg.fill('#ans','x'); pg.press('#ans','Enter'); pg.click('#next'); pg.wait_for_timeout(100)
+    ok(pg.evaluate("getComputedStyle(document.querySelector('#fox img')).animationName")!='none', 'düşük güçte tilki animasyonu açık (yürüyüş)')
     # yazım düzeltme: 'endonezia' (genel paketi, bölüm 1, soru 3: Endonezya). Yazarken öneri çıkar, Enter doğrudan kabul eder
     def q3(typ, enter=True):
         pg.evaluate("location.hash='paket-genel'"); pg.wait_for_timeout(200)
@@ -37,7 +38,7 @@ with sync_playwright() as p:
         pg.fill('#ans',typ)
         if enter: pg.press('#ans','Enter'); pg.wait_for_timeout(150)
     q3('endonezia', enter=False)
-    ok(pg.is_visible('#dym') and 'Endonezya' in pg.inner_text('#dym') and 'demek istediniz' in pg.inner_text('#dym'), 'yazım hatasında "bunu mu demek istediniz" önerisi çıkar: '+pg.inner_text('#dym'))
+    ok(pg.is_visible('#dym') and 'Endonezya' in pg.inner_text('#dym') and 'demek istedin' in pg.inner_text('#dym'), 'yazım hatasında "bunu mu demek istedin" önerisi çıkar: '+pg.inner_text('#dym'))
     pg.fill('#ans','endonezya'); ok(not pg.is_visible('#dym'), 'doğru yazımda öneri yok')
     pg.fill('#ans','xyzxyzxyz'); ok(not pg.is_visible('#dym'), 'alakasız yazıda öneri yok')
     pg.fill('#ans','endonzeya'); ok(pg.is_visible('#dym') and 'Endonezya' in pg.inner_text('#dym'), 'harf yer değiştirme (endonzeya) önerilir')
@@ -45,11 +46,11 @@ with sync_playwright() as p:
     ok(pg.evaluate("document.querySelector('.brow').firstElementChild.id")=='skip' and pg.evaluate("document.querySelector('.brow').lastElementChild.type")=='submit', 'PAS GEÇ solda, CEVAPLA sağda')
     q3('endonezia', enter=False)
     pg.press('#ans','Enter'); pg.wait_for_timeout(150)
-    ok(pg.input_value('#ans')=='Endonezya' and pg.query_selector('.rbadge') is None, '1. Enter öneriyi kutuya yazar, göndermez')
+    ok(pg.input_value('#ans')=='Endonezya' and pg.query_selector('.qc:last-child .rbadge') is None, '1. Enter öneriyi kutuya yazar, göndermez')
     pg.press('#ans','Enter'); pg.wait_for_timeout(150)
-    ok(pg.query_selector('#fyes') is None and pg.query_selector('.rbadge') is not None, '2. Enter cevabı onay sormadan gönderir')
-    ok(pg.inner_text('.rname')=='Endonezya', 'Endonezya olarak anlaşıldı')
-    ok('BAŞKA CEVAPLAR' not in pg.inner_text('.rev').upper(), 'sonuçta "Başka cevaplar" yok')
+    ok(pg.query_selector('#fyes') is None and pg.query_selector('.qc:last-child .rbadge') is not None, '2. Enter cevabı onay sormadan gönderir')
+    ok(pg.inner_text('.qc:last-child .rname')=='Endonezya', 'Endonezya olarak anlaşıldı')
+    ok('BAŞKA CEVAPLAR' not in pg.inner_text('.qc:last-child .rev').upper(), 'sonuçta "Başka cevaplar" yok')
     # paylaşım bağlantısı
     pg.click('#menuBtn'); pg.click('[data-opt="link"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
     for n in range(4):

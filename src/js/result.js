@@ -6,7 +6,7 @@ function seri(){
   while(S.daily[ds()]){ n++; d.setUTCDate(d.getUTCDate() - 1); }
   return n;
 }
-/* Oyun sonu patika haritası: 7 cevabın basamak basamak tırmanışı, rakım bölgeleri (stage.js ALT_NAMES) çizgi olarak */
+/* Oyun sonu patika haritası: 7 cevabın basamak basamak yolculuğu, yol bölgeleri (stage.js ALT_NAMES) çizgi olarak */
 function pathMap(ans){
   /* çizim ekranın gerçek genişliğinde (1:1), yazılar her ekranda aynı boyda kalsın */
   var W = Math.max(280, Math.min(820, app.clientWidth - 72)), H = W < 500 ? 170 : 220, L = 74, R = 28, T = 46, B = 26, cum = 0, pts = [[0, 0]];
@@ -14,7 +14,7 @@ function pathMap(ans){
   var top = Math.max(ALT_TOP, cum), step = (W - L - R) / ans.length;
   function X(i){ return Math.round(L + i * step); }
   function Y(m){ return Math.round(H - B - m / top * (H - T - B)); }
-  var g = '<svg class="pmap" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" shape-rendering="crispEdges" role="img" aria-label="Tırmanış: ' +
+  var g = '<svg class="pmap" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" shape-rendering="crispEdges" role="img" aria-label="Yolculuk: ' +
     ans.map(function(a, i){ return (i + 1) + '. soru ' + TIERI[a.tier] + ' +' + a.m + ' m'; }).join(', ') + '">';
   ALT_NAMES.forEach(function(nm, i){ var y = Y(ALT_TOP / 3 * i);
     g += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '" stroke="#1d4532" stroke-width="2" stroke-dasharray="6 6"/>' +
@@ -31,7 +31,7 @@ function pathMap(ans){
 function renderResult(){
   var t = totals(G.ans), tiers = G.ans.map(function(a){ return a.tier; });
   Stage.show(); Stage.setAlt(t.depth, 0);
-  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ESKİ PATİKA','Eski patika') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m rakım · ' + t.score + ' puan · ' + rankOf(t.score) + (S.opt.link ? '\nhttps://metehancill.github.io/tilki/' : '');
+  var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ESKİ PATİKA','Eski patika') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m yol · ' + t.score + ' puan · ' + rankOf(t.score) + (S.opt.link ? '\nhttps://metehancill.github.io/tilki/' : '');
   var today = G.mode === 'gunluk' && !G.stored && G.date === istDate();
   var best = null; G.ans.forEach(function(a){ if(a.tier >= 2 && (!best || a.tier > best.tier)) best = a; });
   var h = STYLE_COMMON + '<style>.resw{margin-top:30vh}' +
@@ -46,7 +46,7 @@ function renderResult(){
     '.racts{display:flex;gap:12px;flex-wrap:wrap}.racts .pbtn{flex:1 1 150px}' +
     '@media(max-width:520px){.unv{font-size:15px}.rhead img{width:48px;height:48px}}</style>';
   h += '<section class="sec resw">' + (G.stored ? '<p class="crumb"><button id="back">&lt; GERİ</button></p>' : '');
-  h += '<div class="card"><div class="tag muted">' + (G.stored ? '' : 'PATİKA TAMAMLANDI · ') + esc(G.title) + ' · ' + esc(G.date ? fmtDate(G.date, false) : G.sub) + '</div>';
+  h += '<div class="card"><div class="tag muted">' + (G.stored ? '' : 'MACERA TAMAMLANDI · ') + esc(G.title) + ' · ' + esc(G.date ? fmtDate(G.date, false) : G.sub) + '</div>';
   h += '<div class="rhead"><img src="' + ICON_URL + '" alt=""><div><div class="unv">' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div>' +
     '<div class="big"><span class="n">' + t.depth + ' m</span> · ' + altZone(t.depth) + '<br>' + t.score + ' / 70 PUAN</div></div></div>';
   h += pathMap(G.ans);

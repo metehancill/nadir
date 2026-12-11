@@ -58,7 +58,7 @@ VIEWS.ana = function(){
   var ds = istDate(), done = S.daily[ds];
   var h = STYLE_COMMON + '<style>' +
   '.hm{min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:96px 0 20px}' +
-  '.hm.out{animation:hmout .55s cubic-bezier(.55,0,.95,.55) forwards}@keyframes hmout{to{transform:translateX(125vw)}}' +
+  '.hm.out{animation:hmout .55s cubic-bezier(.55,0,.95,.55) forwards}@keyframes hmout{to{transform:translateX(-125vw)}}' +
   '.hbox{position:relative;width:min(94vw,540px);background:rgba(7,20,31,.88);border:4px solid #2e5a52;box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:24px 18px 20px}' +
   '.hbox h1{font-size:30px;color:var(--acc);letter-spacing:3px;text-shadow:3px 3px 0 #000}' +
   '.hbox .l1{font-size:26px;margin:12px 0 4px}.hbox .l2{font-size:21px;color:#9cc7a8;margin:0}' +
@@ -70,17 +70,17 @@ VIEWS.ana = function(){
   '</style>';
   h += '<section class="hm" id="hm"><div class="hbox">' + buddyHtml('walk') + '<h1>TİLKİ</h1>' +
     '<p class="l1">Herkes ana yoldan gider. Sen patikayı bul.</p>' +
-    '<p class="l2">7 soru · her soruya 25 sn · nadir cevap seni daha yükseğe çıkarır</p>' +
+    '<p class="l2">7 soru · her soruya 25 sn · nadir cevap seni daha ileri götürür</p>' +
     '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
   if(done){
     h += '<div class="dres">BUGÜN TAMAMLADIN: ' + done.score + ' PUAN · ' + done.depth + ' m<br>' + done.tiers.map(function(x){ return TIEREMO[x]; }).join('') + '</div><button class="pbtn hbtn" id="dSee">SONUCU GÖR</button>';
   } else {
-    h += '<button class="pbtn hbtn" id="dGo">GÜNLÜK PATİKAYA GİR &gt;</button>';
+    h += '<button class="pbtn hbtn" id="dGo">YOLA ÇIK &gt;</button>';
   }
   h += '</div><div class="hlinks">' + (done ? '<button class="pbtn alt" id="dGo">TEKRAR OYNA</button>' : '') +
     '<button class="pbtn alt" data-go="arsiv">ESKİ PATİKALAR</button><button class="pbtn alt" data-go="paketler">FARKLI PATİKALAR</button><button class="pbtn alt" id="dUnl">SINIRSIZ</button></div></section>';
   app.innerHTML = h;
-  /* oyuna girerken ana sayfa sağa kayar, rakım geceye iner; oyun soldan kayarak gelir */
+  /* yola çıkarken ana sayfa sola akar, yol geceye iner; ilk soru belirir */
   function slideOut(fn){
     var hm = $('hm'); sfxClick();
     if(!hm || hm.classList.contains('out')) return;

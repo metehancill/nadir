@@ -29,7 +29,7 @@ with sync_playwright() as p:
     for typed, name, badge in CASES:
         pg.fill('#ans', typed); pg.press('#ans', 'Enter'); pg.wait_for_timeout(120)
         if pg.query_selector('#ans'): pg.press('#ans', 'Enter'); pg.wait_for_timeout(120)   # yazım hatasında 1. Enter öneriyi kutuya yazar, 2. Enter gönderir
-        got_badge, got_name = pg.inner_text('.rbadge'), pg.inner_text('.rname')
+        got_badge, got_name = pg.inner_text('.qc:last-child .rbadge'), pg.inner_text('.qc:last-child .rname')
         good = got_name == name and got_badge.startswith(badge)
         print(('ok    ' if good else 'HATA  ') + f'{typed} -> {got_badge} | {got_name}')
         if not good: fails.append(typed)
