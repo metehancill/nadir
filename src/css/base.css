@@ -1,0 +1,17 @@
+/* Plan: gece ormanı (koyu yeşil) zemin, turuncu tilki vurgusu, sarı ateşböcekleri, piksel çerçeveli paneller, Press Start 2P başlık + VT323 gövde.
+   Düzen: tek sütun, geniş ekranda iki sütunlu paket ızgarası. */
+/*@@FONTS@@*/
+:root{
+  --bg:#06110d; --bg2:#0a1a14; --panel:#0c2018; --panel2:#123124; --line:#2f6b4a;
+  --ink:#eafbe8; --dim:#9cc7a8; --acc:#ff8a3d; --yellow:#ffd23f; --pink:#ff6fb1; --green:#3ddc84; --red:#ff5d73; --blue:#7f8cff; --grey:#6b7a99;
+  --f-pix:'Press Start 2P','Courier New',monospace; --f-body:'VT323','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:22px;line-height:1.25;-webkit-text-size-adjust:100%}
+body{min-height:100%;padding-bottom:40px;background-image:linear-gradient(var(--bg),var(--bg2) 60%,#0b2418)}
+button,input{font:inherit;color:inherit}
+a{color:var(--acc)}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-pix);font-weight:400;line-height:1.5;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+
