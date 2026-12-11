@@ -3,8 +3,10 @@ var DATA = JSON.parse(document.getElementById('data').textContent);
 var PROMPTS = [], PACKS = DATA.packs;
 PACKS.forEach(function(pk, pi){ pk.sections.forEach(function(sec, si){ sec.bps = sec.prompts.map(function(p, qi){
   var bp = buildPrompt(p, DATA.sozluk); bp.pack = pi; bp.sec = si; bp.qi = qi; bp.id = pk.id + ':' + si + ':' + qi; bp.kimlik = p.kimlik; PROMPTS.push(bp); return bp; }); }); });
-/* günlük/sınırsız havuzda bir paketten en çok CAP soru: az paket varken sınır yok (tek paketle günlük 7 soruyu doldurur) */
-var CAP = PACKS.length >= 4 ? 2 : 7;
+/* günlük/sınırsız havuz: "gunluk": false paketler (temalar) girmez, yalnızca kendi patikasında oynanır; geçmiş günler kaymasın */
+var HAVUZ = PROMPTS.filter(function(p){ return PACKS[p.pack].gunluk !== false; });
+/* havuzda bir paketten en çok CAP soru: az paket varken sınır yok (tek paketle günlük 7 soruyu doldurur) */
+var CAP = PACKS.filter(function(pk){ return pk.gunluk !== false; }).length >= 4 ? 2 : 7;
 var PTS = [0,1,3,6,10], MET = [0,10,30,60,100];
 var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR'];
 /* seviye adları: content/nadirlik.json (adlar.seviye_0..4); build gömer */
@@ -108,7 +110,7 @@ function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t =
 function seeded(seedStr){ return mulberry(xmur(seedStr)()); }
 function shuffle(arr, rnd){ var a = arr.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function pickSeven(seedStr){
-  var sh = shuffle(PROMPTS, seeded(seedStr)), cnt = {}, out = [];
+  var sh = shuffle(HAVUZ, seeded(seedStr)), cnt = {}, out = [];
   for(var i = 0; i < sh.length && out.length < 7; i++){ var p = sh[i]; if((cnt[p.pack] || 0) < CAP){ cnt[p.pack] = (cnt[p.pack] || 0) + 1; out.push(p); } }
   return out;
 }

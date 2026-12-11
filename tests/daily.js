@@ -47,5 +47,16 @@ Object.keys(expected).forEach(ds => {
   if (a !== e) { bad++; if (bad <= 5) console.log('FARK', ds, '\n  beklenen:', e, '\n  çıkan   :', a); }
 });
 console.log(`günlük seçim: ${Object.keys(expected).length} gün, ${bad} fark`);
+
+/* "gunluk": false paketler (temalar) havuza girmez: 4 sahte tema eklenince de günler aynı kalmalı (CAP de değişmemeli) */
+const withThemes = JSON.parse(dataJson);
+const base = withThemes.packs[0];
+for (let i = 0; i < 4; i++) withThemes.packs.push(Object.assign(JSON.parse(JSON.stringify(base)), { id: 'tema-test-' + i, gunluk: false }));
+const tctx = { document: { getElementById: () => ({ textContent: JSON.stringify(withThemes) }) } };
+vm.createContext(tctx);
+vm.runInContext(matchSrc + '\n' + setupSrc + '\n' + pickSrc + '\nthis.dailyPrompts = dailyPrompts;', tctx);
+const tbad = days.filter(ds => tctx.dailyPrompts(ds).map(p => p.id).join(',') !== actual[ds].join(',')).length;
+console.log(`gunluk:false tema paketleriyle: ${tbad} fark`);
+if (tbad) bad++;
 if (bad) console.log('Günlük sorular kaydı. Bilerek yaptıysan: node tests/daily.js --write ve PR açıklamasına yaz.');
 process.exit(bad ? 1 : 0);
