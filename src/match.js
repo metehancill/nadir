@@ -8,20 +8,23 @@ function nFold(s) {
   return s;
 }
 function nKey(s) { return nFold(s).replace(/ /g, ''); }
+/* Düzenleme mesafesi; iki harfin yer değiştirmesi ("piramti") tek hata sayılır. max aşılınca max+1 döner. */
 function nLev(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  var prev = [], cur = [], i, j;
+  var pp = [], prev = [], cur = [], i, j, prevMin = 0;
   for (j = 0; j <= b.length; j++) prev[j] = j;
   for (i = 1; i <= a.length; i++) {
     cur = [i];
     var rowMin = i;
     for (j = 1; j <= b.length; j++) {
       var c = a[i - 1] === b[j - 1] ? 0 : 1;
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
-      if (cur[j] < rowMin) rowMin = cur[j];
+      var v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1);
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
     }
-    if (rowMin > max) return max + 1;
-    prev = cur;
+    if (rowMin > max && prevMin > max) return max + 1;
+    pp = prev; prev = cur; prevMin = rowMin;
   }
   return prev[b.length];
 }
