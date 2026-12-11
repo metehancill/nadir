@@ -29,6 +29,30 @@ jobs:
       # sunucu (Turhost PHP): sözdizimi + kayıt doğrulayıcı testi
       - run: for f in server/api/*.php server/test.php; do php -l "$f" || exit 1; done && php server/test.php
 
+  sunucu:
+    name: sunucu
+    runs-on: ubuntu-latest
+    needs: check
+    services:
+      db:
+        image: mariadb:10.6
+        env:
+          MARIADB_ROOT_PASSWORD: kok
+          MARIADB_DATABASE: tilki
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # gece işi uçtan uca: şema, 100 oy, iki çalıştırma (günde bir kez), seviye.json
+      - run: bash server/test-gece.sh
+        env: { DB_HOST: 127.0.0.1, DB_USER: root, DB_PASS: kok, DB_NAME: tilki }
+
   browser:
     name: browser
     runs-on: ubuntu-latest

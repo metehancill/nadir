@@ -1,6 +1,6 @@
 <?php
 // Gece işi: günde bir kez seviyeleri günceller ve seviye.json yazar. Yalnızca komut satırından (cPanel cron), web'den açılamaz.
-// cron: 5 0 * * *  (İstanbul 00:05; sunucu saati farklıysa ona göre)  php ~/public_html/api/gece.php
+// cron: 0 0 * * *  (İstanbul 00:00, günlük patika değişirken; sunucu saati farklıysa ona göre)  php ~/public_html/api/gece.php
 // Kurallar: CLAUDE.md > Nadirlik. Aynı İstanbul gününde ikinci çalıştırma seviyeleri değiştirmez, yalnızca seviye.json'ı yeniden yazar.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require __DIR__ . '/ortak.php';

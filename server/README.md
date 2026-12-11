@@ -32,7 +32,7 @@ Derlemeden gelenler (`npm run build` > `dist/`): `index.html` (oyun), `api/nadir
    ```
    /usr/local/bin/php /home/KULLANICI/public_html/api/gece.php
    ```
-   Zaman: her gün 00:05 İstanbul. Sunucu saati İstanbul değilse farkı ekle (cron sunucu saatiyle çalışır; betik günü yine İstanbul'a göre hesaplar). PHP yolu farklıysa cPanel > Cron Jobs sayfasındaki örnekten al.
+   Zaman: her gün 00:00 İstanbul (günlük patika değiştiği an; oyun bugünün patikası başlarken `seviye.json` eskiyse yeniden okur). Sunucu saati İstanbul değilse farkı ekle (cron sunucu saatiyle çalışır; betik günü yine İstanbul'a göre hesaplar). PHP yolu farklıysa cPanel > Cron Jobs sayfasındaki örnekten al.
 8. **Dene:** Cron Jobs'ta geçici olarak "her dakika" kur ya da cPanel > Terminal'de komutu elle çalıştır. Beklenen çıktı: `2027-01-02: 0 cevabın seviyesi değişti`. İkinci çalıştırma: `bugün zaten çalıştı`. `https://tilkigame.com/api/seviye.json` açılmalı.
 
 `UC` (oyundaki toplama adresi) bu adımlardan sonra bile **boş kalır**: önce gerçek SSL, hukukçu onaylı KVKK metni ve oyunda bilgi notu (bkz. `CLAUDE.md` > Yayın).

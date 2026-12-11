@@ -152,11 +152,15 @@ var UC = ''; /* toplama ucu, ör. https://tilkigame.com/api */
 function ucOn(){ try { return !!UC && location.hostname === new URL(UC).hostname; } catch(e){ return false; } }
 /* Güncel seviyeler: sunucunun gece işi (server/api/gece.php) seviye.json yazar; yalnızca UC ile aynı alan adında okunur.
  * Biçim: {gun, sorular:{kimlik:{cevapAnahtari:seviye}}}. Okunamazsa içerik dosyalarındaki seviyeler kalır. Kilitli (1!) cevaba dokunulmaz. */
+var SEVGUN = ''; /* okunan seviye.json'un günü; bugünün günlük patikası başlarken eskiyse yeniden okunur */
 function seviyeYukle(){
   if(!ucOn() || !window.fetch) return;
   fetch(UC + '/seviye.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     var sq = d && d.sorular; if(!sq || typeof sq !== 'object') return;
-    PROMPTS.forEach(function(bp){ var q = sq[bp.kimlik]; if(q) bp.entries.forEach(function(e){ var t = q[nKey(e.name)]; if(!e.kilit && t >= 1 && t <= 4 && t === (t | 0)) e.tier = t; }); });
+    SEVGUN = String(d.gun || '');
+    PROMPTS.forEach(function(bp){ var q = sq[bp.kimlik] || {}; bp.entries.forEach(function(e){
+      if(e.t0 === undefined) e.t0 = e.tier; /* içerik seviyesi */
+      var t = q[nKey(e.name)]; e.tier = !e.kilit && t >= 1 && t <= 4 && t === (t | 0) ? t : e.t0; }); });
   }).catch(function(){});
 }
 seviyeYukle();
@@ -236,7 +240,7 @@ function untilMidnight(){
 
 /* ---------- oyun durumu ---------- */
 var G = null;
-function startGame(o){ G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
+function startGame(o){ if(o.mode === 'gunluk' && o.date === istDate() && SEVGUN !== o.date) seviyeYukle(); G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
 function totals(ans){ var s = 0, m = 0; ans.forEach(function(a){ s += a.pts; m += a.m; }); return {score:s, depth:m}; }
 
 /* ---------- görünümler ---------- */

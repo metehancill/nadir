@@ -69,7 +69,7 @@ with sync_playwright() as p:
     d = r[0]['d'] if r else {}
     ok(sorted(d) == sorted(['v', 'gun', 'soru', 'mod', 'anahtar', 'cevap', 'seviye', 'sure', 'cihaz']), 'kayıt alanları: ' + str(sorted(d)))
     ok(d.get('soru') == kim and d.get('mod') == 'gunluk' and d.get('v') == 1, f'soru kimliği ve mod ({d.get("soru")}, {d.get("mod")})')
-    ok(pg.istek == ['https://tilkigame.com/api/seviye.json'], 'seviye.json bir kez okunur')
+    ok(pg.istek and set(pg.istek) == {'https://tilkigame.com/api/seviye.json'}, 'seviye.json aynı alan adından okunur')
     kilitli = CEVAPLAR[kim].get(d.get('cevap'), [0, 0])[1]
     ok(d.get('seviye') == (CEVAPLAR[kim][d.get('cevap')][0] if kilitli else 4), f'seviye.json seviyeyi değiştirir (kilitli değilse 4): {d.get("seviye")}')
     ok(d.get('cevap') and d.get('seviye', 0) >= 1 and re.fullmatch(r'[a-z0-9]+', d.get('anahtar', '')), f'cevap/seviye/anahtar ({d.get("cevap")}, {d.get("seviye")})')
@@ -81,6 +81,12 @@ with sync_playwright() as p:
     pg.click('#menuBtn'); pg.click('[data-opt="veri"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
     answer(pg, 'zzzqqq')
     ok(len(recs(pg)) == 2, 'VERİ PAYLAŞIMI kapalı: kayıt gönderilmez')
+    pg.close()
+    # 4) eski günün seviye.json'u: bugünün günlük patikası başlarken yeniden okunur
+    pg = page(b, 'https://tilkigame.com/', HTML_UC)
+    ok(len(pg.istek) == 1, 'açılışta bir okuma')
+    pg.click('#dGo'); pg.wait_for_selector('.qtxt'); pg.wait_for_timeout(200)
+    ok(len(pg.istek) == 2, f'seviye.json eski günlü: günlük başlarken yeniden okunur ({len(pg.istek)})')
     pg.close()
     b.close()
 print('ERRS', errs, 'FAILS', fails)
