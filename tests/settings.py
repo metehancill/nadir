@@ -17,9 +17,9 @@ with sync_playwright() as p:
     ok(pg.query_selector('#menuBtn svg') is not None, 'menü düğmesi çark simgesi')
     pg.click('#menuBtn'); pg.wait_for_timeout(100)
     txt=pg.inner_text('#optList').upper()
-    for k in ['DÜŞÜK GÜÇ','CEVAP DÜZELTME','REDDEDİLEN','PAYLAŞIM BAĞLANTISI']: ok(k in txt, 'ayar var: '+k)
+    for k in ['DÜŞÜK GÜÇ','PAYLAŞIM BAĞLANTISI']: ok(k in txt, 'ayar var: '+k)
     ok('RENK' not in txt and 'COLORBLIND' not in txt, 'renk körlüğü ayarı yok')
-    ok(pg.get_attribute('[data-opt="fix"]','aria-checked')=='true', 'cevap düzeltme varsayılan açık')
+    ok('CEVAP DÜZELTME' not in txt and 'REDDEDİLEN' not in txt, 'eski cevap düzeltme ayarları kalktı')
     # düşük güç: tuval küçülür, animasyonlar (tilki) açık kalır
     pg.click('#ovlX'); pg.wait_for_timeout(50)
     pg.click('#dGo'); pg.wait_for_selector('.qtxt'); pg.wait_for_timeout(900)
@@ -28,28 +28,24 @@ with sync_playwright() as p:
     w1=pg.evaluate("document.getElementById('stageCv').width")
     ok(w1<w0, f'düşük güçte tuval daha küçük ({w0} > {w1})')
     ok(pg.evaluate("getComputedStyle(document.querySelector('.b-sleep img')).animationName")!='none', 'düşük güçte tilki animasyonu açık')
-    # cevap düzeltme: 'endonezia' (genel paketi, bölüm 1, soru 3: Endonezya) bulanık eşleşir
-    def q3(typ):
+    # yazım düzeltme: 'endonezia' (genel paketi, bölüm 1, soru 3: Endonezya). Yazarken öneri çıkar, Enter doğrudan kabul eder
+    def q3(typ, enter=True):
         pg.evaluate("location.hash='paket-genel'"); pg.wait_for_timeout(200)
         pg.click('[data-sec="0"]'); pg.wait_for_timeout(300)
         for a in ['ARJANTIN','ANKARA']:
             pg.fill('#ans',a); pg.press('#ans','Enter'); pg.wait_for_timeout(120); pg.click('#next'); pg.wait_for_timeout(100)
-        pg.fill('#ans',typ); pg.press('#ans','Enter'); pg.wait_for_timeout(150)
+        pg.fill('#ans',typ)
+        if enter: pg.press('#ans','Enter'); pg.wait_for_timeout(150)
+    q3('endonezia', enter=False)
+    ok(pg.is_visible('#dym') and 'Endonezya' in pg.inner_text('#dym') and 'demek istediniz' in pg.inner_text('#dym'), 'yazım hatasında "bunu mu demek istediniz" önerisi çıkar: '+pg.inner_text('#dym'))
+    pg.fill('#ans','endonezya'); ok(not pg.is_visible('#dym'), 'doğru yazımda öneri yok')
+    pg.fill('#ans','xyzxyzxyz'); ok(not pg.is_visible('#dym'), 'alakasız yazıda öneri yok')
+    pg.fill('#ans','endonzeya'); ok(pg.is_visible('#dym') and 'Endonezya' in pg.inner_text('#dym'), 'harf yer değiştirme (endonzeya) önerilir')
+    pg.click('#dym'); ok(pg.input_value('#ans')=='Endonezya' and not pg.is_visible('#dym'), 'öneriye tıklayınca cevap kutusu doldurulur')
     q3('endonezia')
-    ok(pg.query_selector('#fyes') is not None, 'bulanık cevapta onay sorusu çıkar')
-    ok(pg.query_selector('.rbadge') is None, 'onaydan önce puanlanmaz')
-    pg.click('#fno'); pg.wait_for_timeout(100)
-    ok(pg.input_value('#ans')=='endonezia', 'HAYIR: cevap kutusu korunur (temizleme kapalı)')
-    pg.press('#ans','Enter'); pg.wait_for_timeout(100); pg.click('#fyes'); pg.wait_for_timeout(150)
-    ok(pg.query_selector('.rbadge') is not None, 'EVET: cevap puanlanır')
-    # temizleme açıkken HAYIR kutuyu boşaltır
-    pg.click('#menuBtn'); pg.click('[data-opt="clr"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
-    q3('endonezia'); pg.click('#fno'); pg.wait_for_timeout(100)
-    ok(pg.input_value('#ans')=='', 'HAYIR + temizle açık: kutu boş')
-    # düzeltme kapalıyken hemen puanlanır
-    pg.click('#menuBtn'); pg.click('[data-opt="fix"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
-    q3('endonezia')
-    ok(pg.query_selector('#fyes') is None and pg.query_selector('.rbadge') is not None, 'düzeltme kapalı: onay sorulmaz, hemen puanlanır')
+    ok(pg.query_selector('#fyes') is None and pg.query_selector('.rbadge') is not None, 'Enter ile gönderilen yazım hatalı cevap onay sorulmadan puanlanır')
+    ok(pg.inner_text('.rname')=='Endonezya', 'Endonezya olarak anlaşıldı')
+    ok('BAŞKA CEVAPLAR' not in pg.inner_text('.rev').upper(), 'sonuçta "Başka cevaplar" yok')
     # paylaşım bağlantısı
     pg.click('#menuBtn'); pg.click('[data-opt="link"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
     for n in range(4):
@@ -58,10 +54,10 @@ with sync_playwright() as p:
     ok('metehancill.github.io/tilki' in pg.inner_text('#shr'), 'paylaşım bağlantısı sonuca eklenir')    # kayıt kalıcılığı
     pg.reload(); pg.wait_for_timeout(300)
     st=pg.evaluate("JSON.parse(localStorage.getItem('nadir.v1')).opt")
-    ok(st['low'] is True and st['fix'] is False and st['clr'] is True, 'ayarlar kayıtlı: '+str(st))
+    ok(st['low'] is True and st['link'] is True, 'ayarlar kayıtlı: '+str(st))
     # eski kayıt (opt yok) yüklenir
     pg.evaluate("var o=JSON.parse(localStorage.getItem('nadir.v1')); delete o.opt; localStorage.setItem('nadir.v1',JSON.stringify(o))"); pg.reload(); pg.wait_for_timeout(300)
-    pg.click('#menuBtn'); ok(pg.get_attribute('[data-opt="fix"]','aria-checked')=='true', 'eski kayıt: varsayılan ayarlar gelir')
+    pg.click('#menuBtn'); ok(pg.get_attribute('[data-opt="low"]','aria-checked')=='false' and pg.get_attribute('[data-opt="link"]','aria-checked')=='false', 'eski kayıt: varsayılan ayarlar gelir')
     b.close()
 print('ERRS',errs, 'FAILS',fails)
 sys.exit(1 if (errs or fails) else 0)

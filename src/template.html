@@ -141,7 +141,7 @@ var app = $('app');
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
 var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, opt: {}, cihaz: '' };
-var OPT0 = { low: false, fix: true, clr: false, link: false, veri: true };
+var OPT0 = { low: false, link: false, veri: true };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
 if(!S.opt || typeof S.opt !== 'object') S.opt = {};
 for(var ok in OPT0) if(typeof S.opt[ok] !== 'boolean') S.opt[ok] = OPT0[ok];
@@ -537,7 +537,8 @@ VIEWS.oyun = function(){
   '.rbadge{display:inline-block;font-family:var(--f-pix);font-size:10px;line-height:1.5;color:#06110d;background:var(--rc);padding:8px 10px;margin-bottom:12px}' +
   '.slogan{font-family:var(--f-pix);font-size:13px;line-height:1.7;color:var(--rc);margin:0 0 12px;text-shadow:2px 2px 0 #000;text-wrap:balance}' +
   '.rname{font-size:30px;margin:0 0 6px;overflow-wrap:anywhere}.rpts{font-family:var(--f-pix);font-size:12px;color:var(--yellow);line-height:1.8;margin-bottom:10px}' +
-  '.others{margin:10px 0 16px}.others span{display:inline-block;border:3px solid var(--line);padding:2px 8px;margin:0 8px 8px 0}' +
+  '.lrow{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:6px;min-height:30px}.lrow label{display:block}' +
+  '.dym{font:inherit;font-size:19px;line-height:1.2;color:#1a1205;background:var(--acc);border:0;padding:3px 9px;cursor:pointer;text-align:left}.dym[hidden]{display:none}.dym:focus-visible{outline:3px solid var(--ink);outline-offset:2px}' +
   '.hz{display:block;font-family:var(--f-pix);font-size:10px;line-height:1.4;color:#9cc7a8;margin-top:6px}' +
   '.tip{border:3px solid var(--acc);background:rgba(255,138,43,.1);padding:8px 10px;margin:0 0 14px}.tip b{display:block;font-family:var(--f-pix);font-size:11px;line-height:1.6;font-weight:400;color:var(--acc)}.tip span{display:block;font-size:19px;line-height:1.15;color:#cfe3d8;margin-top:4px}' +
   /* rakım ölçer: sade, ince çizgi; geniş ekranda sol kenarda dikey, dar ekranda HUD altında yatay. Sayı ve bölge adı HUD'da */
@@ -558,7 +559,7 @@ VIEWS.oyun = function(){
   var front = '<div class="fc front card qbox" style="--qc:' + col + '">', back = '';
   if(!review){
     front += '<div class="tm" aria-label="Kalan süre"><div class="tbar"><i id="tf"></i></div><b id="ts">' + READSEC + '</b></div>' + (G.i === 0 ? '<div class="tip"><b>EN NADİR CEVABI YAZ!</b><span>Herkesin bildiği az, kimsenin aklına gelmeyen çok rakım kazandırır.</span></div>' : '') + '<div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>' +
-      '<form id="f" autocomplete="off"><label class="muted" for="ans" style="display:block;margin-bottom:6px">Cevabın</label><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
+      '<form id="f" autocomplete="off"><div class="lrow"><label class="muted" for="ans">Cevabın</label><button class="dym" id="dym" type="button" hidden aria-live="polite"></button></div><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
       '<div class="brow"><button class="pbtn" type="submit">CEVAPLA</button><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button></div></form>' +
       (G.i === 0 ? '' : '<p class="hint">&gt; nadir cevap seni daha yükseğe çıkarır &lt;</p>') + '</div>';
   } else {
@@ -573,8 +574,7 @@ VIEWS.oyun = function(){
     } else {
       back += '<p class="rname">' + (a.timeout ? 'Süre doldu' : 'Pas geçtin') + '</p><div class="rpts">+0 PUAN</div>';
     }
-    back += '<div class="muted">Başka cevaplar:</div><div class="others">' + otherAnswers(bp, e).map(function(o){ return '<span style="border-color:' + TIERC[o.tier] + '">' + esc(o.name) + '</span>'; }).join('') + '</div>' +
-      '<button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
+    back += '<button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
   }
   var bst = !review ? 'sleep' : (!ra.tier ? 'sleep' : (already ? 'rest' : GAIT[ra.tier].st));
   var gcls = 'grp' + (!review ? ((G.i > 0 || G.fromHome) ? ' enter' : ' pop-in') : ''); G.fromHome = false;
@@ -585,6 +585,14 @@ VIEWS.oyun = function(){
   if(!review){
     var inp = $('ans'); inp.focus({preventScroll:true});
     $('f').addEventListener('submit', function(ev){ ev.preventDefault(); if(!inp.value.trim()){ inp.focus(); return; } submitAnswer(inp.value); });
+    /* "bunu mu demek istediniz?": yazım hatalı ama bir cevaba yakın giriş için anlaşılan cevabı gösterir; Enter zaten bunu kabul eder */
+    var dym = $('dym'), dymName = '';
+    inp.addEventListener('input', function(){
+      var r = inp.value.trim() ? matchAnswer(bp, inp.value) : null;
+      if(r && r.fuzzy){ dymName = r.entry.name; dym.textContent = 'bunu mu demek istediniz: ' + dymName + '?'; dym.hidden = false; }
+      else { dymName = ''; dym.hidden = true; }
+    });
+    dym.addEventListener('click', function(){ if(!dymName) return; inp.value = dymName; dym.hidden = true; inp.focus(); });
     $('skip').addEventListener('click', function(){ submitAnswer(''); });
     startTimer();
   } else {
@@ -613,28 +621,9 @@ VIEWS.oyun = function(){
     else { nx.disabled = true; setTimeout(function(){ nx.disabled = false; if(document.body.contains(nx)) nx.focus({preventScroll:true}); }, 780); }
   }
 };
-function otherAnswers(bp, cur){
-  var out = [], by = {1:[],2:[],3:[],4:[]};
-  bp.entries.forEach(function(e){ if(e !== cur) by[e.tier].push(e); });
-  [1,2,3,4].forEach(function(t){ if(by[t].length){ out.push(by[t][(bp.q.length + t * 3) % by[t].length]); } });
-  return out;
-}
-/* yazım hatalı cevap: ayar açıksa puanlamadan önce "şunu mu demek istedin?" diye sorar (süre işlemeye devam eder; süre bitince olduğu gibi gönderilir) */
-function offerFix(txt, r){
-  var f = $('f'); if(!f || $('fix')) return;
-  f.style.display = 'none';
-  var d = document.createElement('div'); d.id = 'fix'; d.style.marginTop = '4px';
-  d.innerHTML = '<p class="muted" style="margin:0 0 6px">Cevabını şöyle anladık:</p><p class="rname">' + esc(r.entry.name) + '</p><p class="muted" style="margin:0">Sen "' + esc(txt.trim()) + '" yazdın. Doğru mu?</p>' +
-    '<div class="brow"><button class="pbtn" id="fyes" type="button">EVET</button><button class="pbtn alt" id="fno" type="button">HAYIR, DÜZENLE</button></div>';
-  f.parentNode.insertBefore(d, f.nextSibling);
-  $('fyes').addEventListener('click', function(){ submitAnswer(txt, false, true); });
-  $('fno').addEventListener('click', function(){ d.remove(); f.style.display = ''; var i = $('ans'); if(S.opt.clr) i.value = ''; i.focus(); });
-  $('fyes').focus();
-}
-function submitAnswer(txt, timed, force){
+function submitAnswer(txt, timed){
   if(!G || G.phase !== 'ask') return;
   var bp = G.prompts[G.i], r = txt.trim() ? matchAnswer(bp, txt) : null;
-  if(r && r.fuzzy && S.opt.fix && !timed && !force){ offerFix(txt, r); return; }
   clearInterval(TM);
   var tier = r ? r.entry.tier : 0;
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
@@ -746,8 +735,6 @@ $('menuList').addEventListener('click', function(ev){
 var OPTS = [
   ['snd', 'SES', 'Oyun sesleri ve efektler.'],
   ['low', 'DÜŞÜK GÜÇ MODU', 'Daha hafif arka plan: daha az piksel, daha az parçacık. Tilki ve soru animasyonları açık kalır.'],
-  ['fix', 'CEVAP DÜZELTME', 'Yazım hatalı cevabı puanlamadan önce sana gösterir. Kapalıyken hemen kabul edilir.'],
-  ['clr', 'REDDEDİLEN GİRİŞİ TEMİZLE', 'Önerilen düzeltmeyi reddedince cevap kutusunu boşaltır.'],
   ['link', 'PAYLAŞIM BAĞLANTISI', 'Paylaştığın sonucun altına Tilki bağlantısı ekler.']
 ].concat(ucOn() ? [['veri', 'VERİ PAYLAŞIMI', 'Cevapların adsız olarak sayılır; gerçek nadirlik bundan hesaplanır. Ad, e-posta ya da konum gönderilmez.']] : []);
 function optOn(k){ return k === 'snd' ? S.sound : S.opt[k]; }

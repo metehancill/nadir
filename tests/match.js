@@ -24,3 +24,11 @@ assert.strictEqual(M.matchAnswer(lik, 'güzellik'), null, 'sonu "lik" olan kelim
 const noDict = M.buildPrompt({ q: 'x', exact: true, a: ['1:Balık'] });
 assert.strictEqual(M.matchAnswer(noDict, 'Abacılık'), null, 'sozluk alanı yoksa sözlük kullanılmaz');
 console.log('sözlük: tamam (' + S.lik.length + ' + ' + S.siz.length + ' kelime)');
+
+/* yer değiştirmiş harfler tek hata sayılır: "piramti" -> "piramit" */
+const harika = M.buildPrompt({ q: 'x', a: ['1:Keops Piramidi|piramit', '2:Taj Mahal', '3:Petra', '3:Çin Seddi'] });
+const rp = M.matchAnswer(harika, 'piramti');
+assert.ok(rp && rp.fuzzy && rp.entry.name === 'Keops Piramidi', 'yer değiştirme (piramti) düzeltilir');
+assert.ok(M.matchAnswer(harika, 'tac mahal') && M.matchAnswer(harika, 'taj mhal').fuzzy, 'eksik harf düzeltilir');
+assert.strictEqual(M.matchAnswer(harika, 'piramiiit'), null, 'iki hata fazla (kısa anahtarlarda toleransı aşar)');
+console.log('yazım düzeltme: tamam');

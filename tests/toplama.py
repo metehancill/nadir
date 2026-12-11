@@ -39,7 +39,6 @@ def answer(pg, txt):
     if txt: pg.fill('#ans', txt); pg.press('#ans', 'Enter')
     else: pg.click('#skip')
     pg.wait_for_timeout(150)
-    if pg.query_selector('#fyes'): pg.click('#fyes'); pg.wait_for_timeout(150)
     pg.click('#next'); pg.wait_for_timeout(200)
 
 def recs(pg): return pg.evaluate('window.__rec')

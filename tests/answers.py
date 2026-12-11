@@ -28,7 +28,6 @@ with sync_playwright() as p:
     pg.click('[data-sec="0"]'); pg.wait_for_timeout(200)
     for typed, name, badge in CASES:
         pg.fill('#ans', typed); pg.press('#ans', 'Enter'); pg.wait_for_timeout(120)
-        if pg.query_selector('#fyes'): pg.click('#fyes'); pg.wait_for_timeout(120)   # cevap düzeltme onayı
         got_badge, got_name = pg.inner_text('.rbadge'), pg.inner_text('.rname')
         good = got_name == name and got_badge.startswith(badge)
         print(('ok    ' if good else 'HATA  ') + f'{typed} -> {got_badge} | {got_name}')
