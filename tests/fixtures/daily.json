@@ -1,3836 +1,3836 @@
 {
  "2026-11-01": [
-  "genel:6:2",
-  "genel:2:3",
-  "genel:3:2",
-  "genel:8:0",
-  "genel:0:6",
-  "genel:4:2",
-  "genel:3:3"
+  "genel:10:1",
+  "genel:1:5",
+  "genel:19:4",
+  "genel:7:0",
+  "genel:11:3",
+  "genel:2:4",
+  "genel:13:2"
  ],
  "2026-11-02": [
-  "genel:3:2",
-  "genel:4:4",
-  "genel:9:5",
-  "genel:1:6",
-  "genel:2:0",
-  "genel:9:3",
-  "genel:6:0"
+  "genel:10:3",
+  "genel:9:6",
+  "genel:1:3",
+  "genel:19:3",
+  "genel:15:2",
+  "genel:3:5",
+  "genel:10:0"
  ],
  "2026-11-03": [
-  "genel:8:1",
-  "genel:4:2",
-  "genel:1:6",
-  "genel:3:3",
-  "genel:9:0",
-  "genel:3:5",
-  "genel:7:5"
+  "genel:21:0",
+  "genel:4:3",
+  "genel:6:3",
+  "genel:5:6",
+  "genel:8:6",
+  "genel:19:2",
+  "genel:4:5"
  ],
  "2026-11-04": [
-  "genel:3:0",
-  "genel:3:2",
-  "genel:5:4",
-  "genel:4:0",
-  "genel:2:4",
-  "genel:3:4",
-  "genel:5:3"
+  "genel:16:5",
+  "genel:18:5",
+  "genel:19:0",
+  "genel:16:2",
+  "genel:1:5",
+  "genel:5:1",
+  "genel:18:4"
  ],
  "2026-11-05": [
-  "genel:0:6",
-  "genel:8:3",
-  "genel:6:4",
-  "genel:4:0",
-  "genel:5:5",
-  "genel:2:4",
-  "genel:8:1"
+  "genel:17:4",
+  "genel:13:5",
+  "genel:3:3",
+  "genel:10:6",
+  "genel:10:3",
+  "genel:3:1",
+  "genel:13:6"
  ],
  "2026-11-06": [
-  "genel:3:1",
-  "genel:7:4",
-  "genel:7:5",
-  "genel:0:0",
-  "genel:8:6",
+  "genel:14:5",
+  "genel:2:5",
   "genel:2:0",
-  "genel:6:1"
+  "genel:12:6",
+  "genel:15:0",
+  "genel:8:2",
+  "genel:11:0"
  ],
  "2026-11-07": [
-  "genel:3:4",
-  "genel:2:3",
-  "genel:1:1",
-  "genel:4:0",
-  "genel:8:2",
-  "genel:6:0",
-  "genel:2:6"
- ],
- "2026-11-08": [
-  "genel:8:1",
-  "genel:6:5",
-  "genel:5:5",
-  "genel:2:1",
-  "genel:1:6",
-  "genel:3:3",
-  "genel:6:1"
- ],
- "2026-11-09": [
-  "genel:0:0",
-  "genel:0:1",
-  "genel:4:0",
-  "genel:9:1",
-  "genel:3:0",
-  "genel:6:0",
-  "genel:9:0"
- ],
- "2026-11-10": [
-  "genel:5:0",
-  "genel:6:3",
-  "genel:8:5",
-  "genel:9:2",
-  "genel:2:6",
-  "genel:5:1",
-  "genel:4:2"
- ],
- "2026-11-11": [
-  "genel:2:3",
-  "genel:7:5",
-  "genel:4:4",
-  "genel:6:2",
-  "genel:6:4",
-  "genel:5:3",
-  "genel:8:3"
- ],
- "2026-11-12": [
-  "genel:6:4",
-  "genel:0:4",
-  "genel:7:0",
-  "genel:7:6",
-  "genel:8:1",
-  "genel:4:2",
-  "genel:5:3"
- ],
- "2026-11-13": [
-  "genel:1:1",
-  "genel:2:4",
-  "genel:0:3",
-  "genel:9:1",
-  "genel:3:6",
-  "genel:4:6",
-  "genel:2:6"
- ],
- "2026-11-14": [
-  "genel:4:6",
-  "genel:2:2",
-  "genel:5:3",
-  "genel:0:5",
-  "genel:9:5",
-  "genel:8:3",
-  "genel:4:0"
- ],
- "2026-11-15": [
-  "genel:5:4",
-  "genel:7:3",
-  "genel:7:0",
-  "genel:4:0",
-  "genel:4:4",
-  "genel:8:6",
-  "genel:1:3"
- ],
- "2026-11-16": [
-  "genel:3:2",
-  "genel:2:4",
-  "genel:1:2",
-  "genel:2:6",
-  "genel:3:4",
-  "genel:1:5",
-  "genel:8:1"
- ],
- "2026-11-17": [
-  "genel:7:3",
-  "genel:3:5",
-  "genel:1:0",
-  "genel:6:1",
-  "genel:9:4",
-  "genel:0:5",
-  "genel:5:6"
- ],
- "2026-11-18": [
-  "genel:6:3",
-  "genel:7:1",
-  "genel:9:2",
-  "genel:9:0",
-  "genel:4:2",
-  "genel:9:4",
-  "genel:4:5"
- ],
- "2026-11-19": [
-  "genel:1:3",
-  "genel:7:2",
-  "genel:2:2",
-  "genel:5:5",
-  "genel:8:4",
-  "genel:2:1",
-  "genel:0:0"
- ],
- "2026-11-20": [
-  "genel:7:3",
-  "genel:3:4",
-  "genel:3:5",
-  "genel:4:1",
-  "genel:8:2",
-  "genel:8:5",
-  "genel:5:5"
- ],
- "2026-11-21": [
-  "genel:7:2",
-  "genel:4:4",
   "genel:9:3",
-  "genel:2:1",
-  "genel:7:0",
-  "genel:3:1",
-  "genel:1:0"
- ],
- "2026-11-22": [
-  "genel:9:0",
-  "genel:5:1",
-  "genel:4:4",
-  "genel:9:4",
-  "genel:1:0",
-  "genel:6:5",
-  "genel:4:5"
- ],
- "2026-11-23": [
-  "genel:1:3",
-  "genel:1:5",
-  "genel:2:5",
-  "genel:9:3",
-  "genel:8:4",
-  "genel:4:2",
-  "genel:6:4"
- ],
- "2026-11-24": [
-  "genel:4:0",
-  "genel:3:1",
-  "genel:9:5",
-  "genel:5:1",
-  "genel:5:6",
-  "genel:3:6",
-  "genel:0:4"
- ],
- "2026-11-25": [
-  "genel:5:5",
-  "genel:1:4",
-  "genel:5:6",
-  "genel:6:4",
-  "genel:0:4",
-  "genel:4:2",
-  "genel:4:0"
- ],
- "2026-11-26": [
-  "genel:5:1",
-  "genel:8:2",
-  "genel:7:2",
-  "genel:5:4",
-  "genel:0:6",
-  "genel:0:1",
-  "genel:6:2"
- ],
- "2026-11-27": [
-  "genel:1:6",
-  "genel:2:2",
-  "genel:9:2",
-  "genel:0:3",
-  "genel:0:2",
-  "genel:5:3",
-  "genel:1:3"
- ],
- "2026-11-28": [
-  "genel:5:2",
-  "genel:1:3",
-  "genel:2:3",
-  "genel:7:3",
-  "genel:0:3",
-  "genel:5:1",
-  "genel:4:2"
- ],
- "2026-11-29": [
-  "genel:4:6",
-  "genel:8:5",
-  "genel:2:4",
-  "genel:0:5",
-  "genel:6:0",
-  "genel:9:4",
-  "genel:6:3"
- ],
- "2026-11-30": [
-  "genel:9:2",
-  "genel:9:4",
-  "genel:8:3",
-  "genel:2:2",
-  "genel:7:0",
-  "genel:6:5",
-  "genel:9:0"
- ],
- "2026-12-01": [
-  "genel:0:4",
-  "genel:0:0",
-  "genel:1:5",
-  "genel:1:1",
-  "genel:4:4",
-  "genel:2:2",
-  "genel:0:5"
- ],
- "2026-12-02": [
-  "genel:3:0",
-  "genel:6:4",
-  "genel:0:5",
+  "genel:19:3",
+  "genel:19:5",
   "genel:4:1",
-  "genel:4:5",
-  "genel:1:0",
-  "genel:6:5"
- ],
- "2026-12-03": [
-  "genel:1:4",
-  "genel:2:0",
-  "genel:6:4",
-  "genel:7:1",
-  "genel:8:0",
-  "genel:7:3",
-  "genel:6:6"
- ],
- "2026-12-04": [
-  "genel:7:5",
-  "genel:1:5",
-  "genel:8:2",
-  "genel:6:1",
-  "genel:2:1",
-  "genel:0:6",
-  "genel:9:4"
- ],
- "2026-12-05": [
-  "genel:7:2",
-  "genel:4:6",
-  "genel:1:4",
-  "genel:8:5",
-  "genel:8:3",
-  "genel:9:5",
-  "genel:2:3"
- ],
- "2026-12-06": [
-  "genel:0:5",
-  "genel:9:1",
-  "genel:1:6",
-  "genel:7:5",
-  "genel:9:0",
-  "genel:3:6",
-  "genel:9:3"
- ],
- "2026-12-07": [
-  "genel:2:5",
-  "genel:8:6",
-  "genel:6:4",
-  "genel:8:2",
-  "genel:4:5",
-  "genel:9:6",
-  "genel:5:5"
- ],
- "2026-12-08": [
-  "genel:2:6",
-  "genel:3:3",
-  "genel:1:4",
-  "genel:6:1",
-  "genel:1:6",
-  "genel:7:1",
-  "genel:8:5"
- ],
- "2026-12-09": [
-  "genel:6:2",
-  "genel:2:1",
-  "genel:0:3",
-  "genel:7:5",
-  "genel:0:6",
-  "genel:2:3",
-  "genel:5:2"
- ],
- "2026-12-10": [
-  "genel:6:4",
-  "genel:1:6",
-  "genel:4:0",
-  "genel:5:1",
-  "genel:5:2",
-  "genel:6:3",
-  "genel:6:5"
- ],
- "2026-12-11": [
-  "genel:6:0",
-  "genel:5:4",
-  "genel:6:1",
-  "genel:2:4",
-  "genel:8:1",
-  "genel:3:5",
-  "genel:9:3"
- ],
- "2026-12-12": [
-  "genel:9:6",
-  "genel:4:1",
-  "genel:1:1",
-  "genel:4:0",
-  "genel:8:0",
-  "genel:8:2",
-  "genel:8:1"
- ],
- "2026-12-13": [
-  "genel:2:4",
-  "genel:4:6",
-  "genel:4:2",
-  "genel:5:4",
-  "genel:4:5",
-  "genel:2:2",
-  "genel:7:1"
- ],
- "2026-12-14": [
-  "genel:8:5",
-  "genel:3:1",
-  "genel:2:4",
-  "genel:0:6",
-  "genel:8:4",
-  "genel:2:2",
-  "genel:7:1"
- ],
- "2026-12-15": [
-  "genel:7:0",
-  "genel:3:1",
-  "genel:3:2",
-  "genel:7:3",
-  "genel:4:4",
-  "genel:5:4",
-  "genel:2:5"
- ],
- "2026-12-16": [
-  "genel:9:3",
-  "genel:9:4",
-  "genel:3:0",
-  "genel:1:3",
   "genel:6:5",
-  "genel:0:5",
+  "genel:9:0",
   "genel:4:3"
  ],
- "2026-12-17": [
-  "genel:7:0",
-  "genel:6:5",
-  "genel:1:6",
-  "genel:0:2",
-  "genel:3:5",
-  "genel:6:1",
-  "genel:7:5"
- ],
- "2026-12-18": [
-  "genel:4:6",
-  "genel:9:1",
-  "genel:7:6",
-  "genel:9:4",
-  "genel:4:1",
-  "genel:2:1",
-  "genel:8:5"
- ],
- "2026-12-19": [
-  "genel:1:5",
-  "genel:9:4",
-  "genel:7:3",
-  "genel:8:3",
-  "genel:5:1",
-  "genel:7:6",
-  "genel:9:3"
- ],
- "2026-12-20": [
-  "genel:0:2",
-  "genel:5:5",
-  "genel:5:6",
-  "genel:1:4",
-  "genel:4:6",
-  "genel:8:3",
-  "genel:6:3"
- ],
- "2026-12-21": [
-  "genel:3:6",
-  "genel:6:3",
-  "genel:6:2",
-  "genel:5:6",
-  "genel:6:0",
-  "genel:0:3",
-  "genel:8:4"
- ],
- "2026-12-22": [
-  "genel:1:3",
-  "genel:0:1",
+ "2026-11-08": [
+  "genel:13:6",
+  "genel:15:3",
   "genel:8:6",
-  "genel:0:6",
-  "genel:5:1",
-  "genel:2:2",
-  "genel:8:2"
- ],
- "2026-12-23": [
+  "genel:16:5",
   "genel:4:3",
-  "genel:4:6",
-  "genel:0:5",
-  "genel:1:0",
-  "genel:0:1",
-  "genel:2:3",
-  "genel:2:1"
+  "genel:10:3",
+  "genel:13:4"
  ],
- "2026-12-24": [
-  "genel:4:3",
-  "genel:0:1",
-  "genel:7:4",
-  "genel:8:5",
-  "genel:7:5",
-  "genel:2:6",
-  "genel:9:3"
- ],
- "2026-12-25": [
-  "genel:2:0",
-  "genel:7:5",
-  "genel:2:5",
-  "genel:3:4",
-  "genel:8:4",
-  "genel:8:3",
-  "genel:4:4"
- ],
- "2026-12-26": [
-  "genel:8:3",
-  "genel:4:2",
-  "genel:5:3",
-  "genel:4:4",
-  "genel:1:6",
-  "genel:3:3",
-  "genel:7:4"
- ],
- "2026-12-27": [
-  "genel:8:3",
-  "genel:6:0",
-  "genel:3:5",
-  "genel:0:0",
-  "genel:6:3",
+ "2026-11-09": [
+  "genel:5:2",
   "genel:4:0",
-  "genel:4:1"
+  "genel:15:6",
+  "genel:8:6",
+  "genel:14:2",
+  "genel:10:3",
+  "genel:18:1"
  ],
- "2026-12-28": [
-  "genel:6:2",
-  "genel:0:6",
-  "genel:9:5",
-  "genel:9:4",
-  "genel:5:5",
-  "genel:2:3",
-  "genel:2:6"
- ],
- "2026-12-29": [
-  "genel:2:2",
-  "genel:6:0",
-  "genel:8:5",
+ "2026-11-10": [
+  "genel:18:6",
   "genel:1:3",
-  "genel:7:2",
-  "genel:1:6",
-  "genel:7:0"
- ],
- "2026-12-30": [
-  "genel:0:2",
-  "genel:3:0",
-  "genel:1:0",
-  "genel:6:6",
-  "genel:0:5",
-  "genel:9:2",
-  "genel:6:4"
- ],
- "2026-12-31": [
-  "genel:6:0",
-  "genel:6:2",
-  "genel:2:0",
-  "genel:8:4",
-  "genel:2:2",
-  "genel:5:5",
-  "genel:6:6"
- ],
- "2027-01-01": [
-  "genel:2:3",
-  "genel:1:3",
-  "genel:7:6",
-  "genel:7:2",
+  "genel:6:5",
   "genel:8:1",
-  "genel:0:4",
-  "genel:2:4"
+  "genel:11:2",
+  "genel:11:4",
+  "genel:21:2"
  ],
- "2027-01-02": [
-  "genel:1:6",
-  "genel:0:4",
-  "genel:6:4",
-  "genel:2:3",
-  "genel:2:0",
-  "genel:7:3",
-  "genel:3:3"
- ],
- "2027-01-03": [
-  "genel:4:4",
-  "genel:4:1",
-  "genel:2:0",
+ "2026-11-11": [
+  "genel:9:5",
   "genel:7:6",
-  "genel:3:4",
-  "genel:2:3",
-  "genel:9:4"
- ],
- "2027-01-04": [
-  "genel:7:5",
-  "genel:3:1",
-  "genel:8:5",
-  "genel:8:4",
-  "genel:5:4",
-  "genel:5:1",
-  "genel:7:6"
- ],
- "2027-01-05": [
-  "genel:8:3",
-  "genel:5:6",
-  "genel:2:3",
-  "genel:8:2",
-  "genel:9:1",
-  "genel:4:5",
-  "genel:1:0"
- ],
- "2027-01-06": [
-  "genel:2:0",
-  "genel:8:2",
-  "genel:2:1",
-  "genel:4:4",
-  "genel:7:2",
-  "genel:2:3",
-  "genel:5:0"
- ],
- "2027-01-07": [
-  "genel:7:1",
-  "genel:4:5",
-  "genel:2:0",
-  "genel:3:2",
-  "genel:6:5",
-  "genel:9:1",
-  "genel:0:1"
- ],
- "2027-01-08": [
-  "genel:6:5",
-  "genel:5:4",
-  "genel:1:5",
-  "genel:3:4",
-  "genel:0:1",
-  "genel:7:5",
-  "genel:8:3"
- ],
- "2027-01-09": [
-  "genel:7:3",
-  "genel:0:1",
-  "genel:7:1",
-  "genel:3:2",
+  "genel:18:4",
   "genel:2:6",
-  "genel:6:2",
+  "genel:19:3",
+  "genel:3:3",
+  "genel:21:3"
+ ],
+ "2026-11-12": [
+  "genel:4:3",
+  "genel:15:4",
+  "genel:2:2",
+  "genel:13:4",
+  "genel:13:0",
+  "genel:7:0",
   "genel:6:0"
  ],
- "2027-01-10": [
-  "genel:2:5",
-  "genel:2:4",
-  "genel:4:6",
-  "genel:5:1",
-  "genel:8:5",
-  "genel:0:1",
-  "genel:8:0"
+ "2026-11-13": [
+  "genel:11:0",
+  "genel:11:4",
+  "genel:12:5",
+  "genel:9:1",
+  "genel:18:3",
+  "genel:15:1",
+  "genel:2:4"
  ],
- "2027-01-11": [
-  "genel:1:2",
-  "genel:3:5",
-  "genel:2:6",
-  "genel:0:2",
-  "genel:1:1",
+ "2026-11-14": [
+  "genel:14:5",
+  "genel:4:2",
+  "genel:10:3",
+  "genel:13:2",
+  "genel:9:0",
+  "genel:18:2",
+  "genel:4:5"
+ ],
+ "2026-11-15": [
+  "genel:8:3",
+  "genel:20:1",
+  "genel:14:1",
+  "genel:19:5",
+  "genel:7:5",
+  "genel:19:1",
+  "genel:15:0"
+ ],
+ "2026-11-16": [
+  "genel:16:6",
+  "genel:9:3",
   "genel:2:3",
+  "genel:13:3",
+  "genel:15:5",
+  "genel:19:4",
+  "genel:12:3"
+ ],
+ "2026-11-17": [
+  "genel:9:3",
+  "genel:6:4",
+  "genel:21:0",
+  "genel:1:5",
+  "genel:16:3",
+  "genel:18:6",
+  "genel:10:3"
+ ],
+ "2026-11-18": [
+  "genel:21:0",
+  "genel:15:2",
+  "genel:20:2",
+  "genel:20:4",
+  "genel:18:2",
+  "genel:4:1",
+  "genel:20:1"
+ ],
+ "2026-11-19": [
+  "genel:12:5",
+  "genel:10:1",
+  "genel:12:0",
+  "genel:15:1",
+  "genel:7:1",
+  "genel:18:4",
   "genel:8:1"
  ],
- "2027-01-12": [
-  "genel:1:3",
-  "genel:2:1",
-  "genel:0:5",
-  "genel:5:0",
-  "genel:9:2",
-  "genel:5:1",
-  "genel:1:2"
+ "2026-11-20": [
+  "genel:19:0",
+  "genel:1:6",
+  "genel:10:6",
+  "genel:3:4",
+  "genel:12:0",
+  "genel:19:6",
+  "genel:1:1"
  ],
- "2027-01-13": [
-  "genel:6:0",
-  "genel:8:5",
-  "genel:5:5",
-  "genel:7:1",
-  "genel:7:6",
-  "genel:3:2",
-  "genel:0:6"
+ "2026-11-21": [
+  "genel:16:1",
+  "genel:14:6",
+  "genel:21:3",
+  "genel:11:6",
+  "genel:13:6",
+  "genel:13:5",
+  "genel:19:1"
  ],
- "2027-01-14": [
-  "genel:8:2",
-  "genel:2:3",
-  "genel:1:3",
-  "genel:1:5",
-  "genel:8:3",
-  "genel:9:1",
-  "genel:1:6"
- ],
- "2027-01-15": [
-  "genel:7:4",
-  "genel:9:1",
-  "genel:7:5",
-  "genel:8:1",
-  "genel:0:5",
-  "genel:5:0",
-  "genel:2:3"
- ],
- "2027-01-16": [
-  "genel:6:5",
-  "genel:4:3",
-  "genel:1:3",
-  "genel:2:2",
-  "genel:8:6",
-  "genel:9:0",
-  "genel:8:4"
- ],
- "2027-01-17": [
-  "genel:3:0",
-  "genel:7:4",
-  "genel:3:6",
-  "genel:8:6",
-  "genel:6:3",
-  "genel:3:3",
-  "genel:5:5"
- ],
- "2027-01-18": [
-  "genel:4:4",
-  "genel:0:1",
-  "genel:3:2",
+ "2026-11-22": [
+  "genel:13:4",
+  "genel:5:2",
   "genel:0:6",
-  "genel:1:4",
-  "genel:8:5",
-  "genel:0:4"
+  "genel:4:0",
+  "genel:19:4",
+  "genel:8:1",
+  "genel:20:0"
  ],
- "2027-01-19": [
-  "genel:3:2",
-  "genel:3:3",
-  "genel:6:0",
-  "genel:7:0",
-  "genel:7:2",
-  "genel:2:2",
-  "genel:1:2"
+ "2026-11-23": [
+  "genel:2:5",
+  "genel:1:2",
+  "genel:7:6",
+  "genel:15:5",
+  "genel:19:1",
+  "genel:0:2",
+  "genel:7:2"
  ],
- "2027-01-20": [
-  "genel:6:6",
-  "genel:3:0",
+ "2026-11-24": [
+  "genel:11:4",
+  "genel:5:0",
+  "genel:2:6",
+  "genel:17:0",
+  "genel:9:2",
+  "genel:2:5",
+  "genel:13:5"
+ ],
+ "2026-11-25": [
+  "genel:5:6",
+  "genel:21:3",
+  "genel:16:2",
+  "genel:13:1",
+  "genel:18:4",
+  "genel:1:0",
+  "genel:21:2"
+ ],
+ "2026-11-26": [
+  "genel:17:6",
+  "genel:14:1",
   "genel:6:5",
-  "genel:3:1",
-  "genel:8:3",
-  "genel:7:1",
-  "genel:5:1"
- ],
- "2027-01-21": [
-  "genel:9:5",
-  "genel:3:3",
-  "genel:5:5",
-  "genel:8:2",
-  "genel:2:3",
-  "genel:3:1",
+  "genel:4:0",
+  "genel:6:6",
+  "genel:10:4",
   "genel:1:5"
  ],
- "2027-01-22": [
-  "genel:9:1",
-  "genel:6:2",
-  "genel:6:5",
+ "2026-11-27": [
+  "genel:18:1",
+  "genel:9:0",
+  "genel:3:1",
+  "genel:17:4",
+  "genel:20:6",
+  "genel:8:1",
+  "genel:3:4"
+ ],
+ "2026-11-28": [
+  "genel:11:0",
   "genel:4:3",
-  "genel:9:3",
-  "genel:6:4",
-  "genel:2:5"
+  "genel:17:5",
+  "genel:13:0",
+  "genel:13:4",
+  "genel:11:6",
+  "genel:15:2"
  ],
- "2027-01-23": [
-  "genel:8:3",
-  "genel:4:4",
-  "genel:1:3",
-  "genel:0:0",
-  "genel:2:4",
-  "genel:2:6",
-  "genel:8:2"
- ],
- "2027-01-24": [
-  "genel:1:0",
+ "2026-11-29": [
+  "genel:12:0",
+  "genel:0:2",
+  "genel:5:4",
   "genel:1:2",
-  "genel:9:3",
-  "genel:1:1",
-  "genel:5:5",
-  "genel:8:4",
-  "genel:9:5"
+  "genel:9:0",
+  "genel:16:5",
+  "genel:18:1"
  ],
- "2027-01-25": [
+ "2026-11-30": [
+  "genel:16:0",
+  "genel:21:4",
+  "genel:17:3",
+  "genel:5:2",
+  "genel:2:5",
+  "genel:21:3",
+  "genel:18:0"
+ ],
+ "2026-12-01": [
+  "genel:0:6",
+  "genel:19:4",
+  "genel:11:2",
+  "genel:10:1",
+  "genel:5:2",
+  "genel:10:6",
+  "genel:16:4"
+ ],
+ "2026-12-02": [
+  "genel:20:1",
+  "genel:17:4",
+  "genel:19:5",
+  "genel:12:1",
+  "genel:3:5",
+  "genel:0:1",
+  "genel:8:6"
+ ],
+ "2026-12-03": [
+  "genel:21:1",
+  "genel:20:5",
+  "genel:9:4",
+  "genel:18:0",
+  "genel:13:1",
+  "genel:5:3",
+  "genel:18:1"
+ ],
+ "2026-12-04": [
+  "genel:10:2",
+  "genel:18:1",
+  "genel:20:2",
+  "genel:2:1",
+  "genel:15:6",
+  "genel:15:0",
+  "genel:13:1"
+ ],
+ "2026-12-05": [
+  "genel:12:2",
+  "genel:17:6",
+  "genel:21:6",
+  "genel:0:6",
+  "genel:4:4",
+  "genel:20:6",
+  "genel:20:0"
+ ],
+ "2026-12-06": [
+  "genel:6:5",
+  "genel:10:0",
+  "genel:21:0",
+  "genel:4:3",
+  "genel:1:3",
+  "genel:7:6",
+  "genel:3:3"
+ ],
+ "2026-12-07": [
+  "genel:7:4",
+  "genel:2:0",
+  "genel:9:1",
+  "genel:19:1",
+  "genel:18:5",
+  "genel:13:1",
+  "genel:8:4"
+ ],
+ "2026-12-08": [
+  "genel:9:4",
+  "genel:14:4",
+  "genel:8:1",
+  "genel:4:4",
+  "genel:10:0",
+  "genel:15:2",
+  "genel:17:3"
+ ],
+ "2026-12-09": [
+  "genel:8:4",
+  "genel:15:6",
+  "genel:20:6",
+  "genel:5:3",
+  "genel:1:5",
+  "genel:9:3",
+  "genel:13:4"
+ ],
+ "2026-12-10": [
+  "genel:6:2",
+  "genel:21:2",
+  "genel:12:4",
+  "genel:4:5",
+  "genel:5:2",
+  "genel:0:1",
+  "genel:0:5"
+ ],
+ "2026-12-11": [
+  "genel:21:6",
+  "genel:9:1",
+  "genel:17:3",
+  "genel:5:1",
+  "genel:16:0",
+  "genel:8:4",
+  "genel:21:4"
+ ],
+ "2026-12-12": [
+  "genel:12:3",
+  "genel:20:5",
+  "genel:12:6",
+  "genel:20:6",
+  "genel:6:3",
+  "genel:21:3",
+  "genel:18:6"
+ ],
+ "2026-12-13": [
+  "genel:19:1",
+  "genel:17:2",
+  "genel:0:3",
+  "genel:8:4",
+  "genel:13:4",
+  "genel:11:4",
+  "genel:1:0"
+ ],
+ "2026-12-14": [
+  "genel:17:3",
+  "genel:13:3",
+  "genel:14:5",
+  "genel:10:4",
+  "genel:4:6",
+  "genel:2:5",
+  "genel:16:5"
+ ],
+ "2026-12-15": [
+  "genel:17:3",
+  "genel:10:3",
+  "genel:8:5",
+  "genel:2:0",
+  "genel:7:1",
+  "genel:18:2",
+  "genel:20:6"
+ ],
+ "2026-12-16": [
+  "genel:5:1",
+  "genel:21:6",
+  "genel:0:6",
+  "genel:16:0",
+  "genel:7:5",
+  "genel:14:6",
+  "genel:11:6"
+ ],
+ "2026-12-17": [
+  "genel:12:0",
+  "genel:21:2",
+  "genel:21:1",
   "genel:3:4",
   "genel:6:2",
-  "genel:1:5",
-  "genel:6:1",
-  "genel:0:2",
-  "genel:3:3",
+  "genel:11:3",
+  "genel:3:1"
+ ],
+ "2026-12-18": [
+  "genel:20:1",
+  "genel:20:0",
+  "genel:2:2",
+  "genel:17:3",
+  "genel:21:2",
+  "genel:5:2",
+  "genel:15:3"
+ ],
+ "2026-12-19": [
+  "genel:10:1",
+  "genel:21:4",
+  "genel:7:4",
+  "genel:13:4",
+  "genel:5:1",
+  "genel:0:4",
+  "genel:2:1"
+ ],
+ "2026-12-20": [
+  "genel:9:4",
+  "genel:6:5",
+  "genel:10:1",
+  "genel:17:3",
+  "genel:4:4",
+  "genel:14:1",
+  "genel:20:4"
+ ],
+ "2026-12-21": [
+  "genel:0:1",
+  "genel:5:3",
+  "genel:17:4",
+  "genel:14:4",
+  "genel:8:1",
+  "genel:21:5",
+  "genel:13:3"
+ ],
+ "2026-12-22": [
+  "genel:20:4",
+  "genel:2:6",
+  "genel:1:4",
+  "genel:20:1",
+  "genel:15:2",
+  "genel:15:3",
+  "genel:9:4"
+ ],
+ "2026-12-23": [
+  "genel:11:5",
+  "genel:14:0",
+  "genel:9:4",
+  "genel:6:5",
+  "genel:17:2",
+  "genel:10:1",
+  "genel:0:0"
+ ],
+ "2026-12-24": [
+  "genel:21:5",
+  "genel:21:4",
+  "genel:9:6",
+  "genel:2:4",
+  "genel:13:5",
+  "genel:7:6",
   "genel:8:1"
  ],
- "2027-01-26": [
-  "genel:1:0",
-  "genel:2:1",
-  "genel:8:6",
-  "genel:7:2",
-  "genel:0:6",
-  "genel:8:4",
-  "genel:3:5"
- ],
- "2027-01-27": [
-  "genel:4:6",
-  "genel:8:1",
-  "genel:6:3",
-  "genel:2:2",
-  "genel:5:5",
-  "genel:9:3",
-  "genel:0:4"
- ],
- "2027-01-28": [
-  "genel:9:3",
-  "genel:1:6",
-  "genel:3:4",
-  "genel:1:1",
-  "genel:0:2",
-  "genel:2:0",
-  "genel:6:2"
- ],
- "2027-01-29": [
-  "genel:3:3",
-  "genel:8:6",
-  "genel:0:4",
-  "genel:3:4",
-  "genel:1:1",
-  "genel:2:1",
-  "genel:4:2"
- ],
- "2027-01-30": [
+ "2026-12-25": [
   "genel:6:5",
-  "genel:3:4",
-  "genel:6:6",
-  "genel:6:4",
-  "genel:5:3",
-  "genel:9:0",
-  "genel:2:3"
- ],
- "2027-01-31": [
-  "genel:4:1",
-  "genel:7:5",
-  "genel:3:2",
-  "genel:0:2",
-  "genel:9:0",
-  "genel:4:6",
-  "genel:6:5"
- ],
- "2027-02-01": [
+  "genel:20:0",
+  "genel:15:1",
+  "genel:2:6",
+  "genel:5:6",
   "genel:4:3",
-  "genel:5:2",
+  "genel:10:5"
+ ],
+ "2026-12-26": [
+  "genel:16:1",
+  "genel:7:6",
   "genel:1:5",
   "genel:1:0",
-  "genel:4:2",
-  "genel:8:3",
-  "genel:8:0"
+  "genel:4:5",
+  "genel:20:5",
+  "genel:10:4"
  ],
- "2027-02-02": [
+ "2026-12-27": [
+  "genel:7:2",
+  "genel:11:5",
+  "genel:13:1",
+  "genel:15:0",
+  "genel:19:2",
+  "genel:10:4",
+  "genel:1:6"
+ ],
+ "2026-12-28": [
+  "genel:16:1",
+  "genel:18:6",
+  "genel:21:0",
+  "genel:21:4",
+  "genel:0:1",
+  "genel:7:1",
+  "genel:18:3"
+ ],
+ "2026-12-29": [
+  "genel:9:1",
+  "genel:4:4",
+  "genel:6:4",
+  "genel:12:2",
+  "genel:0:2",
+  "genel:16:3",
+  "genel:5:2"
+ ],
+ "2026-12-30": [
+  "genel:18:3",
+  "genel:17:1",
+  "genel:18:5",
+  "genel:14:6",
+  "genel:6:2",
+  "genel:14:0",
+  "genel:15:4"
+ ],
+ "2026-12-31": [
+  "genel:14:5",
+  "genel:6:0",
+  "genel:16:0",
+  "genel:7:3",
+  "genel:3:3",
+  "genel:4:5",
+  "genel:16:1"
+ ],
+ "2027-01-01": [
+  "genel:13:3",
+  "genel:9:5",
+  "genel:20:0",
+  "genel:0:6",
+  "genel:20:1",
+  "genel:1:2",
+  "genel:7:1"
+ ],
+ "2027-01-02": [
+  "genel:21:3",
+  "genel:11:1",
+  "genel:7:3",
+  "genel:3:1",
+  "genel:6:4",
+  "genel:8:5",
+  "genel:20:6"
+ ],
+ "2027-01-03": [
+  "genel:16:6",
+  "genel:9:1",
+  "genel:2:6",
+  "genel:17:4",
+  "genel:3:5",
+  "genel:3:4",
+  "genel:10:1"
+ ],
+ "2027-01-04": [
+  "genel:18:6",
+  "genel:17:3",
+  "genel:20:2",
+  "genel:14:1",
+  "genel:11:4",
+  "genel:0:3",
+  "genel:8:2"
+ ],
+ "2027-01-05": [
+  "genel:7:4",
+  "genel:21:5",
+  "genel:9:1",
+  "genel:17:5",
+  "genel:10:1",
+  "genel:4:3",
+  "genel:18:6"
+ ],
+ "2027-01-06": [
+  "genel:4:1",
+  "genel:17:6",
+  "genel:10:5",
+  "genel:12:6",
+  "genel:13:0",
+  "genel:19:3",
+  "genel:3:1"
+ ],
+ "2027-01-07": [
+  "genel:4:4",
+  "genel:20:1",
+  "genel:0:2",
+  "genel:2:6",
+  "genel:18:4",
+  "genel:0:6",
+  "genel:8:3"
+ ],
+ "2027-01-08": [
+  "genel:10:1",
+  "genel:8:1",
   "genel:3:2",
+  "genel:21:4",
+  "genel:18:3",
+  "genel:13:2",
+  "genel:15:3"
+ ],
+ "2027-01-09": [
   "genel:7:0",
+  "genel:12:6",
+  "genel:2:1",
+  "genel:2:0",
+  "genel:13:0",
+  "genel:20:0",
+  "genel:6:4"
+ ],
+ "2027-01-10": [
+  "genel:4:4",
+  "genel:18:2",
+  "genel:14:4",
+  "genel:1:3",
+  "genel:17:3",
+  "genel:13:0",
+  "genel:16:6"
+ ],
+ "2027-01-11": [
+  "genel:12:4",
+  "genel:10:5",
+  "genel:6:3",
+  "genel:14:0",
+  "genel:9:1",
+  "genel:10:0",
+  "genel:16:5"
+ ],
+ "2027-01-12": [
+  "genel:1:5",
+  "genel:4:6",
+  "genel:6:1",
+  "genel:0:1",
+  "genel:11:2",
+  "genel:7:2",
+  "genel:11:6"
+ ],
+ "2027-01-13": [
+  "genel:10:1",
+  "genel:11:0",
+  "genel:2:5",
+  "genel:12:2",
+  "genel:16:3",
+  "genel:3:2",
+  "genel:1:2"
+ ],
+ "2027-01-14": [
+  "genel:1:0",
+  "genel:6:5",
+  "genel:10:1",
+  "genel:19:2",
   "genel:0:2",
   "genel:7:5",
+  "genel:0:3"
+ ],
+ "2027-01-15": [
+  "genel:11:2",
+  "genel:19:2",
+  "genel:5:1",
+  "genel:12:5",
+  "genel:18:2",
+  "genel:5:0",
+  "genel:17:2"
+ ],
+ "2027-01-16": [
+  "genel:4:6",
+  "genel:0:6",
+  "genel:4:1",
+  "genel:19:5",
+  "genel:9:4",
+  "genel:16:4",
+  "genel:1:6"
+ ],
+ "2027-01-17": [
+  "genel:10:3",
   "genel:6:3",
   "genel:6:2",
-  "genel:9:3"
+  "genel:1:3",
+  "genel:18:1",
+  "genel:20:4",
+  "genel:7:6"
+ ],
+ "2027-01-18": [
+  "genel:11:1",
+  "genel:21:4",
+  "genel:14:2",
+  "genel:1:3",
+  "genel:16:2",
+  "genel:4:1",
+  "genel:8:1"
+ ],
+ "2027-01-19": [
+  "genel:16:4",
+  "genel:11:2",
+  "genel:8:1",
+  "genel:12:0",
+  "genel:19:0",
+  "genel:7:4",
+  "genel:16:3"
+ ],
+ "2027-01-20": [
+  "genel:5:3",
+  "genel:11:5",
+  "genel:17:3",
+  "genel:9:3",
+  "genel:9:4",
+  "genel:7:2",
+  "genel:7:0"
+ ],
+ "2027-01-21": [
+  "genel:9:4",
+  "genel:2:0",
+  "genel:17:2",
+  "genel:8:0",
+  "genel:4:3",
+  "genel:4:5",
+  "genel:6:0"
+ ],
+ "2027-01-22": [
+  "genel:5:6",
+  "genel:16:3",
+  "genel:2:1",
+  "genel:11:3",
+  "genel:4:5",
+  "genel:3:0",
+  "genel:18:1"
+ ],
+ "2027-01-23": [
+  "genel:3:2",
+  "genel:19:1",
+  "genel:2:3",
+  "genel:2:4",
+  "genel:18:6",
+  "genel:21:3",
+  "genel:20:2"
+ ],
+ "2027-01-24": [
+  "genel:16:5",
+  "genel:13:4",
+  "genel:1:4",
+  "genel:13:6",
+  "genel:4:0",
+  "genel:8:5",
+  "genel:3:1"
+ ],
+ "2027-01-25": [
+  "genel:4:6",
+  "genel:16:3",
+  "genel:9:5",
+  "genel:17:1",
+  "genel:1:3",
+  "genel:20:5",
+  "genel:18:4"
+ ],
+ "2027-01-26": [
+  "genel:2:4",
+  "genel:6:0",
+  "genel:0:1",
+  "genel:15:3",
+  "genel:14:5",
+  "genel:2:5",
+  "genel:18:2"
+ ],
+ "2027-01-27": [
+  "genel:1:5",
+  "genel:16:5",
+  "genel:20:5",
+  "genel:2:6",
+  "genel:4:3",
+  "genel:19:4",
+  "genel:0:2"
+ ],
+ "2027-01-28": [
+  "genel:16:4",
+  "genel:1:1",
+  "genel:2:0",
+  "genel:0:0",
+  "genel:6:2",
+  "genel:15:3",
+  "genel:9:0"
+ ],
+ "2027-01-29": [
+  "genel:2:6",
+  "genel:2:2",
+  "genel:20:4",
+  "genel:19:3",
+  "genel:6:6",
+  "genel:12:3",
+  "genel:3:0"
+ ],
+ "2027-01-30": [
+  "genel:18:2",
+  "genel:5:5",
+  "genel:11:5",
+  "genel:4:2",
+  "genel:11:4",
+  "genel:20:0",
+  "genel:13:1"
+ ],
+ "2027-01-31": [
+  "genel:2:0",
+  "genel:0:1",
+  "genel:21:4",
+  "genel:6:2",
+  "genel:20:1",
+  "genel:2:1",
+  "genel:3:3"
+ ],
+ "2027-02-01": [
+  "genel:16:6",
+  "genel:18:1",
+  "genel:13:5",
+  "genel:8:3",
+  "genel:21:3",
+  "genel:16:2",
+  "genel:16:5"
+ ],
+ "2027-02-02": [
+  "genel:14:1",
+  "genel:7:2",
+  "genel:20:5",
+  "genel:21:1",
+  "genel:4:6",
+  "genel:0:0",
+  "genel:11:2"
  ],
  "2027-02-03": [
   "genel:8:1",
-  "genel:7:4",
-  "genel:7:0",
-  "genel:4:5",
-  "genel:1:5",
-  "genel:6:6",
-  "genel:5:1"
+  "genel:1:2",
+  "genel:7:3",
+  "genel:17:4",
+  "genel:2:3",
+  "genel:3:0",
+  "genel:7:6"
  ],
  "2027-02-04": [
-  "genel:0:2",
-  "genel:3:6",
-  "genel:3:3",
-  "genel:5:0",
-  "genel:6:2",
-  "genel:2:2",
-  "genel:3:0"
+  "genel:18:3",
+  "genel:9:2",
+  "genel:15:5",
+  "genel:2:0",
+  "genel:20:5",
+  "genel:13:4",
+  "genel:10:2"
  ],
  "2027-02-05": [
-  "genel:3:1",
-  "genel:1:1",
-  "genel:9:6",
-  "genel:5:2",
-  "genel:7:0",
-  "genel:1:5",
-  "genel:2:2"
+  "genel:14:4",
+  "genel:20:1",
+  "genel:15:6",
+  "genel:17:1",
+  "genel:17:5",
+  "genel:1:0",
+  "genel:19:6"
  ],
  "2027-02-06": [
-  "genel:5:4",
-  "genel:8:2",
-  "genel:0:5",
-  "genel:0:1",
-  "genel:1:3",
-  "genel:5:2",
-  "genel:9:5"
+  "genel:19:0",
+  "genel:10:0",
+  "genel:5:6",
+  "genel:3:6",
+  "genel:9:2",
+  "genel:0:0",
+  "genel:10:4"
  ],
  "2027-02-07": [
-  "genel:7:1",
-  "genel:5:0",
-  "genel:1:4",
-  "genel:6:2",
-  "genel:8:5",
-  "genel:8:4",
-  "genel:9:2"
+  "genel:12:1",
+  "genel:18:5",
+  "genel:0:4",
+  "genel:3:1",
+  "genel:6:4",
+  "genel:15:1",
+  "genel:0:5"
  ],
  "2027-02-08": [
+  "genel:1:1",
+  "genel:13:4",
+  "genel:0:3",
+  "genel:16:4",
   "genel:4:3",
-  "genel:4:1",
-  "genel:5:1",
-  "genel:3:1",
-  "genel:9:0",
-  "genel:1:6",
-  "genel:5:5"
+  "genel:15:2",
+  "genel:20:1"
  ],
  "2027-02-09": [
-  "genel:8:0",
-  "genel:9:6",
-  "genel:8:6",
-  "genel:1:3",
-  "genel:4:2",
+  "genel:11:2",
+  "genel:12:1",
+  "genel:21:2",
+  "genel:19:4",
   "genel:9:5",
-  "genel:5:1"
+  "genel:17:6",
+  "genel:9:3"
  ],
  "2027-02-10": [
-  "genel:3:2",
-  "genel:3:1",
-  "genel:5:1",
-  "genel:0:0",
-  "genel:6:4",
-  "genel:0:5",
-  "genel:7:2"
+  "genel:9:0",
+  "genel:20:2",
+  "genel:20:1",
+  "genel:18:5",
+  "genel:9:5",
+  "genel:2:6",
+  "genel:19:6"
  ],
  "2027-02-11": [
-  "genel:2:6",
-  "genel:8:3",
-  "genel:0:6",
-  "genel:0:3",
-  "genel:8:1",
-  "genel:7:0",
-  "genel:4:3"
+  "genel:19:5",
+  "genel:10:3",
+  "genel:8:5",
+  "genel:11:4",
+  "genel:10:6",
+  "genel:7:6",
+  "genel:19:6"
  ],
  "2027-02-12": [
-  "genel:0:5",
-  "genel:9:4",
-  "genel:2:2",
-  "genel:2:3",
-  "genel:8:1",
-  "genel:8:3",
-  "genel:4:4"
+  "genel:16:4",
+  "genel:19:6",
+  "genel:15:5",
+  "genel:17:0",
+  "genel:14:3",
+  "genel:10:6",
+  "genel:9:2"
  ],
  "2027-02-13": [
-  "genel:4:3",
-  "genel:3:3",
-  "genel:1:3",
-  "genel:5:2",
-  "genel:1:5",
-  "genel:4:4",
-  "genel:8:1"
+  "genel:13:1",
+  "genel:1:4",
+  "genel:8:6",
+  "genel:14:4",
+  "genel:10:6",
+  "genel:20:2",
+  "genel:20:0"
  ],
  "2027-02-14": [
-  "genel:9:2",
-  "genel:0:2",
-  "genel:3:4",
-  "genel:7:3",
-  "genel:1:1",
-  "genel:2:5",
-  "genel:0:0"
+  "genel:16:0",
+  "genel:5:0",
+  "genel:1:3",
+  "genel:4:0",
+  "genel:3:5",
+  "genel:14:1",
+  "genel:19:4"
  ],
  "2027-02-15": [
-  "genel:3:3",
-  "genel:3:0",
-  "genel:5:1",
-  "genel:9:1",
-  "genel:5:3",
-  "genel:4:1",
-  "genel:8:3"
- ],
- "2027-02-16": [
-  "genel:9:0",
-  "genel:9:6",
-  "genel:7:3",
-  "genel:6:3",
-  "genel:4:4",
-  "genel:2:5",
-  "genel:9:2"
- ],
- "2027-02-17": [
-  "genel:8:1",
-  "genel:5:5",
-  "genel:4:5",
-  "genel:9:4",
-  "genel:8:2",
-  "genel:0:5",
-  "genel:5:0"
- ],
- "2027-02-18": [
-  "genel:8:6",
-  "genel:4:6",
-  "genel:9:0",
-  "genel:7:4",
-  "genel:8:1",
-  "genel:0:5",
-  "genel:2:3"
- ],
- "2027-02-19": [
-  "genel:4:6",
-  "genel:5:6",
-  "genel:1:5",
-  "genel:0:1",
-  "genel:1:1",
-  "genel:7:5",
-  "genel:9:4"
- ],
- "2027-02-20": [
-  "genel:1:3",
-  "genel:7:0",
-  "genel:1:6",
-  "genel:6:4",
-  "genel:8:5",
-  "genel:2:1",
-  "genel:7:6"
- ],
- "2027-02-21": [
-  "genel:8:3",
-  "genel:9:0",
-  "genel:1:1",
-  "genel:7:4",
-  "genel:4:3",
-  "genel:8:6",
-  "genel:1:4"
- ],
- "2027-02-22": [
-  "genel:4:4",
-  "genel:0:1",
-  "genel:8:3",
-  "genel:2:1",
-  "genel:5:4",
-  "genel:7:6",
-  "genel:0:5"
- ],
- "2027-02-23": [
-  "genel:3:5",
-  "genel:1:0",
+  "genel:14:0",
+  "genel:16:2",
   "genel:6:2",
-  "genel:0:1",
-  "genel:3:2",
-  "genel:4:6",
-  "genel:9:4"
- ],
- "2027-02-24": [
-  "genel:8:5",
-  "genel:3:2",
-  "genel:1:5",
-  "genel:3:6",
-  "genel:6:5",
-  "genel:2:2",
-  "genel:7:5"
- ],
- "2027-02-25": [
-  "genel:7:3",
-  "genel:2:0",
-  "genel:4:0",
-  "genel:1:0",
-  "genel:5:5",
-  "genel:1:6",
-  "genel:5:0"
- ],
- "2027-02-26": [
-  "genel:8:1",
-  "genel:3:0",
-  "genel:2:3",
-  "genel:7:3",
-  "genel:3:5",
-  "genel:5:4",
-  "genel:1:5"
- ],
- "2027-02-27": [
-  "genel:4:1",
-  "genel:5:5",
-  "genel:9:5",
-  "genel:0:1",
-  "genel:4:2",
-  "genel:4:5",
-  "genel:6:2"
- ],
- "2027-02-28": [
-  "genel:0:4",
-  "genel:3:6",
-  "genel:1:3",
-  "genel:3:2",
-  "genel:3:5",
-  "genel:7:2",
-  "genel:3:1"
- ],
- "2027-03-01": [
-  "genel:7:1",
-  "genel:8:1",
-  "genel:3:5",
-  "genel:8:6",
-  "genel:4:3",
-  "genel:6:1",
-  "genel:2:0"
- ],
- "2027-03-02": [
-  "genel:8:4",
-  "genel:8:2",
-  "genel:4:6",
-  "genel:0:3",
-  "genel:3:1",
-  "genel:6:0",
-  "genel:0:2"
- ],
- "2027-03-03": [
-  "genel:9:4",
-  "genel:0:0",
-  "genel:7:4",
-  "genel:6:5",
-  "genel:3:5",
-  "genel:4:0",
-  "genel:4:2"
- ],
- "2027-03-04": [
-  "genel:8:0",
-  "genel:6:4",
-  "genel:3:6",
-  "genel:2:6",
-  "genel:4:5",
-  "genel:1:4",
-  "genel:1:5"
- ],
- "2027-03-05": [
-  "genel:4:5",
-  "genel:4:1",
-  "genel:3:3",
-  "genel:1:5",
-  "genel:4:3",
-  "genel:2:5",
-  "genel:5:1"
- ],
- "2027-03-06": [
-  "genel:3:4",
-  "genel:9:2",
-  "genel:1:6",
-  "genel:4:4",
-  "genel:7:0",
-  "genel:3:0",
-  "genel:8:3"
- ],
- "2027-03-07": [
-  "genel:6:5",
-  "genel:1:1",
-  "genel:1:3",
-  "genel:2:5",
-  "genel:5:3",
-  "genel:9:2",
-  "genel:3:6"
- ],
- "2027-03-08": [
-  "genel:2:4",
-  "genel:8:0",
-  "genel:9:3",
-  "genel:0:3",
-  "genel:7:4",
-  "genel:2:3",
-  "genel:0:2"
- ],
- "2027-03-09": [
-  "genel:1:1",
-  "genel:8:2",
-  "genel:8:3",
-  "genel:4:1",
-  "genel:8:1",
-  "genel:3:5",
-  "genel:9:4"
- ],
- "2027-03-10": [
-  "genel:1:2",
-  "genel:2:1",
-  "genel:2:2",
-  "genel:9:1",
-  "genel:9:2",
-  "genel:4:1",
-  "genel:5:3"
- ],
- "2027-03-11": [
-  "genel:2:6",
-  "genel:5:3",
-  "genel:9:0",
-  "genel:2:1",
-  "genel:8:5",
-  "genel:7:1",
-  "genel:5:6"
- ],
- "2027-03-12": [
-  "genel:4:2",
-  "genel:2:6",
-  "genel:1:1",
-  "genel:9:0",
-  "genel:4:6",
-  "genel:8:1",
-  "genel:5:2"
- ],
- "2027-03-13": [
-  "genel:6:0",
-  "genel:8:1",
-  "genel:5:6",
-  "genel:1:1",
-  "genel:4:3",
-  "genel:5:2",
-  "genel:3:6"
- ],
- "2027-03-14": [
-  "genel:6:1",
-  "genel:0:1",
-  "genel:9:4",
-  "genel:6:4",
-  "genel:3:5",
-  "genel:5:0",
-  "genel:4:2"
- ],
- "2027-03-15": [
-  "genel:1:1",
-  "genel:6:3",
-  "genel:0:1",
-  "genel:5:3",
-  "genel:0:3",
-  "genel:7:5",
-  "genel:0:2"
- ],
- "2027-03-16": [
-  "genel:8:3",
-  "genel:9:5",
-  "genel:8:0",
-  "genel:7:6",
-  "genel:5:4",
-  "genel:4:4",
-  "genel:7:1"
- ],
- "2027-03-17": [
-  "genel:3:6",
-  "genel:4:1",
-  "genel:7:0",
-  "genel:5:6",
-  "genel:3:1",
-  "genel:7:3",
-  "genel:2:5"
- ],
- "2027-03-18": [
-  "genel:3:0",
-  "genel:0:4",
-  "genel:8:5",
-  "genel:8:2",
-  "genel:6:3",
-  "genel:4:3",
-  "genel:7:0"
- ],
- "2027-03-19": [
-  "genel:4:1",
-  "genel:2:6",
-  "genel:0:1",
-  "genel:8:4",
-  "genel:1:6",
-  "genel:7:6",
-  "genel:6:5"
- ],
- "2027-03-20": [
-  "genel:9:0",
-  "genel:3:0",
-  "genel:0:4",
-  "genel:5:6",
-  "genel:4:6",
-  "genel:6:3",
-  "genel:3:1"
- ],
- "2027-03-21": [
-  "genel:3:0",
-  "genel:1:2",
-  "genel:3:2",
-  "genel:5:3",
-  "genel:7:5",
-  "genel:1:4",
-  "genel:3:6"
- ],
- "2027-03-22": [
-  "genel:4:0",
-  "genel:5:1",
-  "genel:8:6",
-  "genel:6:6",
-  "genel:4:3",
-  "genel:7:4",
-  "genel:3:4"
- ],
- "2027-03-23": [
-  "genel:6:5",
-  "genel:1:0",
-  "genel:4:5",
-  "genel:9:2",
-  "genel:4:4",
-  "genel:5:3",
-  "genel:7:5"
- ],
- "2027-03-24": [
-  "genel:8:4",
-  "genel:0:2",
-  "genel:9:3",
-  "genel:7:3",
-  "genel:4:6",
-  "genel:6:0",
-  "genel:3:6"
- ],
- "2027-03-25": [
-  "genel:5:6",
-  "genel:8:1",
-  "genel:4:3",
-  "genel:3:3",
-  "genel:0:3",
-  "genel:2:3",
-  "genel:7:4"
- ],
- "2027-03-26": [
-  "genel:7:0",
-  "genel:4:1",
-  "genel:7:5",
-  "genel:2:0",
-  "genel:2:5",
-  "genel:8:4",
-  "genel:2:3"
- ],
- "2027-03-27": [
-  "genel:2:2",
-  "genel:8:3",
-  "genel:0:2",
-  "genel:8:0",
-  "genel:4:3",
-  "genel:0:6",
-  "genel:2:1"
- ],
- "2027-03-28": [
-  "genel:9:1",
-  "genel:1:0",
-  "genel:8:5",
-  "genel:4:5",
-  "genel:3:0",
-  "genel:0:6",
-  "genel:6:6"
- ],
- "2027-03-29": [
-  "genel:7:4",
-  "genel:1:6",
-  "genel:6:5",
-  "genel:7:5",
-  "genel:6:0",
-  "genel:5:0",
-  "genel:1:1"
- ],
- "2027-03-30": [
-  "genel:0:1",
-  "genel:9:5",
-  "genel:4:0",
-  "genel:7:1",
-  "genel:4:4",
-  "genel:6:4",
-  "genel:2:1"
- ],
- "2027-03-31": [
-  "genel:9:4",
-  "genel:1:6",
-  "genel:6:2",
-  "genel:7:2",
-  "genel:7:6",
-  "genel:5:4",
-  "genel:7:1"
- ],
- "2027-04-01": [
-  "genel:4:6",
-  "genel:4:3",
-  "genel:9:1",
-  "genel:7:2",
-  "genel:2:3",
-  "genel:1:2",
-  "genel:6:6"
- ],
- "2027-04-02": [
-  "genel:8:6",
-  "genel:8:5",
-  "genel:7:6",
-  "genel:4:4",
-  "genel:1:6",
-  "genel:6:5",
-  "genel:0:4"
- ],
- "2027-04-03": [
-  "genel:8:1",
-  "genel:0:2",
-  "genel:0:5",
-  "genel:8:6",
-  "genel:2:2",
-  "genel:9:6",
-  "genel:7:3"
- ],
- "2027-04-04": [
-  "genel:7:6",
-  "genel:4:4",
-  "genel:5:5",
-  "genel:9:3",
-  "genel:7:5",
-  "genel:1:5",
-  "genel:9:2"
- ],
- "2027-04-05": [
-  "genel:4:5",
-  "genel:6:6",
-  "genel:3:3",
-  "genel:5:3",
-  "genel:3:6",
-  "genel:2:1",
-  "genel:4:2"
- ],
- "2027-04-06": [
-  "genel:5:2",
-  "genel:4:4",
-  "genel:2:5",
-  "genel:1:4",
-  "genel:6:5",
-  "genel:2:4",
-  "genel:3:5"
- ],
- "2027-04-07": [
-  "genel:4:1",
-  "genel:0:4",
-  "genel:1:2",
-  "genel:3:1",
-  "genel:4:4",
-  "genel:4:0",
-  "genel:0:1"
- ],
- "2027-04-08": [
-  "genel:2:0",
-  "genel:8:0",
-  "genel:2:6",
-  "genel:0:0",
-  "genel:1:4",
-  "genel:1:1",
-  "genel:0:1"
- ],
- "2027-04-09": [
-  "genel:8:3",
-  "genel:4:6",
-  "genel:1:1",
-  "genel:5:4",
-  "genel:9:3",
-  "genel:2:1",
-  "genel:3:4"
- ],
- "2027-04-10": [
-  "genel:7:6",
-  "genel:3:1",
-  "genel:9:0",
-  "genel:5:0",
-  "genel:2:0",
-  "genel:7:1",
-  "genel:7:4"
- ],
- "2027-04-11": [
-  "genel:7:4",
-  "genel:5:0",
-  "genel:0:2",
-  "genel:1:2",
-  "genel:8:2",
-  "genel:6:1",
-  "genel:7:5"
- ],
- "2027-04-12": [
-  "genel:1:3",
-  "genel:6:3",
-  "genel:1:5",
-  "genel:7:4",
-  "genel:9:3",
-  "genel:8:2",
-  "genel:0:0"
- ],
- "2027-04-13": [
-  "genel:1:3",
-  "genel:4:4",
-  "genel:7:1",
-  "genel:3:1",
-  "genel:1:4",
-  "genel:6:0",
-  "genel:8:5"
- ],
- "2027-04-14": [
-  "genel:2:6",
-  "genel:0:5",
-  "genel:1:6",
-  "genel:9:3",
-  "genel:6:5",
-  "genel:0:6",
-  "genel:3:6"
- ],
- "2027-04-15": [
-  "genel:8:2",
-  "genel:1:1",
-  "genel:5:6",
-  "genel:2:2",
-  "genel:9:2",
-  "genel:3:5",
-  "genel:0:3"
- ],
- "2027-04-16": [
-  "genel:2:5",
-  "genel:1:4",
-  "genel:7:4",
-  "genel:5:6",
-  "genel:4:4",
-  "genel:1:6",
-  "genel:4:3"
- ],
- "2027-04-17": [
-  "genel:2:1",
-  "genel:4:0",
-  "genel:5:1",
-  "genel:2:2",
-  "genel:9:3",
-  "genel:7:3",
-  "genel:4:6"
- ],
- "2027-04-18": [
-  "genel:5:1",
-  "genel:3:3",
-  "genel:7:0",
-  "genel:1:5",
-  "genel:6:2",
-  "genel:0:0",
-  "genel:6:5"
- ],
- "2027-04-19": [
-  "genel:2:3",
-  "genel:3:5",
-  "genel:4:4",
-  "genel:4:3",
-  "genel:6:2",
-  "genel:2:6",
-  "genel:4:5"
- ],
- "2027-04-20": [
-  "genel:1:5",
-  "genel:5:3",
-  "genel:6:4",
-  "genel:8:0",
-  "genel:4:4",
-  "genel:4:6",
-  "genel:2:3"
- ],
- "2027-04-21": [
-  "genel:3:4",
-  "genel:0:2",
-  "genel:7:2",
-  "genel:3:1",
-  "genel:1:0",
-  "genel:6:2",
-  "genel:3:2"
- ],
- "2027-04-22": [
-  "genel:8:6",
-  "genel:8:3",
-  "genel:5:3",
-  "genel:5:2",
-  "genel:4:1",
-  "genel:1:3",
-  "genel:3:3"
- ],
- "2027-04-23": [
-  "genel:6:1",
-  "genel:3:2",
-  "genel:4:2",
-  "genel:0:1",
-  "genel:7:1",
-  "genel:2:1",
-  "genel:8:5"
- ],
- "2027-04-24": [
-  "genel:7:6",
-  "genel:0:4",
-  "genel:2:6",
-  "genel:0:5",
-  "genel:6:2",
-  "genel:4:4",
-  "genel:6:1"
- ],
- "2027-04-25": [
-  "genel:3:3",
-  "genel:5:0",
-  "genel:6:0",
-  "genel:7:1",
-  "genel:2:3",
-  "genel:0:0",
-  "genel:7:3"
- ],
- "2027-04-26": [
-  "genel:8:3",
-  "genel:8:0",
-  "genel:4:1",
-  "genel:0:3",
-  "genel:7:5",
-  "genel:5:5",
-  "genel:7:6"
- ],
- "2027-04-27": [
-  "genel:1:2",
-  "genel:7:2",
-  "genel:0:1",
-  "genel:3:3",
-  "genel:8:6",
-  "genel:5:1",
-  "genel:8:5"
- ],
- "2027-04-28": [
-  "genel:6:5",
-  "genel:0:0",
-  "genel:5:1",
-  "genel:4:5",
-  "genel:2:2",
-  "genel:5:6",
-  "genel:7:0"
- ],
- "2027-04-29": [
-  "genel:3:1",
-  "genel:5:3",
-  "genel:5:1",
-  "genel:8:6",
-  "genel:2:0",
-  "genel:6:2",
-  "genel:7:4"
- ],
- "2027-04-30": [
-  "genel:5:0",
-  "genel:8:4",
-  "genel:5:4",
-  "genel:7:3",
-  "genel:1:1",
-  "genel:6:5",
-  "genel:9:2"
- ],
- "2027-05-01": [
-  "genel:1:3",
-  "genel:6:3",
-  "genel:5:2",
-  "genel:0:1",
-  "genel:1:0",
-  "genel:3:1",
-  "genel:8:0"
- ],
- "2027-05-02": [
-  "genel:6:0",
-  "genel:3:4",
-  "genel:6:3",
-  "genel:0:3",
-  "genel:2:6",
-  "genel:0:5",
-  "genel:1:5"
- ],
- "2027-05-03": [
-  "genel:5:2",
-  "genel:5:4",
-  "genel:4:5",
-  "genel:4:0",
-  "genel:6:5",
-  "genel:4:1",
-  "genel:4:3"
- ],
- "2027-05-04": [
-  "genel:0:2",
-  "genel:8:5",
-  "genel:9:0",
-  "genel:3:0",
-  "genel:0:5",
-  "genel:6:0",
-  "genel:4:4"
- ],
- "2027-05-05": [
-  "genel:4:2",
-  "genel:6:3",
-  "genel:9:4",
-  "genel:1:4",
-  "genel:0:1",
-  "genel:6:6",
-  "genel:8:4"
- ],
- "2027-05-06": [
-  "genel:5:5",
-  "genel:4:4",
-  "genel:5:6",
-  "genel:0:0",
-  "genel:2:5",
-  "genel:8:6",
-  "genel:9:2"
- ],
- "2027-05-07": [
-  "genel:9:3",
-  "genel:2:1",
-  "genel:4:0",
-  "genel:8:3",
-  "genel:7:5",
-  "genel:6:4",
-  "genel:3:5"
- ],
- "2027-05-08": [
-  "genel:7:5",
-  "genel:8:6",
-  "genel:3:5",
-  "genel:2:2",
-  "genel:7:4",
-  "genel:7:3",
-  "genel:4:4"
- ],
- "2027-05-09": [
-  "genel:0:6",
-  "genel:0:4",
-  "genel:8:1",
-  "genel:4:2",
-  "genel:8:6",
-  "genel:9:0",
-  "genel:9:6"
- ],
- "2027-05-10": [
-  "genel:5:6",
-  "genel:7:1",
-  "genel:9:0",
-  "genel:2:0",
-  "genel:0:1",
-  "genel:1:2",
-  "genel:8:4"
- ],
- "2027-05-11": [
-  "genel:8:5",
-  "genel:5:2",
-  "genel:6:2",
-  "genel:4:4",
-  "genel:3:0",
-  "genel:7:4",
-  "genel:8:3"
- ],
- "2027-05-12": [
-  "genel:5:4",
-  "genel:2:5",
-  "genel:1:3",
-  "genel:2:0",
-  "genel:9:0",
-  "genel:1:1",
-  "genel:8:6"
- ],
- "2027-05-13": [
-  "genel:2:4",
-  "genel:1:5",
-  "genel:0:0",
-  "genel:4:2",
-  "genel:9:5",
-  "genel:5:5",
-  "genel:1:4"
- ],
- "2027-05-14": [
-  "genel:1:0",
-  "genel:1:1",
-  "genel:3:0",
-  "genel:8:1",
-  "genel:0:1",
-  "genel:6:6",
-  "genel:2:5"
- ],
- "2027-05-15": [
-  "genel:9:4",
-  "genel:2:1",
-  "genel:0:6",
-  "genel:9:6",
-  "genel:2:2",
-  "genel:7:3",
+  "genel:13:3",
+  "genel:17:3",
+  "genel:20:5",
   "genel:3:0"
  ],
- "2027-05-16": [
-  "genel:3:1",
-  "genel:2:0",
-  "genel:3:4",
-  "genel:5:0",
-  "genel:3:2",
-  "genel:8:6",
-  "genel:8:4"
+ "2027-02-16": [
+  "genel:20:5",
+  "genel:11:4",
+  "genel:21:1",
+  "genel:5:5",
+  "genel:10:6",
+  "genel:15:5",
+  "genel:16:4"
  ],
- "2027-05-17": [
-  "genel:5:1",
-  "genel:3:3",
+ "2027-02-17": [
+  "genel:8:5",
+  "genel:8:4",
+  "genel:4:2",
+  "genel:20:0",
+  "genel:19:2",
+  "genel:21:3",
+  "genel:7:0"
+ ],
+ "2027-02-18": [
+  "genel:20:0",
+  "genel:8:3",
+  "genel:8:4",
+  "genel:19:4",
   "genel:2:5",
-  "genel:8:2",
-  "genel:9:4",
-  "genel:6:1",
+  "genel:14:4",
+  "genel:13:1"
+ ],
+ "2027-02-19": [
+  "genel:4:2",
+  "genel:12:6",
+  "genel:10:2",
+  "genel:13:0",
+  "genel:18:0",
+  "genel:14:2",
+  "genel:21:1"
+ ],
+ "2027-02-20": [
+  "genel:4:2",
+  "genel:19:0",
+  "genel:13:1",
+  "genel:10:6",
+  "genel:7:6",
+  "genel:5:2",
+  "genel:15:0"
+ ],
+ "2027-02-21": [
+  "genel:21:6",
+  "genel:14:0",
+  "genel:6:3",
+  "genel:20:4",
+  "genel:19:6",
+  "genel:13:5",
+  "genel:20:6"
+ ],
+ "2027-02-22": [
+  "genel:8:6",
+  "genel:6:6",
+  "genel:17:4",
+  "genel:21:0",
+  "genel:4:0",
+  "genel:7:0",
   "genel:7:3"
  ],
- "2027-05-18": [
-  "genel:7:2",
-  "genel:1:2",
-  "genel:1:3",
-  "genel:8:3",
-  "genel:3:0",
-  "genel:3:3",
-  "genel:5:0"
+ "2027-02-23": [
+  "genel:16:4",
+  "genel:3:4",
+  "genel:4:6",
+  "genel:3:5",
+  "genel:11:6",
+  "genel:12:0",
+  "genel:17:5"
  ],
- "2027-05-19": [
+ "2027-02-24": [
+  "genel:18:6",
+  "genel:6:1",
+  "genel:12:4",
+  "genel:18:1",
+  "genel:14:2",
+  "genel:4:3",
+  "genel:18:5"
+ ],
+ "2027-02-25": [
   "genel:5:3",
-  "genel:1:2",
-  "genel:5:4",
-  "genel:5:0",
-  "genel:6:3",
-  "genel:7:4",
+  "genel:14:5",
+  "genel:15:3",
+  "genel:18:0",
+  "genel:1:5",
+  "genel:2:2",
+  "genel:2:0"
+ ],
+ "2027-02-26": [
+  "genel:5:1",
+  "genel:13:2",
+  "genel:13:1",
+  "genel:8:1",
+  "genel:9:2",
+  "genel:10:4",
+  "genel:9:3"
+ ],
+ "2027-02-27": [
+  "genel:1:4",
+  "genel:11:5",
+  "genel:13:4",
+  "genel:15:3",
+  "genel:17:5",
+  "genel:7:0",
+  "genel:17:1"
+ ],
+ "2027-02-28": [
+  "genel:4:5",
+  "genel:17:5",
+  "genel:4:3",
+  "genel:19:1",
+  "genel:19:0",
+  "genel:18:5",
   "genel:8:4"
  ],
- "2027-05-20": [
-  "genel:8:3",
-  "genel:6:1",
-  "genel:1:4",
-  "genel:1:6",
-  "genel:9:6",
-  "genel:3:1",
-  "genel:0:0"
- ],
- "2027-05-21": [
-  "genel:6:1",
-  "genel:7:1",
+ "2027-03-01": [
+  "genel:3:6",
+  "genel:7:5",
   "genel:1:2",
-  "genel:6:4",
-  "genel:8:2",
-  "genel:4:4",
+  "genel:0:4",
+  "genel:13:3",
+  "genel:20:1",
+  "genel:8:1"
+ ],
+ "2027-03-02": [
+  "genel:1:0",
+  "genel:18:0",
+  "genel:6:3",
+  "genel:21:5",
+  "genel:16:3",
+  "genel:14:3",
+  "genel:18:6"
+ ],
+ "2027-03-03": [
+  "genel:11:0",
+  "genel:1:2",
+  "genel:4:5",
+  "genel:18:3",
+  "genel:21:6",
+  "genel:17:1",
+  "genel:1:4"
+ ],
+ "2027-03-04": [
+  "genel:16:3",
+  "genel:14:2",
+  "genel:20:5",
+  "genel:11:3",
+  "genel:18:4",
+  "genel:9:1",
+  "genel:5:2"
+ ],
+ "2027-03-05": [
+  "genel:12:4",
+  "genel:16:5",
+  "genel:12:5",
+  "genel:12:6",
+  "genel:17:3",
+  "genel:6:0",
+  "genel:3:4"
+ ],
+ "2027-03-06": [
+  "genel:20:3",
+  "genel:7:6",
+  "genel:1:4",
+  "genel:18:1",
+  "genel:12:4",
+  "genel:19:0",
+  "genel:9:1"
+ ],
+ "2027-03-07": [
+  "genel:10:6",
+  "genel:8:6",
+  "genel:16:5",
+  "genel:12:0",
+  "genel:16:0",
+  "genel:18:5",
+  "genel:14:6"
+ ],
+ "2027-03-08": [
+  "genel:4:2",
+  "genel:2:5",
+  "genel:2:2",
+  "genel:20:3",
+  "genel:7:6",
+  "genel:10:0",
+  "genel:3:0"
+ ],
+ "2027-03-09": [
+  "genel:3:5",
+  "genel:3:2",
+  "genel:6:2",
+  "genel:7:6",
+  "genel:12:0",
+  "genel:12:2",
   "genel:2:6"
  ],
- "2027-05-22": [
-  "genel:0:6",
-  "genel:0:2",
-  "genel:1:1",
-  "genel:0:0",
-  "genel:8:6",
-  "genel:5:2",
-  "genel:1:2"
+ "2027-03-10": [
+  "genel:1:4",
+  "genel:20:0",
+  "genel:10:0",
+  "genel:15:0",
+  "genel:1:3",
+  "genel:4:2",
+  "genel:10:5"
  ],
- "2027-05-23": [
-  "genel:9:2",
-  "genel:5:3",
-  "genel:5:1",
-  "genel:7:5",
-  "genel:7:3",
+ "2027-03-11": [
+  "genel:1:3",
+  "genel:16:4",
+  "genel:17:6",
+  "genel:13:6",
+  "genel:17:2",
+  "genel:18:5",
+  "genel:10:6"
+ ],
+ "2027-03-12": [
+  "genel:12:0",
+  "genel:19:3",
+  "genel:8:0",
+  "genel:8:3",
+  "genel:18:4",
+  "genel:5:0",
+  "genel:7:1"
+ ],
+ "2027-03-13": [
+  "genel:16:4",
+  "genel:20:6",
+  "genel:10:3",
+  "genel:17:0",
+  "genel:4:5",
+  "genel:19:3",
+  "genel:3:2"
+ ],
+ "2027-03-14": [
+  "genel:10:6",
+  "genel:6:3",
+  "genel:13:2",
+  "genel:18:1",
+  "genel:14:2",
+  "genel:2:1",
+  "genel:11:1"
+ ],
+ "2027-03-15": [
+  "genel:0:3",
+  "genel:19:3",
+  "genel:1:3",
+  "genel:18:4",
+  "genel:0:2",
+  "genel:4:5",
+  "genel:6:4"
+ ],
+ "2027-03-16": [
+  "genel:21:2",
+  "genel:20:4",
   "genel:8:6",
+  "genel:13:5",
+  "genel:7:4",
+  "genel:5:0",
+  "genel:13:6"
+ ],
+ "2027-03-17": [
+  "genel:12:0",
+  "genel:1:0",
+  "genel:1:5",
+  "genel:8:2",
+  "genel:13:4",
+  "genel:13:0",
+  "genel:3:6"
+ ],
+ "2027-03-18": [
+  "genel:6:5",
+  "genel:16:1",
+  "genel:15:2",
+  "genel:4:3",
+  "genel:9:4",
+  "genel:4:4",
+  "genel:8:2"
+ ],
+ "2027-03-19": [
+  "genel:8:0",
+  "genel:18:5",
+  "genel:9:5",
+  "genel:3:0",
+  "genel:4:5",
+  "genel:1:3",
+  "genel:14:4"
+ ],
+ "2027-03-20": [
+  "genel:11:5",
+  "genel:5:2",
+  "genel:21:5",
+  "genel:17:3",
+  "genel:21:4",
+  "genel:3:4",
+  "genel:13:4"
+ ],
+ "2027-03-21": [
+  "genel:21:0",
+  "genel:5:6",
+  "genel:16:4",
+  "genel:15:0",
+  "genel:19:6",
+  "genel:1:1",
+  "genel:18:2"
+ ],
+ "2027-03-22": [
+  "genel:2:3",
+  "genel:15:2",
+  "genel:18:0",
+  "genel:15:3",
+  "genel:15:5",
+  "genel:4:4",
+  "genel:16:1"
+ ],
+ "2027-03-23": [
+  "genel:19:2",
+  "genel:12:4",
+  "genel:21:6",
+  "genel:20:4",
+  "genel:0:2",
+  "genel:10:2",
+  "genel:16:5"
+ ],
+ "2027-03-24": [
+  "genel:9:4",
+  "genel:7:3",
+  "genel:17:1",
+  "genel:3:5",
+  "genel:1:5",
+  "genel:11:5",
+  "genel:12:0"
+ ],
+ "2027-03-25": [
+  "genel:17:0",
+  "genel:14:0",
+  "genel:9:6",
+  "genel:5:2",
+  "genel:21:0",
+  "genel:15:5",
   "genel:1:5"
  ],
- "2027-05-24": [
-  "genel:8:0",
-  "genel:2:0",
-  "genel:4:6",
-  "genel:9:0",
-  "genel:4:5",
-  "genel:0:3",
-  "genel:0:0"
- ],
- "2027-05-25": [
-  "genel:4:6",
-  "genel:4:3",
-  "genel:5:3",
-  "genel:3:6",
-  "genel:5:0",
-  "genel:7:3",
-  "genel:1:3"
- ],
- "2027-05-26": [
-  "genel:0:6",
-  "genel:9:0",
-  "genel:0:0",
-  "genel:4:6",
-  "genel:0:2",
-  "genel:3:5",
-  "genel:1:1"
- ],
- "2027-05-27": [
-  "genel:1:6",
-  "genel:8:5",
-  "genel:0:4",
-  "genel:7:6",
-  "genel:4:2",
-  "genel:1:0",
-  "genel:3:3"
- ],
- "2027-05-28": [
-  "genel:2:3",
-  "genel:2:6",
-  "genel:4:4",
-  "genel:6:6",
+ "2027-03-26": [
   "genel:7:5",
+  "genel:1:5",
+  "genel:18:5",
+  "genel:11:0",
+  "genel:8:3",
+  "genel:1:6",
+  "genel:5:1"
+ ],
+ "2027-03-27": [
+  "genel:18:2",
+  "genel:20:5",
+  "genel:12:6",
+  "genel:21:1",
+  "genel:0:6",
+  "genel:18:6",
+  "genel:3:4"
+ ],
+ "2027-03-28": [
+  "genel:14:2",
+  "genel:20:4",
+  "genel:3:3",
+  "genel:1:3",
+  "genel:1:0",
+  "genel:10:4",
+  "genel:20:6"
+ ],
+ "2027-03-29": [
+  "genel:7:1",
+  "genel:19:6",
+  "genel:6:2",
+  "genel:14:6",
+  "genel:17:6",
+  "genel:20:5",
+  "genel:21:2"
+ ],
+ "2027-03-30": [
+  "genel:10:4",
+  "genel:14:1",
+  "genel:21:0",
+  "genel:0:1",
+  "genel:5:4",
+  "genel:4:2",
+  "genel:18:1"
+ ],
+ "2027-03-31": [
+  "genel:13:3",
+  "genel:19:5",
+  "genel:13:6",
+  "genel:20:4",
+  "genel:3:5",
+  "genel:9:4",
+  "genel:11:5"
+ ],
+ "2027-04-01": [
+  "genel:19:2",
+  "genel:5:6",
+  "genel:5:3",
+  "genel:10:2",
+  "genel:2:0",
+  "genel:17:4",
+  "genel:18:6"
+ ],
+ "2027-04-02": [
+  "genel:9:2",
+  "genel:4:2",
+  "genel:17:5",
+  "genel:15:3",
+  "genel:20:6",
+  "genel:17:0",
+  "genel:19:4"
+ ],
+ "2027-04-03": [
+  "genel:19:4",
+  "genel:19:3",
+  "genel:14:2",
+  "genel:6:2",
+  "genel:1:3",
+  "genel:14:0",
+  "genel:13:5"
+ ],
+ "2027-04-04": [
+  "genel:3:2",
+  "genel:7:2",
+  "genel:17:6",
+  "genel:14:0",
+  "genel:18:3",
+  "genel:10:1",
+  "genel:14:5"
+ ],
+ "2027-04-05": [
+  "genel:14:0",
+  "genel:20:1",
+  "genel:21:0",
+  "genel:11:5",
+  "genel:7:2",
+  "genel:11:4",
+  "genel:17:0"
+ ],
+ "2027-04-06": [
+  "genel:2:6",
+  "genel:5:0",
+  "genel:14:0",
+  "genel:12:2",
   "genel:4:0",
+  "genel:8:0",
+  "genel:11:2"
+ ],
+ "2027-04-07": [
+  "genel:18:2",
+  "genel:10:0",
+  "genel:3:2",
+  "genel:7:6",
+  "genel:8:2",
+  "genel:1:4",
+  "genel:8:4"
+ ],
+ "2027-04-08": [
+  "genel:16:0",
+  "genel:9:6",
+  "genel:17:5",
+  "genel:1:3",
+  "genel:8:2",
+  "genel:16:5",
+  "genel:3:2"
+ ],
+ "2027-04-09": [
+  "genel:17:2",
+  "genel:1:0",
+  "genel:19:4",
+  "genel:9:2",
+  "genel:5:2",
+  "genel:12:2",
+  "genel:20:3"
+ ],
+ "2027-04-10": [
+  "genel:2:4",
+  "genel:21:0",
+  "genel:0:2",
+  "genel:7:3",
+  "genel:19:2",
+  "genel:3:0",
+  "genel:5:2"
+ ],
+ "2027-04-11": [
+  "genel:12:4",
+  "genel:19:4",
+  "genel:4:3",
+  "genel:18:2",
+  "genel:8:6",
+  "genel:9:5",
+  "genel:5:0"
+ ],
+ "2027-04-12": [
+  "genel:16:3",
+  "genel:8:0",
+  "genel:20:5",
+  "genel:2:0",
+  "genel:10:3",
+  "genel:9:0",
+  "genel:15:2"
+ ],
+ "2027-04-13": [
+  "genel:21:3",
+  "genel:19:1",
+  "genel:13:0",
+  "genel:15:1",
+  "genel:7:4",
+  "genel:17:0",
+  "genel:11:6"
+ ],
+ "2027-04-14": [
+  "genel:8:3",
+  "genel:13:6",
+  "genel:17:5",
+  "genel:18:3",
+  "genel:21:0",
+  "genel:4:0",
+  "genel:6:0"
+ ],
+ "2027-04-15": [
+  "genel:12:4",
+  "genel:0:2",
+  "genel:14:4",
+  "genel:6:4",
+  "genel:9:5",
+  "genel:0:6",
+  "genel:17:6"
+ ],
+ "2027-04-16": [
+  "genel:5:0",
+  "genel:2:4",
+  "genel:21:5",
+  "genel:11:2",
+  "genel:11:1",
+  "genel:4:6",
+  "genel:7:6"
+ ],
+ "2027-04-17": [
+  "genel:20:4",
+  "genel:2:1",
+  "genel:2:6",
+  "genel:0:0",
+  "genel:3:0",
+  "genel:19:2",
   "genel:8:5"
  ],
- "2027-05-29": [
-  "genel:6:4",
+ "2027-04-18": [
+  "genel:1:5",
+  "genel:19:0",
+  "genel:20:2",
+  "genel:0:1",
+  "genel:4:3",
+  "genel:17:2",
+  "genel:2:1"
+ ],
+ "2027-04-19": [
+  "genel:19:3",
+  "genel:10:1",
+  "genel:10:6",
+  "genel:2:3",
+  "genel:7:0",
   "genel:9:6",
-  "genel:2:5",
-  "genel:0:3",
-  "genel:9:4",
-  "genel:1:3",
+  "genel:7:6"
+ ],
+ "2027-04-20": [
+  "genel:12:2",
+  "genel:12:0",
+  "genel:8:1",
+  "genel:8:2",
+  "genel:18:5",
+  "genel:14:5",
   "genel:0:5"
  ],
- "2027-05-30": [
-  "genel:3:5",
-  "genel:3:1",
+ "2027-04-21": [
+  "genel:12:4",
+  "genel:14:2",
+  "genel:4:2",
+  "genel:14:6",
+  "genel:16:6",
+  "genel:16:0",
+  "genel:16:1"
+ ],
+ "2027-04-22": [
+  "genel:17:2",
+  "genel:7:2",
+  "genel:10:0",
+  "genel:2:4",
+  "genel:19:1",
+  "genel:8:1",
+  "genel:20:6"
+ ],
+ "2027-04-23": [
+  "genel:8:5",
+  "genel:10:4",
+  "genel:9:5",
+  "genel:14:4",
+  "genel:17:4",
+  "genel:3:0",
+  "genel:6:0"
+ ],
+ "2027-04-24": [
+  "genel:12:3",
+  "genel:5:2",
+  "genel:0:6",
+  "genel:0:4",
+  "genel:21:4",
+  "genel:15:5",
+  "genel:2:4"
+ ],
+ "2027-04-25": [
   "genel:1:5",
-  "genel:0:1",
-  "genel:0:3",
+  "genel:4:0",
+  "genel:8:5",
+  "genel:7:6",
+  "genel:4:1",
+  "genel:17:5",
+  "genel:6:0"
+ ],
+ "2027-04-26": [
+  "genel:21:5",
+  "genel:9:2",
+  "genel:10:1",
+  "genel:2:0",
+  "genel:19:4",
+  "genel:8:1",
+  "genel:9:1"
+ ],
+ "2027-04-27": [
+  "genel:2:4",
+  "genel:18:0",
+  "genel:10:6",
+  "genel:10:4",
+  "genel:10:0",
+  "genel:6:4",
+  "genel:15:3"
+ ],
+ "2027-04-28": [
+  "genel:19:5",
+  "genel:1:3",
+  "genel:4:1",
+  "genel:6:4",
+  "genel:9:1",
+  "genel:0:5",
+  "genel:19:0"
+ ],
+ "2027-04-29": [
+  "genel:20:3",
+  "genel:9:5",
+  "genel:15:3",
+  "genel:14:6",
+  "genel:16:4",
+  "genel:19:2",
+  "genel:15:0"
+ ],
+ "2027-04-30": [
+  "genel:10:0",
+  "genel:16:2",
+  "genel:10:5",
+  "genel:12:4",
+  "genel:17:0",
+  "genel:7:5",
+  "genel:15:4"
+ ],
+ "2027-05-01": [
+  "genel:15:2",
+  "genel:21:3",
+  "genel:3:1",
+  "genel:2:5",
+  "genel:19:0",
+  "genel:11:1",
+  "genel:20:4"
+ ],
+ "2027-05-02": [
+  "genel:21:2",
+  "genel:7:3",
+  "genel:7:4",
+  "genel:3:6",
+  "genel:16:6",
+  "genel:1:6",
+  "genel:8:4"
+ ],
+ "2027-05-03": [
+  "genel:4:0",
+  "genel:3:4",
+  "genel:8:3",
+  "genel:11:5",
+  "genel:14:6",
+  "genel:11:4",
+  "genel:12:4"
+ ],
+ "2027-05-04": [
+  "genel:0:0",
+  "genel:9:4",
+  "genel:7:2",
+  "genel:19:3",
+  "genel:18:4",
+  "genel:12:1",
+  "genel:13:4"
+ ],
+ "2027-05-05": [
+  "genel:10:2",
+  "genel:17:4",
+  "genel:13:2",
+  "genel:21:1",
+  "genel:8:0",
+  "genel:7:6",
+  "genel:10:0"
+ ],
+ "2027-05-06": [
+  "genel:5:3",
+  "genel:9:6",
+  "genel:12:4",
+  "genel:18:2",
+  "genel:13:3",
+  "genel:13:5",
+  "genel:0:3"
+ ],
+ "2027-05-07": [
+  "genel:4:6",
+  "genel:18:5",
+  "genel:2:2",
+  "genel:13:2",
+  "genel:17:5",
+  "genel:9:0",
+  "genel:9:1"
+ ],
+ "2027-05-08": [
+  "genel:19:4",
+  "genel:5:5",
+  "genel:5:1",
+  "genel:4:6",
+  "genel:12:0",
+  "genel:17:6",
+  "genel:18:6"
+ ],
+ "2027-05-09": [
+  "genel:16:2",
+  "genel:4:4",
+  "genel:13:3",
+  "genel:16:5",
+  "genel:17:2",
+  "genel:8:3",
+  "genel:15:2"
+ ],
+ "2027-05-10": [
   "genel:6:5",
-  "genel:7:2"
+  "genel:20:2",
+  "genel:6:1",
+  "genel:5:3",
+  "genel:12:5",
+  "genel:8:2",
+  "genel:9:4"
+ ],
+ "2027-05-11": [
+  "genel:16:2",
+  "genel:5:6",
+  "genel:19:2",
+  "genel:5:0",
+  "genel:6:4",
+  "genel:11:0",
+  "genel:21:3"
+ ],
+ "2027-05-12": [
+  "genel:21:4",
+  "genel:21:1",
+  "genel:10:4",
+  "genel:16:6",
+  "genel:19:1",
+  "genel:7:1",
+  "genel:3:4"
+ ],
+ "2027-05-13": [
+  "genel:4:1",
+  "genel:8:4",
+  "genel:16:5",
+  "genel:5:1",
+  "genel:20:6",
+  "genel:2:2",
+  "genel:5:2"
+ ],
+ "2027-05-14": [
+  "genel:0:1",
+  "genel:10:4",
+  "genel:17:1",
+  "genel:12:6",
+  "genel:18:3",
+  "genel:11:4",
+  "genel:0:6"
+ ],
+ "2027-05-15": [
+  "genel:2:4",
+  "genel:0:4",
+  "genel:1:1",
+  "genel:19:4",
+  "genel:12:6",
+  "genel:17:0",
+  "genel:1:3"
+ ],
+ "2027-05-16": [
+  "genel:9:1",
+  "genel:7:6",
+  "genel:14:1",
+  "genel:12:0",
+  "genel:6:4",
+  "genel:4:1",
+  "genel:19:2"
+ ],
+ "2027-05-17": [
+  "genel:17:4",
+  "genel:20:1",
+  "genel:21:5",
+  "genel:21:4",
+  "genel:10:4",
+  "genel:3:2",
+  "genel:1:5"
+ ],
+ "2027-05-18": [
+  "genel:20:0",
+  "genel:16:1",
+  "genel:0:6",
+  "genel:13:2",
+  "genel:1:4",
+  "genel:8:2",
+  "genel:0:0"
+ ],
+ "2027-05-19": [
+  "genel:17:1",
+  "genel:4:3",
+  "genel:0:5",
+  "genel:21:4",
+  "genel:11:5",
+  "genel:3:3",
+  "genel:17:2"
+ ],
+ "2027-05-20": [
+  "genel:9:2",
+  "genel:21:0",
+  "genel:11:4",
+  "genel:11:2",
+  "genel:6:0",
+  "genel:13:4",
+  "genel:14:3"
+ ],
+ "2027-05-21": [
+  "genel:13:0",
+  "genel:21:5",
+  "genel:14:2",
+  "genel:16:6",
+  "genel:2:6",
+  "genel:10:6",
+  "genel:6:2"
+ ],
+ "2027-05-22": [
+  "genel:10:0",
+  "genel:16:5",
+  "genel:9:3",
+  "genel:8:5",
+  "genel:10:5",
+  "genel:18:6",
+  "genel:8:0"
+ ],
+ "2027-05-23": [
+  "genel:11:1",
+  "genel:13:4",
+  "genel:5:0",
+  "genel:12:6",
+  "genel:0:2",
+  "genel:19:1",
+  "genel:19:2"
+ ],
+ "2027-05-24": [
+  "genel:20:1",
+  "genel:3:2",
+  "genel:20:3",
+  "genel:2:5",
+  "genel:9:6",
+  "genel:19:4",
+  "genel:16:1"
+ ],
+ "2027-05-25": [
+  "genel:21:2",
+  "genel:14:2",
+  "genel:15:2",
+  "genel:21:3",
+  "genel:21:1",
+  "genel:2:0",
+  "genel:21:4"
+ ],
+ "2027-05-26": [
+  "genel:2:3",
+  "genel:15:3",
+  "genel:11:2",
+  "genel:1:4",
+  "genel:7:5",
+  "genel:8:3",
+  "genel:9:4"
+ ],
+ "2027-05-27": [
+  "genel:12:0",
+  "genel:13:4",
+  "genel:21:4",
+  "genel:5:0",
+  "genel:2:6",
+  "genel:7:6",
+  "genel:21:0"
+ ],
+ "2027-05-28": [
+  "genel:12:5",
+  "genel:6:3",
+  "genel:10:1",
+  "genel:8:5",
+  "genel:7:3",
+  "genel:17:0",
+  "genel:14:2"
+ ],
+ "2027-05-29": [
+  "genel:7:5",
+  "genel:13:2",
+  "genel:4:3",
+  "genel:5:4",
+  "genel:17:1",
+  "genel:12:3",
+  "genel:17:5"
+ ],
+ "2027-05-30": [
+  "genel:14:0",
+  "genel:2:1",
+  "genel:13:1",
+  "genel:15:6",
+  "genel:8:0",
+  "genel:2:5",
+  "genel:4:0"
  ],
  "2027-05-31": [
   "genel:7:4",
-  "genel:6:2",
-  "genel:0:3",
-  "genel:0:0",
-  "genel:9:4",
-  "genel:7:6",
-  "genel:5:0"
- ],
- "2027-06-01": [
-  "genel:6:5",
-  "genel:2:6",
-  "genel:2:4",
-  "genel:6:1",
-  "genel:7:2",
-  "genel:7:1",
-  "genel:0:2"
- ],
- "2027-06-02": [
-  "genel:4:4",
-  "genel:4:5",
-  "genel:1:0",
-  "genel:3:6",
-  "genel:9:0",
-  "genel:2:2",
-  "genel:1:5"
- ],
- "2027-06-03": [
-  "genel:8:0",
-  "genel:4:0",
-  "genel:0:1",
-  "genel:2:5",
-  "genel:4:2",
-  "genel:0:3",
-  "genel:0:2"
- ],
- "2027-06-04": [
-  "genel:9:6",
-  "genel:0:1",
-  "genel:2:2",
-  "genel:8:1",
-  "genel:0:4",
-  "genel:1:5",
-  "genel:9:3"
- ],
- "2027-06-05": [
-  "genel:1:0",
-  "genel:7:2",
-  "genel:4:5",
-  "genel:3:5",
-  "genel:0:6",
-  "genel:8:3",
-  "genel:4:4"
- ],
- "2027-06-06": [
-  "genel:8:5",
-  "genel:8:2",
-  "genel:6:5",
-  "genel:8:4",
-  "genel:4:2",
-  "genel:5:6",
-  "genel:1:4"
- ],
- "2027-06-07": [
-  "genel:7:5",
-  "genel:8:6",
-  "genel:4:0",
-  "genel:6:5",
-  "genel:9:2",
-  "genel:4:5",
-  "genel:3:2"
- ],
- "2027-06-08": [
-  "genel:1:5",
-  "genel:6:0",
-  "genel:4:2",
-  "genel:9:6",
-  "genel:1:2",
-  "genel:2:5",
-  "genel:5:1"
- ],
- "2027-06-09": [
-  "genel:8:2",
-  "genel:0:1",
-  "genel:3:3",
-  "genel:8:5",
-  "genel:4:3",
-  "genel:7:1",
-  "genel:7:3"
- ],
- "2027-06-10": [
-  "genel:5:4",
-  "genel:1:4",
-  "genel:7:1",
-  "genel:6:6",
-  "genel:4:6",
-  "genel:1:2",
-  "genel:2:1"
- ],
- "2027-06-11": [
-  "genel:4:2",
-  "genel:9:5",
-  "genel:9:0",
-  "genel:8:3",
-  "genel:8:4",
-  "genel:2:5",
-  "genel:3:6"
- ],
- "2027-06-12": [
-  "genel:5:3",
-  "genel:4:0",
-  "genel:9:5",
-  "genel:0:1",
-  "genel:4:2",
-  "genel:6:1",
-  "genel:2:4"
- ],
- "2027-06-13": [
-  "genel:9:0",
-  "genel:9:5",
-  "genel:1:4",
-  "genel:1:3",
-  "genel:4:4",
-  "genel:7:6",
-  "genel:5:0"
- ],
- "2027-06-14": [
-  "genel:0:3",
-  "genel:0:4",
-  "genel:5:3",
-  "genel:6:4",
-  "genel:9:4",
-  "genel:5:6",
+  "genel:14:1",
+  "genel:20:2",
+  "genel:6:3",
+  "genel:5:1",
+  "genel:21:2",
   "genel:2:6"
  ],
- "2027-06-15": [
-  "genel:9:4",
-  "genel:6:1",
-  "genel:2:5",
-  "genel:1:4",
-  "genel:7:5",
-  "genel:6:0",
-  "genel:7:2"
+ "2027-06-01": [
+  "genel:9:3",
+  "genel:17:5",
+  "genel:11:4",
+  "genel:9:0",
+  "genel:17:4",
+  "genel:18:6",
+  "genel:2:2"
  ],
- "2027-06-16": [
-  "genel:9:2",
-  "genel:4:2",
-  "genel:3:3",
-  "genel:2:4",
-  "genel:1:1",
-  "genel:5:4",
-  "genel:6:1"
- ],
- "2027-06-17": [
-  "genel:0:0",
-  "genel:8:5",
-  "genel:5:4",
-  "genel:3:1",
-  "genel:5:0",
-  "genel:4:2",
-  "genel:3:2"
- ],
- "2027-06-18": [
-  "genel:6:4",
-  "genel:8:2",
-  "genel:4:4",
-  "genel:3:4",
-  "genel:2:2",
+ "2027-06-02": [
+  "genel:4:3",
   "genel:9:6",
-  "genel:0:6"
+  "genel:16:5",
+  "genel:16:4",
+  "genel:17:2",
+  "genel:19:1",
+  "genel:6:3"
  ],
- "2027-06-19": [
-  "genel:0:4",
-  "genel:5:4",
-  "genel:6:1",
-  "genel:5:3",
-  "genel:0:3",
-  "genel:1:5",
-  "genel:3:2"
- ],
- "2027-06-20": [
-  "genel:3:2",
-  "genel:3:1",
-  "genel:5:4",
-  "genel:5:3",
-  "genel:3:0",
-  "genel:8:4",
-  "genel:0:5"
- ],
- "2027-06-21": [
-  "genel:4:6",
-  "genel:3:1",
-  "genel:6:0",
-  "genel:4:2",
-  "genel:4:3",
-  "genel:1:0",
-  "genel:7:0"
- ],
- "2027-06-22": [
-  "genel:8:3",
-  "genel:3:2",
-  "genel:0:3",
-  "genel:8:5",
-  "genel:2:4",
-  "genel:0:0",
-  "genel:6:0"
- ],
- "2027-06-23": [
-  "genel:7:0",
-  "genel:0:1",
-  "genel:9:3",
-  "genel:9:0",
-  "genel:1:3",
-  "genel:6:2",
-  "genel:7:1"
- ],
- "2027-06-24": [
-  "genel:8:5",
-  "genel:2:4",
-  "genel:6:0",
-  "genel:6:5",
-  "genel:3:1",
-  "genel:0:4",
-  "genel:2:0"
- ],
- "2027-06-25": [
-  "genel:5:6",
-  "genel:0:0",
-  "genel:1:4",
-  "genel:2:2",
-  "genel:7:0",
-  "genel:0:4",
-  "genel:6:4"
- ],
- "2027-06-26": [
-  "genel:7:6",
-  "genel:1:2",
-  "genel:3:6",
-  "genel:6:2",
-  "genel:4:0",
-  "genel:8:0",
-  "genel:6:5"
- ],
- "2027-06-27": [
-  "genel:3:4",
-  "genel:6:2",
-  "genel:6:5",
-  "genel:3:0",
-  "genel:5:2",
-  "genel:2:5",
-  "genel:7:6"
- ],
- "2027-06-28": [
-  "genel:9:6",
+ "2027-06-03": [
   "genel:5:0",
-  "genel:4:6",
-  "genel:8:2",
-  "genel:1:4",
-  "genel:1:2",
-  "genel:7:5"
- ],
- "2027-06-29": [
-  "genel:8:1",
-  "genel:0:2",
-  "genel:9:2",
-  "genel:1:4",
-  "genel:9:5",
-  "genel:6:0",
-  "genel:3:2"
- ],
- "2027-06-30": [
-  "genel:1:4",
-  "genel:6:0",
-  "genel:8:1",
-  "genel:4:2",
-  "genel:7:1",
-  "genel:0:6",
-  "genel:9:6"
- ],
- "2027-07-01": [
-  "genel:2:3",
-  "genel:9:3",
-  "genel:7:3",
-  "genel:5:1",
-  "genel:7:6",
-  "genel:1:4",
-  "genel:2:0"
- ],
- "2027-07-02": [
-  "genel:6:3",
-  "genel:7:2",
-  "genel:5:0",
-  "genel:9:5",
-  "genel:3:6",
-  "genel:7:0",
-  "genel:2:1"
- ],
- "2027-07-03": [
-  "genel:3:5",
-  "genel:5:1",
-  "genel:8:0",
-  "genel:1:5",
-  "genel:7:4",
-  "genel:8:3",
-  "genel:9:5"
- ],
- "2027-07-04": [
-  "genel:5:3",
-  "genel:4:2",
-  "genel:4:3",
-  "genel:0:3",
-  "genel:6:5",
-  "genel:9:0",
-  "genel:2:3"
- ],
- "2027-07-05": [
-  "genel:3:6",
-  "genel:6:2",
-  "genel:0:2",
-  "genel:7:3",
-  "genel:9:4",
-  "genel:2:2",
-  "genel:8:3"
- ],
- "2027-07-06": [
-  "genel:9:3",
-  "genel:7:1",
-  "genel:9:0",
-  "genel:6:4",
-  "genel:5:1",
-  "genel:4:5",
-  "genel:4:2"
- ],
- "2027-07-07": [
-  "genel:6:4",
-  "genel:3:6",
-  "genel:1:3",
-  "genel:5:2",
-  "genel:4:3",
-  "genel:5:1",
-  "genel:1:4"
- ],
- "2027-07-08": [
-  "genel:2:0",
-  "genel:8:6",
-  "genel:5:4",
-  "genel:0:1",
-  "genel:4:6",
-  "genel:8:3",
-  "genel:4:3"
- ],
- "2027-07-09": [
-  "genel:3:3",
-  "genel:8:4",
-  "genel:5:0",
-  "genel:5:3",
-  "genel:1:2",
-  "genel:7:6",
-  "genel:1:3"
- ],
- "2027-07-10": [
+  "genel:19:1",
+  "genel:18:0",
   "genel:8:5",
-  "genel:3:4",
-  "genel:2:1",
-  "genel:0:3",
-  "genel:3:5",
-  "genel:4:5",
-  "genel:2:5"
- ],
- "2027-07-11": [
-  "genel:9:3",
-  "genel:4:5",
-  "genel:5:4",
-  "genel:8:0",
-  "genel:3:0",
-  "genel:8:3",
-  "genel:0:4"
- ],
- "2027-07-12": [
-  "genel:4:4",
-  "genel:1:3",
-  "genel:8:4",
-  "genel:5:0",
-  "genel:6:5",
-  "genel:7:1",
-  "genel:2:0"
- ],
- "2027-07-13": [
-  "genel:8:5",
-  "genel:2:4",
-  "genel:0:2",
-  "genel:9:1",
-  "genel:1:2",
-  "genel:2:2",
-  "genel:7:6"
- ],
- "2027-07-14": [
-  "genel:9:2",
-  "genel:8:0",
-  "genel:2:6",
-  "genel:2:0",
-  "genel:6:1",
-  "genel:4:1",
-  "genel:8:3"
- ],
- "2027-07-15": [
-  "genel:6:6",
-  "genel:1:6",
-  "genel:9:4",
-  "genel:7:4",
-  "genel:4:6",
-  "genel:7:2",
+  "genel:16:6",
+  "genel:3:6",
   "genel:4:5"
  ],
- "2027-07-16": [
-  "genel:1:5",
-  "genel:6:6",
-  "genel:8:5",
-  "genel:0:4",
-  "genel:8:6",
-  "genel:2:0",
-  "genel:3:6"
- ],
- "2027-07-17": [
-  "genel:5:5",
-  "genel:0:2",
-  "genel:1:6",
-  "genel:5:2",
-  "genel:5:4",
-  "genel:5:0",
-  "genel:7:4"
- ],
- "2027-07-18": [
-  "genel:7:3",
-  "genel:6:3",
+ "2027-06-04": [
   "genel:9:4",
-  "genel:0:2",
-  "genel:5:1",
-  "genel:6:1",
-  "genel:0:6"
- ],
- "2027-07-19": [
+  "genel:1:3",
   "genel:0:3",
   "genel:3:1",
-  "genel:9:3",
-  "genel:8:0",
-  "genel:9:4",
-  "genel:2:2",
-  "genel:2:3"
+  "genel:20:2",
+  "genel:4:6",
+  "genel:3:3"
  ],
- "2027-07-20": [
-  "genel:1:5",
-  "genel:7:4",
-  "genel:2:2",
-  "genel:4:3",
-  "genel:8:5",
-  "genel:7:6",
-  "genel:6:1"
- ],
- "2027-07-21": [
-  "genel:8:2",
-  "genel:8:1",
-  "genel:9:0",
-  "genel:7:4",
-  "genel:8:3",
-  "genel:1:2",
-  "genel:8:4"
- ],
- "2027-07-22": [
-  "genel:3:0",
-  "genel:8:0",
-  "genel:4:5",
-  "genel:4:4",
-  "genel:5:3",
-  "genel:2:6",
-  "genel:5:5"
- ],
- "2027-07-23": [
-  "genel:3:4",
-  "genel:7:4",
-  "genel:8:0",
-  "genel:3:3",
-  "genel:1:0",
-  "genel:4:5",
-  "genel:4:1"
- ],
- "2027-07-24": [
+ "2027-06-05": [
   "genel:2:1",
-  "genel:0:4",
+  "genel:10:1",
   "genel:1:4",
-  "genel:3:1",
-  "genel:5:3",
-  "genel:8:5",
-  "genel:0:3"
+  "genel:18:0",
+  "genel:0:6",
+  "genel:17:4",
+  "genel:5:0"
  ],
- "2027-07-25": [
-  "genel:4:1",
-  "genel:1:0",
-  "genel:7:5",
-  "genel:0:1",
-  "genel:5:5",
+ "2027-06-06": [
+  "genel:17:4",
+  "genel:9:2",
+  "genel:0:5",
+  "genel:10:6",
   "genel:6:3",
+  "genel:2:0",
+  "genel:12:6"
+ ],
+ "2027-06-07": [
+  "genel:20:2",
+  "genel:17:1",
+  "genel:0:1",
+  "genel:10:0",
+  "genel:12:0",
+  "genel:12:3",
+  "genel:17:4"
+ ],
+ "2027-06-08": [
+  "genel:13:5",
+  "genel:13:1",
+  "genel:6:3",
+  "genel:17:3",
+  "genel:8:0",
+  "genel:3:2",
+  "genel:16:4"
+ ],
+ "2027-06-09": [
+  "genel:16:2",
+  "genel:17:0",
+  "genel:2:0",
+  "genel:4:3",
+  "genel:6:4",
+  "genel:9:3",
+  "genel:19:4"
+ ],
+ "2027-06-10": [
+  "genel:4:0",
+  "genel:9:6",
+  "genel:3:6",
+  "genel:21:2",
+  "genel:15:6",
+  "genel:9:5",
+  "genel:13:0"
+ ],
+ "2027-06-11": [
+  "genel:4:0",
+  "genel:21:1",
+  "genel:12:2",
+  "genel:18:3",
+  "genel:15:1",
+  "genel:16:3",
+  "genel:16:6"
+ ],
+ "2027-06-12": [
+  "genel:6:1",
+  "genel:11:6",
+  "genel:21:6",
+  "genel:16:0",
+  "genel:1:2",
+  "genel:0:3",
+  "genel:7:2"
+ ],
+ "2027-06-13": [
+  "genel:19:3",
+  "genel:7:4",
+  "genel:11:1",
+  "genel:10:3",
+  "genel:0:5",
+  "genel:3:2",
+  "genel:5:1"
+ ],
+ "2027-06-14": [
+  "genel:9:6",
+  "genel:12:5",
+  "genel:20:5",
+  "genel:4:5",
+  "genel:14:5",
+  "genel:8:6",
+  "genel:21:1"
+ ],
+ "2027-06-15": [
+  "genel:11:0",
+  "genel:8:0",
+  "genel:11:1",
+  "genel:2:3",
+  "genel:16:6",
+  "genel:12:2",
+  "genel:19:5"
+ ],
+ "2027-06-16": [
+  "genel:0:4",
+  "genel:13:3",
+  "genel:9:5",
+  "genel:14:4",
+  "genel:11:5",
+  "genel:3:1",
+  "genel:2:4"
+ ],
+ "2027-06-17": [
+  "genel:16:3",
+  "genel:20:4",
+  "genel:19:6",
+  "genel:5:1",
+  "genel:18:0",
+  "genel:10:3",
+  "genel:9:3"
+ ],
+ "2027-06-18": [
+  "genel:14:3",
+  "genel:13:4",
+  "genel:19:3",
+  "genel:10:4",
+  "genel:7:3",
+  "genel:7:1",
+  "genel:2:1"
+ ],
+ "2027-06-19": [
+  "genel:19:3",
+  "genel:4:3",
+  "genel:21:3",
+  "genel:9:6",
+  "genel:6:6",
+  "genel:17:1",
+  "genel:18:1"
+ ],
+ "2027-06-20": [
+  "genel:6:4",
+  "genel:15:0",
+  "genel:20:6",
+  "genel:16:6",
+  "genel:6:6",
+  "genel:8:6",
+  "genel:10:2"
+ ],
+ "2027-06-21": [
+  "genel:8:5",
+  "genel:2:6",
+  "genel:1:4",
+  "genel:13:3",
+  "genel:16:2",
+  "genel:17:1",
+  "genel:8:1"
+ ],
+ "2027-06-22": [
+  "genel:13:5",
+  "genel:1:5",
+  "genel:20:0",
+  "genel:3:6",
+  "genel:13:3",
+  "genel:6:4",
+  "genel:14:6"
+ ],
+ "2027-06-23": [
+  "genel:15:5",
+  "genel:11:6",
+  "genel:11:2",
+  "genel:7:5",
+  "genel:13:0",
+  "genel:8:5",
   "genel:6:5"
  ],
- "2027-07-26": [
+ "2027-06-24": [
+  "genel:14:6",
+  "genel:1:2",
+  "genel:21:5",
+  "genel:3:3",
+  "genel:16:6",
+  "genel:17:0",
+  "genel:19:2"
+ ],
+ "2027-06-25": [
+  "genel:10:3",
+  "genel:20:6",
+  "genel:17:5",
+  "genel:20:1",
+  "genel:0:5",
+  "genel:20:3",
+  "genel:3:6"
+ ],
+ "2027-06-26": [
+  "genel:3:2",
+  "genel:4:3",
+  "genel:15:1",
+  "genel:6:1",
+  "genel:3:1",
+  "genel:13:4",
+  "genel:21:2"
+ ],
+ "2027-06-27": [
+  "genel:9:5",
+  "genel:20:3",
+  "genel:10:0",
+  "genel:11:5",
+  "genel:6:2",
+  "genel:19:0",
+  "genel:3:1"
+ ],
+ "2027-06-28": [
+  "genel:5:0",
+  "genel:6:2",
+  "genel:17:1",
+  "genel:2:1",
+  "genel:9:5",
+  "genel:5:4",
+  "genel:5:3"
+ ],
+ "2027-06-29": [
+  "genel:9:0",
+  "genel:21:1",
+  "genel:20:5",
+  "genel:20:0",
+  "genel:12:1",
+  "genel:21:5",
+  "genel:11:2"
+ ],
+ "2027-06-30": [
+  "genel:3:3",
+  "genel:7:4",
+  "genel:3:4",
+  "genel:21:2",
+  "genel:8:3",
+  "genel:19:1",
+  "genel:3:6"
+ ],
+ "2027-07-01": [
+  "genel:15:1",
+  "genel:11:6",
+  "genel:18:0",
+  "genel:6:1",
+  "genel:3:0",
+  "genel:9:1",
+  "genel:19:5"
+ ],
+ "2027-07-02": [
+  "genel:18:2",
+  "genel:15:5",
+  "genel:12:0",
+  "genel:7:5",
+  "genel:6:5",
+  "genel:12:6",
+  "genel:3:2"
+ ],
+ "2027-07-03": [
+  "genel:15:0",
+  "genel:5:3",
+  "genel:15:3",
+  "genel:1:5",
+  "genel:9:0",
+  "genel:7:3",
+  "genel:7:4"
+ ],
+ "2027-07-04": [
+  "genel:9:4",
+  "genel:1:0",
+  "genel:14:2",
+  "genel:5:0",
+  "genel:3:3",
+  "genel:6:2",
+  "genel:8:4"
+ ],
+ "2027-07-05": [
+  "genel:6:5",
+  "genel:17:2",
+  "genel:12:2",
+  "genel:21:0",
+  "genel:15:3",
+  "genel:11:6",
+  "genel:7:1"
+ ],
+ "2027-07-06": [
+  "genel:17:1",
+  "genel:10:5",
+  "genel:6:2",
+  "genel:15:2",
+  "genel:7:6",
+  "genel:21:4",
+  "genel:6:3"
+ ],
+ "2027-07-07": [
+  "genel:9:6",
+  "genel:18:4",
+  "genel:6:2",
+  "genel:12:4",
+  "genel:20:3",
+  "genel:12:1",
+  "genel:13:5"
+ ],
+ "2027-07-08": [
+  "genel:7:5",
+  "genel:5:2",
+  "genel:12:0",
+  "genel:18:1",
+  "genel:5:6",
+  "genel:20:5",
+  "genel:10:3"
+ ],
+ "2027-07-09": [
+  "genel:2:6",
+  "genel:14:1",
+  "genel:3:6",
+  "genel:14:3",
+  "genel:16:2",
+  "genel:4:4",
+  "genel:19:5"
+ ],
+ "2027-07-10": [
+  "genel:11:6",
+  "genel:16:1",
+  "genel:12:0",
+  "genel:18:1",
+  "genel:16:4",
   "genel:4:0",
+  "genel:15:3"
+ ],
+ "2027-07-11": [
+  "genel:18:4",
+  "genel:6:1",
+  "genel:12:6",
+  "genel:19:0",
+  "genel:9:2",
   "genel:8:5",
-  "genel:2:4",
-  "genel:6:4",
-  "genel:8:4",
-  "genel:1:3",
-  "genel:2:3"
+  "genel:6:3"
+ ],
+ "2027-07-12": [
+  "genel:3:1",
+  "genel:0:3",
+  "genel:20:3",
+  "genel:14:0",
+  "genel:9:4",
+  "genel:18:5",
+  "genel:8:2"
+ ],
+ "2027-07-13": [
+  "genel:11:0",
+  "genel:20:4",
+  "genel:12:0",
+  "genel:9:2",
+  "genel:13:5",
+  "genel:15:4",
+  "genel:21:0"
+ ],
+ "2027-07-14": [
+  "genel:20:6",
+  "genel:17:4",
+  "genel:2:2",
+  "genel:14:1",
+  "genel:5:0",
+  "genel:10:6",
+  "genel:15:2"
+ ],
+ "2027-07-15": [
+  "genel:12:4",
+  "genel:6:1",
+  "genel:18:2",
+  "genel:8:3",
+  "genel:16:4",
+  "genel:0:5",
+  "genel:13:2"
+ ],
+ "2027-07-16": [
+  "genel:2:5",
+  "genel:15:6",
+  "genel:1:1",
+  "genel:16:2",
+  "genel:2:2",
+  "genel:13:1",
+  "genel:11:4"
+ ],
+ "2027-07-17": [
+  "genel:17:0",
+  "genel:12:0",
+  "genel:13:6",
+  "genel:11:1",
+  "genel:11:5",
+  "genel:20:3",
+  "genel:7:1"
+ ],
+ "2027-07-18": [
+  "genel:15:1",
+  "genel:19:2",
+  "genel:7:6",
+  "genel:2:0",
+  "genel:21:0",
+  "genel:15:3",
+  "genel:3:5"
+ ],
+ "2027-07-19": [
+  "genel:9:3",
+  "genel:16:2",
+  "genel:16:5",
+  "genel:10:3",
+  "genel:1:0",
+  "genel:15:1",
+  "genel:6:1"
+ ],
+ "2027-07-20": [
+  "genel:0:3",
+  "genel:9:6",
+  "genel:6:2",
+  "genel:3:5",
+  "genel:0:0",
+  "genel:9:2",
+  "genel:7:0"
+ ],
+ "2027-07-21": [
+  "genel:16:4",
+  "genel:12:4",
+  "genel:12:2",
+  "genel:1:1",
+  "genel:6:5",
+  "genel:14:5",
+  "genel:7:4"
+ ],
+ "2027-07-22": [
+  "genel:3:6",
+  "genel:7:3",
+  "genel:9:3",
+  "genel:20:5",
+  "genel:6:3",
+  "genel:18:1",
+  "genel:8:3"
+ ],
+ "2027-07-23": [
+  "genel:10:4",
+  "genel:17:1",
+  "genel:12:0",
+  "genel:15:1",
+  "genel:7:4",
+  "genel:1:6",
+  "genel:6:4"
+ ],
+ "2027-07-24": [
+  "genel:4:0",
+  "genel:10:0",
+  "genel:10:2",
+  "genel:1:1",
+  "genel:10:1",
+  "genel:15:5",
+  "genel:7:5"
+ ],
+ "2027-07-25": [
+  "genel:1:5",
+  "genel:13:0",
+  "genel:1:1",
+  "genel:3:6",
+  "genel:10:3",
+  "genel:17:0",
+  "genel:16:2"
+ ],
+ "2027-07-26": [
+  "genel:19:3",
+  "genel:13:6",
+  "genel:12:1",
+  "genel:3:0",
+  "genel:19:0",
+  "genel:9:1",
+  "genel:16:5"
  ],
  "2027-07-27": [
-  "genel:5:5",
-  "genel:8:5",
-  "genel:8:6",
-  "genel:5:0",
-  "genel:6:0",
-  "genel:3:6",
-  "genel:1:4"
+  "genel:4:1",
+  "genel:1:3",
+  "genel:6:5",
+  "genel:18:1",
+  "genel:19:0",
+  "genel:0:4",
+  "genel:13:0"
  ],
  "2027-07-28": [
-  "genel:5:5",
-  "genel:8:1",
-  "genel:2:6",
-  "genel:7:5",
-  "genel:7:0",
-  "genel:6:1",
+  "genel:10:4",
+  "genel:21:0",
+  "genel:16:0",
+  "genel:9:2",
+  "genel:9:4",
+  "genel:19:3",
   "genel:1:4"
  ],
  "2027-07-29": [
-  "genel:4:6",
-  "genel:5:0",
-  "genel:6:6",
-  "genel:1:1",
-  "genel:5:1",
-  "genel:2:0",
-  "genel:3:3"
+  "genel:15:0",
+  "genel:4:0",
+  "genel:7:3",
+  "genel:15:4",
+  "genel:20:2",
+  "genel:19:0",
+  "genel:10:5"
  ],
  "2027-07-30": [
-  "genel:8:6",
-  "genel:8:2",
-  "genel:0:4",
-  "genel:3:0",
-  "genel:8:0",
-  "genel:7:1",
-  "genel:2:0"
+  "genel:16:4",
+  "genel:15:5",
+  "genel:18:4",
+  "genel:18:0",
+  "genel:20:1",
+  "genel:3:3",
+  "genel:14:6"
  ],
  "2027-07-31": [
-  "genel:6:3",
-  "genel:3:2",
-  "genel:2:5",
-  "genel:1:1",
-  "genel:8:6",
-  "genel:3:5",
-  "genel:6:6"
+  "genel:5:4",
+  "genel:19:5",
+  "genel:5:2",
+  "genel:5:3",
+  "genel:0:2",
+  "genel:11:4",
+  "genel:2:5"
  ],
  "2027-08-01": [
+  "genel:7:3",
+  "genel:3:1",
+  "genel:0:1",
+  "genel:12:2",
+  "genel:15:5",
+  "genel:3:5",
+  "genel:17:4"
+ ],
+ "2027-08-02": [
+  "genel:1:2",
+  "genel:15:4",
+  "genel:11:4",
+  "genel:8:4",
+  "genel:4:3",
+  "genel:11:3",
+  "genel:11:2"
+ ],
+ "2027-08-03": [
+  "genel:9:6",
+  "genel:21:1",
+  "genel:2:0",
+  "genel:13:6",
+  "genel:12:6",
+  "genel:10:5",
+  "genel:15:6"
+ ],
+ "2027-08-04": [
+  "genel:3:5",
+  "genel:12:4",
+  "genel:4:3",
+  "genel:1:2",
+  "genel:17:3",
+  "genel:3:2",
+  "genel:5:1"
+ ],
+ "2027-08-05": [
+  "genel:15:4",
+  "genel:8:4",
+  "genel:1:1",
+  "genel:8:6",
+  "genel:20:3",
+  "genel:13:2",
+  "genel:16:6"
+ ],
+ "2027-08-06": [
+  "genel:16:0",
+  "genel:4:4",
+  "genel:13:5",
+  "genel:8:4",
+  "genel:9:4",
+  "genel:8:6",
+  "genel:2:2"
+ ],
+ "2027-08-07": [
+  "genel:21:0",
+  "genel:21:5",
+  "genel:4:1",
+  "genel:9:4",
+  "genel:19:3",
+  "genel:1:1",
+  "genel:7:2"
+ ],
+ "2027-08-08": [
+  "genel:20:6",
+  "genel:9:4",
+  "genel:13:1",
+  "genel:20:4",
+  "genel:14:6",
+  "genel:13:0",
+  "genel:14:1"
+ ],
+ "2027-08-09": [
+  "genel:2:1",
+  "genel:7:3",
+  "genel:9:1",
+  "genel:1:4",
+  "genel:21:5",
+  "genel:4:1",
+  "genel:18:1"
+ ],
+ "2027-08-10": [
+  "genel:5:2",
+  "genel:16:3",
+  "genel:11:0",
+  "genel:4:2",
+  "genel:19:6",
+  "genel:11:4",
+  "genel:1:0"
+ ],
+ "2027-08-11": [
+  "genel:7:0",
+  "genel:9:2",
+  "genel:15:0",
+  "genel:6:1",
+  "genel:12:5",
+  "genel:19:3",
+  "genel:8:3"
+ ],
+ "2027-08-12": [
+  "genel:17:5",
+  "genel:7:1",
+  "genel:7:3",
+  "genel:6:5",
+  "genel:17:4",
+  "genel:11:0",
+  "genel:21:3"
+ ],
+ "2027-08-13": [
+  "genel:1:1",
+  "genel:19:1",
+  "genel:20:3",
+  "genel:3:3",
+  "genel:15:1",
+  "genel:17:3",
+  "genel:9:0"
+ ],
+ "2027-08-14": [
+  "genel:8:5",
+  "genel:16:3",
+  "genel:12:4",
+  "genel:9:5",
+  "genel:21:1",
+  "genel:10:0",
+  "genel:10:4"
+ ],
+ "2027-08-15": [
+  "genel:14:0",
+  "genel:11:0",
+  "genel:0:1",
+  "genel:21:3",
+  "genel:7:5",
+  "genel:17:5",
+  "genel:7:4"
+ ],
+ "2027-08-16": [
+  "genel:0:3",
+  "genel:14:6",
+  "genel:19:6",
+  "genel:1:2",
+  "genel:17:5",
   "genel:5:4",
+  "genel:8:6"
+ ],
+ "2027-08-17": [
+  "genel:12:3",
+  "genel:2:0",
+  "genel:19:1",
+  "genel:11:6",
+  "genel:12:0",
+  "genel:3:3",
+  "genel:0:2"
+ ],
+ "2027-08-18": [
+  "genel:10:4",
+  "genel:13:5",
+  "genel:11:1",
+  "genel:1:4",
+  "genel:17:5",
+  "genel:15:6",
+  "genel:12:2"
+ ],
+ "2027-08-19": [
+  "genel:17:1",
+  "genel:16:5",
+  "genel:9:0",
+  "genel:15:0",
+  "genel:20:0",
+  "genel:9:6",
+  "genel:16:3"
+ ],
+ "2027-08-20": [
+  "genel:11:0",
+  "genel:16:2",
+  "genel:5:6",
+  "genel:15:0",
+  "genel:4:1",
+  "genel:7:0",
+  "genel:14:6"
+ ],
+ "2027-08-21": [
+  "genel:8:5",
+  "genel:5:6",
+  "genel:21:2",
+  "genel:7:1",
+  "genel:12:0",
+  "genel:10:5",
+  "genel:13:5"
+ ],
+ "2027-08-22": [
+  "genel:1:4",
+  "genel:1:2",
+  "genel:12:4",
+  "genel:13:0",
+  "genel:2:1",
+  "genel:21:1",
+  "genel:9:6"
+ ],
+ "2027-08-23": [
+  "genel:16:2",
+  "genel:5:5",
+  "genel:7:1",
+  "genel:2:5",
+  "genel:15:2",
+  "genel:13:3",
+  "genel:18:6"
+ ],
+ "2027-08-24": [
+  "genel:13:5",
+  "genel:17:2",
+  "genel:2:0",
+  "genel:6:0",
+  "genel:9:3",
+  "genel:0:5",
+  "genel:12:6"
+ ],
+ "2027-08-25": [
+  "genel:12:4",
+  "genel:0:5",
+  "genel:15:1",
+  "genel:18:1",
+  "genel:19:5",
+  "genel:5:3",
+  "genel:1:2"
+ ],
+ "2027-08-26": [
+  "genel:4:4",
+  "genel:10:6",
+  "genel:4:2",
+  "genel:17:3",
+  "genel:2:2",
+  "genel:11:5",
+  "genel:17:0"
+ ],
+ "2027-08-27": [
+  "genel:14:6",
+  "genel:10:3",
+  "genel:4:4",
+  "genel:21:6",
+  "genel:12:1",
+  "genel:10:0",
+  "genel:17:1"
+ ],
+ "2027-08-28": [
+  "genel:3:5",
+  "genel:5:4",
+  "genel:11:5",
+  "genel:7:1",
+  "genel:13:0",
+  "genel:20:3",
+  "genel:6:5"
+ ],
+ "2027-08-29": [
+  "genel:14:3",
+  "genel:2:1",
+  "genel:14:5",
+  "genel:13:1",
+  "genel:20:6",
+  "genel:5:1",
+  "genel:19:2"
+ ],
+ "2027-08-30": [
+  "genel:6:1",
+  "genel:16:4",
+  "genel:16:5",
+  "genel:15:3",
+  "genel:17:5",
+  "genel:13:1",
+  "genel:20:0"
+ ],
+ "2027-08-31": [
+  "genel:2:0",
+  "genel:2:6",
+  "genel:12:1",
+  "genel:6:3",
+  "genel:15:4",
+  "genel:17:2",
+  "genel:1:5"
+ ],
+ "2027-09-01": [
+  "genel:5:4",
+  "genel:18:3",
+  "genel:12:4",
+  "genel:17:1",
+  "genel:21:5",
+  "genel:4:3",
+  "genel:10:1"
+ ],
+ "2027-09-02": [
+  "genel:6:1",
+  "genel:19:5",
+  "genel:0:3",
+  "genel:9:4",
+  "genel:7:1",
+  "genel:14:4",
+  "genel:1:5"
+ ],
+ "2027-09-03": [
+  "genel:17:2",
+  "genel:3:5",
+  "genel:8:2",
+  "genel:2:2",
+  "genel:18:1",
+  "genel:21:0",
+  "genel:9:3"
+ ],
+ "2027-09-04": [
+  "genel:6:2",
+  "genel:15:6",
+  "genel:14:6",
+  "genel:1:6",
+  "genel:11:3",
+  "genel:2:4",
+  "genel:9:1"
+ ],
+ "2027-09-05": [
+  "genel:17:2",
+  "genel:5:4",
+  "genel:10:3",
+  "genel:2:4",
+  "genel:21:4",
+  "genel:4:2",
+  "genel:12:6"
+ ],
+ "2027-09-06": [
+  "genel:15:4",
+  "genel:10:1",
+  "genel:10:3",
+  "genel:17:2",
+  "genel:16:0",
+  "genel:3:5",
+  "genel:5:1"
+ ],
+ "2027-09-07": [
+  "genel:1:2",
+  "genel:0:2",
+  "genel:15:5",
+  "genel:10:3",
+  "genel:11:4",
+  "genel:2:2",
+  "genel:15:2"
+ ],
+ "2027-09-08": [
+  "genel:16:1",
+  "genel:20:0",
+  "genel:7:1",
+  "genel:14:5",
+  "genel:13:0",
+  "genel:1:0",
+  "genel:14:4"
+ ],
+ "2027-09-09": [
+  "genel:10:4",
+  "genel:19:5",
+  "genel:11:4",
+  "genel:10:5",
+  "genel:13:2",
+  "genel:21:2",
+  "genel:18:2"
+ ],
+ "2027-09-10": [
+  "genel:19:2",
+  "genel:6:2",
+  "genel:7:3",
+  "genel:0:6",
+  "genel:15:3",
+  "genel:19:4",
+  "genel:4:4"
+ ],
+ "2027-09-11": [
+  "genel:8:1",
+  "genel:5:1",
+  "genel:14:6",
+  "genel:2:3",
+  "genel:14:0",
+  "genel:9:2",
+  "genel:6:0"
+ ],
+ "2027-09-12": [
+  "genel:21:3",
+  "genel:13:6",
+  "genel:9:6",
+  "genel:19:2",
+  "genel:13:1",
+  "genel:11:4",
+  "genel:10:6"
+ ],
+ "2027-09-13": [
+  "genel:20:1",
+  "genel:18:1",
+  "genel:1:4",
+  "genel:11:5",
+  "genel:20:6",
+  "genel:21:0",
+  "genel:3:4"
+ ],
+ "2027-09-14": [
+  "genel:21:0",
+  "genel:7:3",
+  "genel:3:4",
+  "genel:4:3",
+  "genel:2:3",
+  "genel:8:1",
+  "genel:6:6"
+ ],
+ "2027-09-15": [
+  "genel:8:1",
+  "genel:21:3",
+  "genel:6:4",
+  "genel:7:4",
+  "genel:19:4",
+  "genel:19:0",
+  "genel:3:6"
+ ],
+ "2027-09-16": [
+  "genel:4:6",
+  "genel:14:2",
+  "genel:6:0",
+  "genel:2:0",
+  "genel:17:3",
+  "genel:10:6",
+  "genel:12:4"
+ ],
+ "2027-09-17": [
+  "genel:8:3",
+  "genel:21:4",
+  "genel:16:5",
+  "genel:11:6",
+  "genel:8:4",
+  "genel:18:2",
+  "genel:9:0"
+ ],
+ "2027-09-18": [
+  "genel:9:2",
+  "genel:15:2",
+  "genel:14:3",
+  "genel:19:2",
+  "genel:7:0",
+  "genel:7:6",
+  "genel:12:1"
+ ],
+ "2027-09-19": [
+  "genel:7:0",
+  "genel:3:0",
+  "genel:6:2",
+  "genel:1:2",
+  "genel:7:4",
+  "genel:18:5",
+  "genel:19:3"
+ ],
+ "2027-09-20": [
+  "genel:5:3",
+  "genel:0:4",
+  "genel:10:3",
+  "genel:2:1",
+  "genel:7:0",
+  "genel:12:5",
+  "genel:14:6"
+ ],
+ "2027-09-21": [
+  "genel:9:1",
+  "genel:13:3",
+  "genel:4:6",
+  "genel:21:6",
+  "genel:12:2",
+  "genel:17:6",
+  "genel:16:5"
+ ],
+ "2027-09-22": [
+  "genel:0:6",
+  "genel:11:1",
+  "genel:19:5",
+  "genel:4:0",
+  "genel:15:3",
+  "genel:16:4",
+  "genel:1:3"
+ ],
+ "2027-09-23": [
+  "genel:2:6",
+  "genel:8:3",
+  "genel:17:5",
+  "genel:6:4",
+  "genel:11:6",
+  "genel:14:2",
+  "genel:1:1"
+ ],
+ "2027-09-24": [
+  "genel:8:2",
+  "genel:1:6",
+  "genel:11:1",
+  "genel:3:4",
+  "genel:2:2",
+  "genel:18:6",
+  "genel:6:4"
+ ],
+ "2027-09-25": [
+  "genel:15:3",
+  "genel:19:0",
+  "genel:8:6",
+  "genel:1:1",
+  "genel:19:5",
+  "genel:6:2",
+  "genel:17:3"
+ ],
+ "2027-09-26": [
+  "genel:18:2",
+  "genel:19:6",
+  "genel:8:0",
+  "genel:21:4",
+  "genel:6:0",
+  "genel:5:2",
+  "genel:21:1"
+ ],
+ "2027-09-27": [
+  "genel:14:3",
+  "genel:9:5",
+  "genel:8:4",
+  "genel:11:5",
+  "genel:18:3",
+  "genel:21:6",
+  "genel:10:1"
+ ],
+ "2027-09-28": [
+  "genel:2:5",
+  "genel:17:2",
+  "genel:12:1",
+  "genel:21:2",
+  "genel:3:5",
+  "genel:10:3",
+  "genel:21:0"
+ ],
+ "2027-09-29": [
+  "genel:5:4",
+  "genel:20:4",
+  "genel:17:4",
+  "genel:16:4",
+  "genel:14:5",
+  "genel:15:3",
+  "genel:3:4"
+ ],
+ "2027-09-30": [
+  "genel:14:1",
+  "genel:13:5",
+  "genel:13:6",
+  "genel:10:1",
+  "genel:1:5",
+  "genel:11:1",
+  "genel:2:6"
+ ],
+ "2027-10-01": [
+  "genel:1:5",
+  "genel:3:3",
+  "genel:5:0",
+  "genel:20:3",
+  "genel:5:5",
+  "genel:1:3",
+  "genel:1:1"
+ ],
+ "2027-10-02": [
+  "genel:13:1",
+  "genel:10:1",
+  "genel:12:6",
+  "genel:6:0",
+  "genel:6:4",
+  "genel:4:6",
+  "genel:1:1"
+ ],
+ "2027-10-03": [
+  "genel:3:0",
+  "genel:13:3",
+  "genel:12:3",
+  "genel:13:5",
+  "genel:21:0",
+  "genel:15:1",
+  "genel:5:2"
+ ],
+ "2027-10-04": [
+  "genel:19:4",
+  "genel:3:3",
+  "genel:17:2",
+  "genel:11:1",
+  "genel:2:1",
+  "genel:3:5",
+  "genel:0:3"
+ ],
+ "2027-10-05": [
+  "genel:11:5",
+  "genel:19:0",
+  "genel:20:0",
+  "genel:18:4",
+  "genel:4:1",
+  "genel:15:1",
+  "genel:21:3"
+ ],
+ "2027-10-06": [
+  "genel:16:3",
+  "genel:17:1",
+  "genel:4:0",
+  "genel:18:2",
+  "genel:5:4",
+  "genel:5:1",
+  "genel:2:4"
+ ],
+ "2027-10-07": [
+  "genel:12:1",
+  "genel:17:5",
+  "genel:20:6",
+  "genel:13:3",
+  "genel:17:4",
+  "genel:20:2",
+  "genel:9:0"
+ ],
+ "2027-10-08": [
+  "genel:9:6",
+  "genel:16:6",
+  "genel:11:4",
+  "genel:14:6",
+  "genel:12:3",
+  "genel:4:5",
+  "genel:0:2"
+ ],
+ "2027-10-09": [
+  "genel:2:0",
+  "genel:11:6",
+  "genel:15:4",
+  "genel:20:2",
+  "genel:10:5",
+  "genel:8:4",
+  "genel:3:5"
+ ],
+ "2027-10-10": [
+  "genel:15:4",
+  "genel:6:5",
+  "genel:3:0",
+  "genel:12:3",
+  "genel:12:0",
+  "genel:2:4",
+  "genel:7:4"
+ ],
+ "2027-10-11": [
+  "genel:7:6",
+  "genel:0:4",
+  "genel:3:4",
+  "genel:15:5",
+  "genel:4:3",
+  "genel:13:2",
+  "genel:8:1"
+ ],
+ "2027-10-12": [
+  "genel:5:4",
+  "genel:11:3",
+  "genel:9:1",
+  "genel:3:3",
+  "genel:9:5",
+  "genel:6:4",
+  "genel:14:1"
+ ],
+ "2027-10-13": [
+  "genel:7:4",
+  "genel:10:0",
+  "genel:19:3",
+  "genel:0:5",
+  "genel:2:4",
+  "genel:5:5",
+  "genel:17:4"
+ ],
+ "2027-10-14": [
+  "genel:0:1",
+  "genel:15:6",
+  "genel:16:6",
+  "genel:3:5",
+  "genel:6:2",
+  "genel:6:4",
+  "genel:17:1"
+ ],
+ "2027-10-15": [
+  "genel:21:2",
+  "genel:10:0",
+  "genel:8:3",
+  "genel:10:5",
+  "genel:3:3",
+  "genel:0:3",
+  "genel:15:0"
+ ],
+ "2027-10-16": [
+  "genel:3:4",
+  "genel:10:6",
+  "genel:12:3",
+  "genel:3:1",
+  "genel:18:0",
+  "genel:1:6",
+  "genel:6:2"
+ ],
+ "2027-10-17": [
+  "genel:12:5",
+  "genel:19:6",
+  "genel:11:0",
+  "genel:4:1",
+  "genel:20:1",
+  "genel:2:0",
+  "genel:14:2"
+ ],
+ "2027-10-18": [
+  "genel:14:2",
+  "genel:8:2",
+  "genel:21:0",
+  "genel:20:5",
+  "genel:13:1",
+  "genel:18:4",
+  "genel:2:5"
+ ],
+ "2027-10-19": [
+  "genel:0:5",
+  "genel:11:2",
+  "genel:17:3",
+  "genel:15:1",
+  "genel:13:4",
+  "genel:7:1",
+  "genel:17:6"
+ ],
+ "2027-10-20": [
+  "genel:6:6",
+  "genel:15:3",
+  "genel:11:4",
+  "genel:13:0",
+  "genel:16:0",
+  "genel:18:0",
+  "genel:13:6"
+ ],
+ "2027-10-21": [
+  "genel:5:0",
+  "genel:17:3",
+  "genel:13:0",
+  "genel:7:2",
+  "genel:19:3",
+  "genel:13:4",
+  "genel:9:1"
+ ],
+ "2027-10-22": [
+  "genel:7:4",
+  "genel:1:2",
+  "genel:6:6",
+  "genel:4:0",
+  "genel:18:3",
+  "genel:12:2",
+  "genel:11:3"
+ ],
+ "2027-10-23": [
+  "genel:20:2",
+  "genel:10:3",
+  "genel:17:3",
+  "genel:8:5",
+  "genel:17:1",
+  "genel:20:0",
+  "genel:0:6"
+ ],
+ "2027-10-24": [
+  "genel:2:2",
+  "genel:1:3",
+  "genel:11:0",
+  "genel:18:6",
+  "genel:11:5",
+  "genel:4:2",
+  "genel:3:5"
+ ],
+ "2027-10-25": [
+  "genel:13:1",
+  "genel:8:5",
+  "genel:9:4",
+  "genel:20:5",
+  "genel:2:4",
+  "genel:18:2",
+  "genel:20:6"
+ ],
+ "2027-10-26": [
+  "genel:5:6",
+  "genel:8:4",
+  "genel:3:5",
+  "genel:8:2",
+  "genel:17:1",
+  "genel:21:0",
+  "genel:16:2"
+ ],
+ "2027-10-27": [
+  "genel:16:4",
+  "genel:7:4",
+  "genel:7:1",
+  "genel:1:0",
+  "genel:15:1",
+  "genel:5:2",
+  "genel:20:4"
+ ],
+ "2027-10-28": [
+  "genel:12:3",
+  "genel:2:4",
+  "genel:7:5",
+  "genel:6:4",
+  "genel:16:3",
+  "genel:6:6",
+  "genel:14:3"
+ ],
+ "2027-10-29": [
+  "genel:15:6",
+  "genel:16:1",
+  "genel:17:3",
+  "genel:19:6",
+  "genel:4:4",
+  "genel:4:5",
+  "genel:10:2"
+ ],
+ "2027-10-30": [
+  "genel:18:5",
+  "genel:4:1",
+  "genel:20:5",
+  "genel:9:5",
+  "genel:0:5",
+  "genel:9:4",
+  "genel:10:4"
+ ],
+ "2027-10-31": [
+  "genel:19:5",
+  "genel:2:5",
+  "genel:11:3",
+  "genel:18:0",
+  "genel:0:5",
+  "genel:19:4",
+  "genel:12:3"
+ ],
+ "2027-11-01": [
+  "genel:15:4",
+  "genel:15:6",
+  "genel:11:3",
+  "genel:13:4",
+  "genel:6:1",
+  "genel:3:5",
+  "genel:10:3"
+ ],
+ "2027-11-02": [
+  "genel:10:4",
+  "genel:18:1",
+  "genel:13:1",
+  "genel:11:1",
+  "genel:20:4",
+  "genel:21:0",
+  "genel:6:6"
+ ],
+ "2027-11-03": [
+  "genel:0:0",
+  "genel:2:3",
+  "genel:5:2",
+  "genel:20:1",
+  "genel:20:3",
+  "genel:19:1",
+  "genel:7:3"
+ ],
+ "2027-11-04": [
+  "genel:8:4",
+  "genel:12:3",
+  "genel:10:1",
+  "genel:19:1",
+  "genel:20:1",
+  "genel:8:5",
+  "genel:12:5"
+ ],
+ "2027-11-05": [
+  "genel:5:0",
+  "genel:6:1",
+  "genel:14:6",
+  "genel:4:1",
+  "genel:20:6",
+  "genel:2:0",
+  "genel:9:0"
+ ],
+ "2027-11-06": [
+  "genel:3:4",
+  "genel:5:5",
+  "genel:14:5",
+  "genel:13:3",
+  "genel:5:1",
+  "genel:19:3",
+  "genel:13:2"
+ ],
+ "2027-11-07": [
+  "genel:9:6",
+  "genel:18:1",
+  "genel:12:4",
+  "genel:8:5",
+  "genel:1:6",
+  "genel:19:5",
+  "genel:0:3"
+ ],
+ "2027-11-08": [
+  "genel:20:6",
+  "genel:4:1",
+  "genel:21:4",
+  "genel:21:0",
+  "genel:17:4",
+  "genel:14:4",
+  "genel:0:0"
+ ],
+ "2027-11-09": [
+  "genel:16:1",
+  "genel:16:0",
+  "genel:0:4",
+  "genel:19:1",
+  "genel:12:4",
+  "genel:1:1",
+  "genel:8:3"
+ ],
+ "2027-11-10": [
+  "genel:13:1",
+  "genel:1:6",
+  "genel:9:4",
+  "genel:4:2",
+  "genel:6:6",
+  "genel:9:1",
+  "genel:6:2"
+ ],
+ "2027-11-11": [
+  "genel:0:2",
+  "genel:7:2",
+  "genel:3:6",
+  "genel:2:5",
+  "genel:14:5",
+  "genel:6:0",
+  "genel:8:3"
+ ],
+ "2027-11-12": [
+  "genel:17:5",
+  "genel:10:6",
+  "genel:9:4",
+  "genel:10:1",
+  "genel:15:0",
+  "genel:11:3",
+  "genel:7:6"
+ ],
+ "2027-11-13": [
+  "genel:5:1",
+  "genel:17:2",
+  "genel:20:2",
+  "genel:8:3",
+  "genel:10:2",
+  "genel:2:6",
+  "genel:6:6"
+ ],
+ "2027-11-14": [
+  "genel:1:5",
+  "genel:16:2",
+  "genel:15:4",
+  "genel:11:5",
+  "genel:16:5",
+  "genel:15:1",
+  "genel:3:5"
+ ],
+ "2027-11-15": [
+  "genel:16:1",
+  "genel:14:3",
+  "genel:8:0",
+  "genel:15:4",
+  "genel:18:4",
+  "genel:10:0",
+  "genel:16:3"
+ ],
+ "2027-11-16": [
+  "genel:12:5",
+  "genel:13:5",
+  "genel:6:0",
+  "genel:11:2",
+  "genel:6:4",
+  "genel:12:6",
+  "genel:4:2"
+ ],
+ "2027-11-17": [
+  "genel:19:5",
+  "genel:13:3",
+  "genel:9:3",
+  "genel:16:5",
+  "genel:17:3",
+  "genel:13:0",
+  "genel:13:4"
+ ],
+ "2027-11-18": [
+  "genel:13:5",
+  "genel:11:2",
+  "genel:16:0",
+  "genel:19:4",
+  "genel:6:3",
+  "genel:20:4",
+  "genel:10:2"
+ ],
+ "2027-11-19": [
+  "genel:5:0",
+  "genel:19:3",
+  "genel:6:0",
+  "genel:2:6",
+  "genel:8:4",
+  "genel:15:2",
+  "genel:0:0"
+ ],
+ "2027-11-20": [
+  "genel:0:1",
+  "genel:11:4",
+  "genel:10:2",
+  "genel:15:6",
+  "genel:10:3",
+  "genel:18:4",
+  "genel:7:2"
+ ],
+ "2027-11-21": [
+  "genel:1:0",
+  "genel:2:1",
+  "genel:7:1",
+  "genel:18:2",
+  "genel:17:0",
+  "genel:7:0",
+  "genel:19:4"
+ ],
+ "2027-11-22": [
+  "genel:12:0",
+  "genel:0:4",
+  "genel:21:4",
+  "genel:14:4",
+  "genel:11:3",
+  "genel:13:4",
+  "genel:1:3"
+ ],
+ "2027-11-23": [
+  "genel:10:0",
+  "genel:10:3",
+  "genel:10:5",
+  "genel:14:4",
+  "genel:9:6",
+  "genel:19:2",
+  "genel:10:2"
+ ],
+ "2027-11-24": [
+  "genel:4:0",
+  "genel:11:3",
+  "genel:7:3",
+  "genel:1:3",
+  "genel:2:4",
+  "genel:14:1",
+  "genel:4:6"
+ ],
+ "2027-11-25": [
+  "genel:9:2",
+  "genel:17:5",
+  "genel:3:4",
+  "genel:13:0",
+  "genel:0:5",
+  "genel:18:1",
+  "genel:5:4"
+ ],
+ "2027-11-26": [
+  "genel:0:5",
+  "genel:5:2",
+  "genel:5:5",
+  "genel:2:5",
+  "genel:6:0",
+  "genel:20:0",
+  "genel:8:0"
+ ],
+ "2027-11-27": [
+  "genel:17:1",
+  "genel:5:4",
+  "genel:14:5",
+  "genel:19:3",
+  "genel:12:6",
+  "genel:13:5",
+  "genel:15:0"
+ ],
+ "2027-11-28": [
+  "genel:7:6",
+  "genel:9:5",
+  "genel:19:6",
+  "genel:12:0",
+  "genel:16:5",
+  "genel:16:2",
+  "genel:5:3"
+ ],
+ "2027-11-29": [
+  "genel:17:3",
+  "genel:2:3",
+  "genel:21:2",
+  "genel:10:1",
+  "genel:16:2",
+  "genel:12:4",
+  "genel:9:3"
+ ],
+ "2027-11-30": [
+  "genel:5:2",
+  "genel:11:5",
+  "genel:19:4",
+  "genel:17:5",
+  "genel:20:0",
+  "genel:7:3",
+  "genel:19:6"
+ ],
+ "2027-12-01": [
+  "genel:0:4",
+  "genel:6:0",
+  "genel:12:5",
+  "genel:17:3",
+  "genel:4:2",
+  "genel:10:3",
+  "genel:9:4"
+ ],
+ "2027-12-02": [
+  "genel:10:5",
+  "genel:6:0",
+  "genel:21:1",
+  "genel:0:2",
+  "genel:16:3",
+  "genel:10:2",
+  "genel:17:5"
+ ],
+ "2027-12-03": [
+  "genel:10:1",
+  "genel:17:1",
+  "genel:6:6",
+  "genel:18:3",
+  "genel:14:1",
+  "genel:18:4",
+  "genel:7:4"
+ ],
+ "2027-12-04": [
+  "genel:3:2",
+  "genel:8:0",
+  "genel:4:6",
+  "genel:4:1",
+  "genel:17:4",
+  "genel:21:2",
+  "genel:12:2"
+ ],
+ "2027-12-05": [
+  "genel:13:3",
+  "genel:16:1",
+  "genel:17:3",
+  "genel:16:5",
+  "genel:14:5",
+  "genel:5:4",
+  "genel:16:0"
+ ],
+ "2027-12-06": [
+  "genel:4:3",
+  "genel:15:0",
   "genel:5:0",
   "genel:8:5",
-  "genel:0:4",
-  "genel:3:0",
+  "genel:21:1",
+  "genel:3:3",
+  "genel:4:4"
+ ],
+ "2027-12-07": [
+  "genel:1:0",
+  "genel:3:6",
+  "genel:2:4",
+  "genel:14:0",
+  "genel:12:3",
+  "genel:4:3",
+  "genel:12:6"
+ ],
+ "2027-12-08": [
+  "genel:4:1",
+  "genel:4:4",
+  "genel:0:1",
+  "genel:15:1",
+  "genel:4:0",
+  "genel:16:6",
+  "genel:12:6"
+ ],
+ "2027-12-09": [
+  "genel:0:1",
+  "genel:4:3",
+  "genel:3:3",
+  "genel:20:0",
+  "genel:5:5",
+  "genel:15:6",
+  "genel:18:3"
+ ],
+ "2027-12-10": [
+  "genel:17:0",
+  "genel:21:0",
+  "genel:0:0",
+  "genel:12:1",
+  "genel:15:6",
+  "genel:5:6",
+  "genel:9:2"
+ ],
+ "2027-12-11": [
+  "genel:17:5",
+  "genel:11:6",
+  "genel:7:6",
+  "genel:6:4",
+  "genel:5:2",
+  "genel:15:0",
+  "genel:20:1"
+ ],
+ "2027-12-12": [
+  "genel:3:2",
+  "genel:11:5",
+  "genel:19:2",
+  "genel:5:6",
+  "genel:6:0",
+  "genel:10:4",
+  "genel:13:4"
+ ],
+ "2027-12-13": [
+  "genel:18:1",
+  "genel:11:0",
+  "genel:21:6",
+  "genel:2:5",
+  "genel:7:0",
+  "genel:18:3",
+  "genel:17:5"
+ ],
+ "2027-12-14": [
+  "genel:9:6",
+  "genel:8:2",
+  "genel:8:6",
+  "genel:21:4",
+  "genel:11:2",
+  "genel:18:2",
+  "genel:9:2"
+ ],
+ "2027-12-15": [
+  "genel:8:0",
+  "genel:14:5",
+  "genel:19:6",
+  "genel:1:5",
+  "genel:5:0",
+  "genel:8:6",
+  "genel:12:1"
+ ],
+ "2027-12-16": [
+  "genel:14:1",
+  "genel:14:2",
+  "genel:3:4",
+  "genel:8:5",
+  "genel:10:5",
+  "genel:6:1",
+  "genel:9:3"
+ ],
+ "2027-12-17": [
+  "genel:3:4",
+  "genel:18:2",
+  "genel:4:4",
+  "genel:7:0",
+  "genel:13:2",
+  "genel:17:1",
+  "genel:3:5"
+ ],
+ "2027-12-18": [
+  "genel:15:0",
+  "genel:1:3",
+  "genel:17:4",
+  "genel:4:2",
+  "genel:21:1",
   "genel:8:2",
   "genel:1:2"
  ],
- "2027-08-02": [
-  "genel:8:5",
-  "genel:5:1",
-  "genel:7:2",
-  "genel:9:2",
-  "genel:3:6",
-  "genel:8:4",
-  "genel:3:5"
- ],
- "2027-08-03": [
-  "genel:3:1",
-  "genel:7:0",
-  "genel:9:1",
-  "genel:7:2",
-  "genel:1:3",
-  "genel:1:6",
-  "genel:0:6"
- ],
- "2027-08-04": [
-  "genel:0:5",
-  "genel:7:2",
-  "genel:5:3",
-  "genel:6:2",
-  "genel:8:1",
-  "genel:5:6",
-  "genel:2:2"
- ],
- "2027-08-05": [
-  "genel:8:5",
-  "genel:6:4",
-  "genel:0:2",
-  "genel:3:4",
-  "genel:6:6",
-  "genel:9:4",
-  "genel:3:5"
- ],
- "2027-08-06": [
-  "genel:0:3",
-  "genel:2:5",
-  "genel:4:1",
-  "genel:4:6",
-  "genel:7:6",
-  "genel:7:0",
-  "genel:3:6"
- ],
- "2027-08-07": [
-  "genel:0:2",
-  "genel:3:0",
-  "genel:3:1",
-  "genel:7:4",
-  "genel:8:3",
-  "genel:7:3",
-  "genel:5:5"
- ],
- "2027-08-08": [
-  "genel:9:4",
-  "genel:4:5",
-  "genel:4:1",
-  "genel:2:2",
-  "genel:3:4",
-  "genel:9:5",
-  "genel:7:1"
- ],
- "2027-08-09": [
-  "genel:2:2",
-  "genel:1:5",
-  "genel:0:3",
-  "genel:4:6",
-  "genel:1:1",
-  "genel:2:3",
-  "genel:9:3"
- ],
- "2027-08-10": [
-  "genel:3:0",
-  "genel:2:5",
-  "genel:3:2",
-  "genel:8:1",
-  "genel:8:0",
-  "genel:9:1",
-  "genel:0:1"
- ],
- "2027-08-11": [
-  "genel:4:1",
-  "genel:9:2",
-  "genel:4:3",
-  "genel:7:6",
-  "genel:5:4",
-  "genel:8:5",
-  "genel:6:1"
- ],
- "2027-08-12": [
-  "genel:0:3",
-  "genel:9:2",
-  "genel:6:2",
-  "genel:4:3",
-  "genel:0:1",
-  "genel:9:5",
-  "genel:3:3"
- ],
- "2027-08-13": [
-  "genel:7:5",
-  "genel:5:3",
-  "genel:7:1",
-  "genel:8:2",
-  "genel:6:0",
-  "genel:0:2",
-  "genel:0:6"
- ],
- "2027-08-14": [
-  "genel:9:5",
-  "genel:4:2",
-  "genel:8:6",
-  "genel:7:5",
-  "genel:6:0",
-  "genel:6:4",
-  "genel:2:6"
- ],
- "2027-08-15": [
-  "genel:8:3",
-  "genel:5:3",
-  "genel:6:2",
-  "genel:0:1",
-  "genel:9:2",
-  "genel:9:1",
-  "genel:9:4"
- ],
- "2027-08-16": [
-  "genel:4:5",
-  "genel:9:5",
-  "genel:8:2",
-  "genel:2:2",
-  "genel:7:1",
-  "genel:3:0",
-  "genel:1:4"
- ],
- "2027-08-17": [
-  "genel:8:1",
-  "genel:7:3",
-  "genel:0:2",
-  "genel:2:5",
-  "genel:7:1",
-  "genel:0:0",
-  "genel:5:2"
- ],
- "2027-08-18": [
-  "genel:5:1",
-  "genel:8:5",
-  "genel:6:5",
-  "genel:5:3",
-  "genel:5:5",
-  "genel:6:2",
-  "genel:8:3"
- ],
- "2027-08-19": [
-  "genel:6:0",
-  "genel:9:1",
-  "genel:2:5",
-  "genel:2:2",
-  "genel:4:1",
-  "genel:9:5",
-  "genel:9:4"
- ],
- "2027-08-20": [
-  "genel:5:2",
-  "genel:8:6",
-  "genel:5:0",
-  "genel:0:2",
-  "genel:1:0",
-  "genel:2:0",
-  "genel:5:1"
- ],
- "2027-08-21": [
-  "genel:7:6",
-  "genel:8:1",
-  "genel:6:4",
-  "genel:9:6",
-  "genel:7:1",
-  "genel:3:6",
-  "genel:3:3"
- ],
- "2027-08-22": [
-  "genel:6:6",
-  "genel:4:6",
-  "genel:3:3",
-  "genel:5:1",
-  "genel:9:5",
-  "genel:2:6",
-  "genel:3:5"
- ],
- "2027-08-23": [
-  "genel:3:4",
-  "genel:1:5",
-  "genel:6:6",
-  "genel:6:5",
-  "genel:3:3",
-  "genel:1:3",
-  "genel:6:4"
- ],
- "2027-08-24": [
-  "genel:0:5",
-  "genel:1:5",
-  "genel:9:5",
-  "genel:1:6",
-  "genel:3:4",
-  "genel:5:0",
-  "genel:0:3"
- ],
- "2027-08-25": [
-  "genel:7:6",
-  "genel:4:2",
-  "genel:0:2",
-  "genel:7:0",
-  "genel:6:1",
-  "genel:2:5",
-  "genel:7:2"
- ],
- "2027-08-26": [
-  "genel:6:1",
-  "genel:5:0",
-  "genel:8:6",
-  "genel:7:3",
-  "genel:7:5",
-  "genel:3:0",
-  "genel:4:5"
- ],
- "2027-08-27": [
-  "genel:6:5",
-  "genel:4:4",
-  "genel:9:4",
-  "genel:1:0",
-  "genel:4:6",
-  "genel:5:3",
-  "genel:2:1"
- ],
- "2027-08-28": [
-  "genel:0:2",
-  "genel:6:1",
-  "genel:6:5",
-  "genel:1:4",
-  "genel:0:4",
-  "genel:8:4",
-  "genel:5:1"
- ],
- "2027-08-29": [
-  "genel:3:0",
-  "genel:6:5",
-  "genel:9:4",
-  "genel:9:3",
-  "genel:5:4",
-  "genel:8:0",
-  "genel:7:5"
- ],
- "2027-08-30": [
-  "genel:8:2",
-  "genel:9:1",
-  "genel:8:5",
-  "genel:0:0",
-  "genel:7:0",
-  "genel:9:3",
-  "genel:6:3"
- ],
- "2027-08-31": [
-  "genel:7:4",
-  "genel:1:1",
-  "genel:5:2",
-  "genel:9:6",
-  "genel:6:0",
-  "genel:8:0",
-  "genel:4:0"
- ],
- "2027-09-01": [
-  "genel:0:5",
-  "genel:9:4",
-  "genel:0:2",
-  "genel:7:5",
-  "genel:4:4",
-  "genel:6:3",
-  "genel:4:5"
- ],
- "2027-09-02": [
-  "genel:2:2",
-  "genel:7:4",
-  "genel:5:5",
-  "genel:7:0",
-  "genel:9:4",
-  "genel:3:3",
-  "genel:4:0"
- ],
- "2027-09-03": [
-  "genel:1:5",
-  "genel:8:5",
-  "genel:2:0",
-  "genel:8:3",
-  "genel:1:0",
-  "genel:9:5",
-  "genel:4:3"
- ],
- "2027-09-04": [
-  "genel:1:4",
-  "genel:8:3",
-  "genel:8:5",
-  "genel:1:5",
-  "genel:0:5",
-  "genel:5:6",
-  "genel:9:2"
- ],
- "2027-09-05": [
-  "genel:9:2",
-  "genel:0:5",
-  "genel:5:3",
-  "genel:7:2",
-  "genel:4:1",
-  "genel:2:0",
-  "genel:2:5"
- ],
- "2027-09-06": [
-  "genel:5:6",
-  "genel:2:6",
-  "genel:8:2",
-  "genel:0:2",
-  "genel:1:5",
-  "genel:4:4",
-  "genel:5:0"
- ],
- "2027-09-07": [
-  "genel:8:4",
-  "genel:8:3",
-  "genel:1:6",
-  "genel:0:5",
-  "genel:0:2",
-  "genel:3:6",
-  "genel:3:5"
- ],
- "2027-09-08": [
-  "genel:1:2",
-  "genel:0:3",
-  "genel:7:0",
-  "genel:6:1",
-  "genel:0:4",
-  "genel:0:2",
-  "genel:6:2"
- ],
- "2027-09-09": [
-  "genel:7:5",
-  "genel:9:0",
-  "genel:8:6",
-  "genel:1:0",
-  "genel:5:6",
-  "genel:4:0",
-  "genel:7:2"
- ],
- "2027-09-10": [
-  "genel:3:5",
-  "genel:2:3",
-  "genel:9:2",
-  "genel:6:2",
-  "genel:0:4",
-  "genel:9:1",
-  "genel:2:0"
- ],
- "2027-09-11": [
-  "genel:1:5",
-  "genel:4:2",
-  "genel:5:1",
-  "genel:0:0",
-  "genel:8:0",
-  "genel:8:6",
-  "genel:7:3"
- ],
- "2027-09-12": [
-  "genel:7:5",
-  "genel:0:2",
-  "genel:2:4",
-  "genel:2:3",
-  "genel:6:1",
-  "genel:7:3",
-  "genel:9:1"
- ],
- "2027-09-13": [
-  "genel:3:1",
-  "genel:4:2",
-  "genel:2:4",
-  "genel:4:1",
-  "genel:1:1",
-  "genel:4:4",
-  "genel:6:3"
- ],
- "2027-09-14": [
-  "genel:9:3",
-  "genel:7:2",
-  "genel:0:4",
-  "genel:3:5",
-  "genel:0:0",
-  "genel:0:5",
-  "genel:8:2"
- ],
- "2027-09-15": [
-  "genel:6:6",
-  "genel:1:1",
-  "genel:1:3",
-  "genel:8:6",
-  "genel:2:3",
-  "genel:4:6",
-  "genel:0:2"
- ],
- "2027-09-16": [
-  "genel:9:2",
-  "genel:7:1",
-  "genel:3:3",
-  "genel:1:4",
-  "genel:6:3",
-  "genel:5:6",
-  "genel:1:5"
- ],
- "2027-09-17": [
-  "genel:5:2",
-  "genel:0:4",
-  "genel:8:6",
-  "genel:0:3",
-  "genel:2:2",
-  "genel:6:2",
-  "genel:8:4"
- ],
- "2027-09-18": [
-  "genel:5:4",
-  "genel:2:1",
-  "genel:6:3",
-  "genel:7:6",
-  "genel:4:5",
-  "genel:1:4",
-  "genel:2:6"
- ],
- "2027-09-19": [
-  "genel:4:1",
-  "genel:3:0",
-  "genel:6:1",
-  "genel:6:5",
-  "genel:4:4",
-  "genel:2:6",
-  "genel:9:0"
- ],
- "2027-09-20": [
-  "genel:1:0",
-  "genel:3:0",
-  "genel:9:4",
-  "genel:0:0",
-  "genel:7:3",
-  "genel:6:5",
-  "genel:2:5"
- ],
- "2027-09-21": [
-  "genel:0:2",
-  "genel:9:5",
-  "genel:2:1",
-  "genel:3:5",
-  "genel:3:0",
-  "genel:8:1",
-  "genel:7:2"
- ],
- "2027-09-22": [
-  "genel:0:1",
-  "genel:4:2",
-  "genel:3:3",
-  "genel:0:2",
-  "genel:6:2",
-  "genel:8:3",
-  "genel:6:4"
- ],
- "2027-09-23": [
-  "genel:4:0",
-  "genel:2:4",
-  "genel:2:0",
-  "genel:7:3",
-  "genel:3:2",
-  "genel:4:2",
-  "genel:7:6"
- ],
- "2027-09-24": [
-  "genel:5:0",
-  "genel:0:3",
-  "genel:8:5",
-  "genel:9:4",
-  "genel:9:6",
-  "genel:4:0",
-  "genel:1:5"
- ],
- "2027-09-25": [
-  "genel:2:6",
-  "genel:4:4",
-  "genel:5:0",
-  "genel:0:4",
-  "genel:6:1",
-  "genel:5:2",
-  "genel:1:4"
- ],
- "2027-09-26": [
-  "genel:9:0",
-  "genel:0:5",
-  "genel:1:4",
-  "genel:3:1",
-  "genel:6:4",
-  "genel:0:2",
-  "genel:4:5"
- ],
- "2027-09-27": [
-  "genel:7:2",
-  "genel:6:2",
-  "genel:4:5",
-  "genel:4:3",
-  "genel:9:5",
-  "genel:0:5",
-  "genel:9:0"
- ],
- "2027-09-28": [
-  "genel:9:1",
-  "genel:3:1",
-  "genel:1:1",
-  "genel:8:3",
-  "genel:4:6",
-  "genel:1:2",
-  "genel:5:2"
- ],
- "2027-09-29": [
-  "genel:9:0",
-  "genel:4:3",
-  "genel:8:3",
-  "genel:8:4",
-  "genel:9:6",
-  "genel:8:0",
-  "genel:3:5"
- ],
- "2027-09-30": [
-  "genel:5:2",
-  "genel:6:0",
-  "genel:0:1",
-  "genel:8:4",
-  "genel:6:2",
-  "genel:0:2",
-  "genel:8:0"
- ],
- "2027-10-01": [
-  "genel:7:1",
-  "genel:5:2",
-  "genel:5:5",
-  "genel:8:6",
-  "genel:6:2",
-  "genel:3:1",
-  "genel:0:6"
- ],
- "2027-10-02": [
-  "genel:1:0",
-  "genel:9:2",
-  "genel:1:4",
-  "genel:6:4",
-  "genel:7:6",
-  "genel:2:3",
-  "genel:4:2"
- ],
- "2027-10-03": [
-  "genel:1:4",
-  "genel:6:4",
-  "genel:5:3",
-  "genel:7:1",
-  "genel:9:4",
-  "genel:3:2",
-  "genel:4:3"
- ],
- "2027-10-04": [
-  "genel:3:4",
-  "genel:7:1",
-  "genel:6:6",
-  "genel:9:6",
-  "genel:5:2",
-  "genel:2:5",
-  "genel:6:0"
- ],
- "2027-10-05": [
-  "genel:8:0",
-  "genel:3:1",
-  "genel:8:2",
-  "genel:1:0",
-  "genel:8:5",
-  "genel:2:5",
-  "genel:4:4"
- ],
- "2027-10-06": [
-  "genel:8:5",
-  "genel:8:1",
-  "genel:4:1",
-  "genel:9:5",
-  "genel:9:6",
-  "genel:1:3",
-  "genel:5:1"
- ],
- "2027-10-07": [
-  "genel:0:4",
-  "genel:8:5",
-  "genel:4:1",
-  "genel:8:3",
-  "genel:3:2",
-  "genel:1:6",
-  "genel:4:0"
- ],
- "2027-10-08": [
-  "genel:0:2",
-  "genel:5:1",
-  "genel:6:0",
-  "genel:5:2",
-  "genel:0:5",
-  "genel:6:4",
-  "genel:9:2"
- ],
- "2027-10-09": [
-  "genel:4:3",
-  "genel:7:0",
-  "genel:4:4",
-  "genel:9:5",
-  "genel:1:3",
-  "genel:3:5",
-  "genel:0:4"
- ],
- "2027-10-10": [
-  "genel:5:3",
-  "genel:2:1",
-  "genel:8:4",
-  "genel:4:6",
-  "genel:8:3",
-  "genel:4:0",
-  "genel:0:0"
- ],
- "2027-10-11": [
-  "genel:1:2",
-  "genel:0:4",
-  "genel:2:0",
-  "genel:1:4",
-  "genel:5:3",
-  "genel:7:3",
-  "genel:5:5"
- ],
- "2027-10-12": [
-  "genel:3:2",
-  "genel:6:6",
-  "genel:6:3",
-  "genel:9:5",
-  "genel:1:5",
-  "genel:9:0",
-  "genel:1:4"
- ],
- "2027-10-13": [
-  "genel:7:3",
-  "genel:4:0",
-  "genel:5:5",
-  "genel:3:6",
-  "genel:1:2",
-  "genel:3:2",
-  "genel:0:2"
- ],
- "2027-10-14": [
-  "genel:6:3",
-  "genel:2:4",
-  "genel:8:6",
-  "genel:0:6",
-  "genel:6:4",
-  "genel:7:5",
-  "genel:7:0"
- ],
- "2027-10-15": [
-  "genel:7:6",
-  "genel:1:2",
-  "genel:1:1",
-  "genel:6:3",
-  "genel:5:5",
-  "genel:7:5",
-  "genel:4:6"
- ],
- "2027-10-16": [
-  "genel:0:2",
-  "genel:3:2",
-  "genel:1:4",
-  "genel:3:1",
-  "genel:7:3",
-  "genel:6:0",
-  "genel:2:4"
- ],
- "2027-10-17": [
-  "genel:7:1",
-  "genel:4:0",
-  "genel:0:2",
-  "genel:0:3",
-  "genel:6:3",
-  "genel:2:4",
-  "genel:8:3"
- ],
- "2027-10-18": [
-  "genel:0:3",
-  "genel:8:1",
-  "genel:1:4",
-  "genel:1:6",
-  "genel:6:0",
-  "genel:7:0",
-  "genel:8:0"
- ],
- "2027-10-19": [
-  "genel:6:2",
-  "genel:7:4",
-  "genel:4:4",
-  "genel:0:0",
-  "genel:9:5",
-  "genel:8:0",
-  "genel:7:2"
- ],
- "2027-10-20": [
-  "genel:1:5",
-  "genel:2:6",
-  "genel:6:3",
-  "genel:3:6",
-  "genel:1:6",
-  "genel:5:6",
-  "genel:5:4"
- ],
- "2027-10-21": [
-  "genel:1:6",
-  "genel:6:5",
-  "genel:8:1",
-  "genel:7:3",
-  "genel:2:5",
-  "genel:9:4",
-  "genel:7:0"
- ],
- "2027-10-22": [
-  "genel:7:3",
-  "genel:1:6",
-  "genel:6:5",
-  "genel:7:5",
-  "genel:4:1",
-  "genel:3:1",
-  "genel:4:6"
- ],
- "2027-10-23": [
-  "genel:1:5",
-  "genel:5:2",
-  "genel:9:6",
-  "genel:3:1",
-  "genel:5:4",
-  "genel:0:5",
-  "genel:7:2"
- ],
- "2027-10-24": [
-  "genel:1:1",
-  "genel:1:0",
-  "genel:9:1",
-  "genel:0:4",
-  "genel:1:5",
-  "genel:7:5",
-  "genel:8:4"
- ],
- "2027-10-25": [
-  "genel:4:2",
-  "genel:1:4",
-  "genel:7:0",
-  "genel:5:5",
-  "genel:7:5",
-  "genel:8:6",
-  "genel:5:0"
- ],
- "2027-10-26": [
-  "genel:0:0",
-  "genel:7:0",
-  "genel:4:6",
-  "genel:1:6",
-  "genel:8:2",
-  "genel:8:4",
-  "genel:9:1"
- ],
- "2027-10-27": [
-  "genel:7:1",
-  "genel:6:4",
-  "genel:8:0",
-  "genel:6:0",
-  "genel:4:4",
-  "genel:7:0",
-  "genel:8:3"
- ],
- "2027-10-28": [
-  "genel:3:5",
-  "genel:0:6",
-  "genel:8:6",
-  "genel:5:0",
-  "genel:1:3",
-  "genel:5:5",
-  "genel:9:5"
- ],
- "2027-10-29": [
-  "genel:4:1",
-  "genel:9:0",
-  "genel:5:6",
-  "genel:8:5",
-  "genel:8:6",
-  "genel:5:2",
-  "genel:2:5"
- ],
- "2027-10-30": [
-  "genel:3:3",
-  "genel:3:1",
-  "genel:2:2",
-  "genel:6:2",
-  "genel:5:2",
-  "genel:5:0",
-  "genel:8:6"
- ],
- "2027-10-31": [
-  "genel:6:5",
-  "genel:2:0",
-  "genel:0:2",
-  "genel:6:2",
-  "genel:5:5",
-  "genel:5:4",
-  "genel:4:2"
- ],
- "2027-11-01": [
-  "genel:7:6",
-  "genel:0:3",
-  "genel:2:5",
-  "genel:9:2",
-  "genel:5:1",
-  "genel:2:3",
-  "genel:1:0"
- ],
- "2027-11-02": [
-  "genel:8:0",
-  "genel:4:2",
-  "genel:8:6",
-  "genel:7:1",
-  "genel:1:1",
-  "genel:7:3",
-  "genel:4:1"
- ],
- "2027-11-03": [
-  "genel:3:3",
-  "genel:3:5",
-  "genel:9:1",
-  "genel:8:2",
-  "genel:9:2",
-  "genel:5:6",
-  "genel:1:3"
- ],
- "2027-11-04": [
-  "genel:0:1",
-  "genel:5:3",
-  "genel:8:5",
-  "genel:7:5",
-  "genel:6:4",
-  "genel:3:1",
-  "genel:2:2"
- ],
- "2027-11-05": [
-  "genel:2:0",
-  "genel:3:3",
-  "genel:8:4",
-  "genel:6:4",
-  "genel:9:3",
-  "genel:0:4",
-  "genel:6:3"
- ],
- "2027-11-06": [
-  "genel:9:0",
-  "genel:3:5",
-  "genel:2:1",
-  "genel:1:4",
-  "genel:5:6",
-  "genel:3:6",
-  "genel:7:6"
- ],
- "2027-11-07": [
-  "genel:6:6",
-  "genel:1:1",
-  "genel:2:4",
-  "genel:9:1",
-  "genel:3:1",
-  "genel:3:6",
-  "genel:5:6"
- ],
- "2027-11-08": [
-  "genel:8:3",
-  "genel:3:0",
-  "genel:1:6",
-  "genel:5:5",
-  "genel:3:6",
-  "genel:7:3",
-  "genel:1:4"
- ],
- "2027-11-09": [
-  "genel:4:2",
-  "genel:3:6",
-  "genel:0:6",
-  "genel:7:4",
-  "genel:0:1",
-  "genel:4:6",
-  "genel:9:0"
- ],
- "2027-11-10": [
-  "genel:6:4",
-  "genel:3:4",
-  "genel:5:5",
-  "genel:3:0",
-  "genel:2:5",
-  "genel:4:4",
-  "genel:1:0"
- ],
- "2027-11-11": [
-  "genel:5:0",
-  "genel:7:5",
-  "genel:9:5",
-  "genel:4:4",
-  "genel:9:6",
-  "genel:0:6",
-  "genel:8:6"
- ],
- "2027-11-12": [
-  "genel:8:1",
-  "genel:6:3",
-  "genel:3:0",
-  "genel:2:4",
-  "genel:5:1",
-  "genel:0:0",
-  "genel:5:0"
- ],
- "2027-11-13": [
-  "genel:1:6",
-  "genel:0:0",
-  "genel:3:2",
-  "genel:7:4",
-  "genel:3:6",
-  "genel:5:2",
-  "genel:4:1"
- ],
- "2027-11-14": [
-  "genel:9:2",
-  "genel:5:5",
-  "genel:2:5",
-  "genel:8:3",
-  "genel:7:5",
-  "genel:8:5",
-  "genel:0:6"
- ],
- "2027-11-15": [
-  "genel:2:4",
-  "genel:4:1",
-  "genel:5:5",
-  "genel:1:4",
-  "genel:0:2",
-  "genel:7:6",
-  "genel:5:2"
- ],
- "2027-11-16": [
-  "genel:1:0",
-  "genel:7:2",
-  "genel:6:2",
-  "genel:0:2",
-  "genel:4:6",
-  "genel:9:2",
-  "genel:3:4"
- ],
- "2027-11-17": [
-  "genel:4:0",
-  "genel:0:5",
-  "genel:2:2",
-  "genel:4:5",
-  "genel:6:3",
-  "genel:0:2",
-  "genel:2:0"
- ],
- "2027-11-18": [
-  "genel:2:2",
-  "genel:7:3",
-  "genel:1:6",
-  "genel:8:1",
-  "genel:4:5",
-  "genel:6:2",
-  "genel:6:6"
- ],
- "2027-11-19": [
-  "genel:3:0",
-  "genel:2:0",
-  "genel:6:6",
-  "genel:2:2",
-  "genel:4:6",
-  "genel:5:6",
-  "genel:3:1"
- ],
- "2027-11-20": [
-  "genel:2:1",
-  "genel:5:5",
-  "genel:6:1",
-  "genel:3:2",
-  "genel:4:0",
-  "genel:9:0",
-  "genel:5:1"
- ],
- "2027-11-21": [
-  "genel:7:0",
-  "genel:7:6",
-  "genel:4:3",
-  "genel:2:1",
-  "genel:5:3",
-  "genel:1:1",
-  "genel:5:4"
- ],
- "2027-11-22": [
-  "genel:4:3",
-  "genel:3:0",
-  "genel:2:1",
-  "genel:4:0",
-  "genel:7:3",
-  "genel:7:4",
-  "genel:5:2"
- ],
- "2027-11-23": [
-  "genel:2:4",
-  "genel:2:6",
-  "genel:4:3",
-  "genel:0:2",
-  "genel:9:1",
-  "genel:1:4",
-  "genel:9:0"
- ],
- "2027-11-24": [
-  "genel:6:6",
-  "genel:3:0",
-  "genel:4:2",
-  "genel:0:1",
-  "genel:7:2",
-  "genel:3:2",
-  "genel:7:0"
- ],
- "2027-11-25": [
-  "genel:5:0",
-  "genel:0:6",
-  "genel:8:3",
-  "genel:8:6",
-  "genel:0:1",
-  "genel:2:0",
-  "genel:7:0"
- ],
- "2027-11-26": [
-  "genel:8:3",
-  "genel:7:1",
-  "genel:1:1",
-  "genel:3:1",
-  "genel:4:1",
-  "genel:4:2",
-  "genel:9:3"
- ],
- "2027-11-27": [
-  "genel:5:3",
-  "genel:6:2",
-  "genel:8:6",
-  "genel:2:5",
-  "genel:0:6",
-  "genel:3:6",
-  "genel:1:3"
- ],
- "2027-11-28": [
-  "genel:5:5",
-  "genel:5:4",
-  "genel:9:0",
-  "genel:8:2",
-  "genel:6:0",
-  "genel:1:2",
-  "genel:0:6"
- ],
- "2027-11-29": [
-  "genel:9:6",
-  "genel:1:6",
-  "genel:6:0",
-  "genel:4:4",
-  "genel:5:3",
-  "genel:3:2",
-  "genel:7:5"
- ],
- "2027-11-30": [
-  "genel:3:3",
-  "genel:0:1",
-  "genel:4:2",
-  "genel:1:4",
-  "genel:6:3",
-  "genel:1:3",
-  "genel:0:6"
- ],
- "2027-12-01": [
-  "genel:9:3",
-  "genel:5:2",
-  "genel:2:6",
-  "genel:5:6",
-  "genel:9:4",
-  "genel:1:6",
-  "genel:7:6"
- ],
- "2027-12-02": [
-  "genel:8:6",
-  "genel:8:3",
-  "genel:7:0",
-  "genel:3:3",
-  "genel:0:0",
-  "genel:0:6",
-  "genel:7:1"
- ],
- "2027-12-03": [
-  "genel:3:6",
-  "genel:2:2",
-  "genel:8:6",
-  "genel:6:5",
-  "genel:9:2",
-  "genel:5:1",
-  "genel:8:0"
- ],
- "2027-12-04": [
-  "genel:8:2",
-  "genel:8:4",
-  "genel:2:2",
-  "genel:2:1",
-  "genel:6:6",
-  "genel:2:0",
-  "genel:1:5"
- ],
- "2027-12-05": [
-  "genel:3:1",
-  "genel:8:5",
-  "genel:8:3",
-  "genel:0:6",
-  "genel:9:2",
-  "genel:9:1",
-  "genel:5:2"
- ],
- "2027-12-06": [
-  "genel:8:1",
-  "genel:5:4",
-  "genel:6:4",
-  "genel:0:5",
-  "genel:7:4",
-  "genel:4:5",
-  "genel:0:6"
- ],
- "2027-12-07": [
-  "genel:8:2",
-  "genel:8:6",
-  "genel:7:1",
-  "genel:1:6",
-  "genel:6:1",
-  "genel:5:5",
-  "genel:9:6"
- ],
- "2027-12-08": [
-  "genel:1:0",
-  "genel:3:5",
-  "genel:4:1",
-  "genel:0:3",
-  "genel:2:4",
-  "genel:6:0",
-  "genel:9:0"
- ],
- "2027-12-09": [
-  "genel:0:5",
-  "genel:6:1",
-  "genel:7:3",
-  "genel:8:4",
-  "genel:2:1",
-  "genel:0:2",
-  "genel:3:1"
- ],
- "2027-12-10": [
-  "genel:8:2",
-  "genel:5:0",
-  "genel:8:3",
-  "genel:5:1",
-  "genel:0:1",
-  "genel:9:3",
-  "genel:5:3"
- ],
- "2027-12-11": [
-  "genel:4:5",
-  "genel:7:0",
-  "genel:1:2",
-  "genel:7:2",
-  "genel:1:0",
-  "genel:9:6",
-  "genel:0:6"
- ],
- "2027-12-12": [
-  "genel:9:4",
-  "genel:3:2",
-  "genel:9:0",
-  "genel:4:6",
-  "genel:6:6",
-  "genel:2:3",
-  "genel:9:1"
- ],
- "2027-12-13": [
-  "genel:4:6",
-  "genel:6:0",
-  "genel:5:6",
-  "genel:2:1",
-  "genel:1:2",
-  "genel:0:2",
-  "genel:7:3"
- ],
- "2027-12-14": [
-  "genel:1:2",
-  "genel:6:0",
-  "genel:3:3",
-  "genel:2:6",
-  "genel:5:6",
-  "genel:0:3",
-  "genel:1:6"
- ],
- "2027-12-15": [
-  "genel:5:6",
-  "genel:6:5",
-  "genel:1:5",
-  "genel:4:0",
-  "genel:9:3",
-  "genel:2:1",
-  "genel:8:5"
- ],
- "2027-12-16": [
-  "genel:8:1",
-  "genel:5:5",
-  "genel:3:5",
-  "genel:3:1",
-  "genel:5:1",
-  "genel:9:2",
-  "genel:2:4"
- ],
- "2027-12-17": [
-  "genel:2:4",
-  "genel:8:3",
-  "genel:8:6",
-  "genel:8:0",
-  "genel:1:6",
-  "genel:1:3",
-  "genel:4:6"
- ],
- "2027-12-18": [
-  "genel:1:3",
-  "genel:8:5",
-  "genel:8:3",
-  "genel:0:1",
-  "genel:7:0",
-  "genel:6:3",
-  "genel:1:6"
- ],
  "2027-12-19": [
-  "genel:7:0",
-  "genel:8:1",
-  "genel:1:6",
-  "genel:0:0",
-  "genel:9:2",
-  "genel:5:0",
-  "genel:9:6"
+  "genel:2:0",
+  "genel:9:6",
+  "genel:21:3",
+  "genel:19:4",
+  "genel:10:5",
+  "genel:2:1",
+  "genel:11:5"
  ],
  "2027-12-20": [
-  "genel:6:5",
-  "genel:1:1",
   "genel:2:4",
-  "genel:5:4",
-  "genel:4:3",
-  "genel:5:5",
-  "genel:2:3"
+  "genel:12:4",
+  "genel:10:0",
+  "genel:18:2",
+  "genel:5:0",
+  "genel:18:1",
+  "genel:6:2"
  ],
  "2027-12-21": [
-  "genel:3:4",
+  "genel:6:5",
+  "genel:3:0",
+  "genel:18:6",
+  "genel:1:6",
   "genel:0:0",
-  "genel:5:0",
-  "genel:2:3",
-  "genel:8:4",
-  "genel:1:4",
-  "genel:7:6"
+  "genel:14:4",
+  "genel:20:4"
  ],
  "2027-12-22": [
-  "genel:9:2",
-  "genel:1:2",
-  "genel:3:5",
+  "genel:18:1",
   "genel:0:3",
-  "genel:5:0",
-  "genel:0:5",
-  "genel:2:6"
+  "genel:13:5",
+  "genel:9:3",
+  "genel:9:4",
+  "genel:10:5",
+  "genel:12:2"
  ],
  "2027-12-23": [
-  "genel:2:6",
-  "genel:1:2",
-  "genel:8:5",
-  "genel:9:1",
-  "genel:6:2",
-  "genel:4:1",
-  "genel:1:3"
+  "genel:16:6",
+  "genel:10:0",
+  "genel:10:6",
+  "genel:5:1",
+  "genel:14:5",
+  "genel:9:6",
+  "genel:9:2"
  ],
  "2027-12-24": [
-  "genel:0:3",
-  "genel:0:5",
-  "genel:8:0",
-  "genel:9:3",
-  "genel:5:5",
+  "genel:5:1",
+  "genel:8:2",
+  "genel:8:1",
   "genel:3:5",
-  "genel:3:0"
+  "genel:17:4",
+  "genel:14:5",
+  "genel:2:6"
  ],
  "2027-12-25": [
-  "genel:7:0",
-  "genel:1:1",
-  "genel:0:4",
-  "genel:5:0",
-  "genel:2:4",
-  "genel:4:1",
-  "genel:7:3"
+  "genel:6:3",
+  "genel:20:3",
+  "genel:19:4",
+  "genel:17:6",
+  "genel:12:4",
+  "genel:12:1",
+  "genel:15:3"
  ],
  "2027-12-26": [
-  "genel:2:1",
-  "genel:3:4",
-  "genel:1:4",
-  "genel:0:6",
-  "genel:4:1",
-  "genel:9:3",
-  "genel:1:0"
+  "genel:21:0",
+  "genel:8:6",
+  "genel:17:4",
+  "genel:10:3",
+  "genel:2:6",
+  "genel:17:6",
+  "genel:2:0"
  ],
  "2027-12-27": [
-  "genel:2:1",
-  "genel:5:6",
-  "genel:0:6",
-  "genel:7:0",
-  "genel:1:0",
-  "genel:2:0",
-  "genel:3:2"
+  "genel:3:1",
+  "genel:7:1",
+  "genel:8:2",
+  "genel:10:2",
+  "genel:5:2",
+  "genel:9:0",
+  "genel:1:4"
  ],
  "2027-12-28": [
-  "genel:2:5",
-  "genel:7:5",
-  "genel:5:0",
-  "genel:8:0",
-  "genel:3:2",
-  "genel:3:1",
-  "genel:9:6"
+  "genel:20:5",
+  "genel:19:1",
+  "genel:4:1",
+  "genel:20:0",
+  "genel:13:0",
+  "genel:10:3",
+  "genel:19:0"
  ],
  "2027-12-29": [
-  "genel:7:0",
-  "genel:1:6",
-  "genel:0:6",
-  "genel:2:1",
-  "genel:9:2",
-  "genel:9:1",
-  "genel:7:1"
+  "genel:17:4",
+  "genel:16:0",
+  "genel:11:4",
+  "genel:15:0",
+  "genel:10:3",
+  "genel:18:3",
+  "genel:5:0"
  ],
  "2027-12-30": [
-  "genel:5:6",
-  "genel:3:4",
-  "genel:2:0",
-  "genel:8:3",
-  "genel:9:4",
-  "genel:1:4",
-  "genel:1:5"
+  "genel:17:3",
+  "genel:14:0",
+  "genel:10:4",
+  "genel:11:6",
+  "genel:4:1",
+  "genel:17:5",
+  "genel:14:2"
  ],
  "2027-12-31": [
-  "genel:4:4",
-  "genel:4:5",
-  "genel:9:1",
-  "genel:7:2",
-  "genel:0:5",
-  "genel:1:5",
-  "genel:4:6"
+  "genel:12:2",
+  "genel:9:5",
+  "genel:2:5",
+  "genel:0:4",
+  "genel:14:0",
+  "genel:12:0",
+  "genel:3:0"
  ]
 }

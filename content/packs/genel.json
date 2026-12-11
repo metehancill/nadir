@@ -425,6 +425,378 @@
         "2:Alakasız", "2:Amansız", "2:Arsız", "2:Asılsız", "2:Bucaksız", "2:Cevapsız", "2:Duyarsız", "2:Farksız", "2:Faydasız", "2:Hatasız", "2:Hazırlıksız", "2:Mantıksız", "2:Olanaksız", "2:Orantısız", "2:Sabırsız", "2:Sağlıksız", "2:Saygısız", "2:Silahsız", "2:Şanssız", "2:Tartışmasız", "2:Tatsız", "2:Tutarsız", "2:Zamansız", "2:Zararsız",
         "3:Acısız", "3:Adsız", "3:Akılsız", "3:Amaçsız", "3:Babasız", "3:Bakımsız", "3:Cezasız", "3:Günahsız", "3:Havasız", "3:İnsafsız", "3:İstikrarsız", "3:İstisnasız", "3:Kansız", "3:Katıksız", "3:Kazasız", "3:Pervasız", "3:Plansız", "3:Sedasız", "3:Vasıfsız", "3:Yağsız",
         "4:Abartısız", "4:Bağlantısız", "4:Bahtsız", "4:Başsız", "4:Belasız", "4:Dayanıksız", "4:Dolaysız", "4:Dumansız", "4:Hesapsız", "4:İnançsız", "4:Kanatsız", "4:Katkısız", "4:Kaygısız", "4:Kuralsız", "4:Makyajsız", "4:Manasız", "4:Olaysız", "4:Ruhsatsız", "4:Suratsız", "4:Vatansız", "4:Vefasız", "4:Vicdansız", "4:Yararsız" ] }
+    ] },
+    { "title": "Türkiye’yi Tanı", "prompts": [
+      { "kimlik": "turkiye-il", "q": "Türkiye’de bir il yaz.", "a": [
+        "1:İstanbul", "1:Ankara", "1:İzmir", "1:Antalya", "1:Bursa", "1:Trabzon", "1:Adana", "1:Konya", "1:Gaziantep|antep", "1:Mersin|içel", "1:Eskişehir",
+        "2:Samsun", "2:Diyarbakır", "2:Kayseri", "2:Muğla", "2:Erzurum", "2:Van", "2:Hatay", "2:Aydın", "2:Denizli", "2:Çanakkale", "2:Edirne", "2:Şanlıurfa|urfa", "2:Malatya", "2:Mardin", "2:Kocaeli|izmit", "2:Sakarya|adapazarı", "2:Tekirdağ", "2:Balıkesir", "2:Manisa", "2:Kahramanmaraş|maraş", "2:Sivas",
+        "3:Rize", "3:Ordu", "3:Giresun", "3:Zonguldak", "3:Isparta", "3:Kütahya", "3:Afyonkarahisar|afyon", "3:Nevşehir", "3:Bolu", "3:Amasya", "3:Tokat", "3:Artvin", "3:Kars", "3:Çorum", "3:Yozgat", "3:Kastamonu", "3:Sinop", "3:Karabük", "3:Bartın", "3:Düzce", "3:Yalova", "3:Bilecik", "3:Burdur", "3:Uşak", "3:Niğde", "3:Aksaray", "3:Karaman", "3:Kırşehir",
+        "4:Kırıkkale", "4:Çankırı", "4:Kırklareli", "4:Osmaniye", "4:Adıyaman", "4:Elazığ", "4:Tunceli", "4:Bingöl", "4:Muş", "4:Bitlis", "4:Siirt", "4:Batman", "4:Şırnak", "4:Hakkâri|hakkari", "4:Ağrı", "4:Iğdır", "4:Ardahan", "4:Erzincan", "4:Gümüşhane", "4:Bayburt", "4:Kilis" ] },
+      { "kimlik": "turkiye-dag", "q": "Türkiye’de bir dağ ya da dağ silsilesi yaz.", "a": [
+        "1:Ağrı Dağı|ağrı", "1:Uludağ", "1:Erciyes|erciyes dağı", "1:Palandöken|palandöken dağı", "1:Kaçkar Dağları|kaçkar|kaçkar dağı",
+        "2:Kazdağı|ida dağı|kaz dağları", "2:Nemrut Dağı|nemrut", "2:Süphan Dağı|süphan", "2:Cudi Dağı|cudi", "2:Hasan Dağı|hasandağı", "2:Ilgaz Dağı|ilgaz", "2:Munzur Dağları|munzur", "2:Toros Dağları|toroslar|toros",
+        "3:Aladağlar|ala dağlar", "3:Bolkar Dağları|bolkar", "3:Karacadağ", "3:Davraz Dağı|davraz", "3:Sultan Dağları|sultandağı", "3:Tahtalı Dağı|olimpos dağı", "3:Yıldız Dağları|istranca dağları|istranca", "3:Zigana Dağı|zigana", "3:Spil Dağı|spil", "3:Kop Dağı|kop",
+        "4:Berit Dağı", "4:Gavur Dağları", "4:Amanos Dağları|nur dağları|amanoslar", "4:Bingöl Dağları", "4:Mercan Dağları", "4:Murat Dağı" ] },
+      { "kimlik": "turkiye-akarsu", "q": "Türkiye’de bir nehir ya da akarsu yaz.", "a": [
+        "1:Kızılırmak", "1:Sakarya Nehri|sakarya", "1:Fırat|fırat nehri", "1:Dicle|dicle nehri",
+        "2:Yeşilırmak", "2:Büyük Menderes|menderes", "2:Meriç|meriç nehri", "2:Seyhan", "2:Ceyhan", "2:Aras|aras nehri", "2:Gediz",
+        "3:Çoruh", "3:Küçük Menderes", "3:Susurluk Çayı|susurluk|simav çayı", "3:Porsuk Çayı|porsuk", "3:Bakırçay", "3:Kura|kura nehri", "3:Murat Nehri|murat suyu", "3:Batman Çayı|batman suyu", "3:Büyük Zap|zap suyu", "3:Göksu", "3:Köprüçay", "3:Dalaman Çayı|dalaman",
+        "4:Melet Irmağı|melet", "4:Harşit Çayı|harşit", "4:Ergene", "4:Tunca", "4:Filyos Çayı|filyos", "4:Manavgat Çayı|manavgat", "4:Asi Nehri|asi", "4:Kelkit Çayı|kelkit", "4:Çarşamba Çayı|çarşamba suyu", "4:Bartın Çayı" ] },
+      { "kimlik": "turkiye-gezilecek-yer", "q": "Türkiye’de gezip görülecek bir yer yaz.", "a": [
+        "1:Ayasofya", "1:Kapadokya", "1:Pamukkale", "1:Efes|efes antik kenti", "1:Topkapı Sarayı|topkapı", "1:Sultanahmet Camii|sultanahmet|mavi cami", "1:Galata Kulesi|galata", "1:Anıtkabir", "1:Kız Kulesi",
+        "2:Truva|troya", "2:Sümela Manastırı|sümela", "2:Nemrut Dağı|nemrut", "2:Dolmabahçe Sarayı|dolmabahçe", "2:Boğaz Köprüsü|boğaziçi köprüsü", "2:Kapalıçarşı", "2:Mısır Çarşısı", "2:Ölüdeniz", "2:Uzungöl", "2:Göbeklitepe", "2:Ani Harabeleri|ani", "2:Safranbolu", "2:Süleymaniye Camii|süleymaniye", "2:Aspendos", "2:Bodrum Kalesi|bodrum", "2:Salda Gölü|salda",
+        "3:Hierapolis", "3:Zeugma", "3:Hasankeyf", "3:Derinkuyu Yeraltı Şehri|derinkuyu", "3:Kaymaklı Yeraltı Şehri|kaymaklı", "3:Ihlara Vadisi|ihlara", "3:Perge", "3:Side Antik Kenti|side", "3:Çanakkale Şehitliği|gelibolu", "3:Rumeli Hisarı", "3:Anadolu Hisarı", "3:Yerebatan Sarnıcı|yerebatan", "3:Çamlıca Kulesi", "3:Karagöl", "3:Abant Gölü|abant", "3:Soğanlı", "3:Pasabağları|peri bacaları",
+        "4:Kızılkule", "4:Termessos", "4:Olimpos", "4:Letoon", "4:Xanthos|ksantos", "4:Aphrodisias|afrodisias", "4:Bergama Akropolü|bergama", "4:Sagalassos", "4:Kekova", "4:Cunda Adası|cunda", "4:Ayder Yaylası|ayder", "4:Akdamar Adası|akdamar", "4:Mor Gabriel Manastırı", "4:Zelve", "4:Çavuştepe" ] },
+      { "kimlik": "turkiye-kara-komsusu", "q": "Türkiye ile kara sınırı olan bir ülke yaz.", "a": [
+        "1:Yunanistan", "1:Bulgaristan", "1:Suriye", "1:Irak", "1:İran",
+        "2:Gürcistan", "2:Ermenistan",
+        "3:Azerbaycan|nahçıvan" ] },
+      { "kimlik": "turk-yemegi", "q": "Türk mutfağından bir yemek yaz.", "a": [
+        "1:Mantı", "1:Lahmacun", "1:Döner", "1:İskender|iskender kebap", "1:Karnıyarık", "1:Menemen", "1:Köfte", "1:Kuru Fasulye", "1:Pilav", "1:Sarma", "1:Dolma", "1:Çorba", "1:Pide",
+        "2:Adana Kebap|adana kebabı", "2:Şiş Kebap|şiş kebabı", "2:İmam Bayıldı", "2:Hünkâr Beğendi|hünkar beğendi", "2:Gözleme", "2:Börek", "2:Kokoreç", "2:Çiğ Köfte", "2:Etli Ekmek", "2:Kumpir", "2:Mercimek Çorbası", "2:İçli Köfte", "2:Musakka", "2:Kayseri Mantısı", "2:Lahana Sarması", "2:Yaprak Sarma", "2:Tavuk Sote", "2:Hamsi Tava", "2:Nohutlu Pilav", "2:Tas Kebabı", "2:Kuzu Tandır|tandır", "2:Pastırmalı Yumurta", "2:Sucuklu Yumurta", "2:Tarhana Çorbası|tarhana",
+        "3:Beyti", "3:Ali Nazik|alinazik", "3:Patlıcan Kebabı", "3:Testi Kebabı", "3:Çökertme Kebabı", "3:Ezogelin Çorbası|ezogelin", "3:Yayla Çorbası|yayla", "3:İşkembe Çorbası|işkembe", "3:Kelle Paça", "3:Paça Çorbası", "3:Mıhlama", "3:Kuymak", "3:Hamsili Pilav", "3:Karalahana Çorbası", "3:Mücver", "3:Yalancı Dolma", "3:Zeytinyağlı Fasulye|taze fasulye", "3:Bamya", "3:Türlü", "3:Etli Nohut", "3:Kavurma", "3:Şakşuka", "3:Papaz Yahnisi", "3:Sultan Kebabı", "3:Ciğer Tava|ciğer", "3:Orman Kebabı",
+        "4:Cağ Kebabı", "4:Kağıt Kebabı", "4:Hasan Paşa Köfte", "4:Perde Pilavı", "4:Su Böreği", "4:Sigara Böreği", "4:Haşlama", "4:Terbiyeli Köfte", "4:Bulgur Pilavı", "4:Ekşili Köfte", "4:Su Çorbası", "4:Kıymalı Pide", "4:Kaşarlı Pide", "4:Antakya Künefe", "4:Etli Pide", "4:Tirit", "4:Pacanga|paçanga", "4:Balık Buğulama", "4:Manisa Kebabı", "4:Tokat Kebabı", "4:Kabak Çiçeği Dolması" ] },
+      { "kimlik": "turk-tatlisi", "q": "Türk mutfağından bir tatlı yaz.", "a": [
+        "1:Baklava", "1:Künefe", "1:Sütlaç", "1:Lokum|Türk lokumu", "1:Aşure", "1:Revani", "1:Kazandibi", "1:Helva",
+        "2:Tulumba", "2:Şekerpare", "2:Lokma", "2:Kadayıf", "2:Güllaç", "2:Keşkül", "2:Tavuk Göğsü", "2:İrmik Helvası", "2:Un Helvası", "2:Kabak Tatlısı", "2:Ayva Tatlısı", "2:Dondurma|Maraş Dondurması", "2:Ekmek Kadayıfı", "2:Su Muhallebisi|muhallebi", "2:Supangle|sübangle", "2:Trileçe", "2:Fırın Sütlaç",
+        "3:Burma Kadayıf", "3:Şöbiyet", "3:Dilber Dudağı", "3:Hanım Göbeği", "3:Vezir Parmağı", "3:Sarı Burma", "3:Cevizli Sucuk|sucuk", "3:Zerde", "3:İncir Tatlısı", "3:Kayısı Tatlısı", "3:Bülbül Yuvası", "3:Kalburabastı", "3:Höşmerim", "3:Kemalpaşa Tatlısı|kemalpaşa", "3:Peynir Helvası", "3:Sakızlı Muhallebi", "3:Elmalı Turta|elmalı kek",
+        "4:Lor Tatlısı", "4:Hasuda", "4:Tahin Helvası", "4:Cezerye", "4:Kestane Şekeri", "4:Pestil", "4:Mesir Macunu", "4:Cevizli Baklava", "4:Sütlü Nuriye", "4:Nuriye", "4:Pişmaniye", "4:Akide Şekeri", "4:Fındıklı Lokum" ] }
+    ] },
+    { "title": "Yırtıcılar ve Cinsler", "prompts": [
+      { "kimlik": "yirtici-kus", "q": "Yırtıcı bir kuş yaz.", "a": [
+        "1:Kartal", "1:Şahin", "1:Doğan", "1:Baykuş", "1:Akbaba", "1:Atmaca",
+        "2:Kerkenez", "2:Çaylak", "2:Puhu", "2:Kondor", "2:Balık Kartalı", "2:Kara Akbaba", "2:Kızıl Akbaba", "2:Kaya Kartalı|altın kartal", "2:Kel Kartal",
+        "3:Sakallı Akbaba", "3:Yılan Kartalı", "3:Harpi Kartalı", "3:Küçük Akbaba", "3:Kızıl Çaylak", "3:Kara Çaylak", "3:Cüce Kartal", "3:Şah Kartal" ] },
+      { "kimlik": "kopek-irki", "q": "Bir köpek ırkı yaz.", "a": [
+        "1:Golden Retriever|golden", "1:Labrador|labrador retriever", "1:Kangal|kangal köpeği|sivas kangalı", "1:Pitbull|pit bull", "1:Alman Çoban Köpeği|alman kurdu|german shepherd", "1:Rottweiler|rotvayler", "1:Husky|sibirya kurdu", "1:Pomeranian|pomeranya",
+        "2:Bulldog|buldog", "2:Doberman", "2:Chihuahua|çivava", "2:Pug", "2:Beagle|bigıl", "2:Dalmaçyalı|dalmatian", "2:Cocker Spaniel|koker", "2:Yorkshire Terrier|yorkshire", "2:Boxer|bokser", "2:Akbaş|akbaş çoban köpeği", "2:Pekinez", "2:Maltese|malta terrieri", "2:Shih Tzu|şi tzu", "2:Saint Bernard|sen bernar", "2:Border Collie", "2:Poodle|kaniş", "2:Dachshund|sosis köpeği|daşhund", "2:Samoyed",
+        "3:Malinois|belçika çoban köpeği", "3:Greyhound|tazı", "3:Afgan Tazısı|afgan", "3:Saluki", "3:Basset Hound|baset", "3:Bernese Dağ Köpeği|bernese", "3:Alaskan Malamute|malamute", "3:Akita|akita inu", "3:Shiba Inu|shiba", "3:Chow Chow|çau çau", "3:Mastiff|mastif", "3:Bichon Frise|bişon", "3:Papillon", "3:Newfoundland", "3:Bloodhound|kan tazısı", "3:Weimaraner|vaymaraner", "3:Jack Russell Terrier|jack russell", "3:Irish Setter|setter", "3:Pointer", "3:Whippet", "3:Cane Corso", "3:Great Dane|danua",
+        "4:Kuvasz", "4:Komondor", "4:Puli", "4:Xoloitzcuintli|meksika tüysüz köpeği", "4:Azawakh", "4:Lagotto Romagnolo", "4:Basenji", "4:Borzoi|rus tazısı", "4:Spitz", "4:Schnauzer|şnauzer", "4:Pharaoh Hound|firavun tazısı", "4:Rhodesian Ridgeback", "4:Tibetan Mastiff|tibet mastifi", "4:Otterhound", "4:Kai Ken", "4:Chinook" ] },
+      { "kimlik": "kedi-irki", "q": "Bir kedi ırkı yaz.", "a": [
+        "1:Van Kedisi|van", "1:Ankara Kedisi|ankara", "1:İran Kedisi|persian|iran", "1:Siyam Kedisi|siyam|siamese", "1:British Shorthair|british", "1:Scottish Fold|scottish",
+        "2:Sfenks|sphynx|tüysüz kedi", "2:Maine Coon|mayn kun", "2:Bengal|bengal kedisi", "2:Ragdoll|rag doll", "2:Burma Kedisi|burmese", "2:Rus Mavisi|russian blue", "2:Norveç Orman Kedisi|norwegian forest", "2:Abisinya Kedisi|abyssinian", "2:Birman", "2:Bombay", "2:Devon Rex|devon", "2:Cornish Rex|cornish",
+        "3:Exotic Shorthair|exotic", "3:Himalaya Kedisi|himalayan", "3:Savannah", "3:Ocicat", "3:Tonkinese", "3:Kuril Bobtail", "3:Japanese Bobtail", "3:Manx", "3:American Curl", "3:Korat", "3:Egyptian Mau|mısır mau", "3:Chartreux", "3:Somali", "3:Singapura", "3:Selkirk Rex", "3:Balinese", "3:Munchkin",
+        "4:Nebelung", "4:LaPerm", "4:Peterbald", "4:Toyger", "4:Serengeti", "4:Havana Brown", "4:Snowshoe", "4:Cymric", "4:Ragamuffin", "4:Lykoi", "4:Chausie" ] },
+      { "kimlik": "vahsi-kedi", "q": "Kedigillerden (kedi ailesinden) yabanıl bir hayvan yaz.", "a": [
+        "1:Aslan", "1:Kaplan", "1:Leopar|pars", "1:Çita", "1:Jaguar", "1:Puma",
+        "2:Vaşak", "2:Kar Leoparı|ilık", "2:Yaban Kedisi|yabani kedi", "2:Karakulak|karakal", "2:Ocelot", "2:Bulutlu Leopar", "2:Kara Panter|panter", "2:Sibirya Kaplanı", "2:Bengal Kaplanı", "2:Sumatra Kaplanı",
+        "3:Serval", "3:Pampas Kedisi", "3:Balıkçı Kedi|balık tutan kedi", "3:Altın Kedi", "3:Manul|pallas kedisi", "3:Margay", "3:Kum Kedisi", "3:Jaguarundi", "3:Geoffroy Kedisi", "3:Andes Kedisi" ] },
+      { "kimlik": "kemirgen", "q": "Bir kemirgen yaz.", "a": [
+        "1:Fare", "1:Sıçan", "1:Hamster", "1:Sincap", "1:Kunduz",
+        "2:Kobay|gine domuzu", "2:Çipmunk", "2:Gerbil", "2:Çinçilla", "2:Kapibara", "2:Oklu Kirpi", "2:Tarla Faresi", "2:Su Faresi", "2:Lemming", "2:Marmot|dağ sıçanı", "2:Uçan Sincap",
+        "3:Köstebek Faresi", "3:Bambu Faresi", "3:Çayır Köpeği|prairie köpeği", "3:Yer Sincabı", "3:Mara", "3:Agouti|aguti", "3:Paka", "3:Nutria", "3:Çıplak Köstebek Faresi", "3:Hutia", "3:Pacarana" ] },
+      { "kimlik": "afrika-memelisi", "q": "Doğal yaşamı Afrika’da olan bir memeli yaz.", "a": [
+        "1:Aslan", "1:Fil|afrika fili", "1:Zürafa", "1:Zebra", "1:Gergedan", "1:Su Aygırı|hipopotam", "1:Çita", "1:Goril", "1:Sırtlan",
+        "2:Antilop", "2:Okapi", "2:Şempanze", "2:Bufalo|afrika bufalosu", "2:Leopar", "2:Gazel", "2:Yaban Köpeği|vahşi köpek", "2:Aardvark|yerdomuzu", "2:Mandril", "2:Babun", "2:Impala", "2:Gnu", "2:Kudu", "2:Mangust", "2:Çakal", "2:Fennek", "2:Suricat|mirket",
+        "3:Pangolin", "3:Dikdik|dik-dik", "3:Eland", "3:Oryks", "3:Springbok", "3:Bonobo", "3:Lemur", "3:Hyrax|kaya tavşanı", "3:Serval", "3:Karakulak|karakal", "3:Yaban Domuzu|warthog", "3:Aardwolf|yer kurdu", "3:Bongo", "3:Sitatunga", "3:Nyala", "3:Topi" ] },
+      { "kimlik": "kopekbaligi-turu", "q": "Bir köpekbalığı türü yaz.", "a": [
+        "1:Beyaz Köpekbalığı|büyük beyaz|beyaz köpek balığı", "1:Çekiç Başlı Köpekbalığı|çekiç başlı|çekiç", "1:Kaplan Köpekbalığı|kaplan", "1:Balina Köpekbalığı|balina köpekbalığı",
+        "2:Boğa Köpekbalığı|boğa", "2:Mako|mako köpekbalığı", "2:Dev Köpekbalığı|güneş köpekbalığı", "2:Hemşire Köpekbalığı|nurse", "2:Limon Köpekbalığı", "2:Tilki Köpekbalığı|thresher", "2:Mavi Köpekbalığı|mavi", "2:Melek Köpekbalığı|melek",
+        "3:Grönland Köpekbalığı|grönland", "3:Gece Köpekbalığı", "3:Gri Resif Köpekbalığı", "3:Cüce Köpekbalığı", "3:Halı Köpekbalığı|wobbegong", "3:Kedi Köpekbalığı", "3:Porbeagle",
+        "4:Goblin Köpekbalığı", "4:Tüylü Köpekbalığı|frilled shark", "4:Kurabiye Kesici Köpekbalığı|cookiecutter", "4:Megamouth" ] }
+    ] },
+    { "title": "Hayvanlar Alemi 2", "prompts": [
+      { "kimlik": "balina-turu", "q": "Bir balina türü yaz.", "a": [
+        "1:Mavi Balina", "1:Kambur Balina", "1:Katil Balina|orka", "1:Sperm Balinası|sperm", "1:Gri Balina", "1:Beluga",
+        "2:Fin Balina|fin", "2:Minke Balinası|minke", "2:Sağ Balina|sağ", "2:Narval", "2:Pilot Balina|pilot", "2:Grönland Balinası", "2:Sei Balinası|sei", "2:Bryde Balinası|bryde",
+        "3:Gagalı Balina", "3:Cüce Sperm Balinası", "3:Kuzey Atlantik Sağ Balinası", "3:Güney Sağ Balinası", "3:Omura Balinası", "3:Cuvier Gagalı Balinası" ] },
+      { "kimlik": "penguen-turu", "q": "Bir penguen türü yaz.", "a": [
+        "1:İmparator Penguen|imparator", "1:Kral Penguen|kral", "1:Adelie Penguen|adelie", "1:Macellan Penguen|magellan",
+        "2:Papua Penguen|papua|gentoo", "2:Chinstrap Penguen|chinstrap|çene bantlı penguen", "2:Humboldt Penguen|humboldt", "2:Galapagos Penguen|galapagos", "2:Afrika Penguen|afrika", "2:Rockhopper Penguen|rockhopper|kaya penguen", "2:Küçük Penguen|mavi penguen",
+        "3:Sarı Gözlü Penguen", "3:Fiordland Penguen", "3:Snares Penguen", "3:Macaroni Penguen|macaroni", "3:Royal Penguen" ] },
+      { "kimlik": "baykus-turu", "q": "Bir baykuş türü yaz.", "a": [
+        "1:Kar Baykuşu", "1:Puhu", "1:Peçeli Baykuş|peçeli baykuş", "1:Kukumav|kukumav baykuşu", "1:Boynuzlu Baykuş|büyük boynuzlu baykuş",
+        "2:Alaca Baykuş", "2:Kulaklı Orman Baykuşu|kulaklı baykuş", "2:Cüce Baykuş|cüce kukumav", "2:Şahin Baykuşu", "2:Gri Baykuş|dev gri baykuş", "2:Ural Baykuşu", "2:Yuva Baykuşu|burrowing owl",
+        "3:Elf Baykuşu", "3:Gözlüklü Baykuş", "3:Balıkçı Baykuş" ] },
+      { "kimlik": "yilan-turu", "q": "Bir yılan türü yaz.", "a": [
+        "1:Kobra", "1:Anakonda", "1:Boa", "1:Piton|python", "1:Çıngıraklı Yılan|çıngıraklı yılan", "1:Engerek", "1:Kara Mamba|mamba",
+        "2:Kral Kobra", "2:Gürza", "2:Su Yılanı", "2:Kral Yılanı", "2:Mercan Yılanı", "2:Taipan", "2:Boomslang", "2:Yeşil Anakonda", "2:Mısır Kobrası", "2:Çayır Yılanı", "2:Yeşil Mamba", "2:Ağaç Pitonu", "2:Kum Engereği|boynuzlu engerek", "2:Gaboon Engereği|gaboon", "2:Kum Boası",
+        "3:Bakırbaş|bakır kafa", "3:Çit Yılanı", "3:Kayış Yılanı", "3:Domuz Burunlu Yılan|hognose", "3:Fil Hortumu Yılanı", "3:Retikule Piton", "3:Top Piton|kral piton", "3:Deniz Yılanı", "3:Su Mokasini|mokasen" ] },
+      { "kimlik": "bocek", "q": "Bir böcek yaz.", "a": [
+        "1:Karınca", "1:Arı", "1:Sinek", "1:Sivrisinek", "1:Kelebek", "1:Uğur Böceği|uğurböceği", "1:Hamam Böceği|hamamböceği",
+        "2:Çekirge", "2:Cırcır Böceği|cırcırböceği", "2:Yusufçuk", "2:Bit", "2:Pire", "2:Güve", "2:Eşek Arısı|eşekarısı", "2:Bal Arısı", "2:Karafatma", "2:Yaprak Biti", "2:Peygamber Devesi|peygamberdevesi", "2:Ateş Böceği|ateşböceği",
+        "3:Çiçek Sineği", "3:Termit", "3:Gergedan Böceği|gergedan", "3:Geyik Böceği", "3:Su Böceği", "3:Gübre Böceği|bok böceği|scarab", "3:Kral Kelebek|monark", "3:Ağustos Böceği", "3:Dev Hamam Böceği|dev hamamböceği",
+        "4:Goliath Böceği|goliath", "4:Herkül Böceği|herkül", "4:Dev Weta|weta" ] },
+      { "kimlik": "amfibi", "q": "Bir amfibi (iki yaşamlı) hayvan yaz.", "a": [
+        "1:Kurbağa", "1:Semender", "1:Kara Kurbağası|karakurbağası", "1:Ağaç Kurbağası|ağaçkurbağası",
+        "2:İribaş|kurbağa yavrusu", "2:Zehirli Ok Kurbağası|ok kurbağası", "2:Boğa Kurbağası|boğa", "2:Aksolot|axolotl", "2:Su Semenderi", "2:Ateş Semenderi", "2:Yeşil Kurbağa", "2:Alaca Semender",
+        "3:Dev Semender", "3:Olm|mağara semenderi", "3:Cam Kurbağası", "3:Domates Kurbağası", "3:Pipa Kurbağası|pipa", "3:Boynuzlu Kurbağa", "3:Coqui|koki kurbağası" ] },
+      { "kimlik": "zehirli-hayvan", "q": "Zehirli (ısıran, sokan ya da dokunulduğunda zehirleyen) bir hayvan yaz.", "a": [
+        "1:Yılan", "1:Akrep", "1:Örümcek", "1:Arı", "1:Kobra", "1:Engerek", "1:Kara Dul", "1:Denizanası",
+        "2:Kral Kobra", "2:Çıngıraklı Yılan", "2:Mamba", "2:Taipan", "2:Zehirli Ok Kurbağası|ok kurbağası", "2:Kutu Denizanası", "2:Taşbalığı|taş balığı", "2:Ateş Karıncası", "2:Kırkayak", "2:Eşek Arısı", "2:Tarantula", "2:Mavi Halkalı Ahtapot", "2:Aslanbalığı|aslan balığı", "2:Kirpi Balığı|fugu", "2:Gila Canavarı", "2:Deniz Yılanı", "2:Vatoz",
+        "3:Ornitorenk|platypus", "3:Koni Salyangozu", "3:Mercan Yılanı", "3:Dev Kırkayak", "3:Deniz Kestanesi", "3:Deniz Anemonu|deniz gülü", "3:Kızıl Sırtlı Örümcek", "3:Gezgin Örümcek", "3:Boomslang" ] }
+    ] },
+    { "title": "Hayvanlar Alemi 3", "prompts": [
+      { "kimlik": "tatli-su-baligi", "q": "Tatlı sularda yaşayan bir balık yaz.", "a": [
+        "1:Sazan", "1:Alabalık", "1:Yayın Balığı|yayın", "1:Turna Balığı|turna", "1:Japon Balığı",
+        "2:Gökkuşağı Alabalığı|gökkuşağı", "2:Yılan Balığı|yılan", "2:Mersin Balığı|mersin", "2:Tilapya|tilapia", "2:Sudak", "2:Aynalı Sazan", "2:Dere Alabalığı|dere", "2:Piranha|piranha balığı", "2:Koi Balığı|koi", "2:Gupi|lepistes", "2:Beta Balığı|beta", "2:Kılıç Kuyruk", "2:Melek Balığı", "2:Diskus", "2:Neon Tetra|neon", "2:Zebra Balığı|zebra danio",
+        "3:Arapaima|pirarucu", "3:Timsah Balığı|alligator gar", "3:Elektrikli Yılan Balığı|elektrik yılanı", "3:Moli", "3:Platy" ] },
+      { "kimlik": "keseli-hayvan", "q": "Keseli bir hayvan yaz.", "a": [
+        "1:Kanguru", "1:Koala", "1:Tazmanya Canavarı|tazmanya şeytanı", "1:Vombat", "1:Opossum",
+        "2:Uçan Kese Sincabı|sugar glider", "2:Wallaby", "2:Quokka|kuoka", "2:Bandikut", "2:Kuskus", "2:Tazmanya Kaplanı|tilasin", "2:Numbat", "2:Kese Faresi|dunnart", "2:Bilby", "2:Yapok|su opossumu" ] },
+      { "kimlik": "primat", "q": "Bir primat (maymun, insansı maymun vb.) yaz.", "a": [
+        "1:Goril", "1:Şempanze", "1:Orangutan", "1:Maymun", "1:Babun", "1:Makak", "1:Lemur",
+        "2:Gibon", "2:Mandril", "2:Bonobo", "2:Kapuçin|kapuçin maymunu", "2:Marmoset", "2:Gelada", "2:Langur", "2:Siamang", "2:Tarsiyer|tarsier", "2:Loris", "2:Aye-aye", "2:Örümcek Maymunu|örümcek maymun", "2:Uluyan Maymun", "2:Rhesus|rezus maymunu", "2:Burun Maymunu",
+        "3:Sifaka", "3:İndri", "3:Buşbebeği|bush baby", "3:Potto", "3:Tamarin", "3:Saki", "3:Titi", "3:Kolobus|colobus", "3:Dril" ] },
+      { "kimlik": "su-memelisi", "q": "Suda yaşayan bir memeli yaz.", "a": [
+        "1:Balina", "1:Yunus", "1:Fok", "1:Mors", "1:Deniz Aslanı|denizaslanı", "1:Manatı|deniz ineği",
+        "2:Dugong", "2:Katil Balina|orka", "2:Deniz Samuru|deniz su samuru", "2:Su Samuru|samur", "2:Kunduz", "2:Su Aygırı|hipopotam", "2:Narval", "2:Beluga", "2:Deniz Fili", "2:Liman Domuzu|deniz domuzu", "2:Ornitorenk|platypus",
+        "3:Leopar Foku", "3:Weddell Foku", "3:Kürklü Fok", "3:Halka Foku", "3:Gri Fok", "3:Akdeniz Foku|keşiş foku", "3:Kapibara", "3:Hazar Foku", "3:Nehir Yunusu" ] },
+      { "kimlik": "etci-memeli", "q": "Etçil bir memeli yaz.", "a": [
+        "1:Aslan", "1:Kaplan", "1:Kurt", "1:Çita", "1:Leopar",
+        "2:Kutup Ayısı", "2:Çakal", "2:Sırtlan", "2:Puma", "2:Jaguar", "2:Vaşak", "2:Gelincik", "2:Sansar", "2:Mangust",
+        "3:Su Samuru", "3:Wolverine|kutup porsuğu", "3:Dingo", "3:Kojot|kayot", "3:Karakulak", "3:Fok", "3:Katil Balina|orka", "3:Sperm Balinası", "3:Fossa|fosa",
+        "4:Sivet", "4:Genet", "4:Çizgili Sırtlan", "4:Kahverengi Sırtlan" ] },
+      { "kimlik": "peynir-turu", "q": "Bir peynir türü yaz.", "a": [
+        "1:Beyaz Peynir|beyaz", "1:Kaşar|kaşar peyniri", "1:Lor|lor peyniri", "1:Tulum Peyniri|tulum", "1:Mozzarella|mozarella", "1:Cheddar|çedar", "1:Parmesan|parmesan peyniri", "1:Çökelek",
+        "2:Feta", "2:Hellim|halloumi", "2:Gouda|gauda", "2:Edam", "2:Brie", "2:Camembert|kamember", "2:Roquefort|rokfor", "2:Gorgonzola", "2:Ricotta|rikotta", "2:Mascarpone|maskarpone", "2:Labne", "2:Örgü Peyniri|örgü", "2:Otlu Peynir|van otlu peyniri", "2:Dil Peyniri|dil", "2:Ezine Peyniri|ezine", "2:Emmental|ementaler", "2:Gruyère|gravyer", "2:Krem Peynir|cream cheese", "2:Çeçil", "2:Mihaliç Peyniri|mihaliç", "2:Manchego|mançego", "2:Pecorino|pekorino",
+        "3:Cottage", "3:Provolone", "3:Taleggio", "3:Havarti", "3:Jarlsberg", "3:Munster", "3:Stilton", "3:Burrata|burata", "3:Paneer|panir", "3:Kars Gravyeri|kars gravyer", "3:Erzincan Tulum Peyniri|erzincan tulumu", "3:Tel Peyniri|tel", "3:Fontina", "3:Asiago", "3:Cantal", "3:Reblochon", "3:Comté|komte", "3:Raclette|raklet", "3:Limburger" ] },
+      { "kimlik": "ekmek-turu", "q": "Bir ekmek türü yaz.", "a": [
+        "1:Somun|somun ekmek", "1:Pide|pide ekmeği", "1:Lavaş", "1:Tam Buğday Ekmeği|tam buğday", "1:Çavdar Ekmeği|çavdar", "1:Baget|bagget", "1:Francala|francala ekmeği",
+        "2:Yufka", "2:Bazlama", "2:Ekşi Mayalı Ekmek|ekşi maya|sourdough", "2:Mısır Ekmeği|mısır", "2:Kepekli Ekmek|kepekli|kepek ekmeği", "2:Sandviç Ekmeği|tost ekmeği", "2:Köy Ekmeği|köy", "2:Sac Ekmeği|sac", "2:Naan|nan", "2:Pita", "2:Tortilla", "2:Çiabatta|ciabatta", "2:Focaccia|fokaçya", "2:Brioche|briyoş", "2:Tandır Ekmeği", "2:Simit",
+        "3:Bagel|beygıl", "3:Matzo|maca", "3:Roti|rotı", "3:Chapati|çapati", "3:Pumpernickel", "3:Soda Ekmeği|irlanda soda ekmeği", "3:Ramazan Pidesi", "3:Kömbe", "3:Hamburger Ekmeği|hamburger bun", "3:Sosisli Ekmeği|sosisli ekmek" ] }
+    ] },
+    { "title": "Mutfak ve Sofra 2", "prompts": [
+      { "kimlik": "corba-turu", "q": "Bir çorba çeşidi yaz.", "a": [
+        "1:Mercimek Çorbası|mercimek", "1:Ezogelin Çorbası|ezogelin", "1:Yayla Çorbası|yayla", "1:Tarhana Çorbası|tarhana", "1:Domates Çorbası|domates", "1:Düğün Çorbası|düğün", "1:İşkembe Çorbası|işkembe", "1:Tavuk Suyu Çorbası|tavuk çorbası|tavuk suyu",
+        "2:Mantar Çorbası|mantar", "2:Brokoli Çorbası|brokoli", "2:Sebze Çorbası|sebze", "2:Kelle Paça|paça çorbası|paça", "2:Şehriye Çorbası|şehriye", "2:Miso Çorbası|miso", "2:Minestrone|minestrone çorbası", "2:Gazpacho|gazpaçyo", "2:Borş|borş çorbası", "2:Kremalı Mantar Çorbası", "2:Balkabağı Çorbası|balkabağı", "2:Havuç Çorbası", "2:Patates Çorbası", "2:Süzme Mercimek Çorbası", "2:Köri Çorbası|köri", "2:Soğan Çorbası|fransız soğan çorbası", "2:Yoğurt Çorbası",
+        "3:Karalahana Çorbası", "3:Kesme Çorbası", "3:Toyga Çorbası|toyga", "3:Arabaşı Çorbası|arabaşı", "3:Tutmaç Çorbası|tutmaç", "3:Analı Kızlı Çorbası|analı kızlı", "3:Bamya Çorbası", "3:Tom Yum|tom yam", "3:Pho", "3:Ramen", "3:Bouillabaisse|buyabes", "3:Clam Chowder|chowder", "3:Hot and Sour Soup|acılı ekşili çorba", "3:Goulash Çorbası", "3:Cullen Skink", "3:Vichyssoise|vişisuaz", "3:Gumbo", "3:Avgolemono" ] },
+      { "kimlik": "salata-turu", "q": "Bir salata çeşidi yaz.", "a": [
+        "1:Çoban Salatası|çoban", "1:Mevsim Salatası|mevsim", "1:Sezar Salatası|sezar", "1:Rus Salatası|rus", "1:Gavurdağı Salatası|gavurdağı", "1:Patates Salatası|patates", "1:Yunan Salatası|yunan", "1:Piyaz",
+        "2:Akdeniz Salatası|akdeniz", "2:Ton Balıklı Salata|ton balıklı", "2:Tavuk Salatası|tavuklu salata", "2:Kısır", "2:Coleslaw|lahana salatası", "2:Waldorf|waldorf salatası", "2:Caprese|kaprezee", "2:Tabule|tabbouleh", "2:Fattuş|fattoush", "2:Roka Salatası|roka", "2:Semizotu Salatası|semizotu", "2:Havuç Salatası", "2:Mercimek Salatası", "2:Nohut Salatası", "2:Marul Salatası|marul", "2:Közlenmiş Patlıcan Salatası|közlenmiş patlıcan", "2:Acılı Ezme|ezme", "2:Pancar Salatası|pancar", "2:Yeşil Salata|yeşil", "2:Fasulye Piyazı", "2:Makarna Salatası|makarna",
+        "3:Cobb Salatası|cobb", "3:Nicoise|nisuaz" ] },
+      { "kimlik": "sos-turu", "q": "Bir sos ya da çeşni (soslar, ezme ve benzerleri) yaz.", "a": [
+        "1:Ketçap|ketcap", "1:Mayonez", "1:Hardal", "1:Acı Sos", "1:Domates Sosu|domates salçası", "1:Sarımsaklı Yoğurt|sarımsaklı yoğurt sosu", "1:Barbekü Sosu|barbekü", "1:Soya Sosu|soya",
+        "2:Tartar Sos|tartar", "2:Pesto|pesto sosu", "2:Beşamel Sos|beşamel", "2:Salsa|salsa sosu", "2:Teriyaki|teriyaki sosu", "2:Hollandaise|holandez", "2:Nar Ekşisi", "2:Ranch Sos|ranch", "2:Aioli|ayoli", "2:Chimichurri|çimiçuri", "2:Worcester Sosu|worcestershire", "2:Tabasco", "2:Sriracha", "2:Humus|hummus", "2:Tahin|tahin sosu", "2:Guacamole|guakamole", "2:Acı Biber Sosu", "2:Bolonez Sos|bolonez", "2:Alfredo Sos|alfredo", "2:Napoliten Sos", "2:Carbonara|karbonara", "2:Sweet Chili|tatlı acı sos",
+        "3:Sambal", "3:Harissa|harisa", "3:Muhammara|muhammara", "3:Tzatziki", "3:Sambol", "3:Hoisin|hoisin sosu", "3:Ponzu", "3:Mole|mole sosu", "3:Romesco|romesko", "3:Remoulade|remolad", "3:Cumberland", "3:Wasabi", "3:Bearnaise|bernez", "3:Mornay|mornay sosu", "3:Velouté|velute", "3:Demi-glace|demiglas", "3:Gravy", "3:Pico de Gallo|piko de gayo", "3:Enchilada Sosu" ] },
+      { "kimlik": "kahve-turu", "q": "Bir kahve çeşidi yaz.", "a": [
+        "1:Türk Kahvesi|türk kahvesi", "1:Espresso|espreso", "1:Latte|late", "1:Cappuccino|kapuçino", "1:Americano|amerikano", "1:Filtre Kahve|filtre", "1:Mocha|moka", "1:Nescafe|neskafe|hazır kahve",
+        "2:Macchiato|makiyato", "2:Flat White", "2:Cortado", "2:Ristretto|ristretto", "2:Frappe", "2:Cold Brew|soğuk demleme", "2:Affogato|afogato", "2:Lungo", "2:Doppio", "2:Dibek Kahvesi|dibek", "2:Menengiç Kahvesi|menengiç", "2:Buzlu Kahve|iced coffee", "2:Karamelli Macchiato", "2:Vanilyalı Latte", "2:Irish Coffee|irlanda kahvesi", "2:Latte Macchiato|latte makiyato", "2:Espresso Macchiato",
+        "3:Kopi Luwak", "3:Vietnam Kahvesi", "3:Kahve Frappuccino|frappuccino", "3:Mazagran", "3:Café au Lait", "3:Café Bombón", "3:Cafè Cubano|küba kahvesi", "3:Galão", "3:Piccolo", "3:Corretto", "3:Red Eye", "3:Black Eye", "3:Long Black", "3:Kahve Tonic" ] },
+      { "kimlik": "cay-turu", "q": "Bir çay çeşidi yaz.", "a": [
+        "1:Siyah Çay|çay|rize çayı", "1:Yeşil Çay|yeşil", "1:Ihlamur|ıhlamur", "1:Papatya Çayı|papatya", "1:Adaçayı|ada çayı", "1:Nane Limon|nane limon çayı", "1:Kuşburnu Çayı|kuşburnu", "1:Elma Çayı|elma",
+        "2:Earl Grey|erl grey", "2:Beyaz Çay|beyaz", "2:Oolong|ulong", "2:Matcha|maça", "2:Chai|çay masala|masala çayı", "2:Zencefil Çayı|zencefil", "2:Hibiskus Çayı|hibiskus", "2:Rooibos|roybos", "2:Yasemin Çayı|yasemin", "2:Tarçın Çayı|tarçınlı çay", "2:Bergamot Çayı", "2:Rezene Çayı|rezene", "2:Melisa Çayı|melisa", "2:Mate|mate çayı", "2:Kekik Çayı|kekik", "2:Meyve Çayı|meyve",
+        "3:Pu-erh|puer", "3:Darjeeling|darciling", "3:Assam|asam", "3:Ceylon|seylan çayı", "3:Lapsang Souchong", "3:Genmaicha", "3:Sencha", "3:Hojicha", "3:Gyokuro", "3:Keemun", "3:Yunnan", "3:Tieguanyin", "3:Dragon Well|ejderha kuyusu", "3:Iced Tea|buzlu çay", "3:Sütlü Çay|sütlü" ] },
+      { "kimlik": "tropik-meyve", "q": "Tropik bir meyve yaz.", "a": [
+        "1:Muz", "1:Ananas", "1:Mango", "1:Hindistan Cevizi|hindistancevizi", "1:Papaya", "1:Avokado",
+        "2:Kivi", "2:Liçi|lychee", "2:Passiflora|çarkıfelek meyvesi|passion fruit", "2:Guava|guava meyvesi", "2:Hurma", "2:İncir", "2:Nar", "2:Ejder Meyvesi|pitaya",
+        "3:Rambutan", "3:Mangostan|mangosteen", "3:Durian|durian meyvesi", "3:Jackfruit|jakfruit", "3:Tamarind|demirhindi", "3:Karambola|yıldız meyvesi", "3:Longan", "3:Sapodilla", "3:Soursop|guanabana", "3:Cherimoya|çerimoya" ] },
+      { "kimlik": "narenciye", "q": "Bir narenciye (turunçgil) meyvesi yaz.", "a": [
+        "1:Portakal", "1:Limon", "1:Mandalina", "1:Greyfurt|greyfurt",
+        "2:Bergamot", "2:Turunç|turunç meyvesi", "2:Kumkat", "2:Yuzu", "2:Altıntop|altın top", "2:Misket Limonu|lime", "2:Klementin|clementine", "2:Satsuma", "2:Pomelo|pomelo meyvesi", "2:Sitron|citron", "2:Kan Portakalı|kan portakalı", "2:Mineola|mineola mandalinası", "2:Tangerin|tangerine", "2:Ugli" ] }
+    ] },
+    { "title": "Mutfak ve Sofra 3", "prompts": [
+      { "kimlik": "kuruyemis", "q": "Bir kuruyemiş (sert kabuklu ya da kabuğu çıkarılarak yenen yemiş) yaz.", "a": [
+        "1:Fındık", "1:Ceviz", "1:Badem", "1:Fıstık|yer fıstığı", "1:Antep Fıstığı|antep fıstığı", "1:Kaju", "1:Kestane",
+        "2:Çam Fıstığı|çam fıstığı", "2:Hindistan Cevizi|hindistancevizi", "2:Pekan Cevizi|pekan", "2:Makademya|macadamia", "2:Brezilya Cevizi|brezilya fıstığı", "2:Ay Çekirdeği|ay çekirdeği", "2:Kabak Çekirdeği|kabak çekirdeği", "2:Leblebi" ] },
+      { "kimlik": "kok-sebze", "q": "Toprak altında yetişen bir kök sebze yaz.", "a": [
+        "1:Havuç", "1:Patates", "1:Soğan", "1:Pancar|şeker pancarı", "1:Turp", "1:Sarımsak", "1:Tatlı Patates|tatlı patates",
+        "2:Şalgam", "2:Kereviz|kereviz kökü", "2:Yer Elması", "2:Zencefil", "2:Rezene|rezene kökü",
+        "3:Hindiba Kökü|hindiba", "3:Manyok|cassava", "3:Taro", "3:Yam|yam kökü" ] },
+      { "kimlik": "baharat-ot", "q": "Bir baharat ya da ot yaz.", "a": [
+        "1:Karabiber|biber", "1:Kırmızı Biber|pul biber|isot", "1:Nane", "1:Kekik", "1:Kimyon", "1:Tarçın", "1:Maydanoz", "1:Dereotu|dere otu", "1:Fesleğen|feslegen",
+        "2:Zerdeçal|zerdeçal", "2:Safran", "2:Kişniş|kişniş tohumu", "2:Karanfil", "2:Yenibahar", "2:Hardal Tohumu|hardal", "2:Çemen|çemen otu", "2:Zencefil", "2:Defne Yaprağı|defne", "2:Biberiye", "2:Adaçayı", "2:Rezene Tohumu|rezene", "2:Köri", "2:Vanilya", "2:Sumak", "2:Mahlep", "2:Anason|anason tohumu", "2:Frenk Soğanı|frenk soğanı", "2:Çörek Otu|çörekotu", "2:Susam", "2:Kakule", "2:Yıldız Anason", "2:Tarhun|tarhun otu", "2:Mercanköşk|mercan köşk",
+        "3:Cayenne|kayen biber", "3:Paprika", "3:Garam Masala|garam masala", "3:Ras el Hanout", "3:Za’atar|zahter", "3:Şerbetçi Otu", "3:Ardıç Tohumu|ardıç" ] },
+      { "kimlik": "yesil-yaprakli", "q": "Yeşil yapraklı bir sebze yaz.", "a": [
+        "1:Marul", "1:Ispanak|ıspanak", "1:Roka", "1:Maydanoz", "1:Pazı", "1:Lahana", "1:Semizotu", "1:Dereotu",
+        "2:Tere", "2:Kıvırcık|kıvırcık marul", "2:Karalahana", "2:Brüksel Lahanası|brüksel lahanası", "2:Pırasa", "2:Nane", "2:Kale|kale lahanası", "2:Pak Choi|pakçoy", "2:Radika", "2:Hindiba", "2:Kuzukulağı", "2:Isırgan|ısırgan otu", "2:Ebegümeci", "2:Su Teresi|su teresi", "2:Mizuna" ] },
+      { "kimlik": "tahil", "q": "Bir tahıl (ekmeklik ya da yemlik) bitkisi yaz.", "a": [
+        "1:Buğday", "1:Arpa", "1:Mısır", "1:Pirinç|çeltik", "1:Yulaf", "1:Çavdar",
+        "2:Darı", "2:Sorgum", "2:Kinoa|quinoa", "2:Karabuğday", "2:Tritikale", "2:Teff", "2:Amarant|amaranth", "2:Kamut|kamut buğdayı", "2:Siyez Buğdayı|siyez",
+        "3:Fonio" ] },
+      { "kimlik": "italyan-yemegi", "q": "İtalyan mutfağından bir yemek yaz.", "a": [
+        "1:Pizza", "1:Spagetti|spaghetti", "1:Lazanya|lasagna", "1:Makarna", "1:Rizotto|risotto", "1:Carbonara|karbonara", "1:Tiramisu|tiramisu",
+        "2:Ravioli|ravyoli", "2:Penne", "2:Fettuccine Alfredo|alfredo", "2:Bolonez|spagetti bolonez", "2:Gnocchi|nyoki", "2:Panna Cotta|panakota", "2:Bruschetta|bruşetta", "2:Minestrone", "2:Cannelloni|kanelloni", "2:Osso Buco", "2:Caprese|kaprese", "2:Arancini|arançini", "2:Calzone|kalzone", "2:Cacio e Pepe|kaço e pepe", "2:Pesto Makarna|pesto",
+        "3:Saltimbocca", "3:Vitello Tonnato", "3:Panzanella", "3:Polenta", "3:Ribollita", "3:Pappardelle", "3:Tagliatelle", "3:Cannoli|kanolo", "3:Panettone", "3:Pizza Margherita|margarita|margherita", "3:Linguine", "3:Amatriciana", "3:Puttanesca", "3:Bucatini", "3:Stracciatella", "3:Cotoletta", "3:Affogato" ] },
+      { "kimlik": "cin-yemegi", "q": "Çin mutfağından bir yemek yaz.", "a": [
+        "1:Noodle|erişte", "1:Fried Rice|kızarmış pirinç|çin pilavı", "1:Spring Roll|bahar rulosu", "1:Wonton|vontan", "1:Dumpling|çin mantısı", "1:Ördek|pekin ördeği", "1:Tatlı Ekşi Tavuk|tatlı ekşi",
+        "2:Kung Pao Tavuk|kung pao", "2:Dim Sum|dimsum", "2:Ma Po Tofu|mapo tofu", "2:Baozi|bao", "2:Chow Mein|çov mein", "2:Lo Mein", "2:Sweet and Sour Pork|tatlı ekşi domuz", "2:Egg Roll|yumurta rulosu", "2:Hot Pot|hotpot|çin güveci", "2:Congee|pirinç lapası",
+        "3:Xiaolongbao|şiaolonbao", "3:Char Siu|çar sıu", "3:Mongolian Beef|moğol sığır eti", "3:General Tso Tavuğu|general tso", "3:Chop Suey|çop sui", "3:Egg Foo Young", "3:Zongzi", "3:Moon Cake|ay pastası", "3:Dan Dan Noodles" ] }
+    ] },
+    { "title": "Dünya Mutfağı", "prompts": [
+      { "kimlik": "japon-yemegi", "q": "Japon mutfağından bir yemek yaz.", "a": [
+        "1:Suşi|sushi", "1:Ramen", "1:Tempura", "1:Sashimi|sashimi", "1:Miso Çorbası|miso", "1:Udon", "1:Tonkatsu",
+        "2:Teriyaki|teriyaki tavuk", "2:Yakitori|yakitori", "2:Onigiri", "2:Takoyaki", "2:Okonomiyaki", "2:Soba|soba eriştesi", "2:Katsu Kare|katsu curry", "2:Gyoza|gyoza", "2:Tamagoyaki", "2:Mochi|moçi", "2:Edamame", "2:Donburi|domburi", "2:Sukiyaki", "2:Shabu-shabu|şabu şabu", "2:Dorayaki|dorayaki", "2:Unagi|unagi",
+        "3:Chirashi", "3:Natto", "3:Tonjiru", "3:Oden", "3:Yakisoba", "3:Karaage", "3:Taiyaki", "3:Nikujaga", "3:Oyakodon", "3:Katsudon", "3:Gyudon|gyudon", "3:Maki|maki suşi", "3:Nigiri" ] },
+      { "kimlik": "hint-yemegi", "q": "Hint mutfağından bir yemek yaz.", "a": [
+        "1:Köri|curry", "1:Tavuk Tikka|tikka masala|chicken tikka masala", "1:Biryani|biriyani", "1:Naan|nan", "1:Samosa|samosa", "1:Tandır Tavuğu|tandoori|tandoori tavuk",
+        "2:Butter Chicken|tereyağlı tavuk", "2:Dal|dahl|daal", "2:Paneer Tikka|paneer", "2:Palak Paneer", "2:Chana Masala", "2:Aloo Gobi", "2:Vindaloo", "2:Korma", "2:Chapati|çapati", "2:Paratha|parata", "2:Dosa|dosa", "2:Idli", "2:Pakora|pakora", "2:Gulab Jamun|gulab jamun", "2:Rogan Josh", "2:Pani Puri",
+        "3:Kheer", "3:Jalebi", "3:Bhaji", "3:Thali", "3:Madras Köri", "3:Saag", "3:Kofta", "3:Pav Bhaji", "3:Poha", "3:Vada Pav", "3:Raj Kachori", "3:Masala Dosa", "3:Rasmalai", "3:Kulfi|kulfi", "3:Halwa", "3:Barfi", "3:Dum Aloo" ] },
+      { "kimlik": "fransiz-yemegi", "q": "Fransız mutfağından bir yemek yaz.", "a": [
+        "1:Kruvasan|croissant", "1:Baget|baguette", "1:Krep|crêpe", "1:Ratatouille|ratatuy", "1:Fransız Soğan Çorbası|soğan çorbası", "1:Quiche|kiş", "1:Eclair|ekler",
+        "2:Coq au Vin|kok o ven", "2:Bouillabaisse|buyabes", "2:Boeuf Bourguignon|buf burgonyon", "2:Cassoulet|kasule", "2:Crème Brûlée|krem brüle", "2:Macaron|makaron", "2:Escargot|salyangoz", "2:Foie Gras|fuagra", "2:Tarte Tatin|tart tatin", "2:Confit de Canard|ördek konfisi", "2:Madeleine|madlen", "2:Profiterol|profiterol", "2:Gratin Dauphinois|gratin", "2:Mille-feuille|milföy", "2:Pain au Chocolat|pen o şokola", "2:Fondue|fondü", "2:Raclette|raklet", "2:Tartiflette",
+        "3:Choucroute", "3:Pot-au-feu", "3:Blanquette de Veau", "3:Salade Niçoise|nisuaz salata", "3:Pissaladière", "3:Soufflé|sufle", "3:Clafoutis", "3:Île Flottante", "3:Paris-Brest", "3:Galette", "3:Brioche", "3:Vol-au-vent", "3:Croque Monsieur|kruk mösyö", "3:Croque Madame", "3:Tapenade", "3:Aligot", "3:Navarin" ] },
+      { "kimlik": "meksika-yemegi", "q": "Meksika mutfağından bir yemek yaz.", "a": [
+        "1:Taco|tako", "1:Burrito|burito", "1:Quesadilla|kesadilla", "1:Nachos|naços", "1:Guacamole|guakamole", "1:Enchilada|enchilada", "1:Fajita|fahita",
+        "2:Tamale|tamal", "2:Pozole", "2:Churros|çuros", "2:Tostada", "2:Chilaquiles", "2:Elote|elote", "2:Mole|mole", "2:Salsa|salsa", "2:Taquito", "2:Huevos Rancheros", "2:Carnitas", "2:Tres Leches|tres leçes", "2:Pico de Gallo", "2:Tortilla|tortilla çipsi", "2:Cochinita Pibil", "2:Birria|birya", "2:Sopes",
+        "3:Chile Relleno", "3:Menudo", "3:Barbacoa", "3:Tlayuda", "3:Chalupa", "3:Torta", "3:Gordita", "3:Tacos al Pastor|tacos al pastor|al pastor" ] },
+      { "kimlik": "almanya-yemegi", "q": "Alman mutfağından bir yemek ya da yiyecek yaz.", "a": [
+        "1:Sosis|bratwurst|alman sosisi", "1:Şnitzel|schnitzel", "1:Pretzel|brezel", "1:Sauerkraut|ekşi lahana",
+        "2:Currywurst|körivurst", "2:Strudel|strudel", "2:Spätzle|şpetsle", "2:Kartoffelsalat|patates salatası", "2:Eintopf", "2:Sauerbraten", "2:Rouladen", "2:Käsespätzle", "2:Kartoffelpuffer|patates kroket", "2:Maultaschen", "2:Königsberger Klopse", "2:Eisbein|domuz incik", "2:Leberkäse", "2:Weisswurst|beyaz sosis", "2:Pumpernickel", "2:Lebkuchen|lebkuchen", "2:Schwarzwälder Kirschtorte|kara orman pastası|black forest", "2:Berliner|berliner", "2:Stollen", "2:Bienenstich|arı sokması pastası", "2:Kaiserschmarrn|kaiserschmarrn", "2:Frikadelle", "2:Bockwurst", "2:Flammkuchen",
+        "3:Himmel und Erde", "3:Labskaus", "3:Grünkohl", "3:Saumagen", "3:Dampfnudeln", "3:Zwiebelkuchen", "3:Obatzda" ] },
+      { "kimlik": "element-yum", "q": "Adı “-yum” ile biten bir element yaz.", "a": [
+        "1:Sodyum", "1:Potasyum", "1:Kalsiyum", "1:Magnezyum", "1:Alüminyum", "1:Helyum", "1:Lityum", "1:Uranyum",
+        "2:Titanyum", "2:Radyum", "2:Baryum", "2:Berilyum", "2:Silisyum", "2:Selenyum", "2:Kadmiyum", "2:Vanadyum", "2:Paladyum", "2:Plütonyum", "2:Zirkonyum", "2:Stronsiyum", "2:Galyum|gallyum", "2:Germanyum", "2:Seryum", "2:Toryum", "2:Polonyum", "2:Sezyum|sezyum", "2:Rubidyum", "2:Talyum|thalyum", "2:İridyum", "2:Osmiyum", "2:Rodyum", "2:Rutenyum",
+        "3:Neptünyum" ] },
+      { "kimlik": "tek-harfli-element", "q": "Sembolü tek harften oluşan bir element yaz.", "a": [
+        "1:Hidrojen", "1:Oksijen", "1:Karbon", "1:Azot", "1:Kükürt", "1:Potasyum", "1:Fosfor", "1:İyot",
+        "2:Flor", "2:Bor", "2:Uranyum", "2:Vanadyum", "2:İtriyum", "2:Tungsten|volfram" ] }
+    ] },
+    { "title": "Bilim ve Beden 2", "prompts": [
+      { "kimlik": "saf-metal", "q": "Saf bir metal (element) yaz.", "a": [
+        "1:Demir", "1:Bakır", "1:Altın", "1:Gümüş", "1:Alüminyum", "1:Çinko", "1:Kurşun", "1:Kalay", "1:Nikel", "1:Cıva|civa",
+        "2:Titanyum", "2:Platin", "2:Krom", "2:Magnezyum", "2:Sodyum", "2:Kalsiyum", "2:Lityum", "2:Tungsten|volfram", "2:Kobalt", "2:Manganez|mangan", "2:Uranyum", "2:Paladyum", "2:Kadmiyum", "2:Potasyum", "2:Baryum", "2:Plütonyum", "2:Radyum", "2:Berilyum", "2:Molibden", "2:Zirkonyum", "2:Galyum", "2:Bizmut" ] },
+      { "kimlik": "alasim", "q": "Bir alaşım (metal karışımı) yaz.", "a": [
+        "1:Çelik", "1:Bronz|tunç", "1:Pirinç|sarı pirinç", "1:Paslanmaz Çelik|inox", "1:Lehim",
+        "2:Duralüminyum|dural", "2:Elektrum", "2:Pewter|kalay alaşımı", "2:Beyaz Altın", "2:Amalgam", "2:Nikrom|nichrome", "2:Invar", "2:Alnico", "2:Nitinol", "2:Inconel", "2:Sterlin Gümüş|925 ayar gümüş", "2:Monel", "2:Konstantan", "2:Tombak", "2:Dökme Demir|font|pik demir", "2:Ayar Altın|14 ayar altın" ] },
+      { "kimlik": "enerji-turu", "q": "Bir enerji türü ya da enerji kaynağı yaz.", "a": [
+        "1:Güneş Enerjisi|güneş", "1:Rüzgâr Enerjisi|rüzgar|rüzgâr", "1:Elektrik", "1:Nükleer Enerji|nükleer", "1:Isı Enerjisi|ısı", "1:Kinetik Enerji|kinetik", "1:Potansiyel Enerji|potansiyel", "1:Hidroelektrik|su gücü",
+        "2:Jeotermal Enerji|jeotermal", "2:Biyokütle|biyoenerji", "2:Kimyasal Enerji|kimyasal", "2:Işık Enerjisi|ışık", "2:Ses Enerjisi|ses", "2:Mekanik Enerji|mekanik", "2:Manyetik Enerji|manyetik", "2:Elastik Potansiyel Enerji|elastik", "2:Dalga Enerjisi|dalga", "2:Gelgit Enerjisi|gelgit", "2:Hidrojen Enerjisi|hidrojen", "2:Kömür|taş kömürü", "2:Doğalgaz", "2:Petrol", "2:Fosil Yakıt", "2:Biyogaz", "2:Biyodizel" ] },
+      { "kimlik": "hava-olayi", "q": "Bir hava olayı yaz.", "a": [
+        "1:Yağmur", "1:Kar", "1:Dolu", "1:Fırtına", "1:Sis", "1:Şimşek", "1:Gök Gürültüsü|gürültü", "1:Rüzgâr|rüzgar", "1:Sağanak",
+        "2:Çiy", "2:Kırağı", "2:Hortum", "2:Kasırga", "2:Gökkuşağı", "2:Çiseleme", "2:Buzlanma", "2:Don", "2:Tipi|kar fırtınası", "2:Kum Fırtınası", "2:Yıldırım", "2:Bora", "2:Siklon", "2:Tayfun", "2:Muson", "2:Poyraz", "2:Lodos",
+        "3:Halo", "3:Aurora|kutup ışığı", "3:Orajan", "3:Sıcak Hava Dalgası|sıcak dalgası", "3:Soğuk Hava Dalgası|soğuk dalgası" ] },
+      { "kimlik": "bulut-turu", "q": "Bir bulut türü yaz.", "a": [
+        "1:Kümülüs|cumulus", "1:Stratus", "1:Sirüs|cirrus", "1:Kümülonimbus|cumulonimbus", "1:Nimbostratus",
+        "2:Altokümülüs|altocumulus", "2:Altostratus", "2:Sirokümülüs|cirrocumulus", "2:Sirostratus|cirrostratus", "2:Stratokümülüs|stratocumulus", "2:Lentiküler|mercek bulutu", "2:Mamatus|mammatus" ] },
+      { "kimlik": "kaya-mineral", "q": "Bir kaya ya da mineral yaz.", "a": [
+        "1:Granit", "1:Mermer", "1:Bazalt", "1:Kuvars", "1:Elmas", "1:Kireçtaşı|kireç taşı", "1:Kumtaşı|kum taşı", "1:Obsidyen", "1:Pomza",
+        "2:Kalsit", "2:Şist", "2:Gnays", "2:Jips", "2:Talk", "2:Halit|kaya tuzu", "2:Feldispat", "2:Mika", "2:Pirit", "2:Manyetit", "2:Hematit", "2:Boksit", "2:Serpantin", "2:Dolomit", "2:Traverten", "2:Tüf", "2:Andezit", "2:Riyolit", "2:Diyorit", "2:Gabro", "2:Peridotit", "2:Kuvarsit", "2:Fluorit", "2:Malakit", "2:Opal", "2:Ametist", "2:Zümrüt", "2:Yakut", "2:Safir", "2:Topaz", "2:Granat", "2:Turmalin", "2:Beril" ] },
+      { "kimlik": "jeolojik-donem", "q": "Jeolojik bir zaman birimi (devir, dönem vb.) yaz.", "a": [
+        "1:Kambriyen", "1:Jura", "1:Kretase", "1:Triyas", "1:Permiyen", "1:Karbonifer", "1:Devoniyen",
+        "2:Ordovisiyen", "2:Siluriyen", "2:Paleozoik|birinci zaman", "2:Mezozoik|ikinci zaman", "2:Senozoik|üçüncü zaman", "2:Prekambriyen", "2:Holosen", "2:Pleistosen", "2:Pliyosen", "2:Miyosen", "2:Oligosen", "2:Eosen", "2:Paleosen" ] }
+    ] },
+    { "title": "Bilim ve Beden 3", "prompts": [
+      { "kimlik": "dinozor", "q": "Bir dinozor türü yaz.", "a": [
+        "1:T-Rex|tyrannosaurus rex|tirannozor|trex", "1:Velociraptor|velosiraptor", "1:Stegosaurus|stegozor", "1:Brachiosaurus|brakiyozor", "1:Diplodocus|diplodokus",
+        "2:Ankylosaurus|ankilozor", "2:Spinosaurus|spinozor", "2:Allosaurus|alosor", "2:Iguanodon|igvanodon", "2:Brontosaurus|brontozor", "2:Parasaurolophus|parazarolofus", "2:Pachycephalosaurus|pakisefalosor", "2:Compsognathus", "2:Gallimimus", "2:Dilophosaurus|dilofozor", "2:Carnotaurus|karnotor", "2:Giganotosaurus|giganotozor", "2:Apatosaurus|apatozor",
+        "3:Utahraptor", "3:Therizinosaurus", "3:Maiasaura", "3:Oviraptor", "3:Baryonyx", "3:Protoceratops", "3:Mamenchisaurus", "3:Argentinosaurus", "3:Archaeopteryx|arkeopteriks" ] },
+      { "kimlik": "tarih-oncesi-memeli", "q": "Tarih öncesi çağlarda yaşamış (soyu tükenmiş) bir memeli yaz.", "a": [
+        "1:Mamut|yünlü mamut", "1:Mastodon", "1:Kılıç Dişli Kaplan|smilodon", "1:Dev Tembel Hayvan|megatheryum|megatherium", "1:Yünlü Gergedan",
+        "2:Dev Geyik|megaloceros", "2:Glyptodon|glipdodon", "2:Mağara Aslanı", "2:Mağara Ayısı", "2:Korkunç Kurt|dire wolf", "2:Gomphotherium|gomfoteryum", "2:Deinotherium|deinoteryum", "2:Paraceratherium|paraseratheryum|indrikotherium", "2:Toxodon|toksodon",
+        "3:Elasmotherium|elasmoteryum" ] },
+      { "kimlik": "insan-organi", "q": "İnsan vücudunda bir organ yaz.", "a": [
+        "1:Kalp", "1:Beyin", "1:Akciğer", "1:Karaciğer", "1:Böbrek", "1:Mide", "1:Deri", "1:Bağırsak",
+        "2:Pankreas", "2:Dalak", "2:Mesane|idrar torbası", "2:Safra Kesesi", "2:Rahim", "2:Yumurtalık", "2:Göz", "2:Kulak", "2:Yemek Borusu", "2:İnce Bağırsak", "2:Kalın Bağırsak", "2:Tiroid", "2:Prostat", "2:Timus", "2:Burun",
+        "3:Apandis", "3:Hipofiz", "3:Böbrek Üstü Bezi|adrenal bez", "3:Paratiroid", "3:Epifiz|pineal bez", "3:Lenf Düğümü|lenf bezi", "3:Trake|soluk borusu", "3:Larinks|gırtlak", "3:Farinks|yutak" ] },
+      { "kimlik": "insan-kasi", "q": "İnsan vücudunda bir kas yaz.", "a": [
+        "1:Biceps|pazı kası|pazı", "1:Triceps|arka kol kası", "1:Göğüs Kası|pektoral", "1:Karın Kası|rektus abdominis|sixpack|altı kare", "1:Sırt Kası|latissimus dorsi", "1:Kalça Kası|gluteus maximus|gluteus", "1:Baldır Kası|gastroknemius", "1:Deltoid|omuz kası",
+        "2:Trapez|trapezius", "2:Quadriceps|dört başlı uyluk kası|ön uyluk kası", "2:Hamstring|arka uyluk kası", "2:Soleus", "2:Diyafram", "2:Masseter|çiğneme kası", "2:Kalp Kası|miyokard", "2:Serratus Anterior", "2:Oblik Karın Kası|oblik", "2:Tibialis Anterior|kaval kası", "2:Rhomboid", "2:Sartorius|terzi kası" ] },
+      { "kimlik": "beyin-bolumu", "q": "İnsan beyninin bir bölümünü yaz.", "a": [
+        "1:Beyincik|serebellum", "1:Beyin Sapı", "1:Beyin Kabuğu|korteks", "1:Hipokampus", "1:Talamus", "1:Hipotalamus", "1:Amigdala",
+        "2:Frontal Lob|alın lobu", "2:Parietal Lob|yan lob|tepe lobu", "2:Temporal Lob|şakak lobu", "2:Oksipital Lob|artkafa lobu|ense lobu", "2:Korpus Kallozum|nasır cisim", "2:Medulla Oblongata|omurilik soğanı|soğanilik", "2:Pons|köprü", "2:Limbik Sistem", "2:Bazal Ganglionlar|bazal gangliyonlar", "2:Orta Beyin|mezensefalon", "2:Büyük Beyin|serebrum", "2:Beyin Yarım Küresi|hemisfer" ] },
+      { "kimlik": "asisi-olan-hastalik", "q": "Aşısı olan bir hastalık yaz.", "a": [
+        "1:Kızamık", "1:Suçiçeği|su çiçeği", "1:Grip", "1:Tetanoz", "1:Çocuk Felci|polio", "1:Hepatit B|hepatit", "1:Kuduz", "1:Covid-19|corona|koronavirüs",
+        "2:Kızamıkçık", "2:Kabakulak", "2:Difteri|kuşpalazı", "2:Boğmaca", "2:Hepatit A", "2:Verem|tüberküloz|bcg", "2:Zatürre|pnömokok", "2:Menenjit", "2:Tifo", "2:Kolera", "2:Sarı Humma", "2:HPV|rahim ağzı kanseri", "2:Rotavirüs", "2:Çiçek Hastalığı|çiçek", "2:Sarılık",
+        "3:Kene Ensefaliti", "3:Japon Ensefaliti", "3:Veba", "3:Şarbon", "3:Ebola", "3:Sıtma" ] },
+      { "kimlik": "estetik-islem", "q": "Estetik amaçlı yaptırılabilen bir ameliyat ya da işlem yaz.", "a": [
+        "1:Burun Estetiği|rinoplasti|burun ameliyatı", "1:Botoks|botoks", "1:Dolgu|yüz dolgusu", "1:Yüz Germe|yüz germe ameliyatı", "1:Liposuction|yağ aldırma|lipo", "1:Meme Büyütme|meme estetiği", "1:Saç Ekimi|saç nakli", "1:Diş Beyazlatma|beyazlatma",
+        "2:Göz Kapağı Estetiği|blefaroplasti", "2:Karın Germe|abdominoplasti", "2:Lazer Epilasyon|epilasyon", "2:Kulak Estetiği|otoplasti|kepçe kulak ameliyatı", "2:Dudak Dolgusu", "2:Peeling|kimyasal peeling", "2:Mezoterapi", "2:Cilt Gençleştirme", "2:Kaş Kaldırma", "2:Boyun Germe", "2:Çene Estetiği|çene ameliyatı", "2:Kalça Estetiği|kalça dolgusu", "2:Meme Küçültme", "2:Meme Dikleştirme", "2:Gülüş Tasarımı|diş estetiği",
+        "3:Microblading|mikroblading", "3:Mikro İğne|dermapen", "3:Plazma|prp|prp tedavisi", "3:İp Askı|askı ipi", "3:Yağ Enjeksiyonu|yağ nakli", "3:Brazilian Butt Lift|bbl" ] }
+    ] },
+    { "title": "Türk Mutfağı 2", "prompts": [
+      { "kimlik": "tip-dali", "q": "Bir tıp uzmanlık dalı yaz.", "a": [
+        "1:Kardiyoloji|kalp hastalıkları", "1:Nöroloji|sinir hastalıkları", "1:Ortopedi", "1:Dermatoloji|cildiye|deri hastalıkları", "1:Göz Hastalıkları|göz", "1:Kulak Burun Boğaz|kbb", "1:Üroloji", "1:Psikiyatri", "1:Çocuk Sağlığı ve Hastalıkları|pediatri|çocuk hastalıkları", "1:Kadın Hastalıkları ve Doğum|jinekoloji|kadın doğum", "1:Genel Cerrahi",
+        "2:Radyoloji", "2:Anestezi|anesteziyoloji", "2:Onkoloji", "2:Endokrinoloji", "2:Gastroenteroloji", "2:Nefroloji", "2:Romatoloji", "2:Hematoloji", "2:Enfeksiyon Hastalıkları|enfeksiyon", "2:Göğüs Hastalıkları|göğüs", "2:Plastik Cerrahi|plastik", "2:Beyin Cerrahisi|beyin ve sinir cerrahisi|nöroşirürji", "2:Kalp ve Damar Cerrahisi", "2:Patoloji", "2:Acil Tıp|acil", "2:Fizik Tedavi ve Rehabilitasyon|fizik tedavi", "2:Aile Hekimliği", "2:Adli Tıp", "2:Nükleer Tıp", "2:İç Hastalıkları|dahiliye", "2:Alerji ve İmmünoloji|alerji", "2:Geriatri", "2:Neonatoloji",
+        "3:Halk Sağlığı", "3:Spor Hekimliği", "3:Ağrı Tedavisi|algoloji", "3:Genetik|tıbbi genetik", "3:Mikrobiyoloji", "3:Biyokimya", "3:Fizyoloji", "3:Çocuk Cerrahisi", "3:Çocuk Psikiyatrisi", "3:Çocuk Kardiyolojisi", "3:Perinatoloji", "3:Yoğun Bakım" ] },
+      { "kimlik": "oloji-bilim", "q": "Sonu “-oloji” ile biten bir bilim dalı yaz.", "a": [
+        "1:Biyoloji", "1:Jeoloji", "1:Psikoloji", "1:Sosyoloji", "1:Antropoloji", "1:Arkeoloji", "1:Ekoloji", "1:Fizyoloji", "1:Kardiyoloji", "1:Nöroloji",
+        "2:Patoloji", "2:Toksikoloji", "2:Etimoloji", "2:Mitoloji", "2:Meteoroloji", "2:Hidroloji", "2:Sismoloji", "2:Mikrobiyoloji", "2:Embriyoloji", "2:Zooloji|zoloji", "2:Entomoloji", "2:Ornitoloji", "2:Paleontoloji", "2:Teoloji", "2:Kriminoloji", "2:Dermatoloji", "2:Onkoloji", "2:Radyoloji", "2:Üroloji", "2:Hematoloji", "2:Nefroloji", "2:Gastroenteroloji", "2:Endokrinoloji", "2:Romatoloji", "2:Farmakoloji", "2:Histoloji", "2:Sitoloji", "2:Bakteriyoloji", "2:Kozmoloji", "2:Epidemiyoloji", "2:Morfoloji", "2:Fonoloji",
+        "3:İhtiyoloji", "3:Herpetoloji", "3:Mikoloji", "3:Palinoloji", "3:Volkanoloji", "3:Speleoloji", "3:Petroloji", "3:Limnoloji", "3:Glasyoloji", "3:Selenoloji", "3:Kronoloji", "3:Eskatoloji", "3:Gemoloji", "3:Etnoloji", "3:Egiptoloji|mısırbilim", "3:Pedoloji", "3:Primatoloji", "3:Malakoloji" ] },
+      { "kimlik": "grafi-sozcuk", "q": "Sonu “-grafi” ya da “-grafya” ile biten bir sözcük yaz.", "a": [
+        "1:Coğrafya", "1:Biyografi", "1:Otobiyografi", "1:Koreografi", "1:Kaligrafi", "1:Tipografi", "1:Topografi",
+        "2:Sinematografi", "2:Stenografi", "2:Kartografi|haritacılık", "2:Bibliyografi", "2:Litografi", "2:Ortografi|imla", "2:Demografi", "2:Etnografi", "2:Radyografi", "2:Mamografi", "2:Ultrasonografi", "2:Anjiyografi", "2:Hidrografi", "2:Oşinografi", "2:Monografi", "2:Diskografi", "2:Filmografi", "2:Kristalografi", "2:Stereografi",
+        "3:Tomografi|bilgisayarlı tomografi", "3:Hagiografi", "3:Mikrografi", "3:Fonografi", "3:Ikonografi|ikonografya", "3:Kriptografi|şifreleme", "3:Orografi", "3:Petrografi", "3:Kinematografi", "3:Selenografi", "3:Heliografi", "3:Pantografi", "3:Spektrografi", "3:Elektrokardiyografi|ekg", "3:Elektroensefalografi|eeg" ] },
+      { "kimlik": "turk-icecegi", "q": "Türkiye’de içilen geleneksel ya da yaygın bir içecek yaz.", "a": [
+        "1:Çay", "1:Türk Kahvesi|kahve", "1:Ayran", "1:Şalgam|şalgam suyu", "1:Boza", "1:Salep|sahlep", "1:Limonata", "1:Şerbet|şerbet",
+        "2:Gazoz", "2:Sıkma Portakal Suyu|portakal suyu", "2:Ihlamur", "2:Adaçayı|ada çayı", "2:Kefir", "2:Hoşaf|hoşaf", "2:Komposto|komposto", "2:Vişne Suyu|vişne", "2:Meyan Şerbeti|meyan", "2:Demirhindi Şerbeti|demirhindi", "2:Nar Suyu", "2:Rakı", "2:Dibek Kahvesi", "2:Menengiç Kahvesi", "2:Sütlü Kahve",
+        "3:Kayısı Hoşafı", "3:Gül Şerbeti", "3:Üzüm Şırası|şıra", "3:Kuşburnu Şerbeti", "3:Zencefilli Çay" ] },
+      { "kimlik": "kebap-turu", "q": "Bir kebap çeşidi yaz.", "a": [
+        "1:Adana Kebap|adana kebabı|adana", "1:Urfa Kebap|urfa kebabı|urfa", "1:Şiş Kebap|şiş kebabı|şiş", "1:Döner|döner kebap", "1:İskender|iskender kebap", "1:Tavuk Şiş|tavuk şiş kebabı", "1:Kuşbaşı|kuşbaşı kebabı",
+        "2:Beyti|beyti sarma", "2:Testi Kebabı|testi", "2:Tas Kebabı|tas", "2:Patlıcan Kebabı|patlıcan kebap", "2:Çöp Şiş|çöp şiş", "2:Ciğer Şiş|ciğer kebabı", "2:Kağıt Kebabı", "2:Cağ Kebabı", "2:Alinazik|ali nazik", "2:Orman Kebabı", "2:Sultan Kebabı", "2:Tokat Kebabı", "2:Manisa Kebabı", "2:Çökertme Kebabı|çökertme", "2:Kuzu Şiş", "2:Yoğurtlu Kebap|yoğurtlu",
+        "3:Tandır Kebabı|tandır", "3:Şaşlık", "3:Halep Kebabı", "3:Kiremitte Kebap" ] },
+      { "kimlik": "kahvalti-yiyecegi", "q": "Kahvaltıda yenen ya da içilen bir şey yaz.", "a": [
+        "1:Yumurta", "1:Peynir|beyaz peynir", "1:Zeytin", "1:Çay", "1:Domates", "1:Salatalık", "1:Reçel", "1:Bal", "1:Tereyağı", "1:Ekmek", "1:Simit",
+        "2:Menemen", "2:Sucuk|sucuklu yumurta", "2:Kaymak", "2:Pastırma", "2:Börek", "2:Poğaça", "2:Gözleme", "2:Tahin Pekmez|pekmez", "2:Sosis", "2:Kahve", "2:Süt", "2:Meyve Suyu|portakal suyu", "2:Krep", "2:Mısır Gevreği|mısır gevreği", "2:Yulaf Ezmesi|yulaf|müsli", "2:Yoğurt", "2:Bal Kaymak", "2:Omlet", "2:Haşlanmış Yumurta|haşlanmış yumurta", "2:Kızartılmış Ekmek|kızarmış ekmek|tost",
+        "3:Çılbır", "3:Kuymak", "3:Mıhlama", "3:Sahanda Yumurta|sahanda", "3:Pankek|pancake", "3:Granola", "3:Waffle|vafıl", "3:Pişi", "3:Fındık Ezmesi|fındık kreması|nutella", "3:Çikolata Kreması|kakaolu krem", "3:Hurma", "3:Kuru İncir", "3:Peynirli Börek" ] },
+      { "kimlik": "meze", "q": "Bir meze ya da soğuk başlangıç yaz.", "a": [
+        "1:Humus|hummus", "1:Haydari|haydari", "1:Cacık", "1:Acılı Ezme|ezme", "1:Patlıcan Salatası|babagannuş", "1:Şakşuka", "1:Zeytinyağlı Yaprak Sarma|yaprak sarma",
+        "2:Fava|fava ezmesi", "2:Muhammara", "2:Atom|atom meze", "2:Girit Ezmesi", "2:Beyaz Peynir Tabağı|peynir tabağı", "2:Çiğ Köfte", "2:Topik", "2:Midye Dolma", "2:Havuç Tarator|havuç tarator", "2:Kısır", "2:Zeytinyağlı Enginar|enginar", "2:Patates Salatası", "2:Yoğurtlu Semizotu|semizotu", "2:Közlenmiş Biber|közlenmiş biber", "2:Acuka|acuka ezmesi", "2:Cevizli Biber", "2:Kalamar Tava", "2:Barbunya Pilaki|pilaki", "2:Zeytinyağlı Fasulye", "2:Tarama|tarama salatası", "2:Lakerda",
+        "3:Karides Güveç", "3:Kuru Domates", "3:Mücver", "3:Karnabahar Kızartması", "3:Börülce Salatası|börülce", "3:Deniz Börülcesi", "3:Kabak Çiçeği Dolması", "3:Kaya Koruğu", "3:Salatalık Turşusu|turşu" ] }
+    ] },
+    { "title": "Kıtalar ve Ülkeler", "prompts": [
+      { "kimlik": "afrika-ulkesi", "q": "Afrika’da bir ülke yaz.", "a": [
+        "1:Mısır", "1:Güney Afrika", "1:Nijerya", "1:Kenya", "1:Etiyopya", "1:Fas", "1:Cezayir", "1:Tunus",
+        "2:Libya", "2:Gana", "2:Tanzanya", "2:Sudan", "2:Senegal", "2:Uganda", "2:Angola", "2:Mozambik", "2:Zimbabve", "2:Zambiya", "2:Madagaskar", "2:Kamerun", "2:Fildişi Sahili|côte d'ivoire|cote d ivoire", "2:Demokratik Kongo Cumhuriyeti|dr kongo|demokratik kongo",
+        "3:Kongo Cumhuriyeti|kongo", "3:Somali", "3:Mali", "3:Nijer", "3:Çad", "3:Burkina Faso", "3:Gine", "3:Gine-Bissau|gine bissau", "3:Sierra Leone", "3:Liberya", "3:Togo", "3:Benin", "3:Gabon", "3:Ekvator Ginesi", "3:Orta Afrika Cumhuriyeti", "3:Güney Sudan", "3:Eritre", "3:Cibuti",
+        "4:Ruanda", "4:Burundi", "4:Malavi", "4:Botsvana", "4:Namibya", "4:Lesotho", "4:Esvatini|svaziland", "4:Moritanya", "4:Gambiya", "4:Cabo Verde|yeşil burun", "4:Komorlar", "4:Mauritius", "4:Seyşeller", "4:Sao Tome ve Principe" ] },
+      { "kimlik": "asya-ulkesi", "q": "Asya’da bir ülke yaz.", "a": [
+        "1:Çin|çin halk cumhuriyeti", "1:Rusya|rusya federasyonu", "1:Japonya", "1:Hindistan", "1:Güney Kore|kore", "1:Kuzey Kore", "1:İran",
+        "2:Irak", "2:Suriye", "2:İsrail", "2:Suudi Arabistan", "2:Birleşik Arap Emirlikleri|bae", "2:Katar", "2:Ürdün", "2:Lübnan", "2:Yemen", "2:Umman", "2:Kuveyt", "2:Bahreyn", "2:Filistin",
+        "3:Endonezya", "3:Tayland", "3:Vietnam", "3:Filipinler", "3:Malezya", "3:Singapur", "3:Pakistan", "3:Bangladeş", "3:Sri Lanka|seylan", "3:Nepal", "3:Butan", "3:Maldivler", "3:Afganistan", "3:Moğolistan", "3:Kazakistan", "3:Özbekistan",
+        "4:Türkmenistan", "4:Tacikistan", "4:Kırgızistan", "4:Azerbaycan", "4:Gürcistan", "4:Ermenistan", "4:Myanmar|burma", "4:Kamboçya", "4:Laos", "4:Brunei", "4:Doğu Timor", "4:Türkiye", "4:Kıbrıs" ] },
+      { "kimlik": "avrupa-ulkesi", "q": "Avrupa’da bir ülke yaz.", "a": [
+        "1:Rusya|rusya federasyonu", "1:Almanya", "1:Fransa", "1:İngiltere|birleşik krallık|büyük britanya|ingiliz", "1:İtalya", "1:İspanya",
+        "2:Yunanistan", "2:Hollanda", "2:Portekiz", "2:İsviçre", "2:Avusturya", "2:Belçika", "2:İsveç", "2:Norveç", "2:Danimarka", "2:Polonya", "2:Ukrayna", "2:Kıbrıs",
+        "3:Finlandiya", "3:İrlanda", "3:İzlanda", "3:Macaristan", "3:Çekya|çek cumhuriyeti", "3:Slovakya", "3:Romanya", "3:Bulgaristan", "3:Sırbistan", "3:Hırvatistan", "3:Bosna-Hersek|bosna hersek|bosna", "3:Slovenya", "3:Karadağ", "3:Kuzey Makedonya|makedonya", "3:Arnavutluk", "3:Kosova",
+        "4:Belarus|beyaz rusya", "4:Moldova", "4:Litvanya", "4:Letonya", "4:Estonya", "4:Lüksemburg", "4:Malta", "4:Andorra", "4:Monako", "4:San Marino", "4:Lihtenştayn", "4:Vatikan" ] },
+      { "kimlik": "amerika-ulkesi", "q": "Amerika kıtalarında (Kuzey, Orta ya da Güney) bir ülke yaz.", "a": [
+        "1:ABD|amerika|amerika birleşik devletleri|birleşik devletler|usa", "1:Brezilya", "1:Kanada", "1:Meksika", "1:Arjantin",
+        "2:Kolombiya", "2:Şili", "2:Peru", "2:Venezuela", "2:Ekvador", "2:Bolivya", "2:Paraguay", "2:Uruguay", "2:Guyana",
+        "3:Surinam", "3:Küba", "3:Haiti", "3:Dominik Cumhuriyeti", "3:Jamaika", "3:Bahamalar", "3:Barbados", "3:Trinidad ve Tobago", "3:Grenada", "3:Saint Lucia", "3:Saint Vincent ve Grenadinler", "3:Antigua ve Barbuda",
+        "4:Saint Kitts ve Nevis", "4:Dominika", "4:Panama", "4:Kosta Rika", "4:Nikaragua", "4:Honduras", "4:El Salvador", "4:Guatemala", "4:Belize" ] },
+      { "kimlik": "okyanusya-ulkesi", "q": "Okyanusya’da bir ülke yaz.", "a": [
+        "1:Avustralya", "1:Yeni Zelanda",
+        "2:Fiji", "2:Papua Yeni Gine", "2:Samoa", "2:Tonga",
+        "3:Vanuatu", "3:Solomon Adaları", "3:Kiribati", "3:Tuvalu",
+        "4:Nauru", "4:Palau", "4:Marshall Adaları|marşal adaları", "4:Mikronezya|mikronezya federe devletleri" ] },
+      { "kimlik": "denizi-olmayan-ulke", "q": "Denize kıyısı olmayan bir ülke yaz.", "a": [
+        "1:İsviçre", "1:Avusturya", "1:Nepal", "1:Butan", "1:Afganistan", "1:Moğolistan",
+        "2:Kazakistan", "2:Özbekistan", "2:Tacikistan", "2:Kırgızistan", "2:Ermenistan", "2:Laos", "2:Macaristan", "2:Çekya|çek cumhuriyeti", "2:Slovakya", "2:Sırbistan", "2:Kuzey Makedonya|makedonya",
+        "3:Kosova", "3:Belarus|beyaz rusya", "3:Moldova", "3:Lüksemburg", "3:Andorra", "3:San Marino", "3:Lihtenştayn", "3:Vatikan", "3:Bolivya", "3:Paraguay", "3:Etiyopya", "3:Uganda", "3:Zimbabve", "3:Zambiya", "3:Mali",
+        "4:Nijer", "4:Çad", "4:Burkina Faso", "4:Orta Afrika Cumhuriyeti", "4:Güney Sudan", "4:Ruanda", "4:Burundi", "4:Malavi", "4:Botsvana", "4:Lesotho", "4:Esvatini|svaziland" ] },
+      { "kimlik": "ada-ulkesi", "q": "Bir ada ülkesi yaz.", "a": [
+        "1:İngiltere|birleşik krallık|büyük britanya|ingiliz", "1:Japonya", "1:Avustralya", "1:Bahreyn", "1:Endonezya", "1:Filipinler",
+        "2:Singapur", "2:Sri Lanka|seylan", "2:Maldivler", "2:Doğu Timor", "2:Kıbrıs", "2:İrlanda", "2:İzlanda", "2:Malta", "2:Küba", "2:Haiti", "2:Dominik Cumhuriyeti", "2:Jamaika",
+        "3:Bahamalar", "3:Barbados", "3:Trinidad ve Tobago", "3:Grenada", "3:Saint Lucia", "3:Saint Vincent ve Grenadinler", "3:Antigua ve Barbuda", "3:Saint Kitts ve Nevis", "3:Dominika", "3:Madagaskar", "3:Cabo Verde|yeşil burun", "3:Komorlar", "3:Mauritius", "3:Seyşeller", "3:Sao Tome ve Principe", "3:Yeni Zelanda",
+        "4:Fiji", "4:Papua Yeni Gine", "4:Samoa", "4:Tonga", "4:Vanuatu", "4:Solomon Adaları", "4:Kiribati", "4:Tuvalu", "4:Nauru", "4:Palau", "4:Marshall Adaları|marşal adaları", "4:Mikronezya|mikronezya federe devletleri" ] }
+    ] },
+    { "title": "Başkentler ve Bölgeler", "prompts": [
+      { "kimlik": "avrupa-baskenti", "q": "Bir Avrupa ülkesinin başkentini yaz.", "a": [
+        "1:Moskova", "1:Berlin", "1:Paris", "1:Londra", "1:Roma", "1:Madrid",
+        "2:Atina", "2:Amsterdam", "2:Lizbon", "2:Bern|berne", "2:Viyana", "2:Brüksel", "2:Stokholm|stockholm", "2:Oslo", "2:Kopenhag", "2:Varşova", "2:Kiev|kyiv", "2:Lefkoşa|nikosya|nikosia",
+        "3:Helsinki", "3:Dublin", "3:Reykjavik", "3:Budapeşte", "3:Prag", "3:Bratislava", "3:Bükreş", "3:Sofya", "3:Belgrad", "3:Zagrep", "3:Saraybosna", "3:Ljubljana|lubliyana", "3:Podgorica", "3:Üsküp", "3:Tiran", "3:Priştine",
+        "4:Minsk", "4:Kişinev", "4:Vilnius", "4:Riga", "4:Tallinn", "4:Lüksemburg", "4:Valletta", "4:Andorra la Vella", "4:Monako", "4:San Marino", "4:Vaduz", "4:Vatikan" ] },
+      { "kimlik": "asya-baskenti", "q": "Bir Asya ülkesinin başkentini yaz.", "a": [
+        "1:Pekin|beijing", "1:Tokyo", "1:Yeni Delhi|delhi", "1:Seul", "1:Pyongyang|pyongyang", "1:Tahran",
+        "2:Bağdat", "2:Şam", "2:Kudüs|tel aviv", "2:Riyad", "2:Abu Dabi", "2:Doha", "2:Amman", "2:Beyrut", "2:Sana", "2:Maskat", "2:Kuveyt", "2:Manama",
+        "3:Cakarta|jakarta", "3:Bangkok", "3:Hanoi", "3:Manila", "3:Kuala Lumpur", "3:Singapur", "3:İslamabad", "3:Dakka|dhaka", "3:Kolombo|sri jayawardenepura kotte|kotte", "3:Katmandu", "3:Timpu", "3:Male", "3:Kabil", "3:Ulan Batur", "3:Astana",
+        "4:Taşkent", "4:Aşkabat", "4:Duşanbe", "4:Bişkek", "4:Bakü", "4:Tiflis", "4:Erivan", "4:Naypyidaw|yangon", "4:Phnom Penh|pnom pen", "4:Vientiane", "4:Bandar Seri Begawan", "4:Dili" ] },
+      { "kimlik": "afrika-baskenti", "q": "Bir Afrika ülkesinin başkentini yaz.", "a": [
+        "1:Kahire", "1:Pretoria|keyptaun|cape town", "1:Abuja", "1:Nairobi", "1:Addis Ababa|adis ababa", "1:Rabat", "1:Cezayir", "1:Tunus",
+        "2:Trablus|tripoli", "2:Akra|accra", "2:Dodoma", "2:Hartum", "2:Dakar", "2:Kampala", "2:Luanda", "2:Maputo", "2:Harare", "2:Lusaka", "2:Antananarivo", "2:Yaounde", "2:Yamusukro|abidjan", "2:Kinşasa",
+        "3:Brazzaville", "3:Mogadişu", "3:Bamako", "3:Niamey", "3:Encemine|n'djamena", "3:Vagadugu", "3:Konakri", "3:Bissau", "3:Freetown", "3:Monrovya", "3:Lome", "3:Porto-Novo|porto novo", "3:Libreville", "3:Malabo", "3:Bangui", "3:Cuba|juba", "3:Asmara", "3:Cibuti",
+        "4:Kigali", "4:Bujumbura|gitega", "4:Lilongve", "4:Gaborone", "4:Vindhuk|windhoek", "4:Maseru", "4:Mbabane", "4:Nouakchott", "4:Banjul", "4:Praia", "4:Moroni", "4:Port Louis", "4:Victoria", "4:Sao Tome" ] },
+      { "kimlik": "amerika-baskenti", "q": "Amerika kıtalarındaki bir ülkenin başkentini yaz.", "a": [
+        "1:Vaşington|washington", "1:Brasília|brasilya", "1:Ottawa|otava", "1:Meksiko|mexico city", "1:Buenos Aires",
+        "2:Bogota", "2:Santiago", "2:Lima", "2:Karakas", "2:Quito", "2:Sucre|la paz", "2:Asunción|asuncion", "2:Montevideo", "2:Georgetown",
+        "3:Paramaribo", "3:Havana", "3:Port-au-Prince|port o prens", "3:Santo Domingo", "3:Kingston", "3:Nassau", "3:Bridgetown", "3:Port of Spain", "3:Saint George's", "3:Castries", "3:Kingstown", "3:Saint John's",
+        "4:Basseterre", "4:Roseau", "4:Panama", "4:San José", "4:Managua", "4:Tegucigalpa", "4:San Salvador", "4:Guatemala", "4:Belmopan" ] },
+      { "kimlik": "orta-dogu-ulkesi", "q": "Orta Doğu’da bir ülke yaz.", "a": [
+        "1:Mısır", "1:İran",
+        "2:Irak", "2:Suriye", "2:İsrail", "2:Suudi Arabistan",
+        "3:Birleşik Arap Emirlikleri|bae", "3:Katar", "3:Ürdün", "3:Lübnan", "3:Yemen",
+        "4:Umman", "4:Kuveyt", "4:Bahreyn", "4:Filistin" ] },
+      { "kimlik": "eski-sscb", "q": "Eskiden Sovyetler Birliği’nin parçası olan bir ülke yaz.", "a": [
+        "1:Rusya|rusya federasyonu", "1:Ukrayna",
+        "2:Kazakistan", "2:Özbekistan", "2:Türkmenistan", "2:Tacikistan",
+        "3:Kırgızistan", "3:Azerbaycan", "3:Gürcistan", "3:Ermenistan", "3:Belarus|beyaz rusya",
+        "4:Moldova", "4:Litvanya", "4:Letonya", "4:Estonya" ] },
+      { "kimlik": "akdeniz-kiyisi-ulke", "q": "Akdeniz’e kıyısı olan bir ülke yaz.", "a": [
+        "1:Fransa", "1:İtalya", "1:İspanya",
+        "2:Mısır", "2:Yunanistan", "2:Suriye", "2:İsrail", "2:Lübnan", "2:Filistin",
+        "3:Türkiye", "3:Kıbrıs", "3:Hırvatistan", "3:Bosna-Hersek|bosna hersek|bosna", "3:Slovenya", "3:Karadağ", "3:Arnavutluk",
+        "4:Malta", "4:Monako", "4:Fas", "4:Cezayir", "4:Tunus", "4:Libya" ] }
     ] }
   ]
 }
