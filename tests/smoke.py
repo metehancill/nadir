@@ -35,9 +35,23 @@ with sync_playwright() as p:
     # navigation
     for h in ['paketler','paket-genel','arsiv','gunluk','sss','ayarlar']:
         pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(150)
-    # tek aktif paket: genel
+    # FARKLI PATİKALAR: gizli genel görünmez, tema paketleri görünür
     pg.evaluate("location.hash='paketler'"); pg.wait_for_timeout(150)
-    if pg.locator('[data-pack]').count()!=0: errs.append(('paketler','genel paketi FARKLI PATİKALAR listesinde görünmemeli'))
+    if pg.locator('[data-pack="genel"]').count()!=0: errs.append(('paketler','genel paketi FARKLI PATİKALAR listesinde görünmemeli'))
+    if pg.locator('[data-pack="tarih"]').count()!=1: errs.append(('paketler','tarih teması listede olmalı'))
+    # tema paketi: bölüm yok, tek RASTGELE 7 SORU düğmesi; oyun yalnızca o paketten 7 soru çeker
+    pg.evaluate("location.hash='paket-tarih'"); pg.wait_for_timeout(150)
+    if pg.locator('[data-sec]').count()!=0 or pg.locator('[data-rnd]').count()!=1: errs.append(('tema','tema sayfasında bölüm yerine tek rastgele düğme olmalı'))
+    import json
+    tq = {q['q'] for s in json.load(open(os.path.join(ROOT,'content','packs','tarih.json'),encoding='utf-8'))['sections'] for q in s['prompts']}
+    pg.click('[data-rnd]'); pg.wait_for_selector('.qc:last-child .qtxt'); pg.wait_for_timeout(300)
+    seen = []
+    for i in range(7):
+        seen.append(pg.inner_text('.qc:last-child .qtxt').strip())
+        pg.click('#skip'); pg.wait_for_timeout(100); pg.click('#next'); pg.wait_for_timeout(300)
+    if len(set(seen)) != 7 or not set(seen) <= tq: errs.append(('tema','tema oyunu tarih paketinden 7 farklı soru çekmeli: '+str(seen)))
+    try: pg.wait_for_selector('#shr', timeout=10000)
+    except Exception: errs.append(('tema','7 sorudan sonra sonuç ekranı gelmeli'))
     pg.evaluate("location.hash='paket-genel'"); pg.wait_for_timeout(150)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_pack.png'))
     pg.click('[data-sec="1"]'); pg.wait_for_timeout(200)

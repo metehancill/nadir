@@ -2,6 +2,7 @@
   "_not": "Cevap biÃ§imi: \"seviye:GÃ¶rÃ¼nen Ad|takma ad|takma ad\". Seviye 1=yaygÄ±n, 2=tanÄ±dÄ±k, 3=nadir, 4=Ã§ok nadir. names:true ise soyadÄ± otomatik takma ad olur.",
   "_sira": "Paket sÄ±rasÄ± gÃ¼nlÃ¼k soru seÃ§imini belirler (GDD Â§6). SÄ±rayÄ± deÄŸiÅŸtirme. Yeni paket ya da soru eklemek de gÃ¼nlÃ¼k seÃ§imi kaydÄ±rÄ±r: sona ekle, bilerek yap ve tests/fixtures/daily.json dosyasÄ±nÄ± yeniden Ã¼ret.",
   "packs": [
-    "genel"
+    "genel",
+    "tarih"
   ]
 }
