@@ -27,6 +27,11 @@ with sync_playwright() as p:
     pg.click('#next'); pg.wait_for_timeout(300)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_result.png'),full_page=True)
     print(pg.inner_text('#shr'))
+    # sonuç ekranı: patika haritası (7 basamak), seri (ilk gün 1), sonraki adım düğmesi
+    if pg.locator('.pmap rect').count()!=7: errs.append(('sonuc','patika haritasında 7 basamak olmalı'))
+    if 'SERİ: 1 GÜN' not in pg.inner_text('.seri'): errs.append(('sonuc','seri 1 gün olmalı: '+pg.inner_text('.seri')))
+    if not pg.query_selector('#more'): errs.append(('sonuc','SINIRSIZ OYNA düğmesi yok'))
+    if pg.evaluate('document.documentElement.scrollWidth')>420: errs.append(('sonuc','yatay kaydırma var'))
     # navigation
     for h in ['paketler','paket-futbol','paket-mavi-ekran','arsiv','gunluk','sss','ayarlar']:
         pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(150)
