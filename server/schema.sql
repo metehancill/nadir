@@ -10,9 +10,10 @@ CREATE TABLE IF NOT EXISTS kayit (
   sure    DECIMAL(4,1) NOT NULL,
   cihaz   CHAR(32)     NOT NULL,
   alindi  DATETIME     NOT NULL,
-  -- günlük modda (gun, soru, cihaz) tekil: diğer modlarda NULL olur, UNIQUE NULL'ları saymaz
-  tekil   VARCHAR(90) AS (IF(`mod` = 'gunluk', CONCAT(gun, soru, cihaz), NULL)) STORED,
-  UNIQUE KEY kayit_gunluk_tekil (tekil),
+  -- günlük modda (gun, soru, cihaz) tekil: diğer modlarda gunluk NULL olur, UNIQUE NULL'ları saymaz
+  -- (tarihi metne çeviren ifade MariaDB'de üretilmiş sütunda yasak: hata 1901)
+  gunluk  TINYINT AS (IF(`mod` = 'gunluk', 1, NULL)) STORED,
+  UNIQUE KEY kayit_gunluk_tekil (gun, soru, cihaz, gunluk),
   KEY kayit_soru (soru, gun),
   KEY kayit_cihaz (cihaz, alindi)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
