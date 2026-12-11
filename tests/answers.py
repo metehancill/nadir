@@ -1,4 +1,4 @@
-"""Cevap eşleştirme: futbol paketi, bölüm 1'in 7 sorusuna farklı yazımlarla cevap verir.
+"""Cevap eşleştirme: genel paketi, bölüm 1'in 7 sorusuna farklı yazımlarla cevap verir.
 Her cevap için beklenen ad ve seviye rozetini, sonuç ekranındaki toplam puanı doğrular."""
 import os, sys, json, pathlib
 from playwright.sync_api import sync_playwright
@@ -9,13 +9,13 @@ LAUNCH = {'executable_path': os.environ['CHROME'], 'args': ['--no-sandbox']} if 
 AD = {i: json.load(open(os.path.join(ROOT, 'content', 'nadirlik.json'), encoding='utf-8-sig'))['adlar'][f'seviye_{i}'].replace('i', 'İ').upper() for i in range(5)}
 # (yazılan, beklenen ad, beklenen rozet başlangıcı)
 CASES = [
-    ('FENERBAHCE', 'Fenerbahçe', AD[1]),
-    ('HAKAN ŞÜKÜR', 'Hakan Şükür', AD[1]),
-    ('rovesata', 'Röveşata', AD[2]),
-    ('Kaleci', 'Kaleci', AD[1]),
-    ('Sarı kart', 'Sarı kart', AD[1]),
-    ('CİMBOM', 'Cimbom', AD[1]),
-    ('ali sami yen', 'Ali Sami Yen', AD[1]),
+    ('ARJANTIN', 'Arjantin', AD[1]),
+    ('ANKARA', 'Ankara', AD[1]),
+    ('endonezia', 'Endonezya', AD[2]),   # bulanık eşleşme
+    ('KIBRIS', 'Kıbrıs', AD[1]),
+    ('buyukada', 'Büyükada', AD[1]),
+    ('van golu', 'Van Gölü', AD[1]),
+    ('CANBERRA', 'Canberra', AD[1]),
 ]
 errs, fails = [], []
 with sync_playwright() as p:
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.goto(pathlib.Path(ROOT, 'dist', 'index.html').as_uri()); pg.wait_for_timeout(300)
-    pg.evaluate("location.hash='paket-futbol'"); pg.wait_for_timeout(200)
+    pg.evaluate("location.hash='paket-genel'"); pg.wait_for_timeout(200)
     pg.click('[data-sec="0"]'); pg.wait_for_timeout(200)
     for typed, name, badge in CASES:
         pg.fill('#ans', typed); pg.press('#ans', 'Enter'); pg.wait_for_timeout(120)
