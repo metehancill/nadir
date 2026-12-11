@@ -22,7 +22,7 @@ with sync_playwright() as p:
     ok('CEVAP DÜZELTME' not in txt and 'REDDEDİLEN' not in txt, 'eski cevap düzeltme ayarları kalktı')
     # düşük güç: tuval küçülür, animasyonlar (tilki) açık kalır
     pg.click('#ovlX'); pg.wait_for_timeout(50)
-    pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); pg.wait_for_timeout(900)
+    pg.click('#yola'); pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); pg.wait_for_timeout(900)
     w0=pg.evaluate("document.getElementById('stageCv').width")
     pg.click('#menuBtn'); pg.click('[data-opt="low"]'); pg.wait_for_timeout(150); pg.click('#ovlX')
     w1=pg.evaluate("document.getElementById('stageCv').width")

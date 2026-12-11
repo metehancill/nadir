@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.goto(pathlib.Path(ROOT,'dist','index.html').as_uri()); pg.wait_for_timeout(500)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_home.png'),full_page=False)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_home_full.png'),full_page=True)
-    pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); pg.wait_for_timeout(300)
+    pg.click('#yola'); pg.click('#dGo'); pg.wait_for_selector('.qc:last-child .qtxt'); pg.wait_for_timeout(300)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_game.png'))
     # answer with a typo/caps test
     q=pg.inner_text('.qc:last-child .qtxt'); print('Q1:',q)

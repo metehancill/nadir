@@ -22,7 +22,7 @@
 body.ingame{background:#0a1729}body.ingame .bubbles,body.ingame .foot{display:none}body.ingame .top{background:rgba(6,17,13,.8)}
 .ico{display:block;image-rendering:auto}
 body.ingame .wrap,body.home .wrap{overflow-x:clip}
-body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6,17,13,.6);border-bottom-color:rgba(47,107,74,.6)}
+body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6,17,13,.92);border-bottom-color:rgba(47,107,74,.6)}
 /* buddy tilki: ana sayfa kutusunun üst kenarında oturur; durum sınıfı b-walk | b-run | b-sprint | b-rest */
 .buddy{position:absolute;left:8px;bottom:calc(100% - 8px);z-index:3;pointer-events:none;line-height:0;--k:1.2}
 .buddy img,.fox img{display:block;image-rendering:pixelated;max-width:none;transform-origin:50% 100%}
