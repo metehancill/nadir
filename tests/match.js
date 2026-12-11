@@ -8,3 +8,19 @@ assert.ok(M.matchAnswer(exact, 'KARANLIK'), 'exact: tam yazım (aksansız, büy�
 assert.ok(M.matchAnswer(normal, 'karanlk') && M.matchAnswer(normal, 'karanlk').fuzzy, 'normal soruda yazım hatası bulanık eşleşir');
 assert.strictEqual(M.matchAnswer(exact, 'karanlk'), null, 'exact soruda yazım hatası eşleşmez');
 console.log('match: tamam');
+
+/* sozluk: TDK listesindeki her kelime geçerli cevap (elle listede olmayanlar SOZLUK_SEVIYE'den sayılır) */
+const C = require('../scripts/content.js');
+const S = C.loadContent().sozluk;
+assert.ok(S.lik.length > 2000 && S.siz.length > 500, 'content/sozluk listeleri dolu');
+const lik = M.buildPrompt({ q: 'x', exact: true, sozluk: 'lik', a: ['1:Balık'] }, S);
+const r1 = M.matchAnswer(lik, 'Abacılık');
+assert.ok(r1 && r1.entry.name === 'Abacılık' && r1.entry.tier === 3 && !r1.fuzzy, 'sözlükteki kelime kabul edilir (seviye 3)');
+assert.ok(M.matchAnswer(lik, 'abacilik'), 'Türkçe karakter yazılmasa da eşleşir');
+assert.strictEqual(M.matchAnswer(lik, 'BALIK').entry.tier, 1, 'elle yazılmış cevap kendi seviyesini korur');
+assert.strictEqual(M.matchAnswer(lik, 'abacilk'), null, 'yazım hatası sözlük sorusunda eşleşmez');
+assert.strictEqual(M.matchAnswer(lik, 'zzzlık'), null, 'sözlükte olmayan kelime eşleşmez');
+assert.strictEqual(M.matchAnswer(lik, 'güzellik'), null, 'sonu "lik" olan kelime "lık" sorusunda geçmez');
+const noDict = M.buildPrompt({ q: 'x', exact: true, a: ['1:Balık'] });
+assert.strictEqual(M.matchAnswer(noDict, 'Abacılık'), null, 'sozluk alanı yoksa sözlük kullanılmaz');
+console.log('sözlük: tamam (' + S.lik.length + ' + ' + S.siz.length + ' kelime)');

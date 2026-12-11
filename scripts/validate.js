@@ -16,7 +16,9 @@ data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEac
   else if (kimlikler.has(p.kimlik)) err(`${id}: kimlik "${p.kimlik}" zaten ${kimlikler.get(p.kimlik)} için kullanılıyor`);
   else kimlikler.set(p.kimlik, id);
   if (!p.q || !p.a || !p.a.length) return err(id + ' soru ya da cevap yok');
-  const bp = M.buildPrompt(p);
+  const bp = M.buildPrompt(p, data.sozluk);
+  if (p.sozluk && !bp.sozluk) err(`${id}: sozluk "${p.sozluk}" listesi yok (content/sozluk/${p.sozluk}.txt)`);
+  if (bp.sozluk) { const ks = new Set(bp.sozluk.map(M.nKey)); bp.entries.forEach(e => { if (!ks.has(M.nKey(e.name))) warn(`${id}: "${e.name}" TDK sözlük listesinde yok (elle eklenmiş, sorun değil ama yazımı kontrol et)`); }); }
   const tiers = {};
   const names = new Set();
   bp.entries.forEach(e => {

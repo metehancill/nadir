@@ -26,7 +26,17 @@ function loadContent(dir) {
   });
   const extra = fs.readdirSync(path.join(dir, 'packs')).filter(f => f.endsWith('.json') && !seen.has(f.slice(0, -5)));
   if (extra.length) throw new Error(`content/packs.json listesinde olmayan paket dosyaları: ${extra.join(', ')} (sıraya ekle ya da sil)`);
-  return { packs };
+  return { packs, sozluk: loadSozluk(dir) };
+}
+
+// TDK sözlüğünden süzülmüş kelime listeleri: content/sozluk/<ad>.txt (satır başına bir kelime) -> { ad: [kelime] }
+function loadSozluk(dir) {
+  const d = path.join(dir, 'sozluk'), out = {};
+  if (!fs.existsSync(d)) return out;
+  fs.readdirSync(d).filter(f => f.endsWith('.txt')).forEach(f => {
+    out[f.slice(0, -4)] = fs.readFileSync(path.join(d, f), 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  });
+  return out;
 }
 
 // Nadirlik ayarları (content/nadirlik.json): seviye adları, eşikler, minCihaz, adim

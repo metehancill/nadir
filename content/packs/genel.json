@@ -334,7 +334,7 @@
         "4:Hnefatafl|viking satrancı", "4:Abalone", "4:Hex", "4:Jungle|aslan oyunu" ] }
     ] },
     { "title": "Dil ve Niş Sorular", "prompts": [
-      { "kimlik": "sonu-lik-kelime", "q": "Sonu “lık” ile biten bir Türkçe kelime söyle.", "exact": true, "a": [
+      { "kimlik": "sonu-lik-kelime", "q": "Sonu “lık” ile biten bir Türkçe kelime söyle.", "exact": true, "sozluk": "lik", "a": [
         "1:Açlık", "1:Ağırlık", "1:Anlık", "1:Aralık", "1:Aşağılık", "1:Aydınlık", "1:Aylık", "1:Ayrılık", "1:Bakanlık", "1:Balık", "1:Başkanlık", "1:Başlık", "1:Çığlık", "1:Farklılık", "1:Haftalık", "1:Haksızlık", "1:Hastalık", "1:Havacılık", "1:Hazırlık", "1:Hırsızlık", "1:İnsanlık", "1:Kalabalık", "1:Karanlık", "1:Karşılık", "1:Kiralık", "1:Liralık", "1:Mimarlık", "1:Olasılık", "1:Ortaklık", "1:Ortalık", "1:Pazarlık", "1:Pişmanlık", "1:Sağlık", "1:Satılık", "1:Sıcaklık", "1:Tanıklık", "1:Uzmanlık", "1:Varlık", "1:Yalnızlık", "1:Yıllık",
         "2:Açıklık", "2:Adaylık", "2:Aptallık", "2:Asırlık", "2:Avcılık", "2:Avukatlık", "2:Ayrıcalık", "2:Ayvalık", "2:Azınlık", "2:Bağlılık", "2:Bataklık", "2:Çılgınlık", "2:Dağlık", "2:Düşmanlık", "2:Eczacılık", "2:Evlatlık", "2:Hayranlık", "2:Ilık", "2:Irkçılık", "2:Islık", "2:Kayalık", "2:Kılık", "2:Kışlık", "2:Kolaylık", "2:Krallık", "2:Kulaklık", "2:Kuraklık", "2:Mezarlık", "2:Ormanlık", "2:Parlaklık", "2:Rahatlık", "2:Saçmalık", "2:Sakatlık", "2:Savcılık", "2:Sayfalık", "2:Uygarlık", "2:Uzaklık", "2:Yakınlık", "2:Yazarlık", "2:Yazlık",
         "3:Akrabalık", "3:Alabalık", "3:Aracılık", "3:Arıcılık", "3:Aşçılık", "3:Babalık", "3:Canlılık", "3:Çalık", "3:Çamlık", "3:Çarlık", "3:Çıraklık", "3:Çobanlık", "3:Dağcılık", "3:Fazlalık", "3:Ferahlık", "3:Harçlık", "3:Kıtlık", "3:Kızgınlık", "3:Kızlık", "3:Kitaplık", "3:Korkaklık", "3:Kurbanlık", "3:Milyarlık", "3:Muhtarlık", "3:Papalık", "3:Puanlık", "3:Saflık", "3:Salatalık", "3:Sapıklık", "3:Saygınlık", "3:Sultanlık", "3:Şaşkınlık", "3:Şeffaflık", "3:Ufaklık", "3:Ustalık", "3:Vesikalık", "3:Yalakalık", "3:Yaşlılık", "3:Yataklık", "3:Zayıflık", "3:Zorbalık",
@@ -364,7 +364,7 @@
         "2:Madagaskar", "2:Maldivler", "2:Malta", "2:Moğolistan", "2:Myanmar",
         "3:Mali", "3:Moldova", "3:Monako|Monako Prensliği", "3:Moritanya", "3:Mozambik",
         "4:Malavi", "4:Marshall Adaları|Marşal Adaları", "4:Mauritius", "4:Mikronezya" ] },
-      { "kimlik": "sonu-siz-kelime", "q": "Sonu “sız” ile biten bir Türkçe kelime söyle.", "exact": true, "a": [
+      { "kimlik": "sonu-siz-kelime", "q": "Sonu “sız” ile biten bir Türkçe kelime söyle.", "exact": true, "sozluk": "siz", "a": [
         "1:Acımasız", "1:Ahlaksız", "1:Anlamsız", "1:Aralıksız", "1:Bağımsız", "1:Başarısız", "1:Cansız", "1:Haksız", "1:Hırsız", "1:Issız", "1:İmkânsız", "1:İnsansız", "1:Kararsız", "1:Karşılıksız", "1:Kayıtsız", "1:Parasız", "1:Rahatsız", "1:Savunmasız", "1:Sayısız", "1:Sınırsız", "1:Şartsız", "1:Tarafsız",
         "2:Alakasız", "2:Amansız", "2:Arsız", "2:Asılsız", "2:Bucaksız", "2:Cevapsız", "2:Duyarsız", "2:Farksız", "2:Faydasız", "2:Hatasız", "2:Hazırlıksız", "2:Mantıksız", "2:Olanaksız", "2:Orantısız", "2:Sabırsız", "2:Sağlıksız", "2:Saygısız", "2:Silahsız", "2:Şanssız", "2:Tartışmasız", "2:Tatsız", "2:Tutarsız", "2:Zamansız", "2:Zararsız",
         "3:Acısız", "3:Adsız", "3:Akılsız", "3:Amaçsız", "3:Babasız", "3:Bakımsız", "3:Cezasız", "3:Günahsız", "3:Havasız", "3:İnsafsız", "3:İstikrarsız", "3:İstisnasız", "3:Kansız", "3:Katıksız", "3:Kazasız", "3:Pervasız", "3:Plansız", "3:Sedasız", "3:Vasıfsız", "3:Yağsız",

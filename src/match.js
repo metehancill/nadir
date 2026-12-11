@@ -27,7 +27,10 @@ function nLev(a, b, max) {
 }
 function nTol(len) { return len >= 12 ? 2 : (len >= 6 ? 1 : 0); }
 /* "seviye:Ad|takma|takma" -> {tier,kilit,name,keys[]}. "1!:Ad": kilitli, gece işi seviyesini değiştirmez. */
-function buildPrompt(p) {
+/* TDK sözlüğünde olup elle yazılmış listede bulunmayan kelime (soruda "sozluk" alanı varsa) bu seviyeden sayılır */
+var SOZLUK_SEVIYE = 3;
+/* sozluk: { ad: [kelime, ...] } (content/sozluk/*.txt). Soruda "sozluk":"lik" varsa listedeki her kelime geçerli cevaptır. */
+function buildPrompt(p, sozluk) {
   var entries = (p.a || []).map(function (raw) {
     var i = raw.indexOf(':'), pre = raw.slice(0, i), parts = raw.slice(i + 1).split('|');
     return { tier: /^[1-4]!?$/.test(pre) ? +pre[0] : NaN, kilit: pre.slice(-1) === '!', name: parts[0], aliases: parts.slice(1), raw: raw };
@@ -45,13 +48,18 @@ function buildPrompt(p) {
     }
     e.keys = [e.name].concat(e.aliases, e.auto).map(nKey).filter(Boolean);
   });
-  return { q: p.q, names: !!p.names, exact: !!p.exact, entries: entries };
+  return { q: p.q, names: !!p.names, exact: !!p.exact, entries: entries, sozluk: (p.sozluk && sozluk && sozluk[p.sozluk]) || null, dict: null };
 }
 function matchAnswer(bp, input) {
   var k = nKey(input);
   if (!k) return null;
   var i, j, e;
   for (i = 0; i < bp.entries.length; i++) { e = bp.entries[i]; if (e.keys.indexOf(k) >= 0) return { entry: e, fuzzy: false }; }
+  if (bp.sozluk) {
+    if (!bp.dict) { bp.dict = {}; bp.sozluk.forEach(function (w) { var x = nKey(w); if (x && !bp.dict[x]) bp.dict[x] = w; }); }
+    var w = bp.dict[k];
+    if (w) return { entry: { tier: SOZLUK_SEVIYE, kilit: false, name: w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1), aliases: [], keys: [k], dict: true, raw: '' }, fuzzy: false };
+  }
   if (bp.exact || k.length < 5) return null; // exact: kelime sorusu, yazım hatası başka geçerli kelimeye dönüşmesin
   var best = null, bestD = 99, tie = false;
   for (i = 0; i < bp.entries.length; i++) {

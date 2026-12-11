@@ -14,7 +14,7 @@ Repo: https://github.com/metehancill/tilki (iki kişilik ekip; branch düzeni a�
 npm install          # yalnızca yazı tipi paketleri (devDependency)
 npm run validate     # cevap listesi ve Türkçe eşleştirme doğrulaması (hata = çıkış kodu 1)
 npm run build        # src + content -> dist/index.html
-npm run check        # validate + build + günlük seçim testi (tests/daily.js) + nadirlik testi (tests/nadirlik.js)
+npm run check        # validate + build + günlük seçim testi (tests/daily.js) + nadirlik testi (tests/nadirlik.js) + eşleştirme/sözlük testi (tests/match.js)
 php server/test.php  # sunucu: kayıt doğrulayıcı + nadirlik algoritması testleri
 npm test             # check + tarayıcı testleri (Python + playwright gerekir)
 node tests/daily.js --write   # günlük seçimi BİLEREK kaydırdıysan fixture'ı yeniden üret
@@ -63,6 +63,7 @@ Cevap biçimi: `"seviye:Görünen Ad|takma ad|takma ad"`. Seviye: 1 yaygın, 2 t
 - Bir içerik işi yalnızca kendi paket dosyasına (`content/packs/<id>.json`) dokunsun; böylece paket branch'leri çakışmaz.
 - `genel` (GENEL KÜLTÜR) paketi Krillion veri setinden (CC BY 4.0) türetilmiştir; atıf `content/KAYNAKLAR.md`'dedir, koru. Yeni sorular aynı yöntemle eklenir: İngilizce soruyu birebir çevirme, Türkçeye uyarla, her cevabı doğrula, seviyeleri 1-4'e eşle.
 - Kelime sorusu ("sonu -lık ile biten kelime" gibi) için soruya `"exact": true` ekle: bulanık eşleşme kapanır, yazım hatası başka geçerli kelimeye dönüşmez. `genel` paketinin son bölümü "Dil ve Niş Sorular" böyle sorulardır; günlükte diğer sorularla karışık gelir, ayrı bir kategori yoktur.
+- Kelime sorusuna `"sozluk": "lik"` (ya da `"siz"`) eklenirse `content/sozluk/<ad>.txt` içindeki her kelime geçerli cevaptır (elle yazılmış listede olmayanlar 3. seviye sayılır; elle yazılan cevap kendi seviyesini korur). Listeler TDK sözlüğünden `node scripts/tdk-sozluk.js` ile üretilir; yeni liste için betikteki süzgece ekleme yap. Kaynak: `content/KAYNAKLAR.md`.
 - Günlük havuzda 4'ten az paket varsa "pakette en çok 2 soru" sınırı kalkar (`CAP`, `src/template.html`).
 - Yeni paket: `id` ASCII ve tireli olsun (`#paket-<id>` rotası olur); dosyası `content/packs/<id>.json`, id'si `content/packs.json` listesinin sonuna; paket ikonu için `ICON` haritasına eşleşen anahtar ekle (`src/template.html`, `packIcon`), yoksa top ikonu görünür.
 
