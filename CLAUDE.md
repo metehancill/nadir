@@ -113,3 +113,9 @@ Kod: `server/api/nadirlik.php` (saf fonksiyonlar, testleri `server/test.php`). A
 - Commit mesajı: `tür(kapsam): özet`, Türkçe (`icerik`, `feat`, `fix`, `docs`, `test`, `ci`, `chore`).
 - Commit öncesi: `npm run check`.
 - Claude'un yaptığı commit'lerin sonuna sistemin istediği `Co-Authored-By` satırını ekle.
+- İşe başlamadan önce: `git switch main`, `git pull`, sonra iş branch'ini aç. Başka bir bilgisayarda devam edilen branch'te önce `git pull`.
+- PR açmadan önce: `git fetch` ve `git merge origin/main`; çakışma varsa yerelde çöz.
+- Arayüz işi (`src/template.html`, `src/stage.js`) için aynı anda tek PR açık olsun. İçerik işi (`content/packs/<id>.json`) paralel yürüyebilir, çünkü her paket kendi dosyasında.
+- Başka bir açık PR'a bağlı iş, ya o PR birleşince `main`'den açılır ya da o PR'ın branch'inden açılıp PR açıklamasında belirtilir.
+- PR'lar küçük tutulur ve mümkünse aynı gün incelenir. Bekleyen PR çakışma biriktirir.
+- Claude yeni bir işe başlamadan önce açık PR'ları ve dokundukları dosyaları kontrol eder (`gh pr list`, `gh pr diff <no> --name-only`). Çakışacaksa kullanıcıyı uyarır.
