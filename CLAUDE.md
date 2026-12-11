@@ -14,7 +14,8 @@ Repo: https://github.com/metehancill/tilki (iki kişilik ekip; branch düzeni a�
 npm install          # yalnızca yazı tipi paketleri (devDependency)
 npm run validate     # cevap listesi ve Türkçe eşleştirme doğrulaması (hata = çıkış kodu 1)
 npm run build        # src + content -> dist/index.html
-npm run check        # validate + build + günlük seçim testi (tests/daily.js)
+npm run check        # validate + build + günlük seçim testi (tests/daily.js) + nadirlik testi (tests/nadirlik.js)
+php server/test.php  # sunucu: kayıt doğrulayıcı + nadirlik algoritması testleri
 npm test             # check + tarayıcı testleri (Python + playwright gerekir)
 node tests/daily.js --write   # günlük seçimi BİLEREK kaydırdıysan fixture'ı yeniden üret
 ```
@@ -24,6 +25,7 @@ Testler için: `pip install playwright` ve `python -m playwright install chromiu
 ## Yapı
 
 ```
+content/nadirlik.json      Nadirlik ayarları (TEK KAYNAK): seviye adları (adlar.seviye_0..4), eşikler, minCihaz, adim. Oyun, sunucu, testler buradan okur
 content/packs.json         Paket SIRASI (id listesi). Sıra günlük seçimi belirler: değiştirme.
 content/packs/<id>.json    Her biri tek paket: tüm soru/cevap içeriği (tek gerçek kaynak)
 src/template.html          Sayfa şablonu: CSS + HTML + uygulama JS'i; yer tutucular: /*@@FONTS@@*/ /*@@DATA@@*/ /*@@MATCH@@*/ /*@@STAGE@@*/ @@ICON@@
@@ -36,16 +38,18 @@ scripts/build.js           Şablona yazı tiplerini (base64), veriyi ve match.js
 scripts/validate.js        Veri doğrulayıcı
 tests/daily.js             Günlük seçim regresyon testi (dist'teki gerçek kodla; fixture: tests/fixtures/daily.json)
 tests/browser.js           Python tarayıcı testlerini çalıştırır: answers.py (eşleştirme), smoke.py (tüm akış), toplama.py (cevap kaydı)
-server/                    Cevap toplama sunucusu (Turhost PHP 8.3 + MySQL): api/c.php (kayıt), api/sayim.php (sayım, token), schema.sql, test.php. Henüz yayında DEĞİL
+server/                    Turhost PHP 8.3 + MySQL: api/c.php (kayıt + nadirlik oyu), api/nadirlik.php (ALGORİTMA, saf fonksiyonlar), api/gece.php (gece işi, cron), api/sayim.php (sayım, token), schema.sql, test.php. Kurulum: server/README.md. Henüz yayında DEĞİL
+tests/nadirlik.js          Kilit söz dizimi ve cevaplar.json biçimi testi
 .github/                   CI (ci.yml), GitHub Pages (pages.yml), CODEOWNERS, PR/issue şablonları
 dist/index.html            DERLEME ÇIKTISI: git'e girmez, elle düzenleme
+dist/api/*.json            Derleme çıktısı, sunucu için: nadirlik.json (ayarlar), cevaplar.json (kimlik > cevap anahtarı > [seviye, kilit])
 ```
 
 `dist/` repoda tutulmaz; CI derler, `main`'e her push GitHub Pages'e yayınlanır. Yerelde denemek için `npm run build`.
 
 ## İçerik yazma kuralları (en önemli bölüm)
 
-Cevap biçimi: `"seviye:Görünen Ad|takma ad|takma ad"`. Seviye: 1 yaygın, 2 tanıdık, 3 nadir, 4 çok nadir.
+Cevap biçimi: `"seviye:Görünen Ad|takma ad|takma ad"`. Seviye: 1 yaygın, 2 tanıdık, 3 nadir, 4 çok nadir. Kilitli cevap: `"1!:Galatasaray|gs"` (bkz. Nadirlik).
 
 - **Hata yapma.** Her cevap, sorunun koşuluna gerçekten uymalı. Emin değilsen ekleme. Kamuya açık bilgiyi doğrula (web araması serbest).
 - Soruları kalıcı tut: güncel teknik direktör, sezon sonucu, transfer, bu haftanın trendi yok.
@@ -70,17 +74,34 @@ Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarı
 - Rotalar yalnızca düz `#ad`; `#/yol`, sorgu dizesi yok. Ayrılmış adlar: settings, sidebar, customize, upgrade, downloads, comment-*.
 - `localStorage` anahtarı `nadir.v1`; her erişim `try/catch` içinde. Şemayı değiştirirsen eski kayıtlar yüklenmeli. Ayarlar `opt` alanındadır (`low`, `fix`, `clr`, `link`, `veri`); eksik anahtar varsayılanla dolar. Ses `sound` alanında kalır. Anonim cihaz kimliği `cihaz` alanında (Kayıtları sil onu da siler).
 - Günlük soru seçici (`pickSeven`, tohum `'nadir|'+tarih`) değişirse geçmiş günler değişir: değiştirme.
-- Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı. Tek istisna cevap toplama: `sendRecord` (`src/template.html`) her soru sonunda bir `navigator.sendBeacon` gönderir; yalnızca `UC` doluysa, sayfa `UC` ile aynı alan adındaysa ve VERİ PAYLAŞIMI açıksa. Sayfa sunucudan hiçbir şey okumaz. **`UC` boş kalır**: KVKK aydınlatma metni hukukçuya onaylatılıp site `tilkigame.com`a taşınmadan doldurma. Kayıt biçimi değişirse `server/api/ortak.php` (`kayitDogrula`) ve `tests/toplama.py` birlikte güncellenir.
+- Dış istek yok (fetch/CDN yok). Tek HTML dosyası kalmalı. Tek istisna cevap toplama: `sendRecord` (`src/template.html`) her soru sonunda bir `navigator.sendBeacon` gönderir; yalnızca `UC` doluysa, sayfa `UC` ile aynı alan adındaysa ve VERİ PAYLAŞIMI açıksa. Sayfa sunucudan yalnızca `seviye.json` okur (`seviyeYukle`, aynı koşul: `ucOn()`; VERİ PAYLAŞIMI'ndan bağımsız, kişisel veri göndermez); okunamazsa içerik seviyeleri kalır. **`UC` boş kalır**: KVKK aydınlatma metni hukukçuya onaylatılıp site `tilkigame.com`a taşınmadan doldurma. Kayıt biçimi değişirse `server/api/ortak.php` (`kayitDogrula`) ve `tests/toplama.py` birlikte güncellenir.
 - Hareket: **animasyonlar her zaman açıktır, kapatma seçeneği yoktur** (ürün sahibinin kararı). Sistemin `prefers-reduced-motion` ayarı bilinçli olarak yok sayılır; CSS'te reduce kuralı, ayar ya da düğme ekleme. `reduced()` eski çağrılar için sabit `false` döner. Çark panelindeki DÜŞÜK GÜÇ MODU animasyonları kapatmaz; yalnızca arka planı hafifletir (daha az piksel, ~25 kare/sn, daha az parçacık). Tilki ve soru animasyonları açık kalır.
 - Soru süresi 25 sn (`QSEC`): süre dolunca yazılmış cevap gönderilir, yoksa 0 puan (`timeout`). Popup sağa çıkış/soldan giriş animasyonları ve buddy tilkinin yürüyüş hızı seviyeye göre `GAIT` tablosundadır. Odak halkası görünür kalmalı. Yatay kaydırma olmamalı (420 px'te dene).
 - Tek tema: **TİLKİ** (gece ormanı, koyu yeşil zemin, turuncu tilki, sarı ateşböcekleri). Renkler `:root` jetonlarından (`--acc` turuncu vurgu). Seviye adları: Yaprak (yaygın), Böğürtlen (tanıdık), Mantar (nadir), Ateşböceği (çok nadir); kazanılan metreler **rakım** olur (0–`ALT_TOP`=450 m): HUD'da RAKIM sayısı, sade, ince ve yarı saydam rakım ölçer (`#rkm`; geniş ekranda sol kenarda dikey, dar ekranda yatay; etiketsiz, çok ön planda olmasın), arka plan GECE (0) > ŞAFAK (150) > SABAH (300) > ZİRVE (450). Rakım değeri `depth` alanında saklanır (kayıt şeması aynı). İlk soruda "EN NADİR CEVABI YAZ!" ipucu kutusu görünür.
 - Marka Tilki oldu ama teknik adlar eski kaldı: `localStorage` anahtarı `nadir.v1` ve günlük seçim tohumu `'nadir|'+tarih` DEĞİŞMEZ (kayıtlar ve geçmiş günler bozulmasın).
 
+## Nadirlik (gerçek seviye algoritması)
+
+Kod: `server/api/nadirlik.php` (saf fonksiyonlar, testleri `server/test.php`). Ayarlar: `content/nadirlik.json`. Gece işi: `server/api/gece.php`.
+
+- **Oy:** her cihazın bir sorudaki **ilk doğru** cevabı, tüm modlarda (günlük, eski patika, farklı patika, sınırsız), tüm zamanlar. `oy` tablosu, PRIMARY KEY (soru, cihaz). Yanlış/boş deneme oy değildir; çok denemeli tahmin gelse de kural değişmez. Ham kayıt temizliği `oy`'a dokunmaz.
+- **Yalıtım:** oy ve seviye `(soru kimliği, cevap anahtarı)` ile tutulur. Aynı cevap başka soruda ayrı sayılır. Aynı soru hem günlük patikada hem paket patikasında aynı kimlikle tek veridir.
+- **Cevap anahtarı** = `nKey(görünen ad)`. Görünen adı değiştirmek o cevabın oylarını ve seviye geçmişini sıfırlar (takma ad eklemek sıfırlamaz).
+- **Pay** = cevabın oyu / o sorunun listedeki doğru cevaplarına verilen oyların toplamı (kilitliler dahil). Hedef seviye `esikler` ile: pay >= 0,10 > 1, >= 0,03 > 2, >= 0,005 > 3, altı 4.
+- **Eşik:** sorunun toplam oyu `minCihaz` (100) altındaysa o sorunun hiçbir seviyesi değişmez.
+- **Adım:** her gece bir cevap hedefe doğru en çok `adim` (1) basamak gider.
+- **Günde bir kez:** gece işi İstanbul gününe bağlıdır (`calisma` tablosu). Aynı gün ikinci çalıştırma seviyeleri değiştirmez. Tümü tek transaction: ya hepsi değişir ya hiçbiri.
+- **Kilit:** `"1!:Ad"` cevabı o seviyede tutar (çok bilinen ama az yazılan cevap nadir görünmesin diye). Gece işi kilitliye dokunmaz, oyun da `seviye.json`'u kilitliye uygulamaz.
+- **Başlangıç:** içerik dosyasındaki seviye başlangıçtır. Algoritma bir cevabı bir kez değiştirdiyse `seviye` tablosundaki değer geçerlidir; içerikte seviyeyi elle değiştirmek onu ezmez, zorlamak için kilit kullan.
+- **Oyuncu tarafı:** kaydedilmiş sonuçlar değişmez; eski patika yeniden oynanınca güncel seviyeler kullanılır. GitHub Pages'te (`ucOn()` false) içerik seviyeleri kullanılır, oyun tam oynanır.
+- **Seviye adları** yalnızca `content/nadirlik.json` > `adlar`dan gelir (rozet, testler). Sonuç ekranındaki süs cümleleri (`SLOG`) sabit metindir, ad değişince değişmez.
+- Algoritma kuralı değişirse: `nadirlik.php` + `server/test.php` + bu bölüm birlikte güncellenir.
+
 ## Yayın
 
 - **GitHub Pages:** `main`'e her push `.github/workflows/pages.yml` ile derlenip https://metehancill.github.io/tilki/ adresine yayınlanır.
 - **Claude artifact (özel kopya):** `slug 7423bcd2-1ba8-4ccd-be1a-c87312d94a2b`, yalnızca sahibine açık. Güncellemek için önce yerelde `npm run build`, sonra `publish_files` (`dist/index.html` → `index.html`, `base_version` = son sürüm; `get_artifact` ile öğren).
-- **Cevap toplama sunucusu (Turhost, henüz kurulmadı):** cPanel > Veritabanları ile veritabanı ve kullanıcı aç; phpMyAdmin ile `server/schema.sql` içe aktar; `server/api/*` (`.htaccess` dahil) dosyalarını `public_html/api/` altına yükle; orada `config.example.php` dosyasını `config.php` olarak kopyala, veritabanı bilgisini ve uzun rastgele bir `token` yaz. `UC` doldurulmadan önce: gerçek SSL sertifikası (şu an kendinden imzalı), hukukçu onaylı KVKK metni ve oyunda görünür bir bilgi notu. Gönderim yalnızca sayfa ile `UC` aynı alan adındayken olur: oyun da Turhost'a (`public_html/index.html`) taşınmalı ya da `ucOn` değişmeli. `www.tilkigame.com` hem bu koşulu hem sunucunun `origin` kontrolünü geçmez (www'yi köke yönlendir).
+- **Cevap toplama + nadirlik sunucusu (Turhost, henüz kurulmadı):** adım adım kurulum `server/README.md`. `UC` doldurulmadan önce: gerçek SSL sertifikası (şu an kendinden imzalı), hukukçu onaylı KVKK metni ve oyunda görünür bir bilgi notu. Gönderim yalnızca sayfa ile `UC` aynı alan adındayken olur: oyun da Turhost'a (`public_html/index.html`) taşınmalı ya da `ucOn` değişmeli. `www.tilkigame.com` hem bu koşulu hem sunucunun `origin` kontrolünü geçmez (www'yi köke yönlendir).
 
 ## Git
 

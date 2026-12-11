@@ -1,7 +1,7 @@
 <?php
 // GET /api/sayim?pencere=90  (Authorization: Bearer <token>): soru başına sayımlar, salt okunur.
-// n ve cevap: yalnızca günlük mod, her cihazın o sorudaki en eski kaydı.
-// eslesmeyen: tüm modlar, listede olmayan girdiler (kayıt ve farklı cihaz sayısı).
+// n ve cevap: nadirlik oyları (oy tablosu: cihaz başına ilk doğru cevap, tüm modlar, tüm zamanlar; pencere uygulanmaz).
+// eslesmeyen: tüm modlar, son `pencere` gün, listede olmayan girdiler (kayıt ve farklı cihaz sayısı).
 require __DIR__ . '/ortak.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') bitir(405);
@@ -18,15 +18,10 @@ $soru = function (string $id) use (&$out) {
   return $out[$id] ??= ['n' => 0, 'cevap' => (object)[], 'eslesmeyen' => (object)[], 'eslesmeyenCihaz' => (object)[]];
 };
 
-$s = $db->prepare("SELECT k.soru, k.cevap, COUNT(*) c FROM kayit k
-  JOIN (SELECT soru, cihaz, MIN(gun) g FROM kayit WHERE `mod` = 'gunluk' AND gun >= ? GROUP BY soru, cihaz) f
-    ON k.soru = f.soru AND k.cihaz = f.cihaz AND k.gun = f.g
-  WHERE k.`mod` = 'gunluk' GROUP BY k.soru, k.cevap");
-$s->execute([$bas]);
-foreach ($s as $r) {
+foreach ($db->query('SELECT soru, cevap, COUNT(*) c FROM oy GROUP BY soru, cevap') as $r) {
   $soru($r['soru']);
   $out[$r['soru']]['n'] += (int)$r['c'];
-  if ($r['cevap'] !== '') $out[$r['soru']]['cevap']->{$r['cevap']} = (int)$r['c'];
+  $out[$r['soru']]['cevap']->{$r['cevap']} = (int)$r['c'];
 }
 
 $s = $db->prepare("SELECT soru, anahtar, COUNT(*) c, COUNT(DISTINCT cihaz) d FROM kayit

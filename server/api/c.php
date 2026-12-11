@@ -18,8 +18,13 @@ if ((int)$s->fetchColumn() >= 30) bitir(429);
 // günlük modda (gun, soru, cihaz) tekil: ilk kayıt kalır, sonrakiler sessizce atılır
 $db->prepare('INSERT IGNORE INTO kayit (gun, soru, `mod`, anahtar, cevap, seviye, sure, cihaz, alindi) VALUES (?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())')
    ->execute([$k['gun'], $k['soru'], $k['mod'], $k['anahtar'], $k['cevap'], $k['seviye'], $k['sure'], $k['cihaz']]);
+// nadirlik oyu: cihazın bu sorudaki ilk doğru cevabı, tüm modlar (PRIMARY KEY soru+cihaz; sonrakiler sessizce atılır)
+if ($k['cevap'] !== '') {
+  $db->prepare('INSERT IGNORE INTO oy (soru, cihaz, cevap, alindi) VALUES (?, ?, ?, UTC_TIMESTAMP())')
+     ->execute([$k['soru'], $k['cihaz'], $k['cevap']]);
+}
 
-// shortcut: eski kayıt temizliği cron yerine ~her 500 kayıtta bir; trafik çok düşerse cPanel cron'a taşı
+// shortcut: eski ham kayıt temizliği (oy tablosuna dokunmaz) cron yerine ~her 500 kayıtta bir; trafik çok düşerse cPanel cron'a taşı
 if (random_int(1, 500) === 1) {
   $db->prepare('DELETE FROM kayit WHERE alindi < UTC_TIMESTAMP() - INTERVAL ? DAY')->execute([(int)ayar()['ham_kayit_gun']]);
 }

@@ -124,7 +124,8 @@ PACKS.forEach(function(pk, pi){ pk.sections.forEach(function(sec, si){ sec.bps =
   var bp = buildPrompt(p); bp.pack = pi; bp.sec = si; bp.qi = qi; bp.id = pk.id + ':' + si + ':' + qi; bp.kimlik = p.kimlik; PROMPTS.push(bp); return bp; }); }); });
 var PTS = [0,1,3,6,10], MET = [0,10,30,60,100];
 var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR'];
-var TIERI = ['SİS','YAPRAK','BÖĞÜRTLEN','MANTAR','ATEŞBÖCEĞİ'];
+/* seviye adları: content/nadirlik.json (adlar.seviye_0..4); build gömer */
+var TIERI = (/*@@ADLAR@@*/null).map(function(x){ return x.toLocaleUpperCase('tr-TR'); });
 var TIERC = ['#6b7a99','#c98a4a','#7f8cff','#ffd23f','#b6ff5a'];
 var TIEREMO = ['⬛','🍂','🫐','🍄','✨'];
 var RANKS = [[0,'Yolunu Kaybetmiş'],[10,'Patika Çaylağı'],[20,'İz Sürücü'],[30,'Orman Gezgini'],[40,'Gece Bekçisi'],[50,'Kurnaz Tilki'],[60,'Orman Ruhu']];
@@ -149,6 +150,16 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){
  * Gönderim yalnızca sayfa UC ile aynı alan adındayken (tilkigame.com) ve oyuncu VERİ PAYLAŞIMI'nı kapatmadıysa olur. */
 var UC = ''; /* toplama ucu, ör. https://tilkigame.com/api */
 function ucOn(){ try { return !!UC && location.hostname === new URL(UC).hostname; } catch(e){ return false; } }
+/* Güncel seviyeler: sunucunun gece işi (server/api/gece.php) seviye.json yazar; yalnızca UC ile aynı alan adında okunur.
+ * Biçim: {gun, sorular:{kimlik:{cevapAnahtari:seviye}}}. Okunamazsa içerik dosyalarındaki seviyeler kalır. Kilitli (1!) cevaba dokunulmaz. */
+function seviyeYukle(){
+  if(!ucOn() || !window.fetch) return;
+  fetch(UC + '/seviye.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var sq = d && d.sorular; if(!sq || typeof sq !== 'object') return;
+    PROMPTS.forEach(function(bp){ var q = sq[bp.kimlik]; if(q) bp.entries.forEach(function(e){ var t = q[nKey(e.name)]; if(!e.kilit && t >= 1 && t <= 4 && t === (t | 0)) e.tier = t; }); });
+  }).catch(function(){});
+}
+seviyeYukle();
 function cihaz(){
   if(!/^[0-9a-f]{32}$/.test(S.cihaz || '')){ var b = new Uint8Array(16); crypto.getRandomValues(b); S.cihaz = Array.prototype.map.call(b, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join(''); save(); }
   return S.cihaz;

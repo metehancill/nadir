@@ -1,5 +1,6 @@
 """Cevap toplama: UC boşken ya da sayfa başka alan adındayken hiç kayıt gitmez;
 tilkigame.com'da her soru sonunda tek kayıt gider; VERİ PAYLAŞIMI kapalıyken gitmez.
+Nadirlik: seviye.json yalnızca tilkigame.com'da okunur ve cevap seviyesini değiştirir.
 Ağa çıkılmaz: sayfa route ile sunulur, navigator.sendBeacon sahte işlevle yakalanır."""
 import os, sys, json, glob, re, pathlib
 from playwright.sync_api import sync_playwright
@@ -13,6 +14,9 @@ Q = {}
 for f in glob.glob(os.path.join(ROOT, 'content', 'packs', '*.json')):
     for s in json.load(open(f, encoding='utf-8-sig'))['sections']:
         for p in s['prompts']: Q[p['q']] = (p['kimlik'], p['a'][0].split(':', 1)[1].split('|')[0])
+# sahte seviye.json: kilitsiz her cevap 4 (çok nadir)
+CEVAPLAR = json.loads(pathlib.Path(ROOT, 'dist', 'api', 'cevaplar.json').read_text(encoding='utf-8'))
+SEVIYE = json.dumps({'gun': '2027-01-01', 'sorular': {k: {c: 4 for c, (t, kilit) in v.items() if not kilit} for k, v in CEVAPLAR.items()}})
 SPY = "window.__rec=[]; navigator.sendBeacon=function(u,d){ window.__rec.push({u:u,d:JSON.parse(d)}); return true; };"
 errs = []; fails = []
 def ok(c, m):
@@ -23,8 +27,11 @@ def page(b, url, html):
     pg = b.new_page(viewport={'width': 420, 'height': 900})
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.add_init_script(SPY)
+    pg.istek = []
+    pg.on('request', lambda r: pg.istek.append(r.url) if 'seviye.json' in r.url else None)
     if html is not None:
         pg.route(re.compile(r'^https://(tilkigame\.com|metehancill\.github\.io)/'), lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=html))
+        pg.route(re.compile(r'/api/seviye\.json$'), lambda r: r.fulfill(status=200, content_type='application/json', body=SEVIYE))
     pg.goto(url); pg.wait_for_timeout(400)
     return pg
 
@@ -49,6 +56,7 @@ with sync_playwright() as p:
     pg = page(b, 'https://metehancill.github.io/tilki/', HTML_UC)
     pg.click('#dGo'); pg.wait_for_selector('.qtxt'); answer(pg, 'zzzqqq')
     ok(recs(pg) == [], 'başka alan adı: kayıt gönderilmez')
+    ok(pg.istek == [], 'başka alan adı: seviye.json okunmaz')
     pg.close()
     # 3) tilkigame.com: her soru sonunda tek kayıt
     pg = page(b, 'https://tilkigame.com/', HTML_UC)
@@ -61,6 +69,9 @@ with sync_playwright() as p:
     d = r[0]['d'] if r else {}
     ok(sorted(d) == sorted(['v', 'gun', 'soru', 'mod', 'anahtar', 'cevap', 'seviye', 'sure', 'cihaz']), 'kayıt alanları: ' + str(sorted(d)))
     ok(d.get('soru') == kim and d.get('mod') == 'gunluk' and d.get('v') == 1, f'soru kimliği ve mod ({d.get("soru")}, {d.get("mod")})')
+    ok(pg.istek == ['https://tilkigame.com/api/seviye.json'], 'seviye.json bir kez okunur')
+    kilitli = CEVAPLAR[kim].get(d.get('cevap'), [0, 0])[1]
+    ok(d.get('seviye') == (CEVAPLAR[kim][d.get('cevap')][0] if kilitli else 4), f'seviye.json seviyeyi değiştirir (kilitli değilse 4): {d.get("seviye")}')
     ok(d.get('cevap') and d.get('seviye', 0) >= 1 and re.fullmatch(r'[a-z0-9]+', d.get('anahtar', '')), f'cevap/seviye/anahtar ({d.get("cevap")}, {d.get("seviye")})')
     ok(re.fullmatch(r'[0-9a-f]{32}', d.get('cihaz', '')) is not None and 0 <= d.get('sure', -1) <= 600, 'cihaz kimliği ve süre')
     answer(pg, '')
