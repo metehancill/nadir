@@ -45,14 +45,14 @@ function buildPrompt(p) {
     }
     e.keys = [e.name].concat(e.aliases, e.auto).map(nKey).filter(Boolean);
   });
-  return { q: p.q, names: !!p.names, entries: entries };
+  return { q: p.q, names: !!p.names, exact: !!p.exact, entries: entries };
 }
 function matchAnswer(bp, input) {
   var k = nKey(input);
   if (!k) return null;
   var i, j, e;
   for (i = 0; i < bp.entries.length; i++) { e = bp.entries[i]; if (e.keys.indexOf(k) >= 0) return { entry: e, fuzzy: false }; }
-  if (k.length < 5) return null;
+  if (bp.exact || k.length < 5) return null; // exact: kelime sorusu, yazım hatası başka geçerli kelimeye dönüşmesin
   var best = null, bestD = 99, tie = false;
   for (i = 0; i < bp.entries.length; i++) {
     e = bp.entries[i];

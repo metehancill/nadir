@@ -18,7 +18,7 @@ with sync_playwright() as p:
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.clock.install()
     pg.goto(pathlib.Path(ROOT, 'dist', 'index.html').as_uri())
-    pg.evaluate("location.hash='paket-futbol'"); pg.clock.run_for(300)
+    pg.evaluate("location.hash='paket-genel'"); pg.clock.run_for(300)
     pg.click('[data-sec="0"]'); pg.clock.run_for(300)
 
     def hue():
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.click('#next'); pg.clock.run_for(100)
     check('sonraki soruda yine okuma payı (3-2-1) ile başlar', pg.get_attribute('#tf', 'class') == 'rd' and pg.inner_text('#ts').strip() in ('3', '2'), pg.inner_text('#ts'))
     pg.clock.run_for(100)
-    pg.fill('#ans', 'HAKAN ŞÜKÜR'); pg.press('#ans', 'Enter'); pg.clock.run_for(100)   # bölüm 0, soru 2: yaygın cevap
+    pg.fill('#ans', 'ANKARA'); pg.press('#ans', 'Enter'); pg.clock.run_for(100)   # bölüm 0, soru 2: yaygın cevap
     check('yaygın cevapta tilki yürür', 'b-walk' in pg.get_attribute('#buddy', 'class'), pg.get_attribute('#buddy', 'class'))
     pg.clock.run_for(1500)
     pg.click('#next'); pg.clock.run_for(100)

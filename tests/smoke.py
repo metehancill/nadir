@@ -33,9 +33,12 @@ with sync_playwright() as p:
     if not pg.query_selector('#more'): errs.append(('sonuc','SINIRSIZ OYNA düğmesi yok'))
     if pg.evaluate('document.documentElement.scrollWidth')>420: errs.append(('sonuc','yatay kaydırma var'))
     # navigation
-    for h in ['paketler','paket-futbol','paket-mavi-ekran','arsiv','gunluk','sss','ayarlar']:
+    for h in ['paketler','paket-genel','arsiv','gunluk','sss','ayarlar']:
         pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(150)
-    pg.evaluate("location.hash='paket-futbol'"); pg.wait_for_timeout(150)
+    # tek aktif paket: genel
+    pg.evaluate("location.hash='paketler'"); pg.wait_for_timeout(150)
+    if pg.locator('[data-pack]').count()!=1 or pg.get_attribute('[data-pack]','data-pack')!='genel': errs.append(('paketler','tek aktif paket genel olmalı'))
+    pg.evaluate("location.hash='paket-genel'"); pg.wait_for_timeout(150)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_pack.png'))
     pg.click('[data-sec="1"]'); pg.wait_for_timeout(200)
     print('PACK Q:',pg.inner_text('.qtxt'))

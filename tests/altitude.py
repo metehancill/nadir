@@ -20,7 +20,7 @@ with sync_playwright() as p:
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
         pg.clock.install()
         pg.goto(pathlib.Path(ROOT, 'dist', 'index.html').as_uri())
-        pg.evaluate("location.hash='paket-futbol'"); pg.clock.run_for(300)
+        pg.evaluate("location.hash='paket-genel'"); pg.clock.run_for(300)
         pg.click('[data-sec="0"]'); pg.wait_for_selector('#rkm'); pg.clock.run_for(300)
         check(tag + ': ilk soruda ipucu cümlesi', pg.locator('.tip').count() == 1 and 'NADİR' in pg.inner_text('.tip b'))
         check(tag + ': rakım ölçer var, 0 m', pg.locator('#rkm').count() == 1 and pg.inner_text('#hDist').startswith('0'))
@@ -28,7 +28,7 @@ with sync_playwright() as p:
         check(tag + ': bölge GECE', pg.inner_text('#hZone').strip() == 'GECE')
         box = pg.locator('#rkm').bounding_box()
         check(tag + ': ölçer ekran içinde', box and box['x'] >= 0 and box['x'] + box['width'] <= vw + 1, str(box))
-        pg.fill('#ans', 'orduspor'); pg.press('#ans', 'Enter'); pg.clock.run_for(2500)   # bölüm 0, soru 1: çok nadir cevap, +100 m
+        pg.fill('#ans', 'fransa'); pg.press('#ans', 'Enter'); pg.clock.run_for(2500)   # bölüm 0, soru 1: çok nadir cevap, +100 m
         check(tag + ': rakım 100 m', pg.inner_text('#hDist').strip() == '100 m', pg.inner_text('#hDist'))
         check(tag + ': ölçer 100/450', abs(frac(pg) - 100 / 450) < .01, str(frac(pg)))
         pg.clock.run_for(600); pg.click('#next'); pg.clock.run_for(2500)

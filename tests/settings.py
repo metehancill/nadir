@@ -28,27 +28,27 @@ with sync_playwright() as p:
     w1=pg.evaluate("document.getElementById('stageCv').width")
     ok(w1<w0, f'düşük güçte tuval daha küçük ({w0} > {w1})')
     ok(pg.evaluate("getComputedStyle(document.querySelector('.b-sleep img')).animationName")!='none', 'düşük güçte tilki animasyonu açık')
-    # cevap düzeltme: 'rovesta' (futbol paketi, bölüm 1, soru 3) bulanık eşleşir
+    # cevap düzeltme: 'endonezia' (genel paketi, bölüm 1, soru 3: Endonezya) bulanık eşleşir
     def q3(typ):
-        pg.evaluate("location.hash='paket-futbol'"); pg.wait_for_timeout(200)
+        pg.evaluate("location.hash='paket-genel'"); pg.wait_for_timeout(200)
         pg.click('[data-sec="0"]'); pg.wait_for_timeout(300)
-        for a in ['FENERBAHCE','HAKAN SUKUR']:
+        for a in ['ARJANTIN','ANKARA']:
             pg.fill('#ans',a); pg.press('#ans','Enter'); pg.wait_for_timeout(120); pg.click('#next'); pg.wait_for_timeout(100)
         pg.fill('#ans',typ); pg.press('#ans','Enter'); pg.wait_for_timeout(150)
-    q3('rovesta')
+    q3('endonezia')
     ok(pg.query_selector('#fyes') is not None, 'bulanık cevapta onay sorusu çıkar')
     ok(pg.query_selector('.rbadge') is None, 'onaydan önce puanlanmaz')
     pg.click('#fno'); pg.wait_for_timeout(100)
-    ok(pg.input_value('#ans')=='rovesta', 'HAYIR: cevap kutusu korunur (temizleme kapalı)')
+    ok(pg.input_value('#ans')=='endonezia', 'HAYIR: cevap kutusu korunur (temizleme kapalı)')
     pg.press('#ans','Enter'); pg.wait_for_timeout(100); pg.click('#fyes'); pg.wait_for_timeout(150)
     ok(pg.query_selector('.rbadge') is not None, 'EVET: cevap puanlanır')
     # temizleme açıkken HAYIR kutuyu boşaltır
     pg.click('#menuBtn'); pg.click('[data-opt="clr"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
-    q3('rovesta'); pg.click('#fno'); pg.wait_for_timeout(100)
+    q3('endonezia'); pg.click('#fno'); pg.wait_for_timeout(100)
     ok(pg.input_value('#ans')=='', 'HAYIR + temizle açık: kutu boş')
     # düzeltme kapalıyken hemen puanlanır
     pg.click('#menuBtn'); pg.click('[data-opt="fix"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
-    q3('rovesta')
+    q3('endonezia')
     ok(pg.query_selector('#fyes') is None and pg.query_selector('.rbadge') is not None, 'düzeltme kapalı: onay sorulmaz, hemen puanlanır')
     # paylaşım bağlantısı
     pg.click('#menuBtn'); pg.click('[data-opt="link"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)

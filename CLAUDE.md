@@ -61,6 +61,9 @@ Cevap biçimi: `"seviye:Görünen Ad|takma ad|takma ad"`. Seviye: 1 yaygın, 2 t
 - Bir soruda en az ~8 cevap ve en az bir 1. seviye olsun; doğrulayıcı uyarır.
 - Yeni soru ya da bölüm eklemek, soruların ya da `content/packs.json`'daki paketlerin sırasını değiştirmek günlük soru seçimini kaydırır; `tests/daily.js` bunu yakalar. Bilinçli yap: `node tests/daily.js --write` ve PR açıklamasına yaz. Var olan sorunun cevaplarını değiştirmek seçimi kaydırmaz.
 - Bir içerik işi yalnızca kendi paket dosyasına (`content/packs/<id>.json`) dokunsun; böylece paket branch'leri çakışmaz.
+- `genel` (GENEL KÜLTÜR) paketi Krillion veri setinden (CC BY 4.0) türetilmiştir; atıf `content/KAYNAKLAR.md`'dedir, koru. Yeni sorular aynı yöntemle eklenir: İngilizce soruyu birebir çevirme, Türkçeye uyarla, her cevabı doğrula, seviyeleri 1-4'e eşle.
+- Kelime sorusu ("sonu -lık ile biten kelime" gibi) için soruya `"exact": true` ekle: bulanık eşleşme kapanır, yazım hatası başka geçerli kelimeye dönüşmez. `genel` paketinin son bölümü "Dil ve Niş Sorular" böyle sorulardır; günlükte diğer sorularla karışık gelir, ayrı bir kategori yoktur.
+- Günlük havuzda 4'ten az paket varsa "pakette en çok 2 soru" sınırı kalkar (`CAP`, `src/template.html`).
 - Yeni paket: `id` ASCII ve tireli olsun (`#paket-<id>` rotası olur); dosyası `content/packs/<id>.json`, id'si `content/packs.json` listesinin sonuna; paket ikonu için `ICON` haritasına eşleşen anahtar ekle (`src/template.html`, `packIcon`), yoksa top ikonu görünür.
 
 Her içerik değişikliğinden sonra: `npm run validate`. Hata 0 olmalı; uyarıları oku (çok yakın anahtarlar bulanık eşleşmeyi belirsiz yapabilir, kimse yanlış cevaba eşlenmez ama bulanık eşleşme çalışmaz).

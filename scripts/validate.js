@@ -46,7 +46,7 @@ data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEac
   // bulanık eşleşme belirsizliği: farklı cevapların anahtarları birbirine çok yakın mı
   const flat = [];
   bp.entries.forEach(e => e.keys.forEach(k => flat.push([k, e])));
-  for (let i = 0; i < flat.length; i++) for (let j = i + 1; j < flat.length; j++) {
+  if (!bp.exact) for (let i = 0; i < flat.length; i++) for (let j = i + 1; j < flat.length; j++) {
     const [a, ea] = flat[i], [b, eb] = flat[j];
     if (ea === eb) continue;
     const tol = Math.max(M.nTol(a.length), M.nTol(b.length));
