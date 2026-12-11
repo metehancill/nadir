@@ -27,7 +27,7 @@ function countUp(el, from, to, suf){
 /* yol sayısı, bölge adı ve alttaki yol ölçeri */
 function setYol(v){
   var hd = $('hDist'), hz = $('hZone'), r = $('rkm');
-  if(hd) hd.textContent = Math.round(v) + ' m'; if(hz) hz.textContent = altZone(v); if(r) r.style.setProperty('--a', altFrac(v));
+  if(hd) hd.textContent = Math.round(v) + ' m'; if(hz) hz.textContent = Stage.zone() || altZone(v); if(r) r.style.setProperty('--a', altFrac(v));
 }
 /* tilki yürürken (G.trav) yol, tilkiyle aynı sürede artar; yeni soru ekranı yürüyüş ortasında çizilse de kaldığı yerden sürer */
 function trav(){
@@ -61,8 +61,8 @@ VIEWS.oyun = function(){
   var review = G.phase === 'review', t = totals(G.ans), prev = review ? totals(G.ans.slice(0, -1)) : t;
   var already = review && G.walked === G.i, ra = review ? G.ans[G.i] : null, yol = review ? prev.depth : t.depth;
   Stage.show(); document.body.classList.add('qview');
-  if(!G.trk){ G.trk = true; Stage.reset(); }
-  Stage.setAlt(yol, 0);
+  if(!G.trk){ G.trk = true; Stage.reset(); Stage.tema(PACKS[G.prompts[0].pack].id); }
+  Stage.setAlt(yol, 0); Stage.era(G.i, 0);
   if(!review && G.dlFor !== G.i){ G.dlFor = G.i; G.rd = Date.now() + READSEC * 1000; G.dl = G.rd + QSEC * 1000; }
   var pips = '';
   for(var i = 0; i < 7; i++){ var pa = G.ans[i]; pips += '<span class="pip" style="background:' + (pa ? TIERC[pa.tier] : (i === G.i ? '#fff' : 'transparent')) + '"></span>'; }
@@ -108,7 +108,7 @@ VIEWS.oyun = function(){
   '.rkm-k{position:absolute;top:-4px;bottom:-4px;width:3px;left:calc(var(--a) * 100% - 1px);background:#fff}' +
   '</style>';
   h += '<div class="game"><div class="gin"><div class="hud">' +
-    '<div class="hp"><span class="hl">YOL</span><b id="hDist">' + yol + ' m</b><span class="hz" id="hZone">' + altZone(yol) + '</span></div>' +
+    '<div class="hp"><span class="hl">YOL</span><b id="hDist">' + yol + ' m</b><span class="hz" id="hZone">' + (Stage.zone() || altZone(yol)) + '</span></div>' +
     '<div class="hc"><div class="pips" aria-label="Soru ' + (G.i + 1) + ' / 7">' + pips + '</div><div class="hs">SORU ' + (G.i + 1) + ' / 7</div></div>' +
     '<div class="hp r"><span class="hl">PUAN</span><b id="hScore">' + (review && !already ? prev.score : t.score) + '</b></div></div>' +
     '<div class="gsub"><button id="quit">&lt; ÇIK</button><span>' + esc(G.title) + ' · <span class="dl">' + esc(G.sub) + '</span><span class="dsh">' + esc(G.date ? shortDate(G.date) : G.sub) + '</span></span>' + '</div></div>';
@@ -169,7 +169,7 @@ VIEWS.oyun = function(){
     nx.addEventListener('click', function(){
       sfxClick(); nx.disabled = true;
       var dur = Stage.travel(ra.tier);
-      my.trav = {a:prev.depth, b:t.depth, t0:performance.now(), dur:dur}; Stage.setAlt(t.depth, dur);
+      my.trav = {a:prev.depth, b:t.depth, t0:performance.now(), dur:dur}; Stage.setAlt(t.depth, dur); if(my.i < 6) Stage.era(my.i + 1, dur);
       if(my.i === 6){ trav(); setTimeout(function(){ if(G === my) finishGame(); }, dur * 1000 + 500); return; }
       my.i++; my.phase = 'ask'; render();
     });
