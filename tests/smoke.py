@@ -37,7 +37,7 @@ with sync_playwright() as p:
         pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(150)
     # tek aktif paket: genel
     pg.evaluate("location.hash='paketler'"); pg.wait_for_timeout(150)
-    if pg.locator('[data-pack]').count()!=1 or pg.get_attribute('[data-pack]','data-pack')!='genel': errs.append(('paketler','tek aktif paket genel olmalı'))
+    if pg.locator('[data-pack]').count()!=0: errs.append(('paketler','genel paketi FARKLI PATİKALAR listesinde görünmemeli'))
     pg.evaluate("location.hash='paket-genel'"); pg.wait_for_timeout(150)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_pack.png'))
     pg.click('[data-sec="1"]'); pg.wait_for_timeout(200)

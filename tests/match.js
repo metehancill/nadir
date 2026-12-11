@@ -32,3 +32,12 @@ assert.ok(rp && rp.fuzzy && rp.entry.name === 'Keops Piramidi', 'yer değiştirm
 assert.ok(M.matchAnswer(harika, 'tac mahal') && M.matchAnswer(harika, 'taj mhal').fuzzy, 'eksik harf düzeltilir');
 assert.strictEqual(M.matchAnswer(harika, 'piramiiit'), null, 'iki hata fazla (kısa anahtarlarda toleransı aşar)');
 console.log('yazım düzeltme: tamam');
+
+/* 5 harfli kelimede de 1 hata affedilir: "noıhut" -> "Nohut" (ı/i fark etmez, fazladan harf tek hata) */
+const bakla = M.buildPrompt({ q: 'x', a: ['1:Nohut', '1:Mercimek', '1:Fasulye', '2:Bakla', '2:Bezelye'] });
+['noıhut', 'nohıt', 'nohutt', 'noihut'].forEach(function (t) {
+  const r = M.matchAnswer(bakla, t);
+  assert.ok(r && r.fuzzy && r.entry.name === 'Nohut', t + ' -> Nohut');
+});
+assert.strictEqual(M.matchAnswer(bakla, 'bkla'), null, '4 harfli kelimede yazım hatası affedilmez');
+console.log('5 harf toleransı: tamam');

@@ -29,6 +29,7 @@ var STYLE_COMMON = '<style>' +
 function packCards(){
   var h = '<div class="pgrid">';
   PACKS.forEach(function(pk, pi){
+    if(pk.gizli) return;   /* gizli paket listede görünmez; soruları günlük/sınırsız havuzda gelir, #paket-<id> ile yine açılır */
     var n = 0; pk.sections.forEach(function(s){ n += s.prompts.length; });
     h += '<article class="pcard" style="--c:' + pk.color + '"><div class="pic">' + packIcon(pk.id, pk.color, 5) + '</div>' +
       '<div class="ptxt"><div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
