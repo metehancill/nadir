@@ -121,10 +121,11 @@ body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6
 var DATA = JSON.parse(document.getElementById('data').textContent);
 var PROMPTS = [], PACKS = DATA.packs;
 PACKS.forEach(function(pk, pi){ pk.sections.forEach(function(sec, si){ sec.bps = sec.prompts.map(function(p, qi){
-  var bp = buildPrompt(p); bp.pack = pi; bp.sec = si; bp.qi = qi; bp.id = pk.id + ':' + si + ':' + qi; PROMPTS.push(bp); return bp; }); }); });
+  var bp = buildPrompt(p); bp.pack = pi; bp.sec = si; bp.qi = qi; bp.id = pk.id + ':' + si + ':' + qi; bp.kimlik = p.kimlik; PROMPTS.push(bp); return bp; }); }); });
 var PTS = [0,1,3,6,10], MET = [0,10,30,60,100];
 var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR'];
-var TIERI = ['SİS','YAPRAK','BÖĞÜRTLEN','MANTAR','ATEŞBÖCEĞİ'];
+/* seviye adları: content/nadirlik.json (adlar.seviye_0..4); build gömer */
+var TIERI = (/*@@ADLAR@@*/null).map(function(x){ return x.toLocaleUpperCase('tr-TR'); });
 var TIERC = ['#8a97b5','#c98a4a','#7f8cff','#ffd23f','#b6ff5a'];
 var TIEREMO = ['⬛','🍂','🫐','🍄','✨'];
 var RANKS = [[0,'Yolunu Kaybetmiş'],[10,'Patika Çaylağı'],[20,'İz Sürücü'],[30,'Orman Gezgini'],[40,'Gece Bekçisi'],[50,'Kurnaz Tilki'],[60,'Orman Ruhu']];
@@ -137,12 +138,42 @@ var app = $('app');
 
 /* ---------- depolama ---------- */
 var KEY = 'nadir.v1';
-var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, opt: {} };
-var OPT0 = { low: false, fix: true, clr: false, link: false };
+var S = { sound: true, daily: {}, best: {}, games: [], found: {}, nGames: 0, opt: {}, cihaz: '' };
+var OPT0 = { low: false, fix: true, clr: false, link: false, veri: true };
 try { var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o && typeof o === 'object'){ for(var k in S) if(o[k] !== undefined) S[k] = o[k]; } } } catch(e){}
 if(!S.opt || typeof S.opt !== 'object') S.opt = {};
 for(var ok in OPT0) if(typeof S.opt[ok] !== 'boolean') S.opt[ok] = OPT0[ok];
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- cevap toplama (gerçek nadirlik) ----------
+ * UC boşken hiç istek gitmez. Hukuk (KVKK) onayı alınmadan doldurma. Sunucu: server/ (Turhost PHP + MySQL).
+ * Gönderim yalnızca sayfa UC ile aynı alan adındayken (tilkigame.com) ve oyuncu VERİ PAYLAŞIMI'nı kapatmadıysa olur. */
+var UC = ''; /* toplama ucu, ör. https://tilkigame.com/api */
+function ucOn(){ try { return !!UC && location.hostname === new URL(UC).hostname; } catch(e){ return false; } }
+/* Güncel seviyeler: sunucunun gece işi (server/api/gece.php) seviye.json yazar; yalnızca UC ile aynı alan adında okunur.
+ * Biçim: {gun, sorular:{kimlik:{cevapAnahtari:seviye}}}. Okunamazsa içerik dosyalarındaki seviyeler kalır. Kilitli (1!) cevaba dokunulmaz. */
+var SEVGUN = ''; /* okunan seviye.json'un günü; bugünün günlük patikası başlarken eskiyse yeniden okunur */
+function seviyeYukle(){
+  if(!ucOn() || !window.fetch) return;
+  fetch(UC + '/seviye.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    var sq = d && d.sorular; if(!sq || typeof sq !== 'object') return;
+    SEVGUN = String(d.gun || '');
+    PROMPTS.forEach(function(bp){ var q = sq[bp.kimlik] || {}; bp.entries.forEach(function(e){
+      if(e.t0 === undefined) e.t0 = e.tier; /* içerik seviyesi */
+      var t = q[nKey(e.name)]; e.tier = !e.kilit && t >= 1 && t <= 4 && t === (t | 0) ? t : e.t0; }); });
+  }).catch(function(){});
+}
+seviyeYukle();
+function cihaz(){
+  if(!/^[0-9a-f]{32}$/.test(S.cihaz || '')){ var b = new Uint8Array(16); crypto.getRandomValues(b); S.cihaz = Array.prototype.map.call(b, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join(''); save(); }
+  return S.cihaz;
+}
+function sendRecord(bp, input, entry, sec){
+  if(!ucOn() || !S.opt.veri || !bp.kimlik || !navigator.sendBeacon) return;
+  var md = G.mode === 'gunluk' ? (G.date === istDate() ? 'gunluk' : 'arsiv') : G.mode;
+  var rec = { v:1, gun:G.date || istDate(), soru:bp.kimlik, mod:md, anahtar:nKey(input).slice(0, 60), cevap:entry ? nKey(entry.name) : '', seviye:entry ? entry.tier : 0, sure:Math.round(Math.min(600, Math.max(0, sec)) * 10) / 10, cihaz:cihaz() };
+  try { navigator.sendBeacon(UC + '/c', JSON.stringify(rec)); } catch(e){}
+}
 
 /* ---------- ses ---------- */
 var AC = null;
@@ -211,7 +242,7 @@ function untilMidnight(){
 
 /* ---------- oyun durumu ---------- */
 var G = null;
-function startGame(o){ G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
+function startGame(o){ if(o.mode === 'gunluk' && o.date === istDate() && SEVGUN !== o.date) seviyeYukle(); G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
 function totals(ans){ var s = 0, m = 0; ans.forEach(function(a){ s += a.pts; m += a.m; }); return {score:s, depth:m}; }
 
 /* ---------- görünümler ---------- */
@@ -392,11 +423,11 @@ VIEWS.sss = function(){
 /* kayıtlar (menüdeki "Kayıtları sil") */
 VIEWS.ayarlar = function(){
   app.innerHTML = STYLE_COMMON + '<section class="sec"><h2>KAYITLAR</h2><div class="card" style="display:grid;gap:16px">' +
-    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü ve en iyi puanlarını bu tarayıcıdan siler. Ayarların korunur.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
+    '<div><p class="muted" style="margin:0 0 10px">Tüm sonuçlarını, günlüğünü, en iyi puanlarını ve anonim cihaz kimliğini bu tarayıcıdan siler. Ayarların korunur.</p><button class="pbtn alt" id="wipe">KAYITLARI SİL</button></div></div></section>';
   var armed = false;
   $('wipe').addEventListener('click', function(){
     if(!armed){ armed = true; $('wipe').textContent = 'EMİN MİSİN? TEKRAR BAS'; $('wipe').style.borderColor = 'var(--red)'; return; }
-    S.daily = {}; S.best = {}; S.games = []; S.found = {}; S.nGames = 0; save(); $('wipe').textContent = 'SİLİNDİ'; armed = false;
+    S.daily = {}; S.best = {}; S.games = []; S.found = {}; S.nGames = 0; S.cihaz = ''; save(); $('wipe').textContent = 'SİLİNDİ'; armed = false;
   });
 };
 
@@ -603,6 +634,7 @@ function submitAnswer(txt, timed, force){
   clearInterval(TM);
   var tier = r ? r.entry.tier : 0;
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
+  sendRecord(bp, txt, r ? r.entry : null, QSEC - (G.dl - Date.now()) / 1000);
   G.phase = 'review'; sfxTier(tier); render();
 }
 function finishGame(){
@@ -616,21 +648,72 @@ function finishGame(){
   G.ans.forEach(function(a, i){ if(a.tier >= 3){ var k = G.prompts[i].id; S.found[k] = S.found[k] || []; if(S.found[k].indexOf(a.name) < 0) S.found[k].push(a.name); } });
   save(); G.phase = 'done'; G.fresh = true; G.firstDaily = firstDaily; render();
 }
+/* Üst üste oynanan günlük patika sayısı: bugünden (oynanmadıysa dünden) geriye */
+function seri(){
+  var p = istDate().split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2])), n = 0;
+  function ds(){ return d.toISOString().slice(0, 10); }
+  if(!S.daily[ds()]) d.setUTCDate(d.getUTCDate() - 1);
+  while(S.daily[ds()]){ n++; d.setUTCDate(d.getUTCDate() - 1); }
+  return n;
+}
+/* Oyun sonu patika haritası: 7 cevabın basamak basamak tırmanışı, rakım bölgeleri (stage.js ALT_NAMES) çizgi olarak */
+function pathMap(ans){
+  /* çizim ekranın gerçek genişliğinde (1:1), yazılar her ekranda aynı boyda kalsın */
+  var W = Math.max(280, Math.min(820, app.clientWidth - 72)), H = W < 500 ? 170 : 220, L = 74, R = 28, T = 46, B = 26, cum = 0, pts = [[0, 0]];
+  ans.forEach(function(a){ cum += a.m; pts.push([pts.length, cum]); });
+  var top = Math.max(ALT_TOP, cum), step = (W - L - R) / ans.length;
+  function X(i){ return Math.round(L + i * step); }
+  function Y(m){ return Math.round(H - B - m / top * (H - T - B)); }
+  var g = '<svg class="pmap" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" shape-rendering="crispEdges" role="img" aria-label="Tırmanış: ' +
+    ans.map(function(a, i){ return (i + 1) + '. soru ' + TIERI[a.tier] + ' +' + a.m + ' m'; }).join(', ') + '">';
+  ALT_NAMES.forEach(function(nm, i){ var y = Y(ALT_TOP / 3 * i);
+    g += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '" stroke="#1d4532" stroke-width="2" stroke-dasharray="6 6"/>' +
+      '<text x="' + (L - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + nm + '</text>'; });
+  var d = 'M' + X(0) + ' ' + Y(0);
+  for(var i = 1; i < pts.length; i++) d += ' H' + X(i) + ' V' + Y(pts[i][1]);
+  g += '<path d="' + d + '" fill="none" stroke="#ff8a3d" stroke-width="4"/>';
+  ans.forEach(function(a, i){ var x = X(i + 1), y = Y(pts[i + 1][1]);
+    g += '<rect x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16" fill="' + TIERC[a.tier] + '" stroke="#000" stroke-width="3"><title>' + (i + 1) + '. soru: ' + TIERI[a.tier] + '</title></rect>' +
+      '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle">' + (i + 1) + '</text>'; });
+  var fx = X(ans.length), fy = Y(cum);
+  return g + '<image href="' + ICON_URL + '" x="' + (fx - 16) + '" y="' + (fy - 44) + '" width="32" height="32"/></svg>';
+}
 function renderResult(){
   var t = totals(G.ans), tiers = G.ans.map(function(a){ return a.tier; });
   Stage.show(); Stage.setAlt(t.depth, 0);
   var share = 'TİLKİ · ' + G.title.replace('GÜNLÜK PATİKA','Günlük').replace('ESKİ PATİKA','Eski patika') + ' · ' + (G.date ? fmtDate(G.date, false) : G.sub) + '\n' + tiers.map(function(x){ return TIEREMO[x]; }).join('') + '\n' + t.depth + ' m rakım · ' + t.score + ' puan · ' + rankOf(t.score) + (S.opt.link ? '\nhttps://metehancill.github.io/tilki/' : '');
-  var h = STYLE_COMMON + '<style>.resw{margin-top:34vh}.big{display:flex;gap:16px;align-items:center;margin-bottom:16px}.big .n{font-family:var(--f-pix);font-size:26px;color:var(--yellow);line-height:1.4}.rk{font-family:var(--f-pix);font-size:12px;color:var(--acc);line-height:1.7}.rrow{display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--line);padding:10px 0}.rrow .sq{flex:none;width:18px;height:18px;margin-top:5px;border:2px solid #000}.rrow .q{color:var(--dim);font-size:20px}.rrow .a{font-size:24px}.shr{white-space:pre-wrap;background:#040a07;border:4px solid var(--line);padding:12px;margin:14px 0}</style>';
-  h += '<section class="sec resw"><p class="crumb">' + (G.stored ? '<button id="back">&lt; GERİ</button>' : 'PATİKA TAMAMLANDI') + '</p>';
-  h += '<div class="card"><div class="big"><div><img class="ico" src="' + ICON_URL + '" width="84" height="84" alt=""></div><div><div class="n">' + t.depth + ' m</div><div class="rk">RAKIM · ' + altZone(t.depth) + '<br>' + t.score + ' / 70 PUAN<br>' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div></div></div>';
-  h += '<div class="tag muted">' + esc(G.title) + ' · ' + esc(G.sub) + '</div>';
+  var today = G.mode === 'gunluk' && !G.stored && G.date === istDate();
+  var best = null; G.ans.forEach(function(a){ if(a.tier >= 2 && (!best || a.tier > best.tier)) best = a; });
+  var h = STYLE_COMMON + '<style>.resw{margin-top:30vh}' +
+    '.rhead{display:flex;gap:14px;align-items:center;margin:4px 0 14px}.rhead img{flex:none;width:64px;height:64px}' +
+    '.card>.tag{line-height:1.8}.unv{font-family:var(--f-pix);font-size:20px;color:var(--acc);line-height:1.4;margin:6px 0 8px}' +
+    '.big{font-family:var(--f-pix);font-size:11px;line-height:1.9;color:var(--ink)}.big .n{color:var(--yellow);font-size:16px}' +
+    '.pmap{display:block;width:100%;height:auto;background:#040a07;border:4px solid var(--line);margin:0 0 14px}.pmap text{font-family:var(--f-pix);font-size:10px;fill:var(--dim)}' +
+    '.enn{border:4px solid;padding:10px 12px;margin:0 0 14px;font-size:22px}.enn .tag{display:block;margin-bottom:4px}' +
+    '.rrow{display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--line);padding:8px 0}.rrow .sq{flex:none;width:16px;height:16px;margin-top:5px;border:2px solid #000}.rrow .q{color:var(--dim);font-size:18px}.rrow .a{font-size:22px}' +
+    '.seri{display:flex;gap:10px 22px;flex-wrap:wrap;font-family:var(--f-pix);font-size:11px;line-height:1.8;color:var(--green);border-top:3px solid var(--line);padding:12px 0 0;margin-top:4px}.seri b{color:var(--yellow)}' +
+    '.shr{white-space:pre-wrap;background:#040a07;border:4px solid var(--line);padding:12px;margin:14px 0}' +
+    '.racts{display:flex;gap:12px;flex-wrap:wrap}.racts .pbtn{flex:1 1 150px}' +
+    '@media(max-width:520px){.unv{font-size:15px}.rhead img{width:48px;height:48px}}</style>';
+  h += '<section class="sec resw">' + (G.stored ? '<p class="crumb"><button id="back">&lt; GERİ</button></p>' : '');
+  h += '<div class="card"><div class="tag muted">' + (G.stored ? '' : 'PATİKA TAMAMLANDI · ') + esc(G.title) + ' · ' + esc(G.date ? fmtDate(G.date, false) : G.sub) + '</div>';
+  h += '<div class="rhead"><img src="' + ICON_URL + '" alt=""><div><div class="unv">' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div>' +
+    '<div class="big"><span class="n">' + t.depth + ' m</span> · ' + altZone(t.depth) + '<br>' + t.score + ' / 70 PUAN</div></div></div>';
+  h += pathMap(G.ans);
+  if(best) h += '<div class="enn" style="border-color:' + TIERC[best.tier] + '"><span class="tag" style="color:' + TIERC[best.tier] + '">EN NADİR İZİN · ' + TIERI[best.tier] + '</span>' + esc(best.name) + '</div>';
   G.ans.forEach(function(a, i){
-    h += '<div class="rrow"><span class="sq" style="background:' + TIERC[a.tier] + '"></span><div><div class="q">' + esc(G.prompts[i].q) + '</div><div class="a">' + (a.name ? esc(a.name) : (a.input ? esc(a.input) + ' <span class="muted">(listede yok)</span>' : '<span class="muted">pas</span>')) + ' <span class="muted">· ' + TIERN[a.tier].toLocaleLowerCase('tr-TR') + ' · ' + a.pts + ' puan</span></div></div></div>';
+    var r = a.name ? esc(a.name) + ' <span class="muted">· ' + TIERN[a.tier].toLocaleLowerCase('tr-TR') + ' · +' + a.pts + ' puan</span>'
+      : a.input ? esc(a.input) + ' <span class="muted">· listede yok</span>' : '<span class="muted">' + (a.timeout ? 'süre doldu' : 'pas') + '</span>';
+    h += '<div class="rrow"><span class="sq" style="background:' + TIERC[a.tier] + '" title="' + TIERI[a.tier] + '"></span><div><div class="q">' + esc(G.prompts[i].q) + '</div><div class="a">' + r + '</div></div></div>';
   });
-  h += '<div class="shr" id="shr">' + esc(share) + '</div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="pbtn" id="copy">SONUCU KOPYALA</button><button class="pbtn alt" id="again">' + (G.mode === 'sinirsiz' ? 'YENİ PATİKA' : 'ANA SAYFA') + '</button></div><p class="muted" id="cmsg" style="margin:10px 0 0"></p></div></section>';
+  if(today) h += '<div class="seri"><span>SERİ: <b>' + seri() + ' GÜN</b></span><span>SONRAKİ PATİKA: <b id="nxt">' + untilMidnight() + '</b></span></div>';
+  h += '<div class="shr" id="shr">' + esc(share) + '</div><div class="racts"><button class="pbtn" id="copy">SONUCU KOPYALA</button>' +
+    (today ? '<button class="pbtn alt" id="more">SINIRSIZ OYNA</button>' : '') +
+    '<button class="pbtn alt" id="again">' + (G.mode === 'sinirsiz' ? 'YENİ PATİKA' : 'ANA SAYFA') + '</button></div><p class="muted" id="cmsg" style="margin:10px 0 0"></p></div></section>';
   app.innerHTML = h;
   if(G.fresh){ G.fresh = false; sfxTier(t.score >= 30 ? 4 : t.score >= 15 ? 3 : 2); }
   if($('back')) $('back').addEventListener('click', function(){ var b = G.back; G = null; location.hash = b; });
+  if($('more')) $('more').addEventListener('click', function(){ sfxClick(); startUnlimited(); });
   $('again').addEventListener('click', function(){ sfxClick(); if(G.mode === 'sinirsiz'){ startUnlimited(); } else { var b = G.back; G = null; location.hash = b === 'oyun' ? 'ana' : b; } });
   $('copy').addEventListener('click', function(){
     var ok = false;
@@ -662,7 +745,7 @@ var OPTS = [
   ['fix', 'CEVAP DÜZELTME', 'Yazım hatalı cevabı puanlamadan önce sana gösterir. Kapalıyken hemen kabul edilir.'],
   ['clr', 'REDDEDİLEN GİRİŞİ TEMİZLE', 'Önerilen düzeltmeyi reddedince cevap kutusunu boşaltır.'],
   ['link', 'PAYLAŞIM BAĞLANTISI', 'Paylaştığın sonucun altına Tilki bağlantısı ekler.']
-];
+].concat(ucOn() ? [['veri', 'VERİ PAYLAŞIMI', 'Cevapların adsız olarak sayılır; gerçek nadirlik bundan hesaplanır. Ad, e-posta ya da konum gönderilmez.']] : []);
 function optOn(k){ return k === 'snd' ? S.sound : S.opt[k]; }
 function paintOpts(){
   $('optList').innerHTML = OPTS.map(function(o){ var on = optOn(o[0]); return '<div class="opt"><div><b>' + o[1] + '</b><small>' + o[2] + '</small></div><button class="sw' + (on ? ' on' : '') + '" data-opt="' + o[0] + '" role="switch" aria-checked="' + on + '" aria-label="' + o[1] + '">' + (on ? 'AÇIK' : 'KAPALI') + '</button></div>'; }).join('');
@@ -683,6 +766,7 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMe
 $('brand').addEventListener('click', function(){ if(location.hash.slice(1) === 'ana' || !location.hash) render(); else location.hash = 'ana'; });
 
 render();
+setInterval(function(){ var nx = $('nxt'); if(nx) nx.textContent = untilMidnight(); }, 30000);
 setInterval(function(){ if((location.hash.slice(1) || 'ana') === 'ana' && !$('ovl').classList.contains('on')){ var d = document.querySelector('.dmeta span:last-child'); if(d) d.textContent = 'yeni patikaya ' + untilMidnight(); } }, 30000);
 })();
 </script>

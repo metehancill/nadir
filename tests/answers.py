@@ -1,19 +1,21 @@
 """Cevap eşleştirme: futbol paketi, bölüm 1'in 7 sorusuna farklı yazımlarla cevap verir.
 Her cevap için beklenen ad ve seviye rozetini, sonuç ekranındaki toplam puanı doğrular."""
-import os, sys, pathlib
+import os, sys, json, pathlib
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 # CHROME=/yol/chrome ile sistem Chrome'u kullanılabilir; yoksa playwright'ın kendi Chromium'u
 LAUNCH = {'executable_path': os.environ['CHROME'], 'args': ['--no-sandbox']} if os.environ.get('CHROME') else {}
+# rozet adları content/nadirlik.json'dan (seviye_1 vb.); tr-TR büyük harf: i -> İ
+AD = {i: json.load(open(os.path.join(ROOT, 'content', 'nadirlik.json'), encoding='utf-8-sig'))['adlar'][f'seviye_{i}'].replace('i', 'İ').upper() for i in range(5)}
 # (yazılan, beklenen ad, beklenen rozet başlangıcı)
 CASES = [
-    ('FENERBAHCE', 'Fenerbahçe', 'YAPRAK'),
-    ('HAKAN ŞÜKÜR', 'Hakan Şükür', 'YAPRAK'),
-    ('rovesata', 'Röveşata', 'BÖĞÜRTLEN'),
-    ('Kaleci', 'Kaleci', 'YAPRAK'),
-    ('Sarı kart', 'Sarı kart', 'YAPRAK'),
-    ('CİMBOM', 'Cimbom', 'YAPRAK'),
-    ('ali sami yen', 'Ali Sami Yen', 'YAPRAK'),
+    ('FENERBAHCE', 'Fenerbahçe', AD[1]),
+    ('HAKAN ŞÜKÜR', 'Hakan Şükür', AD[1]),
+    ('rovesata', 'Röveşata', AD[2]),
+    ('Kaleci', 'Kaleci', AD[1]),
+    ('Sarı kart', 'Sarı kart', AD[1]),
+    ('CİMBOM', 'Cimbom', AD[1]),
+    ('ali sami yen', 'Ali Sami Yen', AD[1]),
 ]
 errs, fails = [], []
 with sync_playwright() as p:

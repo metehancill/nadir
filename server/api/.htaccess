@@ -1,0 +1,15 @@
+# /api/c ve /api/sayim adreslerini PHP dosyalarına bağlar
+RewriteEngine On
+RewriteRule ^c$ c.php [L]
+RewriteRule ^sayim$ sayim.php [L]
+# bazı Apache/PHP kurulumları Authorization başlığını PHP'ye geçirmez
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+<FilesMatch "^(config|config\.example|ortak|nadirlik|gece)\.php$|\.tmp$">
+  Require all denied
+</FilesMatch>
+# seviye.json gece değişir: tarayıcı her açılışta sorar (değişmediyse 304, trafik harcamaz)
+<IfModule mod_headers.c>
+  <Files "seviye.json">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>
