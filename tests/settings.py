@@ -53,8 +53,7 @@ with sync_playwright() as p:
     # paylaşım bağlantısı
     pg.click('#menuBtn'); pg.click('[data-opt="link"]'); pg.click('#ovlX'); pg.wait_for_timeout(50)
     for n in range(4):
-        pg.click('#next'); pg.wait_for_timeout(120)
-        if pg.query_selector('#skip'): pg.click('#skip'); pg.wait_for_timeout(120)
+        pg.click('#next'); pg.wait_for_selector('#skip', timeout=5000); pg.click('#skip'); pg.wait_for_timeout(120)   # yeni soru gelince pas geç (süre dolmasını bekleme)
     pg.click('#next'); pg.wait_for_timeout(300)
     ok('metehancill.github.io/tilki' in pg.inner_text('#shr'), 'paylaşım bağlantısı sonuca eklenir')    # kayıt kalıcılığı
     pg.reload(); pg.wait_for_timeout(300)
