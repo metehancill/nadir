@@ -10,6 +10,8 @@ for(const [fam,pkg] of [['Press Start 2P','press-start-2p'],['VT323','vt323']])
     css+=`@font-face{font-family:'${fam}';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${b}) format('woff2');unicode-range:${R[sub]}}\n`;
   }
 let t=fs.readFileSync(path.join(root,'src/template.html'),'utf8');
+// src/css ve src/js parçaları şablona sırayla gömülür (aynı kapsam: dosyalar birbirinin değişkenlerini görür)
+t=t.replace(/\/\*@@INC:([\w\/.-]+)@@\*\//g,(m,f)=>fs.readFileSync(path.join(root,'src',f),'utf8').replace(/\r?\n$/,''));
 const C=require('./content.js'),M=require('../src/match.js'),content=C.loadContent(),N=C.loadNadirlik();
 const data=JSON.stringify(content).replace(/</g,'\\u003c');
 t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@STAGE@@*/',()=>fs.readFileSync(path.join(root,'src/stage.js'),'utf8')).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));

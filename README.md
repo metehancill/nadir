@@ -81,7 +81,8 @@ npm test           # check + tarayıcı testleri (Python + Playwright)
 ```
 content/packs/<paket>.json   soru ve cevap içeriği (tek gerçek kaynak)
 content/packs.json           paket sırası (günlük seçimi belirler, değiştirme)
-src/template.html            sayfa, arayüz ve oyun mantığı
+src/template.html            sayfa iskeleti (parçaları build birleştirir)
+src/css/, src/js/            stiller ve oyun mantığı, ekran ekran ayrı dosyalarda
 src/stage.js                 arka plan sahnesi ve rakım geçişleri
 src/match.js                 Türkçe normalleştirme ve cevap eşleştirme
 src/assets/                  ikon ve tilki sprite'ları (manzaralar kodla üretilir)
