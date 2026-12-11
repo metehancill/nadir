@@ -33,7 +33,7 @@ function packCards(){
     var n = 0; pk.sections.forEach(function(s){ n += s.prompts.length; });
     h += '<article class="pcard" style="--c:' + pk.color + '"><div class="pic">' + packIcon(pk.id, pk.color, 5) + '</div>' +
       '<div class="ptxt"><div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
-      '<div class="muted">' + n + ' soru · ' + pk.sections.length + ' bölüm</div><p>' + esc(pk.line) + '</p>' +
+      '<div class="muted">' + n + ' soru' + (pk.gunluk === false ? ' · her oyunda rastgele 7' : ' · ' + pk.sections.length + ' bölüm') + '</div><p>' + esc(pk.line) + '</p>' +
       '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
   });
   [['Yemek ve Mutfak','LEZZET DURAĞI','tencere kaynıyor, sorular geliyor'],['Şehirler ve Coğrafya','81 İL','pasaportsuz bir tur']].forEach(function(c){
