@@ -72,7 +72,7 @@ function renderResult(){
   });
 }
 function startUnlimited(fromHome){
-  var rnd = Math.random, sh = shuffle(PROMPTS, rnd), cnt = {}, out = [];
+  var rnd = Math.random, sh = shuffle(HAVUZ, rnd), cnt = {}, out = [];
   for(var i = 0; i < sh.length && out.length < 7; i++){ var p = sh[i]; if((cnt[p.pack] || 0) < CAP){ cnt[p.pack] = (cnt[p.pack] || 0) + 1; out.push(p); } }
   startGame({mode:'sinirsiz', title:'SONSUZ', sub:'karışık 7 soru', prompts:out, key:'u', back:'ana', fromHome:fromHome});
 }
