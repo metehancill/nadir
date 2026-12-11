@@ -36,7 +36,9 @@ def page(b, url, html):
     return pg
 
 def answer(pg, txt):
-    if txt: pg.fill('#ans', txt); pg.press('#ans', 'Enter')
+    if txt:
+        pg.fill('#ans', txt); pg.press('#ans', 'Enter')
+        if pg.query_selector('#ans'): pg.press('#ans', 'Enter')   # öneri çıktıysa 1. Enter yalnızca kutuyu doldurur
     else: pg.click('#skip')
     pg.wait_for_timeout(150)
     pg.click('#next'); pg.wait_for_timeout(200)

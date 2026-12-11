@@ -128,7 +128,7 @@ VIEWS.oyun = function(){
   if(!review){
     front += '<div class="tm" aria-label="Kalan süre"><div class="tbar"><i id="tf"></i></div><b id="ts">' + READSEC + '</b></div>' + (G.i === 0 ? '<div class="tip"><b>EN NADİR CEVABI YAZ!</b><span>Herkesin bildiği az, kimsenin aklına gelmeyen çok rakım kazandırır.</span></div>' : '') + '<div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>' +
       '<form id="f" autocomplete="off"><div class="lrow"><label class="muted" for="ans">Cevabın</label><button class="dym" id="dym" type="button" hidden aria-live="polite"></button></div><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
-      '<div class="brow"><button class="pbtn" type="submit">CEVAPLA</button><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button></div></form>' +
+      '<div class="brow"><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button><button class="pbtn" type="submit">CEVAPLA</button></div></form>' +
       (G.i === 0 ? '' : '<p class="hint">&gt; nadir cevap seni daha yükseğe çıkarır &lt;</p>') + '</div>';
   } else {
     var a = ra, e = a.entry;
@@ -153,14 +153,16 @@ VIEWS.oyun = function(){
   if(!review){
     var inp = $('ans'); inp.focus({preventScroll:true});
     $('f').addEventListener('submit', function(ev){ ev.preventDefault(); if(!inp.value.trim()){ inp.focus(); return; } submitAnswer(inp.value); });
-    /* "bunu mu demek istediniz?": yazım hatalı ama bir cevaba yakın giriş için anlaşılan cevabı gösterir; Enter zaten bunu kabul eder */
+    /* "bunu mu demek istediniz?": yazım hatalı ama bir cevaba yakın giriş için anlaşılan cevabı gösterir. 1. Enter öneriyi kutuya yazar, 2. Enter gönderir (CEVAPLA düğmesi doğrudan gönderir) */
     var dym = $('dym'), dymName = '';
     inp.addEventListener('input', function(){
       var r = inp.value.trim() ? matchAnswer(bp, inp.value) : null;
       if(r && r.fuzzy){ dymName = r.entry.name; dym.textContent = 'bunu mu demek istediniz: ' + dymName + '?'; dym.hidden = false; }
       else { dymName = ''; dym.hidden = true; }
     });
-    dym.addEventListener('click', function(){ if(!dymName) return; inp.value = dymName; dym.hidden = true; inp.focus(); });
+    function applyDym(){ inp.value = dymName; dymName = ''; dym.hidden = true; inp.focus(); }
+    dym.addEventListener('click', function(){ if(dymName) applyDym(); });
+    inp.addEventListener('keydown', function(ev){ if(ev.key === 'Enter' && !ev.isComposing && dymName){ ev.preventDefault(); applyDym(); } });
     $('skip').addEventListener('click', function(){ submitAnswer(''); });
     startTimer();
   } else {

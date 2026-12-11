@@ -28,7 +28,7 @@ function nLev(a, b, max) {
   }
   return prev[b.length];
 }
-function nTol(len) { return len >= 12 ? 2 : (len >= 6 ? 1 : 0); }
+function nTol(len) { return len >= 10 ? 2 : (len >= 5 ? 1 : 0); }
 /* "seviye:Ad|takma|takma" -> {tier,kilit,name,keys[]}. "1!:Ad": kilitli, gece işi seviyesini değiştirmez. */
 /* TDK sözlüğünde olup elle yazılmış listede bulunmayan kelime (soruda "sozluk" alanı varsa) bu seviyeden sayılır */
 var SOZLUK_SEVIYE = 3;
