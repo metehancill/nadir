@@ -52,45 +52,78 @@ function bindPacks(){
   app.querySelectorAll('[data-pack]').forEach(function(b){ b.addEventListener('click', function(){ sfxClick(); location.hash = 'paket-' + b.getAttribute('data-pack'); }); });
 }
 
-/* ana sayfa: tam ekran manzara üstünde tek kutu, tek büyük düğme, üç küçük bağlantı */
+/* ana sayfa: manzaranın üstünde büyük başlık; tek tıkla günlük (YOLA ÇIK); bugün oynandıysa düğme ikiye bölünür (SONUCU GÖR + sayaç | SONSUZ);
+   altında yolculuk numarası ve ARŞİV / TEMALAR (/ SONSUZ); en altta nasıl oynanır ve nadirlik */
+var DAY1 = Date.UTC(2026, 11, 10);   /* Yolculuk #1 */
+function dayNo(ds){ var p = ds.split('-'); return Math.round((Date.UTC(+p[0], p[1] - 1, +p[2]) - DAY1) / 864e5) + 1; }
+function hms(s){ return [s / 3600, s % 3600 / 60, s % 60].map(function(x){ return ('0' + Math.floor(x)).slice(-2); }).join(':'); }
 VIEWS.ana = function(){
   Stage.show(true);
   var ds = istDate(), done = S.daily[ds];
   var h = STYLE_COMMON + '<style>' +
-  '.hm{min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:96px 0 20px}' +
-  '.hm.out{animation:hmout .55s cubic-bezier(.55,0,.95,.55) forwards}@keyframes hmout{to{transform:translateX(-125vw)}}' +
-  '.hbox{position:relative;width:min(94vw,540px);background:rgba(7,20,31,.88);border:4px solid #2e5a52;box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:24px 18px 20px}' +
-  '.hbox h1{font-size:30px;color:var(--acc);letter-spacing:3px;text-shadow:3px 3px 0 #000}' +
-  '.hbox .l1{font-size:26px;margin:12px 0 4px}.hbox .l2{font-size:21px;color:#9cc7a8;margin:0}' +
-  '.dmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;color:var(--dim);font-size:19px;margin:12px 0 16px}' +
-  '.dres{font-family:var(--f-pix);font-size:10px;line-height:1.8;color:var(--green);margin:0 0 14px}' +
-  '.hbtn{width:100%;font-size:14px;padding:18px 16px}' +
-  '.hlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(94vw,540px)}' +
-  '.hlinks .pbtn{font-size:10px;padding:11px 12px;background:rgba(7,20,31,.88)}.hlinks .pbtn:hover{background:var(--panel2)}' +
+  '.hm{text-align:center}.hm.out,.hfox.out{animation:hmout .55s cubic-bezier(.55,0,.95,.55) forwards}@keyframes hmout{to{transform:translateX(-125vw)}}' +
+  '.hero{min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:clamp(24px,9vh,110px) 0 24px}' +
+  '.hm h1{font-size:clamp(44px,9vw,96px);color:var(--acc);letter-spacing:6px;text-shadow:5px 5px 0 #000;margin:4px 0 0;line-height:1}' +
+  '.hplay{width:min(92vw,600px);margin-top:clamp(12px,4vh,40px)}' +
+  '.hbig{display:block;width:100%;font-size:18px;padding:24px 16px;letter-spacing:2px}' +
+  '.hsplit{display:flex;gap:12px}.hsplit .pbtn{flex:1;padding:16px 10px}.hsplit b{display:block;font-size:14px;margin-bottom:10px}.hsplit span{display:block;font-family:var(--f-body);font-size:20px}' +
+  '.hsplit .hres{background:rgba(6,17,13,.85);color:#fff;border-color:#3fae6b}.hsplit .hres span{color:#9cc7a8}.hsplit #dUnl{flex:0 0 38%}' +
+  '.hunder{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}' +
+  '.hno{font-family:var(--f-pix);font-size:9px;color:#cfe8d6;text-shadow:2px 2px 0 #000;letter-spacing:1px}.hno em{font-style:normal;color:#6fe39a}' +
+  '.hlinks{display:flex;gap:8px;flex-wrap:wrap}' +
+  '.hlk{font-family:var(--f-pix);font-size:9px;color:#cfe8d6;background:rgba(6,17,13,.8);border:2px solid #2e5a52;padding:12px;min-height:44px;cursor:pointer}.hlk:hover{background:var(--panel2)}' +
+  '.hhow{font-family:var(--f-pix);font-size:9px;color:#cfe8d6;background:none;border:0;text-shadow:2px 2px 0 #000;padding:14px;cursor:pointer}' +
+  '.hfold{position:relative;z-index:4;background:#06110d;border-top:4px solid #2e5a52;padding:30px 12px 36px}' +
+  '.hfold h2{font-size:14px;color:var(--acc);letter-spacing:2px;margin:0 0 18px}' +
+  '.hgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px;margin:0 auto 30px}.hgrid:last-child{margin-bottom:0}' +
+  '.hstep{flex:1 1 220px;max-width:280px;background:#0c2230;border:3px solid #2e5a52;padding:16px 14px;font-size:20px;color:#dfeee4}' +
+  '.hstep b{display:block;font-family:var(--f-pix);font-size:22px;color:var(--acc);margin-bottom:8px}' +
+  '.htier{flex:1 1 150px;max-width:200px;border:3px solid var(--c);background:#0c2230;padding:12px 8px}' +
+  '.htier i{display:block;width:18px;height:18px;margin:0 auto 8px;background:var(--c);box-shadow:3px 3px 0 #000}' +
+  '.htier b{display:block;font-family:var(--f-pix);font-size:10px;color:var(--c);margin-bottom:6px}.htier span{font-size:19px;color:#cfe8d6}' +
+  '.hfox{position:fixed;left:20%;top:82vh;transform:translate(-50%,-100%);z-index:3;pointer-events:none}.hfox .buddy{position:static}' +
+  '@media(max-width:520px){.hunder{justify-content:center}.hno{width:100%}.hsplit b{font-size:12px}.hsplit span{font-size:18px}}' +
   '</style>';
-  h += '<section class="hm" id="hm"><div class="hbox">' + buddyHtml('walk') + '<h1>TİLKİ</h1>' +
-    '<p class="l1">Herkes ana yoldan gider. Sen patikayı bul.</p>' +
-    '<p class="l2">7 soru · her soruya 25 sn · nadir cevap seni daha ileri götürür</p>' +
-    '<div class="dmeta"><span>' + esc(fmtDate(ds, true)) + '</span><span>yeni patikaya ' + untilMidnight() + '</span></div>';
+  h += '<div class="hfox" id="hfox">' + buddyHtml('walk') + '</div><section class="hm" id="hm"><div class="hero"><h1>TİLKİ</h1><div class="hplay">';
   if(done){
-    h += '<div class="dres">BUGÜN TAMAMLADIN: ' + done.score + ' PUAN · ' + done.depth + ' m<br>' + done.tiers.map(function(x){ return TIEREMO[x]; }).join('') + '</div><button class="pbtn hbtn" id="dSee">SONUCU GÖR</button>';
+    h += '<div class="hsplit"><button class="pbtn hres" id="dSee"><b>SONUCU GÖR</b><span>sonraki yolculuğa <i id="hcd">' + hms(secsToMidnight()) + '</i></span></button>' +
+      '<button class="pbtn" id="dUnl"><b>SONSUZ &gt;</b><span>karışık sorular</span></button></div>';
   } else {
-    h += '<button class="pbtn hbtn" id="dGo">YOLA ÇIK &gt;</button>';
+    h += '<button class="pbtn hbig" id="dGo">YOLA ÇIK &gt;</button>';
   }
-  h += '</div><div class="hlinks">' + (done ? '<button class="pbtn alt" id="dGo">TEKRAR OYNA</button>' : '') +
-    '<button class="pbtn alt" data-go="arsiv">ESKİ PATİKALAR</button><button class="pbtn alt" data-go="paketler">FARKLI PATİKALAR</button><button class="pbtn alt" id="dUnl">SINIRSIZ</button></div></section>';
+  h += '<div class="hunder"><div class="hno">YOLCULUK #' + dayNo(ds) + (done ? ' · <em>TAMAMLANDI</em>' : '') + '</div><div class="hlinks">' +
+    '<button class="hlk" data-go="arsiv">ARŞİV</button><button class="hlk" data-go="paketler">TEMALAR</button>' +
+    (done ? '' : '<button class="hlk" id="dUnl">SONSUZ</button>') + '</div></div></div>' +
+    '<button class="hhow" id="hhow">NASIL OYNANIR? v</button></div>' +
+    '<div class="hfold" id="nasil"><h2>NASIL OYNANIR</h2><div class="hgrid">' +
+    '<div class="hstep"><b>1</b>Her gün 7 soru. Her biri için ' + QSEC + ' saniye.</div>' +
+    '<div class="hstep"><b>2</b>Doğru ama az bilinen bir cevap yaz.</div>' +
+    '<div class="hstep"><b>3</b>Cevap ne kadar nadirse tilki o kadar ilerler.</div></div>' +
+    '<h2>NADİRLİK</h2><div class="hgrid">' + [1, 2, 3, 4].map(function(t){
+      return '<div class="htier" style="--c:' + TIERC[t] + '"><i></i><b>' + TIERI[t] + '</b><span>' + TIERN[t].toLocaleLowerCase('tr-TR') + ' · ' + MET[t] + ' m</span></div>';
+    }).join('') + '</div></div></section>';
   app.innerHTML = h;
+  /* yeni güne sayaç; gün dönünce sayfa yenilenir, sayfadan çıkınca durur */
+  if(done){
+    var tm = setInterval(function(){
+      var e = $('hcd');
+      if(!e) return clearInterval(tm);
+      if(istDate() !== ds){ clearInterval(tm); render(); return; }
+      e.textContent = hms(secsToMidnight());
+    }, 1000);
+  }
   /* yola çıkarken ana sayfa sola akar, yol geceye iner; ilk soru belirir */
   function slideOut(fn){
     var hm = $('hm'); sfxClick();
     if(!hm || hm.classList.contains('out')) return;
     hm.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
-    hm.classList.add('out'); Stage.setAlt(0, .55);
+    hm.classList.add('out'); $('hfox').classList.add('out'); Stage.setAlt(0, .55);
     setTimeout(function(){ if(document.body.contains(hm)) fn(); }, 570);
   }
-  $('dGo').addEventListener('click', function(){ slideOut(function(){ startDaily(ds, true); }); });
+  if($('dGo')) $('dGo').addEventListener('click', function(){ slideOut(function(){ startDaily(ds, true); }); });
   if($('dSee')) $('dSee').addEventListener('click', function(){ sfxClick(); showStored(ds); });
   $('dUnl').addEventListener('click', function(){ slideOut(function(){ startUnlimited(true); }); });
+  $('hhow').addEventListener('click', function(){ $('nasil').scrollIntoView({behavior:'smooth'}); });
   app.querySelectorAll('[data-go]').forEach(function(x){ x.addEventListener('click', function(){ sfxClick(); location.hash = x.getAttribute('data-go'); }); });
 };
 function startDaily(ds, fromHome){ startGame({mode:'gunluk', title:'GÜNLÜK PATİKA', sub:fmtDate(ds, true), prompts:dailyPrompts(ds), key:'d:' + ds, date:ds, back:'ana', fromHome:fromHome}); }

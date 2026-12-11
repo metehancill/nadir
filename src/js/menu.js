@@ -1,6 +1,6 @@
 /* ---------- menü ---------- */
 var MENU = [
-  ['Günlük patika', 'ana', ''], ['Eski patikalar', 'arsiv', ''], ['Farklı patikalar', 'paketler', ''], ['Sınırsız', '*unl', 'karışık 7 soru'],
+  ['Günlük patika', 'ana', ''], ['Eski patikalar', 'arsiv', ''], ['Farklı patikalar', 'paketler', ''], ['Sonsuz', '*unl', 'karışık 7 soru'],
   ['Parti', null, 'yakında'], ['Günlüğüm', 'gunluk', ''], ['Arkadaşlar', null, 'yakında'], ['Kayıtları sil', 'ayarlar', ''], ['SSS', 'sss', '']
 ];
 $('menuList').innerHTML = MENU.map(function(m, i){ return '<button class="mi" data-i="' + i + '"' + (m[1] ? '' : ' disabled') + '><span>' + esc(m[0]) + '</span>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</button>'; }).join('');

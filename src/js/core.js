@@ -113,10 +113,13 @@ function pickSeven(seedStr){
   return out;
 }
 function dailyPrompts(ds){ return pickSeven('nadir|' + ds); }
-function untilMidnight(){
+function secsToMidnight(){
   var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Istanbul', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).formatToParts(new Date());
   var v = {}; parts.forEach(function(p){ v[p.type] = parseInt(p.value, 10) % 24; });
-  var left = 86400 - (v.hour * 3600 + v.minute * 60 + v.second);
+  return 86400 - (v.hour * 3600 + v.minute * 60 + v.second);
+}
+function untilMidnight(){
+  var left = secsToMidnight();
   return Math.floor(left / 3600) + ' sa ' + Math.floor(left % 3600 / 60) + ' dk';
 }
 
