@@ -10,7 +10,8 @@ for(const [fam,pkg] of [['Press Start 2P','press-start-2p'],['VT323','vt323']])
     css+=`@font-face{font-family:'${fam}';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${b}) format('woff2');unicode-range:${R[sub]}}\n`;
   }
 let t=fs.readFileSync(path.join(root,'src/template.html'),'utf8');
-const data=JSON.stringify(require('./content.js').loadContent()).replace(/</g,'\\u003c');
+const C=require('./content.js'),M=require('../src/match.js'),content=C.loadContent(),N=C.loadNadirlik();
+const data=JSON.stringify(content).replace(/</g,'\\u003c');
 t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@STAGE@@*/',()=>fs.readFileSync(path.join(root,'src/stage.js'),'utf8')).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
 const icon='data:image/png;base64,'+fs.readFileSync(path.join(root,'src/assets/tilki-icon.png')).toString('base64');
 t=t.split('@@ICON@@').join(icon);
@@ -21,7 +22,13 @@ for(const k of ['sleep','walk','run','sprint']){
   fox[k]={u:'data:image/png;base64,'+b.toString('base64'),w:b.readUInt32BE(16),h:b.readUInt32BE(20)};
 }
 t=t.replace('/*@@FOXIMG@@*/null',()=>JSON.stringify(fox));
+// nadirlik: seviye adları (content/nadirlik.json) sayfaya gömülür
+t=t.replace('/*@@ADLAR@@*/null',()=>JSON.stringify([0,1,2,3,4].map(i=>N.adlar['seviye_'+i])).replace(/</g,'\\u003c'));
 if(/@@[A-Z]+@@/.test(t)){console.error('Doldurulmamış yer tutucu kaldı:',t.match(/@@[A-Z]+@@/)[0]);process.exit(1);}
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 fs.writeFileSync(path.join(root,'dist/index.html'),t);
+// sunucunun gece işi için: ayarlar + cevap listesi (public_html/api/ altına yüklenir; bkz. server/README.md)
+fs.mkdirSync(path.join(root,'dist/api'),{recursive:true});
+fs.writeFileSync(path.join(root,'dist/api/nadirlik.json'),JSON.stringify(N));
+fs.writeFileSync(path.join(root,'dist/api/cevaplar.json'),JSON.stringify(C.cevapListesi(content,M.nKey,M.buildPrompt)));
 console.log('dist/index.html',(t.length/1024).toFixed(0)+' KB');

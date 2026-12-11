@@ -29,4 +29,17 @@ function loadContent(dir) {
   return { packs };
 }
 
-module.exports = { loadContent };
+// Nadirlik ayarları (content/nadirlik.json): seviye adları, eşikler, minCihaz, adim
+function loadNadirlik() { return readJson(path.join(__dirname, '..', 'content', 'nadirlik.json')); }
+
+// Sunucunun gece işi için cevap listesi: { kimlik: { cevapAnahtari: [seviye, kilit 0/1] } }
+function cevapListesi(data, nKey, buildPrompt) {
+  const out = {};
+  data.packs.forEach(pk => pk.sections.forEach(sec => sec.prompts.forEach(p => {
+    const q = out[p.kimlik] = {};
+    buildPrompt(p).entries.forEach(e => { q[nKey(e.name)] = [e.tier, e.kilit ? 1 : 0]; });
+  })));
+  return out;
+}
+
+module.exports = { loadContent, loadNadirlik, cevapListesi };

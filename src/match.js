@@ -26,11 +26,11 @@ function nLev(a, b, max) {
   return prev[b.length];
 }
 function nTol(len) { return len >= 12 ? 2 : (len >= 6 ? 1 : 0); }
-/* "seviye:Ad|takma|takma" -> {tier,name,keys[]} */
+/* "seviye:Ad|takma|takma" -> {tier,kilit,name,keys[]}. "1!:Ad": kilitli, gece işi seviyesini değiştirmez. */
 function buildPrompt(p) {
   var entries = (p.a || []).map(function (raw) {
-    var i = raw.indexOf(':'), tier = parseInt(raw.slice(0, i), 10), parts = raw.slice(i + 1).split('|');
-    return { tier: tier, name: parts[0], aliases: parts.slice(1), raw: raw };
+    var i = raw.indexOf(':'), pre = raw.slice(0, i), parts = raw.slice(i + 1).split('|');
+    return { tier: /^[1-4]!?$/.test(pre) ? +pre[0] : NaN, kilit: pre.slice(-1) === '!', name: parts[0], aliases: parts.slice(1), raw: raw };
   });
   var used = {};
   entries.forEach(function (e) { [e.name].concat(e.aliases).forEach(function (x) { used[nKey(x)] = (used[nKey(x)] || 0) + 1; }); });
