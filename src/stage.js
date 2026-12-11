@@ -170,10 +170,10 @@ var Scene = (function(){
     var tw = tile.width, s = ((Math.round(off) % tw) + tw) % tw;
     for(var x = -s; x < W; x += tw) ctx.drawImage(tile, x, y);
   }
-  /* o: sc (manzara dizisi), p (0..3 yol konumu), c (uzak manzara kayması 0..1), cam (kamera: patika ve ön plan kayması), py (patikanın ekrandaki satırı),
+  /* o: sc (manzara dizisi), p (0..sc.length-1: hangi manzara; ormanda yol konumu, çağ yolculuğunda soru), era (çağ: orman süsleri yok), c (uzak manzara kayması 0..1), cam (kamera: patika ve ön plan kayması), py (patikanın ekrandaki satırı),
      t, speed, blur (hareket bulanıklığı, mantıksal px), sparks, fg (ön plan otları) */
   function draw(ctx, W, H, o){
-    var p = o.p, t = o.t, i = Math.min(2, Math.floor(p)), f = p >= 3 ? 1 : p - i, rn, n, sc = o.sc, low = !!o.low, fa = f * f * (3 - 2 * f);
+    var sc = o.sc, p = o.p, t = o.t, i = Math.min(sc.length - 2, Math.floor(p)), f = p >= sc.length - 1 ? 1 : p - i, rn, n, low = !!o.low, fa = f * f * (3 - 2 * f);
     ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1;
     var ox = -Math.round((sc[0].bg.width - W) * o.c), dy = o.py - Math.round(H * .795), gy = o.py - Math.ceil(H * GM);
     ctx.drawImage(sc[i].bg, ox, dy);
@@ -182,7 +182,7 @@ var Scene = (function(){
     if(f > .003){ ctx.globalAlpha = fa; blit(ctx, sc[i + 1].gr, o.cam, gy, W); ctx.globalAlpha = 1; }
     for(var Y = Math.round(H * .9); Y < H; Y += 2){ ctx.globalAlpha = .15 + .5 * (Y - H * .9) / (H * .1); rc(ctx, sc[i].fgd, 0, Y, W, 2); } ctx.globalAlpha = 1;
     // yıldızlar (yalnız geceye yakınken)
-    n = Math.max(0, 1 - p * 1.25);
+    n = o.era ? 0 : Math.max(0, 1 - p * 1.25);
     if(n > 0){
       rn = mulberry(808); ctx.globalAlpha = n;
       for(i = 0; i < (low ? 16 : 40); i++){ var sx = Math.floor(rn() * W), sy = Math.floor(rn() * H * .34), ph = rn() * 6.28;
@@ -191,11 +191,11 @@ var Scene = (function(){
     }
     // düşen yapraklar
     rn = mulberry(505);
-    for(i = 0; i < (low ? 4 : 10); i++){ var lx0 = rn() * W, sp = 6 + rn() * 8, lp = rn() * 6.28, ly0 = rn() * H;
+    for(i = 0; i < (o.era ? 0 : low ? 4 : 10); i++){ var lx0 = rn() * W, sp = 6 + rn() * 8, lp = rn() * 6.28, ly0 = rn() * H;
       var lx = ((lx0 - o.cam * .6 + Math.sin(t * 1.2 + lp) * 8) % W + W) % W, ly = ((ly0 + t * sp) % (H + 10)) - 5;
       rc(ctx, i % 3 ? '#c9772e' : '#d9a441', Math.round(lx), Math.round(ly), 2, 1); }
     // ateşböcekleri (gece ve şafakta)
-    n = Math.max(0, Math.min(1, 1.9 - p));
+    n = o.era ? 0 : Math.max(0, Math.min(1, 1.9 - p));
     if(n > 0){
       rn = mulberry(404); ctx.globalAlpha = n;
       for(i = 0; i < (low ? 8 : 24); i++){
@@ -222,10 +222,12 @@ var Scene = (function(){
 var Stage = (function(){
   var host = $('stage'), cv = $('stageCv'), cx = cv.getContext('2d'), foxEl = $('fox'), track = $('track'), mbg = $('mbg');
   var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, home = false, auto = false, raf = 0, last = 0, T = 0, scn = null, PY = 0, mb = -1;
+  /* çağ yolculuğu (tema paketi): tema = paket id, scE = soru başına manzara (7), hat = tilkinin şapkası, hi = şapkanın çağı */
+  var tema = null, scE = null, hat = null, hi = -1;
   /* seviyeye göre tilkinin yolu (ekran genişliği katı; en az bir ekran: eski kart çıkar, yenisi girer), süresi (sn) ve yürüyüşü.
      Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir */
   var GO = [[1.1, 2, 'walk'], [1.2, 1.7, 'walk'], [1.5, 1.35, 'run'], [1.85, 1.1, 'run'], [2.3, .9, 'sprint']];
-  var s = { cam: 0, camv: 0, fox: 0, f0: 0, f1: 0, ft0: 0, fdur: 1, walk: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false, py: 0 };
+  var s = { cam: 0, camv: 0, fox: 0, f0: 0, f1: 0, ft0: 0, fdur: 1, walk: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false, py: 0, e: 0, e0: 0, e1: 0, et0: 0, edur: 1, eg: false };
   function size(){
     var w = window.innerWidth, h = window.innerHeight;
     /* oyunda patika ekranın altına yakın, altındaki cevap kutusu ve yol ölçerine yer kalacak kadar yukarıda (CSS: --py, --pth) */
@@ -235,7 +237,7 @@ var Stage = (function(){
     SC = Math.max(2, Math.round(w / 640)) + (S.opt.low ? 1 : 0);   // düşük güç: daha az piksel
     W = Math.ceil(w / SC) + 2; H = Math.ceil(vh / SC) + 2;
     cv.width = W; cv.height = H; cv.style.width = (W * SC) + 'px'; cv.style.height = (H * SC) + 'px';
-    scn = Scene.build(Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H);
+    scn = Scene.build(Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H); eras();
     PY = Math.round(Math.max(h * .5, h - 290) / SC); layout();
   }
   function layout(){
@@ -243,9 +245,12 @@ var Stage = (function(){
     r.setProperty('--py', (PY * SC) + 'px'); r.setProperty('--pth', (Math.round(H * .05) * SC) + 'px');
   }
   function homeY(){ return Math.round(H * .795); }
+  /* soru i'nin manzarası: çağ i % çağ sayısı */
+  function eras(){ if(!tema || !W){ scE = null; return; } var b = Cag.build(tema, Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H); scE = [0, 1, 2, 3, 4, 5, 6].map(function(q){ return b[q % b.length]; }); }
+  function era(q){ var l = Cag.ERAS[tema]; return l[q % l.length]; }
   function draw(){
     var bl = S.opt.low ? 0 : Math.min(2, Math.abs(s.camv) / (W * 1.1));
-    Scene.draw(cx, W, H, { sc: scn, p: altP(s.alt), c: Math.max(0, Math.min(1, s.alt / ALT_TOP)), cam: s.cam, py: Math.round(s.py), t: T, speed: Math.abs(s.camv), blur: bl, sparks: s.sparks, fg: true, low: S.opt.low });
+    Scene.draw(cx, W, H, { sc: scE || scn, p: scE ? s.e : altP(s.alt), era: !!scE, c: Math.max(0, Math.min(1, s.alt / ALT_TOP)), cam: s.cam, py: Math.round(s.py), t: T, speed: Math.abs(s.camv), blur: bl, sparks: s.sparks, fg: !scE, low: S.opt.low });
     place();
   }
   /* tilki ve soru kartları: dünya konumu (mantıksal px) - kamera = ekranın ortasından uzaklık. Kartlar hızla orantılı, yatay bulanıklaşır */
@@ -280,6 +285,8 @@ var Stage = (function(){
       var q = Math.min(1, (T - s.at0) / s.adur);
       s.alt = s.a0 + (s.a1 - s.a0) * ease(q); if(q >= 1){ s.climb = false; s.alt = s.a1; }
     }
+    if(s.eg){ var qe = Math.min(1, (T - s.et0) / s.edur); s.e = s.e0 + (s.e1 - s.e0) * ease(qe); if(qe >= 1){ s.eg = false; s.e = s.e1; } }
+    if(tema && Math.round(s.e) !== hi) hatOn();
     for(var i = s.sparks.length - 1; i >= 0; i--){ var k = s.sparks[i]; k.life -= dt; k.x += k.vx * dt; k.y += k.vy * dt; k.vy += 40 * dt; if(k.life <= 0) s.sparks.splice(i, 1); }
   }
   function step(now){
@@ -292,8 +299,32 @@ var Stage = (function(){
   /* tilkinin sprite'ı: walk | run | sprint | rest (yürüme karesi, kıpırtısız) */
   function fox(st){
     var f = FOXIMG[st === 'rest' ? 'walk' : st], im = foxEl.firstElementChild;
-    if(im.getAttribute('data-st') !== st){ im.src = f.u; im.style.width = 'calc(var(--k,1.2) * ' + f.w + 'px)'; im.setAttribute('data-st', st); foxEl.className = 'fox b-' + st; }
+    if(im.getAttribute('data-st') !== st){ im.src = f.u; im.style.width = 'calc(var(--k,1.2) * ' + f.w + 'px)'; im.setAttribute('data-st', st); foxEl.className = 'fox b-' + st; hatPos(); }
   }
+  /* çağın şapkası: tilkinin başına (öndeki kulağa göre) oturur, sprite ile aynı sallanır (transform-origin sprite'ın alt ortası) */
+  function kp(v){ return 'calc(var(--k,1.2) * ' + v + 'px)'; }
+  function hatOn(){
+    if(hat){ hat.remove(); hat = null; } hi = Math.round(s.e); if(!tema) return;
+    hat = Cag.hatCanvas(era(hi).sapka); hat.className = 'hat'; hat.setAttribute('data-sapka', era(hi).sapka); foxEl.appendChild(hat); hatPos();
+  }
+  function hatPos(){
+    if(!hat) return;
+    var st = foxEl.firstElementChild.getAttribute('data-st') || 'rest', k = st === 'rest' ? 'walk' : st, f = FOXIMG[k], h = Cag.HAT[hat.getAttribute('data-sapka')], P = Cag.HP;
+    var w = h.rows[0].length * P, left = Cag.KULAK[k] + h.x - f.w / 2 - w / 2, top = h.y - h.base * P, hs = hat.style;
+    hs.left = kp(left); hs.top = kp(top); hs.width = kp(w); hs.height = kp(h.rows.length * P); hs.transformOrigin = kp(-left) + ' ' + kp(f.h - top);
+  }
+  /* tema paketi oyunu: id (Cag.ERAS'ta varsa) çağ yolculuğunu açar, yoksa orman */
+  function setTema(id){
+    id = Cag.ERAS[id] ? id : null; if(id === tema) return;
+    tema = id; s.e = s.e1 = 0; s.eg = false; eras(); hatOn(); if(on) draw();
+  }
+  /* soru q'nun çağına geç; dur verilirse o sürede (tilkiyle birlikte) */
+  function setEra(q, dur){
+    if(!tema) return;
+    if(!dur){ if(!(s.eg && s.e1 === q)){ s.e = s.e1 = q; s.eg = false; } kick(); return; }
+    s.e0 = s.e; s.e1 = q; s.et0 = T; s.edur = dur; s.eg = true; kick();
+  }
+  function zone(){ return tema ? era(Math.round(s.e)).ad : null; }
   /* cevabın seviyesine göre tilki patikada ilerler; dönen değer süre (sn). Kamera arkadan gelir */
   function travel(tier){
     var g = GO[tier] || GO[0];
@@ -319,7 +350,7 @@ var Stage = (function(){
   }
   /* h: true = ana sayfa (kendiliğinden dönen manzara), yoksa oyun. Soru ekranı (qview) sınıfını VIEWS.oyun ekler */
   function show(h){
-    h = !!h; document.body.classList.remove('qview');
+    h = !!h; document.body.classList.remove('qview'); if(h) setTema(null);
     if(on && home === h) return;
     var was = on; on = true; home = h; auto = h;
     if(!was){ size(); s.py = h ? homeY() : PY; host.style.display = 'block'; }
@@ -329,5 +360,5 @@ var Stage = (function(){
   /* düşük güç ayarı değişince yeniden kur */
   function refresh(){ vw = -1; if(on){ size(); draw(); } }
   window.addEventListener('resize', function(){ if(on){ size(); draw(); } });
-  return { show: show, hide: hide, travel: travel, target: target, reset: reset, fox: fox, place: place, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh };
+  return { show: show, hide: hide, travel: travel, target: target, reset: reset, fox: fox, place: place, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh, tema: setTema, era: setEra, zone: zone };
 })();

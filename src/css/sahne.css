@@ -34,7 +34,8 @@ body.qview .fox{display:flex}
 .track{display:none;position:fixed;inset:0;z-index:1;pointer-events:none;--fz:clamp(6px,calc((100vw - 540px) / 2),20vw);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent)}
 body.qview .track{display:block}
-.b-walk img{animation:bobw .56s steps(2) infinite}.b-run img{animation:bobr .3s steps(2) infinite}.b-sprint img{animation:bobs .2s steps(2) infinite}
+.fox .hat{position:absolute;image-rendering:pixelated}
+.b-walk img,.b-walk .hat{animation:bobw .56s steps(2) infinite}.b-run img,.b-run .hat{animation:bobr .3s steps(2) infinite}.b-sprint img,.b-sprint .hat{animation:bobs .2s steps(2) infinite}
 @keyframes bobw{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
 @keyframes bobr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-6px) rotate(-1.5deg)}}
 @keyframes bobs{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-9px) rotate(-3deg)}}
