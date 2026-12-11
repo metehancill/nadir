@@ -432,7 +432,7 @@ VIEWS.ayarlar = function(){
 };
 
 /* oyun */
-var QSEC = 25, TM = 0;
+var QSEC = 25, READSEC = 3, TM = 0;   /* READSEC: soru gelince süre işlemeden önce okuma payı (3-2-1) */
 var SLOG = [
   ['Sis çöktü, iz kayboldu.', 'Bu patika haritada yok.', 'Tilki bir an durup şaşırdı.'],
   ['Herkes bu yoldan gider.', 'Ana yol kalabalık!', 'Kalabalıkla yürüdün.', 'Bu izi herkes biliyor.'],
@@ -484,9 +484,14 @@ function startTimer(){
   var tf = $('tf'), ts = $('ts'), my = G;
   function tick(){
     if(G !== my || !tf || !document.body.contains(tf)){ clearInterval(TM); return; }
-    var left = Math.max(0, G.dl - Date.now()), sec = Math.ceil(left / 1000);
-    tf.style.width = (left / (QSEC * 1000) * 100) + '%'; ts.textContent = sec;
-    tf.className = sec <= 5 ? 'low' : sec <= 10 ? 'mid' : '';
+    var now = Date.now();
+    if(now < G.rd){   /* okuma payı: çubuk dolu ve mavi, 3-2-1; 25 sn henüz işlemiyor (cevap yazılabilir) */
+      tf.style.width = '100%'; ts.textContent = Math.ceil((G.rd - now) / 1000); tf.className = 'rd'; return;
+    }
+    var left = Math.max(0, G.dl - now), sec = Math.ceil(left / 1000), f = left / (QSEC * 1000), hue = Math.round(145 * f);   /* yeşil (145) > sarı > kırmızı (0) */
+    tf.style.width = (f * 100) + '%'; ts.textContent = sec;
+    tf.style.setProperty('--c1', 'hsl(' + hue + ',80%,56%)'); tf.style.setProperty('--c2', 'hsl(' + hue + ',72%,46%)'); ts.style.color = 'hsl(' + hue + ',80%,64%)';
+    tf.className = sec <= 5 ? 'low' : '';
     if(left <= 0){ clearInterval(TM); var i2 = $('ans'); submitAnswer(i2 ? i2.value : '', true); }
   }
   tick(); TM = setInterval(tick, 100);
@@ -497,7 +502,7 @@ VIEWS.oyun = function(){
   var review = G.phase === 'review', t = totals(G.ans), prev = review ? totals(G.ans.slice(0, -1)) : t;
   var already = review && G.walked === G.i, hud = already ? t : prev, ra = review ? G.ans[G.i] : null;
   Stage.show(); Stage.setAlt(hud.depth, 0);
-  if(!review && G.dlFor !== G.i){ G.dlFor = G.i; G.dl = Date.now() + QSEC * 1000; }
+  if(!review && G.dlFor !== G.i){ G.dlFor = G.i; G.rd = Date.now() + READSEC * 1000; G.dl = G.rd + QSEC * 1000; }
   var pips = '';
   for(var i = 0; i < 7; i++){ var pa = G.ans[i]; pips += '<span class="pip" style="background:' + (pa ? TIERC[pa.tier] : (i === G.i ? '#fff' : 'transparent')) + '"></span>'; }
   var h = STYLE_COMMON + '<style>' +
@@ -521,9 +526,9 @@ VIEWS.oyun = function(){
   '.fc.back{transform:rotateY(180deg);border-color:var(--rc)}.flipped .fi{transform:rotateY(180deg)}' +
   '.flip:not(.flipped) .back,.flipped .front{pointer-events:none}' +
   '.tm{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tbar{flex:1;height:14px;border:3px solid #2e5a52;background:#040a07}' +
-  '.tbar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--green) 0 6px,#2fb868 6px 12px)}' +
-  '.tbar i.mid{background:repeating-linear-gradient(90deg,var(--yellow) 0 6px,#d9b02f 6px 12px)}' +
-  '.tbar i.low{background:repeating-linear-gradient(90deg,var(--red) 0 6px,#d0475b 6px 12px);animation:tblink .5s steps(2) infinite}@keyframes tblink{50%{opacity:.55}}' +
+  '.tbar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--c1,var(--green)) 0 6px,var(--c2,#2fb868) 6px 12px)}' +
+  '.tbar i.rd{--c1:var(--blue);--c2:#6571d9}' +
+  '.tbar i.low{animation:tblink .5s steps(2) infinite}@keyframes tblink{50%{opacity:.55}}' +
   '.tm b{font-family:var(--f-pix);font-size:12px;font-weight:400;color:#e6f2ee;min-width:2ch;text-align:right}' +
   '.qtag{font-family:var(--f-pix);font-size:10px;line-height:1.6;color:var(--qc);margin-bottom:12px}.qtxt{font-size:30px;line-height:1.2;margin:0 0 16px}' +
   '.hint{text-align:center;color:#9cc7a8;font-size:19px;margin:14px 0 0}' +
@@ -553,7 +558,7 @@ VIEWS.oyun = function(){
     '<div class="rkm" id="rkm" style="--a:' + altFrac(hud.depth) + '" role="img" aria-label="Rakım ölçer"><div class="rkm-t"><i></i><u class="rkm-k"></u></div>' + '</div></div>';
   var front = '<div class="fc front card qbox" style="--qc:' + col + '">', back = '';
   if(!review){
-    front += '<div class="tm" aria-label="Kalan süre"><div class="tbar"><i id="tf"></i></div><b id="ts">' + QSEC + '</b></div>' + (G.i === 0 ? '<div class="tip"><b>EN NADİR CEVABI YAZ!</b><span>Herkesin bildiği az, kimsenin aklına gelmeyen çok rakım kazandırır.</span></div>' : '') + '<div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>' +
+    front += '<div class="tm" aria-label="Kalan süre"><div class="tbar"><i id="tf"></i></div><b id="ts">' + READSEC + '</b></div>' + (G.i === 0 ? '<div class="tip"><b>EN NADİR CEVABI YAZ!</b><span>Herkesin bildiği az, kimsenin aklına gelmeyen çok rakım kazandırır.</span></div>' : '') + '<div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>' +
       '<form id="f" autocomplete="off"><label class="muted" for="ans" style="display:block;margin-bottom:6px">Cevabın</label><input class="inp" id="ans" type="text" lang="tr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="buraya yaz...">' +
       '<div class="brow"><button class="pbtn" type="submit">CEVAPLA</button><button class="pbtn alt" type="button" id="skip">PAS GEÇ</button></div></form>' +
       (G.i === 0 ? '' : '<p class="hint">&gt; nadir cevap seni daha yükseğe çıkarır &lt;</p>') + '</div>';
@@ -634,7 +639,7 @@ function submitAnswer(txt, timed, force){
   clearInterval(TM);
   var tier = r ? r.entry.tier : 0;
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
-  sendRecord(bp, txt, r ? r.entry : null, QSEC - (G.dl - Date.now()) / 1000);
+  sendRecord(bp, txt, r ? r.entry : null, Math.max(0, QSEC - (G.dl - Date.now()) / 1000));   /* okuma payında 0: sunucu negatif süreyi reddeder */
   G.phase = 'review'; sfxTier(tier); render();
 }
 function finishGame(){
