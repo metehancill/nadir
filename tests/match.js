@@ -41,3 +41,19 @@ const bakla = M.buildPrompt({ q: 'x', a: ['1:Nohut', '1:Mercimek', '1:Fasulye', 
 });
 assert.strictEqual(M.matchAnswer(bakla, 'bkla'), null, '4 harfli kelimede yazım hatası affedilmez');
 console.log('5 harf toleransı: tamam');
+
+/* içerme: "tükenmez kalem" -> "Basmalı tükenmez kalem"; belirsizse ya da kısaysa eşleşmez */
+const yayli = M.buildPrompt({ q: 'x', a: ['1:Basmalı tükenmez kalem|basmalı kalem', '2:Versatil kalem|mekanik kurşun kalem', '2:Yaylı yatak', '2:Fare kapanı', '2:Çamaşır mandalı'] });
+const rc = M.matchAnswer(yayli, 'tükenmez kalem');
+assert.ok(rc && rc.fuzzy && rc.entry.name === 'Basmalı tükenmez kalem', 'cevabın bir parçası yazılırsa kabul (tükenmez kalem)');
+const rr = M.matchAnswer(yayli, 'büyük fare kapanı');
+assert.ok(rr && rr.entry.name === 'Fare kapanı', 'cevabı içeren giriş kabul (büyük fare kapanı)');
+assert.strictEqual(M.matchAnswer(yayli, 'kalem'), null, 'iki cevaba uyan parça eşleşmez (kalem)');
+assert.strictEqual(M.matchAnswer(yayli, 'yay'), null, 'kısa girişte içerme kapalı');
+assert.strictEqual(M.matchAnswer(yayli, 'kapan'), null, 'kelime bütün olmalı (kapan != kapanı)');
+assert.strictEqual(M.matchAnswer(M.buildPrompt({ q: 'x', exact: true, a: ['1:Basmalı tükenmez kalem'] }), 'tükenmez kalem'), null, 'exact soruda içerme kapalı');
+console.log('içerme: tamam');
+const gen = M.buildPrompt({ q: 'x', a: ['1:Yumurtalı Ekmek', '1:Sahanda', '2:Haşlama'] });
+assert.strictEqual(M.matchAnswer(gen, 'ekmek'), null, 'tek genel kelime (ekmek) cevabı kabul ettirmez');
+assert.ok(M.matchAnswer(gen, 'yumurtalı ekmek tarifi'), 'cevabı içeren giriş kabul');
+console.log('içerme (tek kelime kapalı): tamam');

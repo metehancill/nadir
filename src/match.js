@@ -77,6 +77,31 @@ function matchAnswer(bp, input) {
       }
     }
   }
-  return best && !tie ? { entry: best, fuzzy: true } : null;
+  if (best && !tie) return { entry: best, fuzzy: true };
+  return nContain(bp, k, nFold(input).split(' '));
+}
+/* İçerme eşleşmesi: yazılan, bir cevabın en az iki kelimesiyse ("tükenmez kalem" -> "Basmalı tükenmez kalem"; tek
+   kelime "ekmek", "kabak" gibi genel sözcüklerle yanlış cevabı kabul ettirirdi)
+   ya da bir cevabın tüm kelimelerini içeriyorsa ("büyük tükenmez kalem") kabul edilir. Kelime bütün olmalı, tek
+   cevaba işaret etmeli (iki cevap uyuyorsa eşleşme yok); yanlış cevaba kaymasın diye 5 harften kısa girişte kapalı. */
+function nContain(bp, k, toks) {
+  if (!bp.tk) bp.tk = bp.entries.map(function (e) {
+    return e.keys.length ? [e.name].concat(e.aliases, e.auto).map(function (x) { return nFold(x).split(' '); }).filter(function (t) { return t.join('').length >= 5; }) : [];
+  });
+  var fwd = [], rev = [], rl = 0, i, j;
+  function has(a, w) { return a.indexOf(w) >= 0; }
+  for (i = 0; i < bp.entries.length; i++) {
+    var f = false, r = 0;
+    for (j = 0; j < bp.tk[i].length; j++) {
+      var t = bp.tk[i][j];
+      if (toks.length > 1 && toks.every(function (w) { return has(t, w); })) f = true;
+      if (t.every(function (w) { return has(toks, w); })) r = Math.max(r, t.join('').length);
+    }
+    if (f) fwd.push(bp.entries[i]);
+    if (r) { if (r > rl) { rl = r; rev = [bp.entries[i]]; } else if (r === rl) rev.push(bp.entries[i]); }
+  }
+  if (fwd.length === 1) return { entry: fwd[0], fuzzy: true };
+  if (!fwd.length && rev.length === 1) return { entry: rev[0], fuzzy: true };
+  return null;
 }
 if (typeof module !== 'undefined') module.exports = { nFold: nFold, nKey: nKey, nLev: nLev, nTol: nTol, buildPrompt: buildPrompt, matchAnswer: matchAnswer };
