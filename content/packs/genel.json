@@ -16,7 +16,7 @@
         "1:Çin|china", "1:Hindistan", "1:ABD|amerika|amerika birleşik devletleri|birleşik devletler|usa",
         "2:Endonezya", "2:Brezilya", "2:Rusya", "2:Japonya", "2:Pakistan", "2:Nijerya", "2:Meksika",
         "3:Bangladeş|bangladesh", "3:Etiyopya", "3:Filipinler", "3:Mısır",
-        "4:Vietnam", "4:Demokratik Kongo Cumhuriyeti|dr kongo|demokratik kongo|kongo" ] },
+        "4:Vietnam", "4:Demokratik Kongo Cumhuriyeti|dr kongo|demokratik kongo" ] },
       { "kimlik": "akdeniz-adasi", "q": "Akdeniz'de bulunan bir ada yaz.", "a": [
         "1:Kıbrıs", "1:Girit", "1:Sicilya", "1:Rodos",
         "2:Malta", "2:Sardinya|sardunya", "2:Korsika", "2:Mayorka|mallorca", "2:İbiza", "2:Kos|istanköy",
@@ -27,7 +27,7 @@
         "2:Burgazada", "2:Kınalıada", "2:Avşa|avşa adası", "2:Marmara Adası|marmara", "2:Cunda|alibey adası",
         "3:Akdamar|akdamar adası", "3:Sedir Adası|sedir|kleopatra adası", "3:Kekova", "3:Yassıada", "3:Sivriada", "3:Güvercinada", "3:Suluada",
         "4:Gemiler Adası|gemiler", "4:Ekinlik", "4:Paşalimanı|paşalimanı adası", "4:Sedef Adası|sedefadası", "4:Tavşan Adası|tavşanadası" ] },
-      { "kimlik": "dunyada-bir-gol", "q": "Dünyada bir göl yaz.", "a": [
+      { "kimlik": "dunyada-bir-gol", "q": "Bir göl yaz.", "a": [
         "1:Van Gölü|van", "1:Tuz Gölü", "1:Baykal",
         "2:Beyşehir|beyşehir gölü", "2:Eğirdir|eğirdir gölü", "2:İznik|iznik gölü", "2:Sapanca", "2:Burdur", "2:Victoria|viktorya", "2:Superior|üst göl", "2:Michigan", "2:Titicaca", "2:Cenevre|leman",
         "3:Como", "3:Garda", "3:Tanganika|tanganyika", "3:Malavi|malawi", "3:Huron", "3:Erie", "3:Ontario", "3:Balkaş", "3:Çad Gölü|çad", "3:Ladoga", "3:Konstanz|bodensee", "3:Loch Ness|ness gölü", "3:Manyas|kuş gölü", "3:Abant", "3:Salda",
@@ -50,7 +50,7 @@
         "3:Deve", "3:Lama|llama", "3:Alpaka", "3:Devekuşu", "3:Tavşan", "3:Bıldırcın", "3:Arı|bal arısı", "3:Katır", "3:Yak", "3:Beç Tavuğu|gine tavuğu",
         "4:Emu", "4:Güvercin", "4:Angora Keçisi|tiftik keçisi|ankara keçisi" ] },
       { "kimlik": "bir-tonu-asan", "q": "Ağırlığı 1 tonu aşabilen bir hayvan yaz.", "a": [
-        "1:Fil", "1:Mavi Balina|balina", "1:Su Aygırı|aygır", "1:Gergedan",
+        "1:Fil", "1:Mavi Balina|balina", "1:Su Aygırı", "1:Gergedan",
         "2:Zürafa", "2:Orka|katil balina", "2:Kambur Balina", "2:Beyaz Köpekbalığı|büyük beyaz|köpekbalığı", "2:Mors",
         "3:Sperm Balinası|kaşalot", "3:Boğa|öküz|sığır", "3:Bizon", "3:Balina Köpekbalığı", "3:Dev Köpekbalığı|basking shark", "3:Beluga", "3:Deniz Fili|deniz filleri", "3:Tuzlu Su Timsahı|deniz timsahı",
         "4:Güneş Balığı|mola mola", "4:Narval", "4:Grönland Balinası|bowhead" ] },
@@ -69,7 +69,7 @@
         "2:Mors", "2:Kutup Tilkisi|arktik tilki", "2:Ren Geyiği|ren", "2:İmparator Penguen", "2:Kar Baykuşu", "2:Beluga|beyaz balina", "2:Narval", "2:Kutup Kurdu|arktik kurt", "2:Misk Öküzü|misk sığırı",
         "3:Leopar Foku", "3:Weddell Foku|weddell", "3:Orka|katil balina", "3:Mavi Balina", "3:Albatros", "3:Kutup Tavşanı|arktik tavşan", "3:Lemming", "3:Krill", "3:Adelie Penguen|adeli penguen", "3:Arktik Sumru", "3:Deniz Fili|deniz filleri",
         "4:Buz Balığı|icefish", "4:Skua", "4:Kar Petreli", "4:Başlıklı Fok" ] },
-      { "kimlik": "boynuzlu-hayvan", "q": "Boynuzu ya da geyik boynuzu (çatalı) olan bir hayvan yaz.", "a": [
+      { "kimlik": "boynuzlu-hayvan", "q": "Boynuzu ya da geyik gibi çatallı boynuzu olan bir hayvan yaz.", "a": [
         "1:Geyik", "1:İnek|sığır", "1:Keçi", "1:Koç|koyun", "1:Boğa|öküz",
         "2:Ren Geyiği|ren", "2:Gergedan", "2:Antilop", "2:Ceylan", "2:Manda", "2:Dağ Keçisi|yaban keçisi|kaya keçisi", "2:Karaca", "2:Bizon", "2:Zürafa",
         "3:Muflon|mufflon|dağ koyunu", "3:Yak", "3:Sığın|moose", "3:Wapiti|elk", "3:Oryks|oriks", "3:Gnu", "3:Kudu", "3:İmpala|impala", "3:Bufalo", "3:Alageyik",
@@ -79,9 +79,9 @@
       { "kimlik": "yumurta-pisirme", "q": "Yumurtayı pişirmenin bir yolunu yaz.", "a": [
         "1:Rafadan|rafadan yumurta", "1:Katı Haşlanmış|katı|katı yumurta|haşlama|haşlanmış|haşlanmış yumurta|haşlama yumurta", "1:Sahanda|sahanda yumurta", "1:Omlet", "1:Menemen",
         "2:Çılbır", "2:Poşe|poşe yumurta", "2:Kaygana", "2:Çırpılmış|karıştırılmış|scrambled", "2:Yumurtalı Ekmek", "2:Fırında Yumurta", "2:Sucuklu Yumurta|sucuklu", "2:Pastırmalı Yumurta|pastırmalı",
-        "3:Eggs Benedict|benedikt", "3:Frittata|fritata", "3:Shakshuka|şakşuka", "3:Huevos Rancheros", "3:Tamagoyaki|tamago", "3:Çay Yumurtası",
-        "4:Balut", "4:Yüzyıllık Yumurta|century egg|çin yumurtası", "4:Chawanmushi|çavuşmuş", "4:Haminados|haminados yumurta", "4:Skoç Yumurtası|scotch egg", "4:Şeytan Yumurtası|deviled eggs", "4:Sufle|souffle" ] },
-      { "kimlik": "ici-dolu-yemek", "q": "İçi doldurulmuş ya da içinde harç olan bir yiyecek yaz.", "a": [
+        "3:Eggs Benedict|benedikt", "3:Frittata|fritata", "3:Shakshuka", "3:Huevos Rancheros", "3:Tamagoyaki|tamago", "3:Çay Yumurtası",
+        "4:Balut", "4:Yüzyıllık Yumurta|century egg|çin yumurtası", "4:Chawanmushi", "4:Haminados|haminados yumurta", "4:Skoç Yumurtası|scotch egg", "4:Şeytan Yumurtası|deviled eggs", "4:Sufle|souffle" ] },
+      { "kimlik": "ici-dolu-yemek", "q": "İçi doldurulmuş ya da içinde bir dolgu olan bir yiyecek yaz.", "a": [
         "1:Dolma|biber dolması|yaprak dolması", "1:Sarma|yaprak sarma|lahana sarması", "1:Börek", "1:Mantı", "1:Gözleme", "1:Karnıyarık",
         "2:Pide", "2:İçli Köfte", "2:Çiğ Börek", "2:Kumpir", "2:Sandviç|sandwich", "2:Hamburger|burger", "2:Dürüm|wrap", "2:Poğaça", "2:Midye Dolma", "2:Baklava",
         "3:Empanada", "3:Samosa|samsa", "3:Ravioli|ravyoli", "3:Tortellini", "3:Pierogi|pirog", "3:Gyoza", "3:Dumpling|çin mantısı", "3:Cannoli", "3:Ekler|eclair", "3:Profiterol",
@@ -105,7 +105,7 @@
         "1:Ceviz", "1:Fındık", "1:Yer Fıstığı|fıstık|yerfıstığı", "1:Yumurta", "1:Kestane",
         "2:Badem", "2:Antep Fıstığı|antep", "2:Yengeç", "2:İstakoz", "2:Karides", "2:Hindistan Cevizi", "2:Ayçekirdeği|çekirdek|ay çekirdeği", "2:Kabak Çekirdeği", "2:Midye", "2:İstiridye",
         "3:Kaju", "3:Pekan Cevizi|pekan", "3:Makademya Cevizi|makademya", "3:Brezilya Cevizi|brezilya fındığı", "3:Çam Fıstığı", "3:Kerevit", "3:Deniz Tarağı|scallop",
-        "4:Palamut|meşe palamudu", "4:Ginkgo|ginko", "4:Kola Cevizi", "4:Deniz Kulağı|abalone", "4:Balut" ] },
+        "4:Meşe Palamudu|meşe palamutu", "4:Ginkgo|ginko", "4:Kola Cevizi", "4:Deniz Kulağı|abalone", "4:Balut" ] },
       { "kimlik": "sut-bazli-icecek", "q": "Süt ya da süt ürünüyle yapılan bir içecek yaz.", "a": [
         "1:Süt", "1:Ayran", "1:Milkshake", "1:Çikolatalı Süt",
         "2:Sahlep|salep", "2:Latte|kafe latte|café latte", "2:Kapuçino|cappuccino|kapuçıno", "2:Kefir", "2:Sıcak Çikolata|hot chocolate", "2:Muzlu Süt|muzlu", "2:Çilekli Süt", "2:Bubble Tea|boba|boba çay", "2:Sütlü Kahve|süt kahve",
@@ -170,16 +170,16 @@
         "2:Bizans|doğu roma|bizans imparatorluğu", "2:Roma İmparatorluğu|roma", "2:Batı Almanya|federal almanya", "2:Prusya", "2:Avusturya-Macaristan|avusturya macaristan imparatorluğu", "2:Pers İmparatorluğu|pers", "2:Kuzey Vietnam", "2:Güney Vietnam",
         "3:Rodezya", "3:Güney Yemen", "3:Kuzey Yemen", "3:Sırbistan ve Karadağ|sırbistan karadağ", "3:Mançukuo", "3:Gran Kolombiya|büyük kolombiya", "3:Birleşik Arap Cumhuriyeti", "3:Moğol İmparatorluğu|moğol", "3:Altın Orda", "3:Kartaca", "3:Babil", "3:Asur|asur imparatorluğu", "3:Hitit|hitit imparatorluğu", "3:Sümer", "3:Büyük Selçuklu|büyük selçuklu devleti|selçuklu", "3:Anadolu Selçuklu Devleti|anadolu selçuklu", "3:Gazneliler",
         "4:Polonya-Litvanya|polonya litvanya ortak cumhuriyeti", "4:Venedik Cumhuriyeti|venedik", "4:Cenova Cumhuriyeti|cenova", "4:Hawaii Krallığı|hawaii", "4:Texas Cumhuriyeti|teksas cumhuriyeti", "4:Zanzibar Sultanlığı|zanzibar" ] },
-      { "kimlik": "yedi-harika", "q": "Antik ya da Yeni Dünya'nın Yedi Harikası'ndan birini yaz.", "a": [
+      { "kimlik": "yedi-harika", "q": "Antik Dünya'nın Yedi Harikası'ndan ya da Yeni Yedi Harika'dan birini yaz.", "a": [
         "1:Keops Piramidi|giza piramidi|büyük piramit|piramitler|piramit|keops", "1:Çin Seddi", "1:Taj Mahal|tac mahal", "1:Machu Picchu|maçu piçu|macu picchu", "1:Kolezyum|colosseum|roma kolezyumu", "1:Kurtarıcı İsa Heykeli|isa heykeli|christ the redeemer|rio isa heykeli",
         "2:Babil'in Asma Bahçeleri|asma bahçeler|babil asma bahçeleri", "2:Rodos Heykeli|rodos devi", "2:İskenderiye Feneri|iskenderiye deniz feneri|pharos", "2:Artemis Tapınağı|efes artemis tapınağı|efes tapınağı", "2:Halikarnas Mozolesi|mausoleion|halikarnas mausoleumu|mozole", "2:Zeus Heykeli|olimpiya zeus heykeli",
         "3:Petra", "3:Chichén Itzá|chichen itza|çiçen itza" ] },
-      { "kimlik": "iskender-ulkesi", "q": "Büyük İskender'in imparatorluğunun ulaştığı, günümüzdeki bir ülke yaz.", "a": [
+      { "kimlik": "iskender-ulkesi", "q": "Büyük İskender'in topraklarına kattığı, günümüzdeki bir ülke yaz.", "a": [
         "1:Yunanistan|yunan", "1:Türkiye", "1:Mısır", "1:İran",
         "2:Irak", "2:Suriye", "2:Hindistan", "2:Pakistan", "2:Afganistan", "2:Kuzey Makedonya|makedonya",
         "3:Lübnan", "3:İsrail", "3:Özbekistan", "3:Tacikistan", "3:Türkmenistan", "3:Ürdün", "3:Kıbrıs", "3:Bulgaristan",
         "4:Filistin", "4:Ermenistan" ] },
-      { "kimlik": "roma-hakimiyeti-ulke", "q": "Roma İmparatorluğu'nun en az bir bölümünü yönettiği, günümüzdeki bir ülke yaz.", "a": [
+      { "kimlik": "roma-hakimiyeti-ulke", "q": "Bir dönem Roma İmparatorluğu'nun toprağı olmuş, günümüzdeki bir ülke yaz.", "a": [
         "1:İtalya", "1:Türkiye", "1:Yunanistan", "1:Fransa", "1:İspanya",
         "2:İngiltere|birleşik krallık", "2:Mısır", "2:Suriye", "2:Bulgaristan", "2:Romanya", "2:Tunus", "2:Cezayir", "2:Portekiz", "2:Almanya", "2:Belçika", "2:İsviçre", "2:Hırvatistan", "2:Sırbistan",
         "3:Lübnan", "3:İsrail", "3:Ürdün", "3:Libya", "3:Fas", "3:Macaristan", "3:Avusturya", "3:Hollanda", "3:Lüksemburg", "3:Slovenya", "3:Bosna-Hersek|bosna hersek|bosna", "3:Karadağ", "3:Arnavutluk", "3:Kuzey Makedonya|makedonya", "3:Kıbrıs", "3:Malta",
@@ -218,17 +218,17 @@
         "4:Sürat Teknesi|powerboat", "4:Su Kayağı", "4:Hovercraft" ] },
       { "kimlik": "takla-sporu", "q": "Sporcuların havada takla attığı bir spor yaz.", "a": [
         "1:Jimnastik", "1:Dalış|yüksek dalış|atlama", "1:Trambolin",
-        "2:Artistik Patinaj|patinaj", "2:Snowboard", "2:Serbest Stil Kayak|freestyle", "2:Cheerleading|amigo|amigo sporu", "2:Parkur|parkour", "2:Breakdans|break dance|breakdance", "2:Akrobasi|akrobatik jimnastik|akrobatik", "2:Capoeira|kapoera", "2:Vuşu|wushu",
+        "2:Artistik Patinaj|patinaj", "2:Snowboard", "2:Serbest Stil Kayak|freestyle", "2:Cheerleading|amigo|amigo sporu", "2:Parkur|parkour", "2:Breakdans|break dance|breakdance", "2:Akrobasi|akrobatik jimnastik|akrobatik", "2:Capoeira|kapoera", "2:Wushu|vuşu",
         "3:BMX", "3:Kaykay|skateboard", "3:Wakeboard", "3:Freestyle Motokros|fmx", "3:Aerials|kayak akrobasi", "3:Tricking",
         "4:Sirk Akrobasisi|sirk", "4:Tumbling|takla pisti", "4:Alman Tekerleği|rhönrad|german wheel" ] }
     ] },
     { "title": "Teknoloji ve Gündelik Hayat", "prompts": [
-      { "kimlik": "telefonun-isini-yapan", "q": "Akıllı telefonun işini de yapabilen bir cihaz yaz.", "a": [
+      { "kimlik": "telefonun-isini-yapan", "q": "Akıllı telefonun yerini tutabildiği bir cihaz yaz.", "a": [
         "1:Kamera|fotoğraf makinesi|fotoğraf makinası", "1:Saat", "1:Hesap Makinesi", "1:El Feneri|fener", "1:Çalar Saat|alarm saati", "1:Radyo", "1:Müzik Çalar|mp3 çalar|walkman", "1:Pusula",
         "2:Navigasyon|gps|navigasyon cihazı", "2:Bilgisayar|dizüstü bilgisayar|laptop", "2:Tablet", "2:Ses Kaydedici|kayıt cihazı|teyp", "2:Televizyon|tv", "2:Telsiz|walkie talkie", "2:Sabit Telefon|ev telefonu", "2:Oyun Konsolu", "2:E-Kitap Okuyucu|kindle",
         "3:Tarayıcı|scanner", "3:Video Kamera|kamkorder", "3:Uzaktan Kumanda|kumanda", "3:Adımsayar|pedometre", "3:Akort Aleti|tuner", "3:Metre|mezura|ölçü aleti", "3:Su Terazisi", "3:Barkod Okuyucu",
         "4:Çağrı Cihazı|pager", "4:Desibelmetre|ses seviyesi ölçer", "4:Barometre", "4:Sismograf" ] },
-      { "kimlik": "camasir-icin", "q": "Çamaşır yıkarken kullanılan bir şey yaz.", "a": [
+      { "kimlik": "camasir-icin", "q": "Çamaşır işlerinde (yıkama, kurutma, ütü) kullanılan bir şey yaz.", "a": [
         "1:Çamaşır Makinesi|makine", "1:Deterjan|çamaşır deterjanı", "1:Yumuşatıcı|çamaşır yumuşatıcısı", "1:Çamaşır Suyu",
         "2:Kurutma Makinesi", "2:Çamaşır Sepeti|sepet|kirli sepeti", "2:Leke Çıkarıcı|leke", "2:Sabun|çamaşır sabunu", "2:Çamaşır İpi|çamaşır askısı", "2:Mandal|çamaşır mandalı", "2:Ütü", "2:Su", "2:Leğen", "2:Çamaşır Filesi|yıkama filesi",
         "3:Kireç Önleyici|kireç çözücü|calgon", "3:Koku Boncuğu|parfüm boncuğu", "3:Renk Tutucu Mendil|renk yakalayıcı", "3:Kurutma Topu|yıkama topu", "3:Çamaşır Kapsülü|jel kapsül", "3:Çamaşır Sodası|karbonat|soda", "3:Çamaşır Fırçası", "3:Çamaşır Tahtası|yıkama tahtası",
@@ -301,7 +301,7 @@
         "1:Gitar", "1:Piyano", "1:Keman", "1:Bağlama|saz", "1:Davul", "1:Flüt", "1:Ud|oud", "1:Kanun", "1:Ney", "1:Zurna", "1:Darbuka",
         "2:Org", "2:Akordeon", "2:Trompet", "2:Saksafon", "2:Klarnet", "2:Arp|harp", "2:Çello|viyolonsel", "2:Viyola", "2:Kontrbas|kontrabas", "2:Mandolin", "2:Banjo", "2:Ukulele", "2:Armonika|mızıka", "2:Obua|oboa", "2:Fagot", "2:Def", "2:Kaval", "2:Bendir",
         "3:Kemençe", "3:Rebap|rebab", "3:Tanbur|tambur", "3:Santur", "3:Cura", "3:Divan Sazı", "3:Cümbüş", "3:Mey", "3:Tulum|gayda", "3:Sitar", "3:Tabla", "3:Didgeridoo|didjeridu", "3:Gong", "3:Ksilofon|xylophone", "3:Marimba", "3:Üçgen|triangle", "3:Tef", "3:Duduk",
-        "4:Theremin", "4:Hang|handpan", "4:Kalimba|mbira", "4:Çarkıfelek|hurdy-gurdy", "4:Koto", "4:Shamisen|samisen", "4:Erhu", "4:Pipa", "4:Kora", "4:Balafon", "4:Charango", "4:Pan Flüt", "4:Okarina|ocarina", "4:Cam Armonika", "4:Çalpara" ] },
+        "4:Theremin", "4:Hang|handpan", "4:Kalimba|mbira", "4:Hurdy-Gurdy|hurdy gurdy|tekerlekli keman", "4:Koto", "4:Shamisen|samisen", "4:Erhu", "4:Pipa", "4:Kora", "4:Balafon", "4:Charango", "4:Pan Flüt", "4:Okarina|ocarina", "4:Cam Armonika", "4:Çalpara" ] },
       { "kimlik": "bakir-nefesli", "q": "Bakır nefesli bir çalgı yaz.", "a": [
         "1:Trompet", "1:Trombon", "1:Tuba",
         "2:Korno|fransız kornosu|french horn|horn", "2:Kornet|cornet", "2:Bugle|askeri borusu",
@@ -329,7 +329,7 @@
         "4:Zydeco|zaydeko", "4:Kavvali|qawwali", "4:Gırtlak Müziği|throat singing", "4:Mugam|mugham", "4:Şanson|chanson", "4:Enka", "4:Soca", "4:Tropikalya|tropicália", "4:Rembetiko|rebetiko", "4:Klezmer", "4:Skiffle", "4:Yodel", "4:Madrigal", "4:Gregoryen Ezgisi|gregoryen|gregorian" ] },
       { "kimlik": "iki-kisilik-oyun", "q": "Tam olarak iki kişiyle oynanan bir masa, kutu ya da kart oyunu yaz.", "a": [
         "1:Satranç|chess", "1:Tavla|backgammon", "1:Dama|checkers|draughts", "1:Mangala|mancala|mankala", "1:XOX|tic tac toe", "1:Amiral Battı|battleship", "1:Dört Bağla|connect four|connect 4",
-        "2:Go", "2:Reversi|othello", "2:Dokuz Taş|mühle|nine men's morris",
+        "2:Bezik", "2:Go", "2:Reversi|othello", "2:Dokuz Taş|mühle|nine men's morris",
         "3:Shogi|şogi", "3:Çin Satrancı|xiangqi", "3:Gomoku|beş taş", "3:Gin Rummy|jin rummy",
         "4:Hnefatafl|viking satrancı", "4:Abalone", "4:Hex", "4:Jungle|aslan oyunu" ] }
     ] },
@@ -362,7 +362,7 @@
       { "kimlik": "ulke-m-ile-baslayan", "q": "Adı “m” harfiyle başlayan bir ülke söyle.", "exact": true, "a": [
         "1:Macaristan", "1:Malezya|Malezya Federasyonu", "1:Meksika|Birleşik Meksika Devletleri|Meksika Birleşik Devletleri", "1:Mısır",
         "2:Madagaskar", "2:Maldivler", "2:Malta", "2:Moğolistan", "2:Myanmar",
-        "3:Mali", "3:Moldova", "3:Monako|Monako Prensliği", "3:Moritanya", "3:Mozambik",
+        "3:Makedonya", "3:Mali", "3:Moldova", "3:Monako|Monako Prensliği", "3:Moritanya", "3:Mozambik",
         "4:Malavi", "4:Marshall Adaları|Marşal Adaları", "4:Mauritius", "4:Mikronezya" ] },
       { "kimlik": "sonu-siz-kelime", "q": "Sonu “sız” ile biten bir Türkçe kelime söyle.", "exact": true, "a": [
         "1:Acımasız", "1:Ahlaksız", "1:Anlamsız", "1:Aralıksız", "1:Bağımsız", "1:Başarısız", "1:Cansız", "1:Haksız", "1:Hırsız", "1:Issız", "1:İmkânsız", "1:İnsansız", "1:Kararsız", "1:Karşılıksız", "1:Kayıtsız", "1:Parasız", "1:Rahatsız", "1:Savunmasız", "1:Sayısız", "1:Sınırsız", "1:Şartsız", "1:Tarafsız",
