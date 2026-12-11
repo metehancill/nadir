@@ -149,7 +149,14 @@ VIEWS.paket = function(h){
   out += '<p class="crumb"><button id="cb">&lt; FARKLI PATİKALAR</button></p>' +
     '<section class="sec"><div style="display:flex;gap:16px;align-items:center;margin-bottom:18px">' + packIcon(pk.id, pk.color, 6) +
     '<div><div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h1 style="font-size:20px;margin-top:8px">' + esc(pk.name) + '</h1><p class="muted" style="margin:6px 0 0">' + esc(pk.line) + '</p></div></div><div class="sgrid">';
-  pk.sections.forEach(function(sec, si){
+  /* tema paketi ("gunluk": false): bölüm yok, her oyunda tüm paketten rastgele 7 soru; soru sayısı 7'nin katı olmak zorunda değil */
+  var tema = pk.gunluk === false, havuz = PROMPTS.filter(function(p){ return p.pack === pi; });
+  if(tema){ var tb = S.best[pk.id];
+    out += '<div class="card scard"><div class="tag muted">' + havuz.length + ' SORU</div><h3>RASTGELE 7 SORU</h3>' +
+      '<div class="muted">Her oyunda paketin tüm sorularından rastgele 7 soru gelir.</div><div class="row2">' +
+      '<button class="pbtn" data-rnd style="background:' + pk.color + '">OYNA &gt;</button>' +
+      (tb ? '<span class="bestl">EN İYİ: ' + tb.score + ' PUAN · ' + tb.depth + ' m</span>' : '') + '</div></div>'; }
+  if(!tema) pk.sections.forEach(function(sec, si){
     var b = S.best[pk.id + ':' + si];
     out += '<div class="card scard"><div class="tag muted">BÖLÜM ' + (si + 1) + ' · ' + sec.prompts.length + ' SORU</div><h3>' + esc(sec.title.toLocaleUpperCase('tr-TR')) + '</h3>' +
       '<div class="muted">' + sec.prompts.length + ' soru, her oyunda hepsi sırayla gelir.</div><div class="row2">' +
@@ -163,6 +170,10 @@ VIEWS.paket = function(h){
     sfxClick(); var si = +b.getAttribute('data-sec');
     startGame({mode:'paket', title:pk.name, sub:'Bölüm ' + (si + 1) + ' · ' + pk.sections[si].title, prompts:pk.sections[si].bps, key:'p:' + pk.id + ':' + si, bestKey:pk.id + ':' + si, back:'paket-' + pk.id, color:pk.color});
   }); });
+  if(tema) app.querySelector('[data-rnd]').addEventListener('click', function(){
+    sfxClick();
+    startGame({mode:'paket', title:pk.name, sub:'7 rastgele soru', prompts:shuffle(havuz, Math.random).slice(0, 7), key:'p:' + pk.id, bestKey:pk.id, back:'paket-' + pk.id, color:pk.color});
+  });
 };
 
 /* arşiv */
