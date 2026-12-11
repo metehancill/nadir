@@ -88,6 +88,7 @@ function pix(map, pal, sc){
 /*@@STAGE@@*/
 var ICON = {
   genel: ['..kkkkkk..','.kk....kk.','.kk....kk.','......kk..','.....kk...','....kk....','....kk....','..........','....kk....','....kk....'],
+  tarih: ['kkkkkkkkkk','.kkkkkkkk.','..k.kk.k..','..k.kk.k..','..k.kk.k..','..k.kk.k..','..k.kk.k..','..k.kk.k..','.kkkkkkkk.','kkkkkkkkkk'],
   kilit: ['...kkkk...','..k....k..','..k....k..','.kkkkkkkk.','.kyyyyyyk.','.kyykkyyk.','.kyykkyyk.','.kyyyyyyk.','.kkkkkkkk.','..........']
 };
 function packIcon(id, color, sc){

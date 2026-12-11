@@ -121,7 +121,7 @@ Kod: `server/api/nadirlik.php` (saf fonksiyonlar, testleri `server/test.php`). A
 ## Git
 
 - `main`: korumalı, yayına hazır. Doğrudan push yok; PR + 1 onay + yeşil CI (`check`, `browser`).
-- `pack/<id>` (futbol, cevrimici, mavi-ekran, nota-kutusu): paketin birleştirme branch'i; `main`'e PR ile girer, `main`'den düzenli güncellenir (PR ile). Korumalı: PR + yeşil CI.
+- `pack/<id>` (futbol, cevrimici, mavi-ekran, nota-kutusu, tarih): paketin birleştirme branch'i; `main`'e PR ile girer, `main`'den düzenli güncellenir (PR ile). Korumalı: PR + yeşil CI.
 - `<ad>/<konu>` (ör. `recep/futbol-lakaplar`): kısa ömürlü içerik branch'i; `pack/<id>`'den açılır, oraya PR ile girer, birleşince silinir.
 - `feat/<konu>`, `fix/<konu>`: motor/arayüz işi; `main`'den açılır, `main`'e PR.
 - Kişi başına kalıcı branch açma. Korumalı branch'lere doğrudan commit/push yapma: önce uygun iş branch'ini aç.
