@@ -12,6 +12,7 @@ function loadContent(dir) {
   const indexFile = path.join(dir, 'packs.json');
   const index = readJson(indexFile);
   if (!Array.isArray(index.packs) || !index.packs.length) throw new Error('content/packs.json: "packs" bir id listesi olmalı');
+  const soon = new Set(index.soon || []);
   const seen = new Set();
   const packs = index.packs.map(id => {
     if (seen.has(id)) throw new Error(`content/packs.json: "${id}" iki kez yazılmış`);
@@ -22,8 +23,10 @@ function loadContent(dir) {
     try { pack = readJson(file); }
     catch (e) { throw new Error(`content/packs/${id}.json geçerli JSON değil: ${e.message}`); }
     if (pack.id !== id) throw new Error(`content/packs/${id}.json içindeki id "${pack.id}", dosya adıyla aynı olmalı`);
+    if (soon.has(id)) pack.soon = true;
     return pack;
   });
+  soon.forEach(id => { if (!seen.has(id)) throw new Error(`content/packs.json "soon" listesinde bilinmeyen paket: ${id}`); });
   const extra = fs.readdirSync(path.join(dir, 'packs')).filter(f => f.endsWith('.json') && !seen.has(f.slice(0, -5)));
   if (extra.length) throw new Error(`content/packs.json listesinde olmayan paket dosyaları: ${extra.join(', ')} (sıraya ekle ya da sil)`);
   return { packs };

@@ -35,6 +35,10 @@ with sync_playwright() as p:
     # navigation
     for h in ['paketler','paket-futbol','paket-mavi-ekran','arsiv','gunluk','sss','ayarlar']:
         pg.evaluate(f"location.hash='{h}'"); pg.wait_for_timeout(150)
+    # yakında paketler: pasif kart, oynanabilir düğme yok; yalnızca 'genel' paketi aktif
+    pg.evaluate("location.hash='paketler'"); pg.wait_for_timeout(150)
+    if pg.locator('[data-pack]').count()!=1 or pg.get_attribute('[data-pack]','data-pack')!='genel': errs.append(('paketler','tek aktif paket genel olmalı'))
+    if pg.locator('.pcard.soon').count()<4: errs.append(('paketler','yakında paket kartları (en az 4) yok'))
     pg.evaluate("location.hash='paket-futbol'"); pg.wait_for_timeout(150)
     pg.screenshot(path=os.path.join(ROOT,'tmp','s_pack.png'))
     pg.click('[data-sec="1"]'); pg.wait_for_timeout(200)

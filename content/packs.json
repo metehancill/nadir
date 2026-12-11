@@ -5,6 +5,14 @@
     "futbol",
     "cevrimici",
     "mavi-ekran",
+    "nota-kutusu",
+    "genel"
+  ],
+  "soon": [
+    "futbol",
+    "cevrimici",
+    "mavi-ekran",
     "nota-kutusu"
-  ]
+  ],
+  "_soon": "soon: \"yakında\" paketler. Paket listesinde pasif kart olarak görünür, günlük ve sınırsız soru havuzuna girmez. Aktifleştirmek için listeden çıkar (günlük seçim kayar: tests/daily.js --write)."
 }
