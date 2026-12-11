@@ -11,6 +11,6 @@ Bu paketin soru kalıpları ve nadirlik katmanlarının dayanağı şu açık ve
 
 Önceki günlerin soruları için kaynak veri setidir; günlük cevap sayfalarını yayımlayan siteler yalnızca karşılaştırma için okundu, içerikleri kopyalanmadı.
 
-## Diğer paketler
+## Türkçe kelime listeleri (`content/sozluk/`)
 
-Elle yazılmıştır (bkz. `CLAUDE.md`, "İçerik yazma kuralları"). Şu an "yakında" durumundadır (`content/packs.json` > `soon`).
+"Sonu lık / sız ile biten kelime" soruları için geçerli kelimeler **TDK Güncel Türkçe Sözlük** madde başlarından süzülmüştür (https://sozluk.gov.tr, yalnızca kelime listesi; anlam ve örnek cümle alınmadı). Betik: `scripts/tdk-sozluk.js`. Liste yalnızca doğru cevap denetimi içindir; oyun içinde TDK içeriği gösterilmez.
