@@ -9,7 +9,7 @@ var HAVUZ = PROMPTS.filter(function(p){ return PACKS[p.pack].gunluk !== false; }
 var CAP = PACKS.filter(function(pk){ return pk.gunluk !== false; }).length >= 4 ? 2 : 7;
 /* puan = yol (metre). 5: Albino Tilki, editörün seçimi, yalnızca bugünün günlük patikasında (G.secki) */
 var PTS = [0,20,40,75,100,200], MET = PTS;
-var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR','EDİTÖRÜN SEÇİMİ'];
+var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR','EŞSİZ'];
 /* seviye adları: content/nadirlik.json (adlar.seviye_0..5); build gömer */
 var TIERI = (/*@@ADLAR@@*/null).map(function(x){ return x.toLocaleUpperCase('tr-TR'); });
 var TIERC = ['#8a97b5','#c98a4a','#7f8cff','#ffd23f','#b6ff5a','#fff4ea'];
