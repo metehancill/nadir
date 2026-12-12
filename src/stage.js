@@ -175,9 +175,12 @@ var Scene = (function(){
   function draw(ctx, W, H, o){
     var sc = o.sc, p = o.p, t = o.t, i = Math.min(sc.length - 2, Math.floor(p)), f = p >= sc.length - 1 ? 1 : p - i, rn, n, low = !!o.low, fa = f * f * (3 - 2 * f);
     ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1;
-    var ox = -Math.round((sc[0].bg.width - W) * o.c), dy = o.py - Math.round(H * .795), gy = o.py - Math.ceil(H * GM);
+    /* uzak manzara kameradan bağımsız: tuvalin kesirli kaymasını (o.cf) geri alır; kayarken (o.cs) alt piksel, dururken keskin */
+    var ox = (o.cf || 0) - (sc[0].bg.width - W) * o.c, dy = o.py - Math.round(H * .795), gy = o.py - Math.ceil(H * GM);
+    if(o.cs) ctx.imageSmoothingEnabled = true; else ox = Math.round(ox);
     ctx.drawImage(sc[i].bg, ox, dy);
     if(f > .003){ ctx.globalAlpha = fa; ctx.drawImage(sc[i + 1].bg, ox, dy); ctx.globalAlpha = 1; }
+    ctx.imageSmoothingEnabled = false;
     blit(ctx, sc[i].gr, o.cam, gy, W);
     if(f > .003){ ctx.globalAlpha = fa; blit(ctx, sc[i + 1].gr, o.cam, gy, W); ctx.globalAlpha = 1; }
     for(var Y = Math.round(H * .9); Y < H; Y += 2){ ctx.globalAlpha = .15 + .5 * (Y - H * .9) / (H * .1); rc(ctx, sc[i].fgd, 0, Y, W, 2); } ctx.globalAlpha = 1;
@@ -250,16 +253,19 @@ var Stage = (function(){
   function era(q){ var l = Cag.ERAS[tema]; return l[q % l.length]; }
   function draw(){
     var bl = S.opt.low ? 0 : Math.min(2, Math.abs(s.camv) / (W * 1.1));
-    Scene.draw(cx, W, H, { sc: scE || scn, p: scE ? s.e : altP(s.alt), era: !!scE, c: Math.max(0, Math.min(1, s.alt / ALT_TOP)), cam: s.cam, py: Math.round(s.py), t: T, speed: Math.abs(s.camv), blur: bl, sparks: s.sparks, fg: !scE, low: S.opt.low });
+    /* tuval tam mantıksal pikselde çizilir, artan kesir (cf) tuvali CSS'te kaydırır: yavaş kayışta 2-3 px'lik sıçrama olmaz */
+    var cf = s.cam - Math.floor(s.cam);
+    cv.style.transform = cf ? 'translateX(' + (-cf * SC).toFixed(2) + 'px)' : '';
+    Scene.draw(cx, W, H, { sc: scE || scn, p: scE ? s.e : altP(s.alt), era: !!scE, c: Math.max(0, Math.min(1, s.alt / ALT_TOP)), cam: s.cam - cf, cf: cf, cs: s.climb, py: Math.round(s.py), t: T, speed: Math.abs(s.camv), blur: bl, sparks: s.sparks, fg: !scE, low: S.opt.low });
     place();
   }
   /* tilki ve soru kartları: dünya konumu (mantıksal px) - kamera = ekranın ortasından uzaklık. Kartlar hızla orantılı, yatay bulanıklaşır */
   function place(){
     var half = W * SC / 2;
-    foxEl.style.transform = 'translateX(' + Math.round((s.fox - s.cam) * SC) + 'px)';
+    foxEl.style.transform = 'translateX(' + ((s.fox - s.cam) * SC).toFixed(2) + 'px)';   // alt piksel: akıcı kayış
     for(var c = track.firstElementChild; c; ){
       var nx = c.nextElementSibling, off = (+c.getAttribute('data-wx') - s.cam) * SC;
-      if(off < -half * 2) track.removeChild(c);   /* ekranın tamamen solunda: sil */ else c.style.transform = 'translateX(' + Math.round(off) + 'px)';
+      if(off < -half * 2) track.removeChild(c);   /* ekranın tamamen solunda: sil */ else c.style.transform = 'translateX(' + off.toFixed(2) + 'px)';
       c = nx;
     }
     var b = Math.round(Math.min(4, Math.abs(s.camv) * SC / 700) * 2) / 2;
