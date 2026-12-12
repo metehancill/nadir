@@ -16,7 +16,7 @@ function pathMap(ans){
   function Y(m){ return Math.round(H - B - m / top * (H - T - B)); }
   var g = '<svg class="pmap" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" shape-rendering="crispEdges" role="img" aria-label="Yolculuk: ' +
     ans.map(function(a, i){ return (i + 1) + '. soru ' + TIERI[a.tier] + ' +' + a.m + ' m'; }).join(', ') + '">';
-  ALT_NAMES.forEach(function(nm, i){ var y = Y(ALT_TOP / 3 * i);
+  ALT_NAMES.forEach(function(nm, i){ var y = Y(altM(i));
     g += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '" stroke="#1d4532" stroke-width="2" stroke-dasharray="6 6"/>' +
       '<text x="' + (L - 10) + '" y="' + (y + 4) + '" text-anchor="end">' + nm + '</text>'; });
   var d = 'M' + X(0) + ' ' + Y(0);

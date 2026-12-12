@@ -36,6 +36,10 @@ body.qview .fox{display:flex}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent)}
 body.qview .track{display:block}
 .fox .hat{position:absolute;image-rendering:pixelated}
+/* yol tabelası: patikanın arka kenarında durur (Stage.sign); yazı levhaya oturur */
+.tabela{display:none;position:absolute;left:50%;bottom:calc(100% - var(--py,500px) - 2px);background-size:100% 100%;image-rendering:pixelated;pointer-events:none}
+body.qview .tabela{display:block}
+.tabela b{position:absolute;left:calc(var(--sc) * 2);right:calc(var(--sc) * 2);top:calc(var(--sc) * 15.5);font-family:var(--f-pix);font-weight:400;line-height:1;text-align:center;color:#2a1a0c;white-space:nowrap}
 /* kare döngüsü: ayrı adlı animasyonlar, durum değişince kare ve şapka birlikte baştan başlar. Bekleme ~5, yürüme 10, koşu 14, depar 18 kare/sn */
 .b-rest img{animation:fr-rest .8s steps(4) infinite}.b-walk img{animation:fr-walk .6s steps(6) infinite}.b-run img{animation:fr-run .43s steps(6) infinite}.b-sprint img{animation:fr-sprint .33s steps(6) infinite}
 @keyframes fr-rest{to{transform:translateX(-100%)}}@keyframes fr-walk{to{transform:translateX(-100%)}}@keyframes fr-run{to{transform:translateX(-100%)}}@keyframes fr-sprint{to{transform:translateX(-100%)}}
