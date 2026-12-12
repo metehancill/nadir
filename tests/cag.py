@@ -1,11 +1,15 @@
-"""Çağ yolculuğu (tema ekranı): TEMALAR'da TARİH kartı manzara şeridiyle, düğmesi ara sayfa olmadan oyunu başlatır; tarih oyununda her soru bir çağ (HUD bölge adı + tilkide şapka),
-SONRAKİ SORU'da sonraki çağa geçilir, kart ve arka plan alt pikselle akıcı kayar; ÇIK temalara döner; ana sayfaya ve günlüğe dönünce orman ve şapkasız tilki."""
-import os, sys, pathlib
+"""Çağ yolculuğu (tema ekranı): TEMALAR'da TARİH kartı manzara şeridiyle ve rekorla, düğmesi ara sayfa olmadan oyunu başlatır; tarih oyununda çağ YOLDAN seçilir
+(0 m Antik Mısır, 550 m Osmanlı, aralar eşit; HUD bölge adı + tilkide şapka), pas çağı değiştirmez, kart ve arka plan alt pikselle akıcı kayar; ÇIK temalara döner; ana sayfaya ve günlüğe dönünce orman ve şapkasız tilki."""
+import os, sys, pathlib, json
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 LAUNCH = {'executable_path': os.environ['CHROME'], 'args': ['--no-sandbox']} if os.environ.get('CHROME') else {}
 URL = pathlib.Path(ROOT, 'dist', 'index.html').as_uri()
 errs, fails = [], []
+CAGLAR = ['ANTİK MISIR', 'PERS', 'ANTİK YUNAN', 'ROMA', 'VİKİNG', 'ORTA ÇAĞ AVRUPASI', 'JAPONYA · SAMURAY', 'OSMANLI · 16. YY']
+T = json.load(open(os.path.join(ROOT, 'content', 'packs', 'tarih.json'), encoding='utf-8'))
+EN_NADIR = {q['q']: max(q['a'], key=lambda x: int(x.split(':')[0].rstrip('!'))).split(':', 1)[1].split('|')[0] for s_ in T['sections'] for q in s_['prompts']}
+def cag(m): return CAGLAR[min(7, int(m / (550 / 7) + 1e-9))]
 
 def check(name, cond, info=''):
     print(('ok    ' if cond else 'HATA  ') + name, info if not cond else '')
@@ -18,13 +22,18 @@ with sync_playwright() as p:
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
         pg.goto(URL + '#paketler'); pg.wait_for_timeout(300)
+        check(tag + ': oynanmamış temada rekor yok', pg.locator('.rekor').count() == 0)
+        pg.evaluate("localStorage.setItem('nadir.v1', JSON.stringify({best: {tarih: {score: 45, depth: 450}}}))"); pg.reload(); pg.wait_for_timeout(300)
+        rk = pg.locator('.pcard.cag .rekor')
+        check(tag + ': kartta REKOR, 400 m üstü kırmızı', rk.count() == 1 and rk.inner_text() == 'REKOR: 450 m' and rk.evaluate('e => getComputedStyle(e).color') == 'rgb(255, 74, 58)', rk.all_inner_texts())
+        pg.evaluate("localStorage.removeItem('nadir.v1')"); pg.reload(); pg.wait_for_timeout(300)
         card = pg.locator('.pcard.cag')
         check(tag + ': TARİH kartı çağ şeridiyle', card.count() == 1 and card.locator('img.cban').get_attribute('src').startswith('data:image/png'))
-        check(tag + ': kartta çağ adları', 'ANTİK MISIR' in card.inner_text() and 'OSMANLI' in card.inner_text(), card.inner_text())
+        check(tag + ': kartta 8 çağ, eskiden yeniye', card.locator('.cags b').all_inner_texts() == CAGLAR, card.locator('.cags b').all_inner_texts())
         check(tag + ': yatay kaydırma yok (temalar)', pg.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         card.locator('[data-pack="tarih"]').click(); pg.wait_for_timeout(500)
         check(tag + ': ZAMANDA YÜRÜ doğrudan oyuna', pg.evaluate('location.hash') == '#oyun', pg.evaluate('location.hash'))
-        check(tag + ': 1. soru Antik Mısır', pg.inner_text('#hZone') == 'ANTİK MISIR', pg.inner_text('#hZone'))
+        check(tag + ': 0 m Antik Mısır', pg.inner_text('#hZone') == 'ANTİK MISIR', pg.inner_text('#hZone'))
         hat = pg.locator('#fox .hat')
         check(tag + ': tilkide nemes', hat.count() == 1 and hat.get_attribute('data-sapka') == 'nemes')
         hb, fb = hat.bounding_box(), pg.locator('#fox .fw').bounding_box()
@@ -38,8 +47,12 @@ with sync_playwright() as p:
         check(tag + ': kart yavaşken alt pikselle kayar', any(abs(d - round(d)) > .05 for d in slow), slow[-10:])
         check(tag + ': tuval kesirli kaydırılır', any(t != 'none' for _, t in xs), xs[:3])
         pg.wait_for_timeout(600)
-        check(tag + ': 2. soru Osmanlı', pg.inner_text('#hZone').startswith('OSMANLI'), pg.inner_text('#hZone'))
-        check(tag + ': tilkide kavuk', pg.locator('#fox .hat').get_attribute('data-sapka') == 'kavuk')
+        check(tag + ': pas çağı değiştirmez', pg.inner_text('#hZone') == 'ANTİK MISIR' and pg.locator('#fox .hat').get_attribute('data-sapka') == 'nemes', pg.inner_text('#hZone'))
+        for k in range(2):   # en nadir cevaplarla ilerle: çağ yola göre değişir
+            q = pg.inner_text('.qc:last-child .qtxt'); pg.fill('#ans', EN_NADIR[q]); pg.click('button[type=submit]'); pg.wait_for_timeout(900); pg.click('#next'); pg.wait_for_timeout(4500)
+            m = int(pg.inner_text('#hDist').split()[0])
+            check(tag + f': {m} m: {cag(m)}', pg.inner_text('#hZone') == cag(m), pg.inner_text('#hZone'))
+        check(tag + ': çağ ilerledi, şapka değişti', m >= 79 and pg.locator('#fox .hat').get_attribute('data-sapka') != 'nemes', (m, pg.locator('#fox .hat').get_attribute('data-sapka')))
         check(tag + ': yatay kaydırma yok (oyun)', pg.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         pg.click('#quit'); pg.wait_for_timeout(300)
         check(tag + ': ÇIK temalara döner', pg.evaluate('location.hash') == '#paketler', pg.evaluate('location.hash'))
