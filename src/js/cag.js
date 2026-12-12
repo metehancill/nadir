@@ -117,9 +117,10 @@ var Cag = (function(){
     return { bg: bg, gr: gr, fgd: '#0e1a0a' };
   }
 
-  /* şapkalar: piksel harita; x = başın ortası (sprite px, öndeki kulak ucuna göre), y = şapkanın oturduğu satır (sprite px), base = haritada o satır */
+  /* şapkalar: piksel harita; x = şapkanın ortası, y = oturduğu satır (yürüme karesinde, sprite px), base = haritada o satır.
+     Karelerde baş oynar: şapka CSS'te (hat-*, sahne.css) kareyle birlikte kayar */
   var HAT = {
-    nemes: { x: -15.5, y: 21, base: 5, rows: [
+    nemes: { x: 72, y: 12, base: 5, rows: [
       '.....YYYYYYY.......',
       '...YYBBYYBBYYY.....',
       '..YBBYYBBYYBBYY....',
@@ -133,7 +134,7 @@ var Cag = (function(){
       'YBBYY..............',
       '.YYYY..............'], col: { Y: '#f2c43a', B: '#2c4fa8', R: '#d43a2a' } },
     /* Kanuni dönemi kavuğu: beyaz sarık, kırmızı tepelik, mücevherli sorguç (festen önce) */
-    kavuk: { x: -12.6, y: 26, base: 14, rows: [
+    kavuk: { x: 72, y: 11, base: 14, rows: [
       '........F.........',
       '.......FF.........',
       '.......FFF........',
@@ -149,9 +150,7 @@ var Cag = (function(){
       '...WWWWWWWWWWW....',
       '....GGGGGGGGGG....'], col: { F: '#f4f0ff', J: '#2fb36a', W: '#fbf7ec', S: '#d9d2c0', R: '#b8283a', G: '#e2b23a' } }
   };
-  /* öndeki kulağın ucu (sprite px, soldan): şapka sprite değişince buna göre kayar */
-  var KULAK = { walk: 133, run: 129, sprint: 128 };
-  var HP = 8 / 3;   // şapkanın bir pikseli = 8/3 sprite pikseli
+  var HP = 1.5;   // şapkanın bir pikseli = 1,5 sprite pikseli
 
   var ERAS = {
     tarih: [
@@ -178,5 +177,5 @@ var Cag = (function(){
     es.forEach(function(e, i){ var s = e.ciz(SW, SH); g.drawImage(s.bg, 0, top, SW, h, i * SW, 0, SW, h); g.drawImage(s.gr, 0, 0, SW, h - y0, i * SW, y0, SW, h - y0); });
     return c.toDataURL();
   }
-  return { ERAS: ERAS, HAT: HAT, KULAK: KULAK, HP: HP, build: build, hatCanvas: hatCanvas, banner: banner };
+  return { ERAS: ERAS, HAT: HAT, HP: HP, build: build, hatCanvas: hatCanvas, banner: banner };
 })();

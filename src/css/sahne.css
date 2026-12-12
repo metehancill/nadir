@@ -23,10 +23,11 @@ body.ingame{background:#0a1729}body.ingame .bubbles,body.ingame .foot{display:no
 .ico{display:block;image-rendering:auto}
 body.ingame .wrap,body.home .wrap{overflow-x:clip}
 body.home .bubbles,body.home .foot{display:none}body.home .top{background:rgba(6,17,13,.92);border-bottom-color:rgba(47,107,74,.6)}
-/* buddy tilki: ana sayfa kutusunun üst kenarında oturur; durum sınıfı b-walk | b-run | b-sprint | b-rest */
-.buddy{position:absolute;left:8px;bottom:calc(100% - 8px);z-index:3;pointer-events:none;line-height:0;--k:1.2}
-.buddy img,.fox img{display:block;image-rendering:pixelated;max-width:none;transform-origin:50% 100%}
-:root{--k:1.2}@media(max-width:520px){:root,.buddy{--k:.95}}
+/* buddy tilki: ana sayfa kutusunun üst kenarında oturur; durum sınıfı b-walk | b-run | b-sprint | b-rest (bekleme: idle şeridi).
+   Tilki bir kare boyutunda pencere (.fw), içinde yatay kare şeridi (img); şerit steps() ile kaydırılır. --k: sprite pikseli başına CSS px (tam sayı = keskin) */
+.buddy{position:absolute;left:8px;bottom:calc(100% - 8px);z-index:3;pointer-events:none;line-height:0}
+.fw{overflow:hidden;flex:none}.fw img{display:block;height:100%;width:auto;image-rendering:pixelated;max-width:none}
+:root{--k:2}@media(max-width:520px){:root{--k:1.5}}
 /* soru ekranı (qview): sayfa kaymaz; tilki patikada (Stage yürütür), kartlar #track'te kamerayla kayar, kenarlara yaklaşınca solar */
 body.qview{overflow:hidden}
 .fox{display:none;position:absolute;left:50%;bottom:calc(100% - var(--py,500px) - var(--pth,40px) * .7);width:0;justify-content:center;line-height:0;pointer-events:none}
@@ -35,10 +36,15 @@ body.qview .fox{display:flex}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent)}
 body.qview .track{display:block}
 .fox .hat{position:absolute;image-rendering:pixelated}
-.b-walk img,.b-walk .hat{animation:bobw .56s steps(2) infinite}.b-run img,.b-run .hat{animation:bobr .3s steps(2) infinite}.b-sprint img,.b-sprint .hat{animation:bobs .2s steps(2) infinite}
-@keyframes bobw{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
-@keyframes bobr{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-6px) rotate(-1.5deg)}}
-@keyframes bobs{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-9px) rotate(-3deg)}}
+/* kare döngüsü: ayrı adlı animasyonlar, durum değişince kare ve şapka birlikte baştan başlar. Bekleme ~5, yürüme 10, koşu 14, depar 18 kare/sn */
+.b-rest img{animation:fr-rest .8s steps(4) infinite}.b-walk img{animation:fr-walk .6s steps(6) infinite}.b-run img{animation:fr-run .43s steps(6) infinite}.b-sprint img{animation:fr-sprint .33s steps(6) infinite}
+@keyframes fr-rest{to{transform:translateX(-100%)}}@keyframes fr-walk{to{transform:translateX(-100%)}}@keyframes fr-run{to{transform:translateX(-100%)}}@keyframes fr-sprint{to{transform:translateX(-100%)}}
+/* şapka her karede başla birlikte oynar: (dx, dy) = başın, yürüme karesine göre kayması (sprite px; şeritlerden ölçüldü) */
+.b-rest .hat{animation:hat-rest .8s step-end infinite}.b-walk .hat{animation:hat-walk .6s step-end infinite}.b-run .hat{animation:hat-run .43s step-end infinite}.b-sprint .hat{animation:hat-sprint .33s step-end infinite}
+@keyframes hat-rest{0%,50%,75%,100%{transform:translateY(calc(var(--k) * -1px))}25%{transform:translateY(calc(var(--k) * -2px))}}
+@keyframes hat-walk{0%{transform:none}50%{transform:translateY(calc(var(--k) * -1px))}66.67%{transform:none}}
+@keyframes hat-run{0%{transform:translateY(calc(var(--k) * 3px))}16.67%{transform:translate(calc(var(--k) * 1px),calc(var(--k) * 5px))}33.33%{transform:translate(calc(var(--k) * 1px),calc(var(--k) * 3px))}50%{transform:translateY(calc(var(--k) * 4px))}66.67%{transform:translate(calc(var(--k) * -1px),calc(var(--k) * 2px))}83.33%,100%{transform:translateY(calc(var(--k) * 1px))}}
+@keyframes hat-sprint{0%{transform:translate(calc(var(--k) * -1px),calc(var(--k) * 1px))}16.67%{transform:translateY(calc(var(--k) * 3px))}33.33%{transform:translateX(calc(var(--k) * 1px))}50%{transform:translate(calc(var(--k) * 2px),calc(var(--k) * 4px))}66.67%{transform:translateY(calc(var(--k) * 6px))}83.33%,100%{transform:translate(calc(var(--k) * -1px),calc(var(--k) * 4px))}}
 .b-run::after,.b-sprint::after{content:"";position:absolute;left:-6px;bottom:8px;width:4px;height:4px;background:#d8c9a8;box-shadow:-8px -4px 0 #d8c9a8,-16px 2px 0 #b9a984,-24px -6px 0 #d8c9a8;animation:dust .24s steps(3) infinite}
-.fox.b-run::after,.fox.b-sprint::after{left:calc(var(--k) * -66px)}
+.fox.b-run::after,.fox.b-sprint::after{left:calc(var(--k) * -40px)}
 @keyframes dust{0%{opacity:.9;transform:translateX(0)}100%{opacity:0;transform:translateX(-14px)}}

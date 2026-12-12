@@ -15,8 +15,8 @@ function slogan(a, i){
   var arr = SLOG[a.tier]; return arr[(i * 3 + a.input.length) % arr.length];
 }
 function buddyHtml(st){
-  var f = FOXIMG[st === 'rest' ? 'walk' : st];
-  return '<div class="buddy b-' + st + '" id="buddy"><img alt="" src="' + f.u + '" style="width:calc(var(--k,1.2) * ' + f.w + 'px)"></div>';
+  var f = FOXIMG[st === 'rest' ? 'idle' : st];
+  return '<div class="buddy b-' + st + '" id="buddy"><div class="fw" style="width:calc(var(--k) * ' + f.fw + 'px);height:calc(var(--k) * ' + f.fh + 'px)"><img alt="" src="' + f.u + '"></div></div>';
 }
 function countUp(el, from, to, suf){
   if(!el) return;
@@ -79,7 +79,7 @@ VIEWS.oyun = function(){
   '.gsub button{font-family:var(--f-pix);font-size:10px;background:rgba(7,20,31,.86);border:3px solid #2e5a52;color:var(--acc);cursor:pointer;padding:6px 10px;min-height:44px;flex:none}' +
   '.gsub .dsh{display:none}@media(max-width:520px){.gsub .dl{display:none}.gsub .dsh{display:inline}}' +
   /* soru kartı: tilkinin başının hemen üstünde biter; HUD'a taşmaz */
-  '.qc{position:absolute;left:0;right:0;margin:0 auto;width:min(94vw,540px);bottom:calc(100% - var(--py) - var(--pth) * .7 + var(--k) * 84px + 6px);max-height:calc(var(--py) + var(--pth) * .7 - var(--k) * 84px - 206px);display:flex;flex-direction:column;justify-content:flex-end}' +
+  '.qc{position:absolute;left:0;right:0;margin:0 auto;width:min(94vw,540px);bottom:calc(100% - var(--py) - var(--pth) * .7 + var(--k) * 48px + var(--hat,0px) + 6px);max-height:calc(var(--py) + var(--pth) * .7 - var(--k) * 84px - 206px);display:flex;flex-direction:column;justify-content:flex-end}' +
   '.qc .flip{min-height:0}.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
   '.flip{perspective:1400px}.fi{display:grid;transform-style:preserve-3d;transition:transform .7s steps(9)}' +
   '.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:14px 16px;min-width:0;overflow:hidden}' +
