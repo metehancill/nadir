@@ -51,6 +51,7 @@ with sync_playwright() as p:
         bg = lambda i: pg.evaluate("getComputedStyle(document.getElementById('%s')).backgroundColor" % i)
         check(tag + ': SONSUZ turuncu, SONUCU GÖR koyu', bg('dUnl') == 'rgb(255, 138, 61)' and bg('dUnl') != bg('dSee'), bg('dUnl'))
         check(tag + ': alttaki SONSUZ yok', [x.strip() for x in pg.locator('.hlk').all_inner_texts()] == ['ARŞİV', 'TEMALAR'], pg.locator('.hlk').all_inner_texts())
+        check(tag + ': oynandıysa tilki uyur', 'b-sleep' in pg.get_attribute('#buddy', 'class') and pg.evaluate("getComputedStyle(document.querySelector('#buddy img')).animationName") == 'fr-sleep')
         check(tag + ': YOLCULUK #3 · TAMAMLANDI', pg.inner_text('.hno').strip() == 'YOLCULUK #3 · TAMAMLANDI', pg.inner_text('.hno'))
         sec = lambda: sum(int(x) * m for x, m in zip(pg.inner_text('#hcd').split(':'), (3600, 60, 1)))
         t0 = sec()

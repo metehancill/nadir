@@ -82,7 +82,7 @@ function bindPacks(){
 }
 
 /* ana sayfa: manzaranın üstünde büyük başlık; tek tıkla günlük (YOLA ÇIK); bugün oynandıysa düğme ikiye bölünür (SONUCU GÖR + sayaç | SONSUZ);
-   altında yolculuk numarası ve ARŞİV / TEMALAR (/ SONSUZ); en altta nasıl oynanır ve nadirlik */
+   altında yolculuk numarası ve ARŞİV / TEMALAR (/ SONSUZ); en altta nasıl oynanır ve nadirlik. Bugün oynandıysa tilki uyur */
 var DAY1 = Date.UTC(2026, 11, 10);   /* Yolculuk #1 */
 function dayNo(ds){ var p = ds.split('-'); return Math.round((Date.UTC(+p[0], p[1] - 1, +p[2]) - DAY1) / 864e5) + 1; }
 function hms(s){ return [s / 3600, s % 3600 / 60, s % 60].map(function(x){ return ('0' + Math.floor(x)).slice(-2); }).join(':'); }
@@ -110,10 +110,10 @@ VIEWS.ana = function(){
   '.htier{flex:1 1 150px;max-width:200px;border:3px solid var(--c);background:#0c2230;padding:12px 8px}' +
   '.htier i{display:block;width:18px;height:18px;margin:0 auto 8px;background:var(--c);box-shadow:3px 3px 0 #000}' +
   '.htier b{display:block;font-family:var(--f-pix);font-size:10px;color:var(--c);margin-bottom:6px}.htier span{font-size:19px;color:#cfe8d6}' +
-  '.hfox{position:fixed;left:20%;top:82vh;transform:translate(-50%,-100%);z-index:3;pointer-events:none}.hfox .buddy{position:static}' +
+  '.hfox{position:fixed;left:20%;top:82vh;transform:translate(-50%,-100%);z-index:3;pointer-events:none}.hfox .buddy{position:static}.hfox .b-sleep{position:relative}' +
   '@media(max-width:520px){.hunder{justify-content:center}.hno{width:100%}.hsplit b{font-size:12px}.hsplit span{font-size:18px}}' +
   '</style>';
-  h += '<div class="hfox" id="hfox">' + buddyHtml('rest') + '</div><section class="hm" id="hm"><div class="hero"><h1>TİLKİ</h1><div class="hplay">';
+  h += '<div class="hfox" id="hfox">' + buddyHtml(done ? 'sleep' : 'rest') + '</div><section class="hm" id="hm"><div class="hero"><h1>TİLKİ</h1><div class="hplay">';
   if(done){
     h += '<div class="hsplit"><button class="pbtn hres" id="dSee"><b>SONUCU GÖR</b><span>sonraki yolculuğa <i id="hcd">' + hms(secsToMidnight()) + '</i></span></button>' +
       '<button class="pbtn" id="dUnl"><b>SONSUZ &gt;</b><span>karışık sorular</span></button></div>';
@@ -125,9 +125,11 @@ VIEWS.ana = function(){
     (done ? '' : '<button class="hlk" id="dUnl">SONSUZ</button>') + '</div></div></div>' +
     '<button class="hhow" id="hhow">NASIL OYNANIR? v</button></div>' +
     '<div class="hfold" id="nasil"><h2>NASIL OYNANIR</h2><div class="hgrid">' +
-    '<div class="hstep"><b>1</b>Her gün 7 soru. Her biri için ' + QSEC + ' saniye.</div>' +
+    '<div class="hstep"><b>1</b>Her gün yeni bir yolculuk: 7 soru. Her soruya ' + QSEC + ' saniye.</div>' +
     '<div class="hstep"><b>2</b>Doğru ama az bilinen bir cevap yaz.</div>' +
-    '<div class="hstep"><b>3</b>Cevap ne kadar nadirse tilki o kadar ilerler.</div></div>' +
+    '<div class="hstep"><b>3</b>Cevap ne kadar nadirse tilki o kadar uzağa gider: ' + TIERI[1] + ' ' + MET[1] + '&nbsp;m\'den ' + TIERI[4] + ' ' + MET[4] + '&nbsp;m\'ye.</div>' +
+    '<div class="hstep"><b>4</b>PAS GEÇ, yanlış cevap ya da süre dolması yol kazandırmaz.</div>' +
+    '<div class="hstep"><b>5</b>En nadiri ' + TIERI[5] + ': ' + MET[5] + '&nbsp;m. Yalnızca günlük yolculukta sayılır.</div></div>' +
     '<h2>NADİRLİK</h2><div class="hgrid">' + [1, 2, 3, 4, 5].map(function(t){
       return '<div class="htier" style="--c:' + TIERC[t] + '"><i></i><b>' + TIERI[t] + '</b><span>' + TIERN[t].toLocaleLowerCase('tr-TR') + ' · ' + MET[t] + ' m</span></div>';
     }).join('') + '</div></div></section>';

@@ -38,11 +38,16 @@ body.qview .track{display:block}
 .fox .hat{position:absolute;image-rendering:pixelated}
 /* mutfak (YEMEK): sprite yerine tencereyi karıştıran tilki tuvali (Mutfak.cv) */
 .fox .kit{display:none;position:static;flex:none}body.mutfak .fox .kit{display:block}body.mutfak .fox .fw{display:none}
-/* kare döngüsü: ayrı adlı animasyonlar, durum değişince kare ve şapka birlikte baştan başlar. Bekleme ~5, yürüme 10, koşu 14, depar 18 kare/sn */
-.b-rest img{animation:fr-rest .8s steps(4) infinite}.b-walk img{animation:fr-walk .6s steps(6) infinite}.b-run img{animation:fr-run .43s steps(6) infinite}.b-sprint img{animation:fr-sprint .33s steps(6) infinite}
-@keyframes fr-rest{to{transform:translateX(-100%)}}@keyframes fr-walk{to{transform:translateX(-100%)}}@keyframes fr-run{to{transform:translateX(-100%)}}@keyframes fr-sprint{to{transform:translateX(-100%)}}
+/* kare döngüsü: ayrı adlı animasyonlar, durum değişince kare ve şapka birlikte baştan başlar. Bekleme ~1,7, yürüme 10, koşu 14, depar 18 kare/sn */
+.b-rest img{animation:fr-rest 2.4s steps(4) infinite}.b-walk img{animation:fr-walk .6s steps(6) infinite}.b-run img{animation:fr-run .43s steps(6) infinite}.b-sprint img{animation:fr-sprint .33s steps(6) infinite}
+@keyframes fr-rest{to{transform:translateX(-100%)}}
+/* uyku (ana sayfa, bugünün yolculuğu bitince): 2 kare yavaş nefes; başın üstünden z'ler yükselir */
+.b-sleep img{animation:fr-sleep 3.2s steps(2) infinite}@keyframes fr-sleep{to{transform:translateX(-100%)}}
+.b-sleep::before,.b-sleep::after{content:'z';position:absolute;left:calc(var(--k) * 60px);top:calc(var(--k) * 22px);font-family:var(--f-pix);font-size:12px;line-height:1;color:#cfe8d6;text-shadow:2px 2px 0 #000;opacity:0;animation:zz 3.2s linear infinite}
+.b-sleep::after{content:'Z';font-size:16px;animation-delay:1.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(14px,-30px)}}@keyframes fr-walk{to{transform:translateX(-100%)}}@keyframes fr-run{to{transform:translateX(-100%)}}@keyframes fr-sprint{to{transform:translateX(-100%)}}
 /* şapka her karede başla birlikte oynar: (dx, dy) = başın, yürüme karesine göre kayması (sprite px; şeritlerden ölçüldü) */
-.b-rest .hat{animation:hat-rest .8s step-end infinite}.b-walk .hat{animation:hat-walk .6s step-end infinite}.b-run .hat{animation:hat-run .43s step-end infinite}.b-sprint .hat{animation:hat-sprint .33s step-end infinite}
+.b-rest .hat{animation:hat-rest 2.4s step-end infinite}.b-walk .hat{animation:hat-walk .6s step-end infinite}.b-run .hat{animation:hat-run .43s step-end infinite}.b-sprint .hat{animation:hat-sprint .33s step-end infinite}
 @keyframes hat-rest{0%,50%,75%,100%{transform:translateY(calc(var(--k) * -1px))}25%{transform:translateY(calc(var(--k) * -2px))}}
 @keyframes hat-walk{0%{transform:none}50%{transform:translateY(calc(var(--k) * -1px))}66.67%{transform:none}}
 @keyframes hat-run{0%{transform:translateY(calc(var(--k) * 3px))}16.67%{transform:translate(calc(var(--k) * 1px),calc(var(--k) * 5px))}33.33%{transform:translate(calc(var(--k) * 1px),calc(var(--k) * 3px))}50%{transform:translateY(calc(var(--k) * 4px))}66.67%{transform:translate(calc(var(--k) * -1px),calc(var(--k) * 2px))}83.33%,100%{transform:translateY(calc(var(--k) * 1px))}}
