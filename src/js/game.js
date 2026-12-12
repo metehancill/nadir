@@ -105,6 +105,7 @@ VIEWS.oyun = function(){
   '.rkm{--a:0;position:absolute;left:16px;right:16px;bottom:12px;display:flex;align-items:center;gap:10px;font-family:var(--f-pix);font-size:8px;color:#9cc7a8;opacity:.8;pointer-events:none;text-shadow:1px 1px 0 #000}' +
   '.rkm-t{position:relative;flex:1;height:6px;background:rgba(0,0,0,.45)}' +
   '.rkm-t i{position:absolute;inset:0;background:var(--acc);clip-path:inset(0 calc((1 - var(--a)) * 100%) 0 0)}' +
+  '.rkm-t s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#9cc7a8;opacity:.75}' +
   '.rkm-k{position:absolute;top:-4px;bottom:-4px;width:3px;left:calc(var(--a) * 100% - 1px);background:#fff}' +
   '</style>';
   h += '<div class="game"><div class="gin"><div class="hud">' +
@@ -133,7 +134,7 @@ VIEWS.oyun = function(){
     back += '</div>';
     h += '<div class="apan" style="--qc:' + TIERC[a.tier] + '"><button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
   }
-  h += '<div class="rkm" id="rkm" style="--a:' + altFrac(yol) + '" role="img" aria-label="Yol ölçer: solda başlangıç, sağda bitiş"><span>0 m</span><div class="rkm-t"><i></i><u class="rkm-k"></u></div><span>' + ALT_TOP + ' m</span></div></div>';
+  h += '<div class="rkm" id="rkm" style="--a:' + altFrac(yol) + '" role="img" aria-label="Yol ölçer: solda başlangıç, sağda bitiş"><span>0 m</span><div class="rkm-t"><i></i>' + [1, 2, 3].map(function(z){ return '<s title="' + ALT_NAMES[z] + '" style="left:' + (altM(z) / ALT_TOP * 100).toFixed(1) + '%"></s>'; }).join('') + '<u class="rkm-k"></u></div><span>' + ALT_TOP + ' m</span></div></div>';
   app.innerHTML = h;
   /* soru kartı: her soru için bir kart, tilkinin varacağı yerde (dünya konumu). Cevaptan sonra aynı kart döner */
   var tr = $('track'), card = tr.querySelector('[data-i="' + G.i + '"]');
