@@ -167,8 +167,8 @@ var Cag = (function(){
 
   var ERAS = {
     tarih: [
-      { ad: 'ANTİK MISIR', ciz: misir, sapka: 'nemes', tabela: 'misir', kart: .45 },
-      { ad: 'OSMANLI · 16. YY', ciz: osmanli, sapka: 'kavuk', tabela: 'osmanli', kart: .05 }
+      { ad: 'ANTİK MISIR', ciz: misir, sapka: 'nemes', kart: .45 },
+      { ad: 'OSMANLI · 16. YY', ciz: osmanli, sapka: 'kavuk', kart: .05 }
     ]
   };
   var cache = {}, cacheKey = '';

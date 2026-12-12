@@ -61,7 +61,7 @@ VIEWS.oyun = function(){
   var review = G.phase === 'review', t = totals(G.ans), prev = review ? totals(G.ans.slice(0, -1)) : t;
   var already = review && G.walked === G.i, ra = review ? G.ans[G.i] : null, yol = review ? prev.depth : t.depth;
   Stage.show(); document.body.classList.add('qview');
-  if(!G.trk){ G.trk = true; Stage.reset(); Stage.tema(PACKS[G.prompts[0].pack].id); Stage.sign(0, '0 m'); }
+  if(!G.trk){ G.trk = true; Stage.reset(); Stage.tema(PACKS[G.prompts[0].pack].id); }
   Stage.setAlt(yol, 0); Stage.era(G.i, 0);
   if(!review && G.dlFor !== G.i){ G.dlFor = G.i; G.rd = Date.now() + READSEC * 1000; G.dl = G.rd + QSEC * 1000; }
   var pips = '';
@@ -170,7 +170,7 @@ VIEWS.oyun = function(){
     nx.addEventListener('click', function(){
       sfxClick(); nx.disabled = true;
       var dur = Stage.travel(ra.tier);
-      my.trav = {a:prev.depth, b:t.depth, t0:performance.now(), dur:dur}; Stage.setAlt(t.depth, dur); if(my.i < 6) Stage.era(my.i + 1, dur); Stage.sign(Stage.target(), t.depth + ' m');
+      my.trav = {a:prev.depth, b:t.depth, t0:performance.now(), dur:dur}; Stage.setAlt(t.depth, dur); if(my.i < 6) Stage.era(my.i + 1, dur);
       if(my.i === 6){ trav(); setTimeout(function(){ if(G === my) finishGame(); }, dur * 1000 + 500); return; }
       my.i++; my.phase = 'ask'; render();
     });

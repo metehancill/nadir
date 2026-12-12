@@ -50,7 +50,6 @@ with sync_playwright() as p:
         new = pg.locator('.qc[data-i="1"]').bounding_box()
         check(tag + ': yol 100 m', pg.inner_text('#hDist').strip() == '100 m', pg.inner_text('#hDist'))
         check(tag + ': 100 m şafak (manzara eğrisi: ~78 m şafak, ~249 m sabah, 490 m öğle)', pg.inner_text('#hZone').strip() == 'ŞAFAK', pg.inner_text('#hZone'))
-        check(tag + ': tilkinin durduğu yerde 100 m tabelası', '100 m' in pg.locator('.tabela').all_inner_texts(), pg.locator('.tabela').all_inner_texts())
         ticks = pg.evaluate("[...document.querySelectorAll('.rkm-t s')].map(e => parseFloat(e.style.left))")
         check(tag + ': ölçerde şafak/sabah/öğle çentikleri', len(ticks) == 3 and abs(ticks[0] - 11.1) < 1 and abs(ticks[1] - 35.6) < 1 and abs(ticks[2] - 70) < 1, str(ticks))
         check(tag + ': ölçer 100/700', abs(frac(pg) - 100 / TOP) < .01, str(frac(pg)))

@@ -286,7 +286,6 @@ var Stage = (function(){
       if(off < -half * 2) track.removeChild(c);   /* ekranın tamamen solunda: sil */ else c.style.transform = 'translateX(' + off.toFixed(2) + 'px)';
       c = nx;
     }
-    sgn = sgn.filter(function(g){ var off = (g.wx - s.cam) * SC; if(off < -half * 2){ g.el.remove(); return false; } g.el.style.transform = 'translateX(' + (off - 13 * SC).toFixed(2) + 'px)'; return true; });
     var b = Math.round(Math.min(4, Math.abs(s.camv) * SC / 700) * 2) / 2;
     if(b !== mb){ mb = b; mbg.setAttribute('stdDeviation', b + ' 0'); track.style.filter = b ? 'url(#mbf)' : ''; }
   }
@@ -361,34 +360,7 @@ var Stage = (function(){
   /* tilkinin vardığı (ya da varacağı) dünya konumu: yeni soru kartı buraya konur */
   function target(){ return s.walk ? s.f1 : s.fox; }
   /* yeni oyun: tilki ve kamera başa, eski kartlar silinir */
-  function reset(){ s.fox = s.cam = s.camv = s.f0 = s.f1 = 0; s.walk = false; track.innerHTML = ''; signs(); fox('rest'); }
-  /* yol tabelaları: tilkinin durduğu her yerde, patikanın arka kenarında o ana kadarki yol (DOM: piksel yazı keskin kalsın).
-     Dünya konumu wx (tilkinin burnunun biraz önü); kartlar gibi kamerayla kayar, ekranın solundan çıkınca silinir */
-  var SIGN = {}, sgn = [];
-  function signImg(kind){
-    if(SIGN[kind]) return SIGN[kind];
-    var c = document.createElement('canvas'), x; c.width = 26; c.height = 30; x = c.getContext('2d');
-    function r(X, Y, w, h, col){ x.fillStyle = col; x.fillRect(X, Y, w, h); }
-    if(kind === 'misir'){        // kum taşı dikilitaş, altın tepelik, yazı levhası
-      r(9, 10, 8, 20, '#c9a36a'); r(9, 10, 2, 20, '#e6c98e'); r(15, 10, 2, 20, '#9a7442'); r(10, 6, 6, 4, '#f2c43a'); r(11, 4, 4, 2, '#f2c43a'); r(12, 3, 2, 1, '#fff1c2');
-      r(1, 12, 24, 11, '#7a5428'); r(2, 13, 22, 9, '#e8cc8a');
-    } else if(kind === 'osmanli'){   // yuvarlak başlı mermer mil taşı
-      r(4, 5, 18, 25, '#6e6a62'); r(5, 3, 16, 2, '#6e6a62'); r(7, 2, 12, 1, '#6e6a62');
-      r(5, 5, 16, 24, '#e9e4d8'); r(6, 3, 14, 2, '#e9e4d8'); r(5, 5, 2, 24, '#fbf7ec'); r(19, 5, 2, 24, '#c9c2b2'); r(2, 28, 22, 2, '#5c5448');
-      r(1, 12, 24, 11, '#5c5448'); r(2, 13, 22, 9, '#f4efe2');
-    } else {                         // ahşap yol tabelası
-      r(11, 10, 4, 20, '#4a2e18'); r(11, 10, 1, 20, '#6b4423');
-      r(1, 12, 24, 11, '#4a2e18'); r(2, 13, 22, 9, '#c08a50'); r(2, 13, 22, 1, '#e0a868'); r(3, 17, 20, 1, '#a8743e'); r(3, 14, 1, 1, '#4a2e18'); r(22, 14, 1, 1, '#4a2e18');
-    }
-    return (SIGN[kind] = c.toDataURL());
-  }
-  function sign(wx, txt){
-    var el = document.createElement('div'), kind = tema ? (era(s.e1).tabela || 'orman') : 'orman';
-    el.className = 'tabela'; el.innerHTML = '<b>' + esc(txt) + '</b>';
-    el.style.cssText = 'width:' + 26 * SC + 'px;height:' + 30 * SC + 'px;background-image:url(' + signImg(kind) + ');font-size:' + 4 * SC + 'px;--sc:' + SC + 'px';
-    host.insertBefore(el, foxEl); sgn.push({ el: el, wx: wx + 60 }); place();
-  }
-  function signs(){ sgn.forEach(function(g){ g.el.remove(); }); sgn = []; }
+  function reset(){ s.fox = s.cam = s.camv = s.f0 = s.f1 = 0; s.walk = false; track.innerHTML = ''; fox('rest'); }
   /* yolu (metre) ayarla; dur verilirse o sürede ilerleyerek (arka plan karışır) */
   function setAlt(m, dur){
     auto = false;
@@ -404,7 +376,7 @@ var Stage = (function(){
   }
   /* h: true = ana sayfa (kendiliğinden dönen manzara), yoksa oyun. Soru ekranı (qview) sınıfını VIEWS.oyun ekler */
   function show(h){
-    h = !!h; document.body.classList.remove('qview'); if(h){ setTema(null); signs(); }
+    h = !!h; document.body.classList.remove('qview'); if(h) setTema(null);
     if(on && home === h) return;
     var was = on; on = true; home = h; auto = h;
     if(!was){ size(); s.py = h ? homeY() : PY; host.style.display = 'block'; }
@@ -414,5 +386,5 @@ var Stage = (function(){
   /* düşük güç ayarı değişince yeniden kur */
   function refresh(){ vw = -1; if(on){ size(); draw(); } }
   window.addEventListener('resize', function(){ if(on){ size(); draw(); } });
-  return { show: show, hide: hide, travel: travel, target: target, reset: reset, fox: fox, place: place, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh, tema: setTema, era: setEra, zone: zone, sign: sign };
+  return { show: show, hide: hide, travel: travel, target: target, reset: reset, fox: fox, place: place, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh, tema: setTema, era: setEra, zone: zone };
 })();
