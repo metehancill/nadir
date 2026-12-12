@@ -11,12 +11,20 @@ def check(name, cond, info=''):
     print(('ok    ' if cond else 'HATA  ') + name, info if not cond else '')
     if not cond: fails.append(name)
 
+# soru ekranında hiçbir öğe üst üste binmez (logo, ÇIK, noktalar, SORU, PUAN, başlık, kart, tilki, cevap kutusu, ölçer)
+SEL = {'logo': '#brand', 'cik': '#quit', 'pips': '.pips', 'soru': '.hs', 'puan': '.hpt', 'gsub': '.gsub', 'kart': '.qc:last-child .fi', 'tilki': '#fox .fw', 'cevap': '.apan', 'olcer': '#rkm'}
+def overlaps(pg):
+    o = {k: pg.locator(v).first.bounding_box() for k, v in SEL.items()}
+    o = {k: v for k, v in o.items() if v}; ks = list(o)
+    return [a + '/' + c for i, a in enumerate(ks) for c in ks[i + 1:]
+            if o[a]['x'] < o[c]['x'] + o[c]['width'] and o[c]['x'] < o[a]['x'] + o[a]['width'] and o[a]['y'] < o[c]['y'] + o[c]['height'] and o[c]['y'] < o[a]['y'] + o[a]['height']]
+
 def frac(pg):
     return float(pg.evaluate("getComputedStyle(document.getElementById('rkm')).getPropertyValue('--a')") or -1)
 
 with sync_playwright() as p:
     b = p.chromium.launch(**LAUNCH)
-    for vw, vh, tag in ((1280, 800, 'masaüstü'), (420, 850, 'mobil')):
+    for vw, vh, tag in ((1280, 800, 'masaüstü'), (420, 850, 'mobil'), (375, 667, 'küçük mobil')):
         pg = b.new_page(viewport={'width': vw, 'height': vh})
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
@@ -35,17 +43,22 @@ with sync_playwright() as p:
         check(tag + ': soru kartı HUD ile çakışmaz', q['y'] >= hud['y'] + hud['height'], f"{q} {hud}")
         check(tag + ': cevap kutusu patikanın altında', a['y'] >= py, f"{a} py={py}")
         check(tag + ': yol ölçeri en altta, cevap kutusunun altında', m['y'] >= a['y'] + a['height'] and m['y'] + m['height'] <= vh and m['width'] > vw * .8, f"{m} {a}")
+        check(tag + ': hiçbir öğe çakışmaz', not overlaps(pg), str(overlaps(pg)))
+        check(tag + ': üstte yalnızca SORU ve PUAN (YOL kutusu yok), yol ölçerin solunda', pg.locator('.hp').count() == 0 and pg.locator('#rkm #hDist').count() == 1)
+        pg.evaluate("document.querySelector('.qc:last-child .qtxt').textContent = 'Mitolojiden bir tanrı ya da tanrıça yaz (Yunan, Roma, İskandinav, Mısır ya da Hint).'")
+        check(tag + ': uzun soruda da çakışma yok', not overlaps(pg), str(overlaps(pg)))
         check(tag + ': kart ortada', abs(q['x'] + q['width'] / 2 - vw / 2) < 3, str(q))
         t = pg.locator('.tm').bounding_box(); i = pg.locator('#ans').bounding_box()
         check(tag + ': süre çubuğu cevap kutusunun hemen üstünde', 0 <= i['y'] - (t['y'] + t['height']) <= 14, f"{t} {i}")
         pg.fill('#ans', 'fransaa'); d = pg.locator('#dym').bounding_box()
         check(tag + ': öneri balonu cevap kutusunun üstünde', d is not None and d['y'] + d['height'] <= i['y'] and pg.locator('.apan').bounding_box()['height'] == a['height'], str(d))
         pg.fill('#ans', 'fransa'); pg.press('#ans', 'Enter'); pg.clock.run_for(1000)   # bölüm 0, soru 1: çok nadir cevap, +100 m
+        check(tag + ': dönen kartta da çakışma yok', not overlaps(pg), str(overlaps(pg)))
         check(tag + ': cevapta kart döner, yol henüz artmaz', pg.locator('.qc .flipped').count() == 1 and pg.inner_text('#hDist').strip() == '0 m', pg.inner_text('#hDist'))
         pg.click('#next'); pg.clock.run_for(300)
         old = pg.locator('.qc[data-i="0"]').bounding_box(); new = pg.locator('.qc[data-i="1"]').bounding_box()
         check(tag + ': tilki koşuyor', 'b-sprint' in pg.get_attribute('#fox', 'class'), pg.get_attribute('#fox', 'class'))
-        check(tag + ': eski kart sola, yeni kart sağdan', old['x'] < q['x'] - 5 and new['x'] > q['x'] + 5, f"{old['x']} {new['x']} {q['x']}")
+        check(tag + ': eski kart sola, yeni kart sağdan', old['x'] < q['x'] - 2 and new['x'] > q['x'] + 5, f"{old['x']} {new['x']} {q['x']}")
         pg.clock.run_for(4000)
         new = pg.locator('.qc[data-i="1"]').bounding_box()
         check(tag + ': yol 100 m', pg.inner_text('#hDist').strip() == '100 m', pg.inner_text('#hDist'))

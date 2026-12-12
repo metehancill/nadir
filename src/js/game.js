@@ -67,35 +67,34 @@ VIEWS.oyun = function(){
   var pips = '';
   for(var i = 0; i < 7; i++){ var pa = G.ans[i]; pips += '<span class="pip" style="background:' + (pa ? TIERC[pa.tier] : (i === G.i ? '#fff' : 'transparent')) + '"></span>'; }
   var h = STYLE_COMMON + '<style>' +
-  '.game{position:fixed;inset:0;padding:76px 12px 0}.gin{max-width:876px;margin:0 auto}' +
+  /* üst: solda küçük ÇIK (logonun altında), ortada soru noktaları, SORU n / 7 ve PUAN; altında başlık + bölge/çağ adı. Yol yalnızca alttaki ölçerde */
+  '.game{position:fixed;inset:0;padding:72px 12px 0}.gin{max-width:876px;margin:0 auto}' +
   '.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}' +
-  '.hp{background:rgba(7,20,31,.86);border:4px solid #2e5a52;box-shadow:4px 4px 0 rgba(0,0,0,.55);padding:7px 10px;min-width:0;justify-self:start}.hp.r{justify-self:end;text-align:right}' +
-  '.hl{display:block;font-family:var(--f-pix);font-size:10px;color:#9cc7a8;letter-spacing:1px;margin-bottom:5px}' +
-  '.hp b{font-family:var(--f-pix);font-size:16px;font-weight:400;color:var(--acc)}.hp.r b{color:#ff7a8a}' +
-  '.hz{display:block;font-family:var(--f-pix);font-size:10px;line-height:1.4;color:#9cc7a8;margin-top:6px}' +
-  '.hc{text-align:center;padding-top:4px}.hs{font-family:var(--f-pix);font-size:10px;color:#e6f2ee;margin-top:6px;text-shadow:1px 1px 0 #000}' +
+  '#quit{justify-self:start;font-family:var(--f-pix);font-size:9px;background:rgba(7,20,31,.86);border:3px solid #2e5a52;color:var(--acc);cursor:pointer;padding:4px 8px;min-height:30px}' +
+  '.hc{text-align:center}.hs{font-family:var(--f-pix);font-size:10px;color:#e6f2ee;margin-top:5px;text-shadow:1px 1px 0 #000}' +
+  '.hpt{display:inline-block;margin-top:6px;background:rgba(7,20,31,.86);border:3px solid #2e5a52;box-shadow:3px 3px 0 rgba(0,0,0,.55);padding:5px 10px;font-family:var(--f-pix);font-size:9px;color:#9cc7a8}' +
+  '.hpt b{font-size:13px;font-weight:400;color:#ff7a8a;margin-left:8px}' +
   '.pips{display:flex;gap:4px;justify-content:center}.pip{width:14px;height:14px;border:3px solid #2e5a52;background-color:rgba(7,20,31,.7)}' +
-  '.gsub{display:flex;gap:10px;align-items:center;margin:10px 0 0;font-family:var(--f-pix);font-size:10px;line-height:1.5;color:#dfeee6;text-shadow:1px 1px 0 #000}' +
-  '.gsub button{font-family:var(--f-pix);font-size:10px;background:rgba(7,20,31,.86);border:3px solid #2e5a52;color:var(--acc);cursor:pointer;padding:6px 10px;min-height:44px;flex:none}' +
-  '.gsub .dsh{display:none}@media(max-width:520px){.gsub .dl{display:none}.gsub .dsh{display:inline}}' +
+  '.gsub{margin:8px 0 0;text-align:center;font-family:var(--f-pix);font-size:10px;line-height:1.5;color:#dfeee6;text-shadow:1px 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+  '.gsub .dsh{display:none}@media(max-width:520px){.gsub{font-size:9px}.gsub .dl{display:none}.gsub .dsh{display:inline}}' +
   /* soru kartı: tilkinin başının hemen üstünde biter; HUD'a taşmaz */
-  '.qc{position:absolute;left:0;right:0;margin:0 auto;width:min(94vw,540px);bottom:calc(100% - var(--py) - var(--pth) * .7 + var(--k) * 48px + var(--hat,0px) + 6px);max-height:calc(var(--py) + var(--pth) * .7 - var(--k) * 84px - 206px);display:flex;flex-direction:column;justify-content:flex-end}' +
+  '.qc{position:absolute;left:0;right:0;margin:0 auto;width:min(94vw,440px);bottom:calc(100% - var(--py) - var(--pth) * .7 + var(--k) * 48px + var(--hat,0px) + 12px);max-height:calc(var(--py) + var(--pth) * .7 - var(--k) * 48px - var(--hat,0px) - 12px - 172px);display:flex;flex-direction:column;justify-content:flex-end}' +
   '.qc .flip{min-height:0}.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
   '.flip{perspective:1400px}.fi{display:grid;transform-style:preserve-3d;transition:transform .7s steps(9)}' +
-  '.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:14px 16px;min-width:0;overflow:hidden}' +
+  '.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:10px 12px;min-width:0;overflow:hidden}' +
   '.fc.back{transform:rotateY(180deg);border-color:var(--rc)}.flipped .fi{transform:rotateY(180deg)}' +
-  '.qtag{font-family:var(--f-pix);font-size:10px;line-height:1.6;color:var(--qc);margin-bottom:10px}.qtxt{font-size:clamp(22px,3.6vh,30px);line-height:1.2;margin:0}' +
-  '.yours{font-size:24px;color:#cfe3d8;border:3px dashed #2e5a52;padding:6px 10px;margin-top:12px;overflow-wrap:anywhere}' +
-  '.rbadge{display:inline-block;font-family:var(--f-pix);font-size:10px;line-height:1.5;color:#06110d;background:var(--rc);padding:8px 10px;margin-bottom:10px}' +
-  '.slogan{font-family:var(--f-pix);font-size:13px;line-height:1.7;color:var(--rc);margin:0 0 10px;text-shadow:2px 2px 0 #000;text-wrap:balance}' +
-  '.rname{font-size:30px;margin:0 0 6px;overflow-wrap:anywhere}.rpts{font-family:var(--f-pix);font-size:12px;color:var(--yellow);line-height:1.8}' +
+  '.qtag{font-family:var(--f-pix);font-size:9px;line-height:1.6;color:var(--qc);margin-bottom:6px}.qtxt{font-size:clamp(18px,3vh,24px);line-height:1.2;margin:0}' +
+  '.yours{font-size:20px;color:#cfe3d8;border:3px dashed #2e5a52;padding:4px 8px;margin-top:8px;overflow-wrap:anywhere}' +
+  '.rbadge{display:inline-block;font-family:var(--f-pix);font-size:10px;line-height:1.5;color:#06110d;background:var(--rc);padding:6px 8px;margin-bottom:8px}' +
+  '.slogan{font-family:var(--f-pix);font-size:11px;line-height:1.6;color:var(--rc);margin:0 0 8px;text-shadow:2px 2px 0 #000;text-wrap:balance}' +
+  '.rname{font-size:24px;margin:0 0 4px;overflow-wrap:anywhere}.rpts{font-family:var(--f-pix);font-size:12px;color:var(--yellow);line-height:1.8}' +
   /* cevap kutusu: patikanın altında; süre çubuğu hemen üstünde */
-  '.apan{position:absolute;left:0;right:0;margin:0 auto;width:min(94vw,540px);top:calc(var(--py) + var(--pth) + 8px);background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:10px 12px}' +
+  '.apan{position:absolute;left:0;right:0;margin:0 auto;width:min(94vw,440px);top:calc(var(--py) + var(--pth) + 24px);background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:10px 12px}' +
   '.tm{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tbar{flex:1;height:14px;border:3px solid #2e5a52;background:#040a07}' +
   '.tbar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--c1,var(--green)) 0 6px,var(--c2,#2fb868) 6px 12px)}' +
   '.tbar i.low{animation:tblink .5s steps(2) infinite}@keyframes tblink{50%{opacity:.55}}' +
   '.tm b{font-family:var(--f-pix);font-size:12px;font-weight:400;color:#e6f2ee;min-width:2ch;text-align:right}' +
-  '.iw{position:relative}.inp{width:100%;font-size:26px;background:#040a07;color:var(--ink);border:4px solid var(--line);padding:8px 12px;border-radius:0;outline:none}.inp:focus{border-color:var(--ink)}' +
+  '.iw{position:relative}.inp{width:100%;font-size:22px;background:#040a07;color:var(--ink);border:4px solid var(--line);padding:8px 12px;border-radius:0;outline:none}.inp:focus{border-color:var(--ink)}' +
   '.brow{display:flex;gap:12px;margin-top:10px}.brow .pbtn{flex:1 1 0}.apan #next{width:100%}' +
   /* "bunu mu demek istedin": cevap kutusunun hemen üstünde küçük konuşma balonu */
   '.dym{position:absolute;left:8px;bottom:calc(100% + 10px);z-index:3;max-width:calc(100% - 16px);font:inherit;font-size:19px;line-height:1.2;color:#1a1205;background:var(--acc);border:0;padding:4px 10px;cursor:pointer;text-align:left;box-shadow:3px 3px 0 #000}' +
@@ -108,11 +107,10 @@ VIEWS.oyun = function(){
   '.rkm-t s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#9cc7a8;opacity:.75}' +
   '.rkm-k{position:absolute;top:-4px;bottom:-4px;width:3px;left:calc(var(--a) * 100% - 1px);background:#fff}' +
   '</style>';
-  h += '<div class="game"><div class="gin"><div class="hud">' +
-    '<div class="hp"><span class="hl">YOL</span><b id="hDist">' + yol + ' m</b><span class="hz" id="hZone">' + (Stage.zone() || altZone(yol)) + '</span></div>' +
-    '<div class="hc"><div class="pips" aria-label="Soru ' + (G.i + 1) + ' / 7">' + pips + '</div><div class="hs">SORU ' + (G.i + 1) + ' / 7</div></div>' +
-    '<div class="hp r"><span class="hl">PUAN</span><b id="hScore">' + (review && !already ? prev.score : t.score) + '</b></div></div>' +
-    '<div class="gsub"><button id="quit">&lt; ÇIK</button><span>' + esc(G.title) + ' · <span class="dl">' + esc(G.sub) + '</span><span class="dsh">' + esc(G.date ? shortDate(G.date) : G.sub) + '</span></span>' + '</div></div>';
+  h += '<div class="game"><div class="gin"><div class="hud"><button id="quit">&lt; ÇIK</button>' +
+    '<div class="hc"><div class="pips" aria-label="Soru ' + (G.i + 1) + ' / 7">' + pips + '</div><div class="hs">SORU ' + (G.i + 1) + ' / 7</div>' +
+    '<div class="hpt">PUAN<b id="hScore">' + (review && !already ? prev.score : t.score) + '</b></div></div></div>' +
+    '<div class="gsub">' + esc(G.title) + ' · <span class="dl">' + esc(G.sub) + '</span><span class="dsh">' + esc(G.date ? shortDate(G.date) : G.sub) + '</span> · <span id="hZone">' + esc(Stage.zone() || altZone(yol)) + '</span></div></div>';
   var front = '<div class="fc front card qbox" style="--qc:' + col + '"><div class="qtag">' + esc(pack.name) + '</div><p class="qtxt">' + esc(bp.q) + '</p>', back = '';
   if(!review){
     front += '</div>';
@@ -134,7 +132,7 @@ VIEWS.oyun = function(){
     back += '</div>';
     h += '<div class="apan" style="--qc:' + TIERC[a.tier] + '"><button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
   }
-  h += '<div class="rkm" id="rkm" style="--a:' + altFrac(yol) + '" role="img" aria-label="Yol ölçer: solda başlangıç, sağda bitiş"><span>0 m</span><div class="rkm-t"><i></i>' + [1, 2, 3].map(function(z){ return '<s title="' + ALT_NAMES[z] + '" style="left:' + (altM(z) / ALT_TOP * 100).toFixed(1) + '%"></s>'; }).join('') + '<u class="rkm-k"></u></div><span>' + ALT_TOP + ' m</span></div></div>';
+  h += '<div class="rkm" id="rkm" style="--a:' + altFrac(yol) + '" role="img" aria-label="Yol ölçer: solda başlangıç, sağda bitiş"><span id="hDist">' + yol + ' m</span><div class="rkm-t"><i></i>' + [1, 2, 3].map(function(z){ return '<s title="' + ALT_NAMES[z] + '" style="left:' + (altM(z) / ALT_TOP * 100).toFixed(1) + '%"></s>'; }).join('') + '<u class="rkm-k"></u></div><span>' + ALT_TOP + ' m</span></div></div>';
   app.innerHTML = h;
   /* soru kartı: her soru için bir kart, tilkinin varacağı yerde (dünya konumu). Cevaptan sonra aynı kart döner */
   var tr = $('track'), card = tr.querySelector('[data-i="' + G.i + '"]');
