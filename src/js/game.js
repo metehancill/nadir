@@ -6,7 +6,7 @@ var SLOG = [
   ['Güzel iz, patika açılıyor.', 'Tanıdık bir koku geliyor.', 'Yoldasın, biraz daha kıvrıl.'],
   ['Gizli bir kestirme buldun!', 'Az tilki bu yolu bilir.', 'Mantar gibi sürpriz çıktın!', 'Orman seni fark etti.'],
   ['Tilkinin aklına gelmez!', 'Bu patikayı kimse bilmiyordu!', 'Ateşböcekleri sana yol açtı!', 'Ormanın en nadir izi!'],
-  ['Editörün gözdesi buldun!', 'Albino tilki seni selamladı!', 'Bu iz bugüne özel!']
+  ['Eşsiz bir cevap buldun!', 'Albino tilki seni selamladı!', 'Bu iz bugüne özel!']
 ];
 var SLOGPAS = ['Tilki bir adım geri durdu.', 'Pas geçtin, patika bekler.'];
 var SLOGTIME = ['Süre doldu, tilki oyalandı!', 'Tilki beklerken dalıp gitti.', 'Zaman tükendi, patika bekler.'];
