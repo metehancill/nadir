@@ -60,8 +60,18 @@ function cagCard(pk, n){
     '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
 }
 
+/* tema paketi: tüm paketten rastgele 7 soru */
+function startTema(pk, back){
+  var pi = PACKS.indexOf(pk), havuz = PROMPTS.filter(function(p){ return p.pack === pi; });
+  startGame({mode:'paket', title:pk.name, sub:'7 rastgele soru', prompts:shuffle(havuz, Math.random).slice(0, 7), key:'p:' + pk.id, bestKey:pk.id, back:back, color:pk.color});
+}
+
 function bindPacks(){
-  app.querySelectorAll('[data-pack]').forEach(function(b){ b.addEventListener('click', function(){ sfxClick(); location.hash = 'paket-' + b.getAttribute('data-pack'); }); });
+  app.querySelectorAll('[data-pack]').forEach(function(b){ b.addEventListener('click', function(){
+    sfxClick(); var id = b.getAttribute('data-pack');
+    if(Cag.ERAS[id]){ PACKS.forEach(function(pk){ if(pk.id === id) startTema(pk, 'paketler'); }); return; }   /* çağ yolculuğu: ara sayfa yok, doğrudan oyun */
+    location.hash = 'paket-' + id;
+  }); });
 }
 
 /* ana sayfa: manzaranın üstünde büyük başlık; tek tıkla günlük (YOLA ÇIK); bugün oynandıysa düğme ikiye bölünür (SONUCU GÖR + sayaç | SONSUZ);
@@ -183,8 +193,7 @@ VIEWS.paket = function(h){
     startGame({mode:'paket', title:pk.name, sub:'Bölüm ' + (si + 1) + ' · ' + pk.sections[si].title, prompts:pk.sections[si].bps, key:'p:' + pk.id + ':' + si, bestKey:pk.id + ':' + si, back:'paket-' + pk.id, color:pk.color});
   }); });
   if(tema) app.querySelector('[data-rnd]').addEventListener('click', function(){
-    sfxClick();
-    startGame({mode:'paket', title:pk.name, sub:'7 rastgele soru', prompts:shuffle(havuz, Math.random).slice(0, 7), key:'p:' + pk.id, bestKey:pk.id, back:'paket-' + pk.id, color:pk.color});
+    sfxClick(); startTema(pk, 'paket-' + pk.id);
   });
 };
 
