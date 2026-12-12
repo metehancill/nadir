@@ -43,7 +43,7 @@ body.qview .track{display:block}
 @keyframes fr-rest{to{transform:translateX(-100%)}}
 /* uyku (ana sayfa, bugünün yolculuğu bitince): 2 kare yavaş nefes; başın üstünden z'ler yükselir */
 .b-sleep img{animation:fr-sleep 3.2s steps(2) infinite}@keyframes fr-sleep{to{transform:translateX(-100%)}}
-.b-sleep::before,.b-sleep::after{content:'z';position:absolute;left:calc(var(--k) * 60px);top:calc(var(--k) * 22px);font-family:var(--f-pix);font-size:12px;line-height:1;color:#cfe8d6;text-shadow:2px 2px 0 #000;opacity:0;animation:zz 3.2s linear infinite}
+.b-sleep::before,.b-sleep::after{content:'z';position:absolute;left:calc(var(--k) * 34px);top:calc(var(--k) * 10px);font-family:var(--f-pix);font-size:12px;line-height:1;color:#cfe8d6;text-shadow:2px 2px 0 #000;opacity:0;animation:zz 3.2s linear infinite}
 .b-sleep::after{content:'Z';font-size:16px;animation-delay:1.6s}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(14px,-30px)}}@keyframes fr-walk{to{transform:translateX(-100%)}}@keyframes fr-run{to{transform:translateX(-100%)}}@keyframes fr-sprint{to{transform:translateX(-100%)}}
 /* şapka her karede başla birlikte oynar: (dx, dy) = başın, yürüme karesine göre kayması (sprite px; şeritlerden ölçüldü) */
