@@ -244,7 +244,7 @@ var Stage = (function(){
   var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, home = false, auto = false, raf = 0, last = 0, T = 0, scn = null, PY = 0, mb = -1;
   /* çağ yolculuğu (tema paketi): tema = paket id, scE = çağ manzaraları (sırayla), hat = tilkinin şapkası, hi = şapkanın çağı */
   var tema = null, scE = null, hat = null, hi = -1;
-  /* mutfak (YEMEK teması, Mutfak): tilki yürümez, tencereyi karıştırır; arka plan gece ormanında sabit */
+  /* mutfak (YEMEK teması, Mutfak): tilki yürümez, tencereyi karıştırır; arka plan mutfak (Mutfak.scene), sabit */
   var mut = false;
   /* seviyeye göre tilkinin yolu (ekran genişliği katı; en az bir ekran: eski kart çıkar, yenisi girer), süresi (sn) ve yürüyüşü.
      Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir < editörün seçimi */
@@ -268,8 +268,8 @@ var Stage = (function(){
     r.setProperty('--py', (PY * SC) + 'px'); r.setProperty('--pth', (Math.round(H * .05) * SC) + 'px');
   }
   function homeY(){ return Math.round(H * .795); }
-  /* çağ manzaraları (sırayla; hangisinin görüneceği yoldan: Cag.at) */
-  function eras(){ scE = tema && W ? Cag.build(tema, Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H) : null; }
+  /* çağ manzaraları (sırayla; hangisinin görüneceği yoldan: Cag.at); mutfakta tek mutfak manzarası */
+  function eras(){ var sw = Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)); scE = !W ? null : tema ? Cag.build(tema, sw, H) : mut ? Mutfak.scene(sw, H, W) : null; }
   function era(q){ return Cag.ERAS[tema][q]; }
   function draw(){
     var bl = S.opt.low ? 0 : Math.min(2, Math.abs(s.camv) / (W * 1.1));
@@ -358,7 +358,7 @@ var Stage = (function(){
   function zone(){ return tema ? era(Math.round(s.e)).ad : mut ? 'MUTFAK' : null; }
   /* mutfağı aç/kapat: tencere tuvali #fox içine girer, sprite gizlenir (body.mutfak); soru kartı tencerenin üstünde kalsın diye --hat */
   function kitchen(){
-    document.body.classList.toggle('mutfak', mut); Mutfak.clear();
+    document.body.classList.toggle('mutfak', mut); Mutfak.clear(); eras();
     if(mut){ foxEl.appendChild(Mutfak.cv); kitSize(); kick(); } else { Mutfak.cv.remove(); document.documentElement.style.removeProperty('--hat'); }
   }
   function kitSize(){

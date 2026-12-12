@@ -447,20 +447,57 @@ var Cag = (function(){
       '.WWWSWWWWWWSWWWW..',
       '..WWWWWSWWWWWWW...',
       '...WWWWWWWWWWW....',
-      '....GGGGGGGGGG....'], col: { F: '#f4f0ff', J: '#2fb36a', W: '#fbf7ec', S: '#d9d2c0', R: '#b8283a', G: '#e2b23a' } }
+      '....GGGGGGGGGG....'], col: { F: '#f4f0ff', J: '#2fb36a', W: '#fbf7ec', S: '#d9d2c0', R: '#b8283a', G: '#e2b23a' } },
+    /* aşçı şapkası (YEMEK: mutfak tuvali ve tema kartı); p: 1 = sprite pikseliyle aynı boy (mutfak tuvalinde keskin kalsın) */
+    asci: { x: 71, y: 12, base: 10, p: 1, rows: [
+      '...WWW..WWW...',
+      '..WWWWWWWWWWS.',
+      '.WWHWWWWWWWWSS',
+      '.WHWWWWWWWWWSS',
+      '.WWWWWWWWWWWSS',
+      '..WWWWWWWWWSS.',
+      '...WWWWWWWWS..',
+      '...WSWWSWWSS..',
+      '...WSWWSWWSS..',
+      '...WWWWWWWWS..',
+      '...LLLLLLLLL..'], col: { W: '#fbf8f0', H: '#ffffff', S: '#d4cfc4', L: '#b8b0a2' } }
   };
   var HP = 1.5;   // şapkanın bir pikseli = 1,5 sprite pikseli
 
+  /* tilkinin başı ve omzu, bekleme karesinden (fox-idle.png, aynı palet): tema portresi ve mutfak tilkisi. Sütun 0 = sprite x HX, satır 0 = sprite y HY */
+  var HEAD = [
+    '.......a.......a.....', '......abb....aac.....', '......dcbb..aadb.....', '.....ddabb..ddcb.....', '.....acacbefddb......', '....aabaceeegge......',
+    '....afbacceeeeg......', '....afgceaeeeeeg.....', '...aafeeeeeeeeeeg....', '...effeeeeeeeeeee....', '..geefeeeeeeefeee....', '.geeeeeeeeefchfee....',
+    '.geefeeeeefedhheeg...', 'eeeefeebcceeeeffeeg..', 'ffeeeebbbbbbbcfffeeg.', 'feeefbbbbbbbbbbccbbaa', 'eeeeefcbbbbbbadbbbbb.', 'feeeeefccbcccccaddd..',
+    'eeeeeegccccc.........', 'eeeeeebccccc.........', 'eeefeebbbcccc........', 'eeeefebbbbcc.........'];
+  var HCOL = { a: '#633b30', b: '#f4e7cd', c: '#d9c3a3', d: '#422823', e: '#e4722c', f: '#c85422', g: '#f29242', h: '#281916' }, HX = 60, HY = 3;
+  /* başı (ve şapkayı) g'ye çizer: (x, y) = HEAD'in sol üstü, s = sprite pikseli başına px. Şapka yürüme karesindeki yerinden (bekleme karesinde baş 1 px yukarıda) */
+  function head(g, x, y, s, sapka){
+    HEAD.forEach(function(row, j){ for(var i = 0; i < row.length; i++){ var c = HCOL[row[i]]; if(c){ g.fillStyle = c; g.fillRect(x + i * s, y + j * s, s, s); } } });
+    if(!sapka) return;
+    var h = HAT[sapka], P = (h.p || HP) * s, w = h.rows[0].length * P;
+    g.imageSmoothingEnabled = false;
+    g.drawImage(hatCanvas(sapka), Math.round(x + (h.x - HX) * s - w / 2), Math.round(y + (h.y - 1 - HY) * s - h.base * P), w, h.rows.length * P);
+  }
+  /* TEMALAR kartı için portre şeridi: şapkalı tilki başları yan yana, arkalarında temanın renginde daire (data URL). En az 4 hücre: tek portre ortada */
+  function portre(sapkalar, renk){
+    var s = 2, CW = 30, top = 15, CH = top + HEAD.length + 2, n = Math.max(4, sapkalar.length), c = mk(CW * n * s, CH * s), g = c.getContext('2d'), x0 = (n - sapkalar.length) * CW * s / 2;
+    sapkalar.forEach(function(k, i){ var X = x0 + i * CW * s;
+      g.globalAlpha = .22; disc(g, X + CW * s / 2, (top + 12) * s, 12 * s, renk); g.globalAlpha = 1;
+      head(g, X + 5 * s, top * s, s, k); });
+    return c.toDataURL();
+  }
+
   var ERAS = {
     tarih: [
-      { ad: 'ANTİK MISIR', ciz: misir, sapka: 'nemes', kart: .45 },
-      { ad: 'PERS', ciz: pers, sapka: 'pers', kart: .25 },
-      { ad: 'ANTİK YUNAN', ciz: yunan, sapka: 'yunan', kart: .2 },
-      { ad: 'ROMA', ciz: roma, sapka: 'roma', kart: .3 },
-      { ad: 'VİKİNG', ciz: viking, sapka: 'viking', kart: .28 },
-      { ad: 'ORTA ÇAĞ AVRUPASI', ciz: ortacag, sapka: 'ortacag', kart: .3 },
-      { ad: 'JAPONYA · SAMURAY', ciz: japon, sapka: 'samuray', kart: .3 },
-      { ad: 'OSMANLI · 16. YY', ciz: osmanli, sapka: 'kavuk', kart: .05 }
+      { ad: 'ANTİK MISIR', ciz: misir, sapka: 'nemes' },
+      { ad: 'PERS', ciz: pers, sapka: 'pers' },
+      { ad: 'ANTİK YUNAN', ciz: yunan, sapka: 'yunan' },
+      { ad: 'ROMA', ciz: roma, sapka: 'roma' },
+      { ad: 'VİKİNG', ciz: viking, sapka: 'viking' },
+      { ad: 'ORTA ÇAĞ AVRUPASI', ciz: ortacag, sapka: 'ortacag' },
+      { ad: 'JAPONYA · SAMURAY', ciz: japon, sapka: 'samuray' },
+      { ad: 'OSMANLI · 16. YY', ciz: osmanli, sapka: 'kavuk' }
     ]
   };
   /* çağ yoldan seçilir: en eskiden başlar, son çağa CAG_TOP metrede varılır (aralar eşit) */
@@ -478,15 +515,5 @@ var Cag = (function(){
     h.rows.forEach(function(row, y){ for(var x = 0; x < row.length; x++){ var col = h.col[row[x]]; if(col){ g.fillStyle = col; g.fillRect(x, y, 1, 1); } } });
     return c;
   }
-  /* TEMALAR kartı için şerit: çağların manzaraları sırayla, en çok 4 sütun (data URL) */
-  function banner(id){
-    var es = ERAS[id], SH = 160, SW = 150, top = 34, h = 104, nc = Math.min(4, es.length), c = mk(SW * nc, h * Math.ceil(es.length / nc)), g = c.getContext('2d');
-    var y0 = Math.round(SH * .795) - Math.ceil(SH * .013) - top;   // patika şeridinin karttaki satırı
-    es.forEach(function(e, i){ var s = e.ciz(SW, SH), ox = Math.round(e.kart * s.far.width), X = i % nc * SW, Y = Math.floor(i / nc) * h;   // kart: şeritte gösterilecek bölgenin başı
-      g.drawImage(s.sky, 0, top, SW, h, X, Y, SW, h);
-      ['far', 'mid'].forEach(function(L){ g.drawImage(s[L], ox, top, SW, h, X, Y, SW, h); });
-      g.drawImage(s.gr, 0, 0, SW, h - y0, X, Y + y0, SW, h - y0); });
-    return c.toDataURL();
-  }
-  return { ERAS: ERAS, HAT: HAT, HP: HP, at: at, build: build, hatCanvas: hatCanvas, banner: banner };
+  return { ERAS: ERAS, HAT: HAT, HP: HP, at: at, build: build, hatCanvas: hatCanvas, head: head, portre: portre };
 })();
