@@ -32,7 +32,7 @@ function kayitDogrula($k): ?array {
   if (!in_array($k['mod'], ['gunluk', 'arsiv', 'paket', 'sinirsiz'], true)) return null;
   if (!is_string($k['anahtar']) || !preg_match('/^[a-z0-9]{0,60}$/', $k['anahtar'])) return null;
   if (!is_string($k['cevap']) || !preg_match('/^[a-z0-9]{0,120}$/', $k['cevap'])) return null;
-  if (!is_int($k['seviye']) || $k['seviye'] < 0 || $k['seviye'] > 4) return null;
+  if (!is_int($k['seviye']) || $k['seviye'] < 0 || $k['seviye'] > 5) return null;   // 5: editörün seçimi (Albino Tilki), günlük patikada
   if (($k['cevap'] === '') !== ($k['seviye'] === 0)) return null;
   if (!is_int($k['sure']) && !is_float($k['sure'])) return null;
   if ($k['sure'] < 0 || $k['sure'] > 600) return null;

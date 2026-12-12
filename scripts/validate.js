@@ -28,7 +28,7 @@ data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEac
   const names = new Set();
   bp.entries.forEach(e => {
     nAns++;
-    if (![1, 2, 3, 4].includes(e.tier)) err(`${id}: geçersiz seviye (1-4, kilit için 1!) -> ${e.raw}`);
+    if (![1, 2, 3, 4, 5].includes(e.tier)) err(`${id}: geçersiz seviye (1-4, kilit için 1!, editörün seçimi 5) -> ${e.raw}`);
     tiers[e.tier] = (tiers[e.tier] || 0) + 1;
     if (!e.name || !M.nKey(e.name)) err(`${id}: boş ad -> ${e.raw}`);
     const nk = M.nKey(e.name);
@@ -65,7 +65,7 @@ data.packs.forEach(pack => pack.sections.forEach((sec, si) => sec.prompts.forEac
 // nadirlik ayarları (content/nadirlik.json)
 try {
   const N = require('./content.js').loadNadirlik();
-  [0, 1, 2, 3, 4].forEach(i => { if (typeof N.adlar['seviye_' + i] !== 'string' || !N.adlar['seviye_' + i].trim()) err(`nadirlik.json: adlar.seviye_${i} yok`); });
+  [0, 1, 2, 3, 4, 5].forEach(i => { if (typeof N.adlar['seviye_' + i] !== 'string' || !N.adlar['seviye_' + i].trim()) err(`nadirlik.json: adlar.seviye_${i} yok`); });
   const t = N.esikler;
   if (!Array.isArray(t) || t.length !== 3 || !t.every((x, i) => typeof x === 'number' && x > 0 && x < 1 && (!i || x < t[i - 1]))) err('nadirlik.json: esikler 0-1 arası, büyükten küçüğe 3 sayı olmalı');
   if (!Number.isInteger(N.minCihaz) || N.minCihaz < 1) err('nadirlik.json: minCihaz pozitif tam sayı olmalı');

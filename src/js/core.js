@@ -7,13 +7,14 @@ PACKS.forEach(function(pk, pi){ pk.sections.forEach(function(sec, si){ sec.bps =
 var HAVUZ = PROMPTS.filter(function(p){ return PACKS[p.pack].gunluk !== false; });
 /* havuzda bir paketten en çok CAP soru: az paket varken sınır yok (tek paketle günlük 7 soruyu doldurur) */
 var CAP = PACKS.filter(function(pk){ return pk.gunluk !== false; }).length >= 4 ? 2 : 7;
-var PTS = [0,1,3,6,10], MET = [0,10,30,60,100];
-var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR'];
-/* seviye adları: content/nadirlik.json (adlar.seviye_0..4); build gömer */
+/* puan = yol (metre). 5: Albino Tilki, editörün seçimi, yalnızca bugünün günlük patikasında (G.secki) */
+var PTS = [0,20,40,75,100,200], MET = PTS;
+var TIERN = ['LİSTEDE YOK','YAYGIN','TANIDIK','NADİR','ÇOK NADİR','EDİTÖRÜN SEÇİMİ'];
+/* seviye adları: content/nadirlik.json (adlar.seviye_0..5); build gömer */
 var TIERI = (/*@@ADLAR@@*/null).map(function(x){ return x.toLocaleUpperCase('tr-TR'); });
-var TIERC = ['#8a97b5','#c98a4a','#7f8cff','#ffd23f','#b6ff5a'];
-var TIEREMO = ['⬛','🍂','🫐','🍄','✨'];
-var RANKS = [[0,'Yolunu Kaybetmiş'],[10,'Patika Çaylağı'],[20,'İz Sürücü'],[30,'Orman Gezgini'],[40,'Gece Bekçisi'],[50,'Kurnaz Tilki'],[60,'Orman Ruhu']];
+var TIERC = ['#8a97b5','#c98a4a','#7f8cff','#ffd23f','#b6ff5a','#fff4ea'];
+var TIEREMO = ['⬛','🍂','🫐','🍄','✨','🦊'];
+var RANKS = [[0,'Yolunu Kaybetmiş'],[100,'Patika Çaylağı'],[200,'İz Sürücü'],[300,'Orman Gezgini'],[400,'Gece Bekçisi'],[500,'Kurnaz Tilki'],[600,'Orman Ruhu']];
 function rankOf(s){ var r = RANKS[0][1]; RANKS.forEach(function(x){ if(s >= x[0]) r = x[1]; }); return r; }
 
 /* ---------- yardımcılar ---------- */
@@ -53,10 +54,10 @@ function cihaz(){
   if(!/^[0-9a-f]{32}$/.test(S.cihaz || '')){ var b = new Uint8Array(16); crypto.getRandomValues(b); S.cihaz = Array.prototype.map.call(b, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join(''); save(); }
   return S.cihaz;
 }
-function sendRecord(bp, input, entry, sec){
+function sendRecord(bp, input, entry, sec, tier){
   if(!ucOn() || !S.opt.veri || !bp.kimlik || !navigator.sendBeacon) return;
   var md = G.mode === 'gunluk' ? (G.date === istDate() ? 'gunluk' : 'arsiv') : G.mode;
-  var rec = { v:1, gun:G.date || istDate(), soru:bp.kimlik, mod:md, anahtar:nKey(input).slice(0, 60), cevap:entry ? nKey(entry.name) : '', seviye:entry ? entry.tier : 0, sure:Math.round(Math.min(600, Math.max(0, sec)) * 10) / 10, cihaz:cihaz() };
+  var rec = { v:1, gun:G.date || istDate(), soru:bp.kimlik, mod:md, anahtar:nKey(input).slice(0, 60), cevap:entry ? nKey(entry.name) : '', seviye:entry ? tier : 0, sure:Math.round(Math.min(600, Math.max(0, sec)) * 10) / 10, cihaz:cihaz() };
   try { navigator.sendBeacon(UC + '/c', JSON.stringify(rec)); } catch(e){}
 }
 
@@ -75,7 +76,7 @@ function beep(freq, dur, type, delay){
 }
 function sfxTier(t){
   if(t === 0){ beep(150, .18, 'sawtooth'); return; }
-  var base = [0,330,392,523,659][t]; beep(base, .09); beep(base * 1.5, .12, 'square', .09); if(t >= 3) beep(base * 2, .16, 'square', .2);
+  var base = [0,330,392,523,659,784][t]; beep(base, .09); beep(base * 1.5, .12, 'square', .09); if(t >= 3) beep(base * 2, .16, 'square', .2);
 }
 function sfxClick(){ beep(440, .05); }
 
@@ -128,6 +129,6 @@ function untilMidnight(){
 
 /* ---------- oyun durumu ---------- */
 var G = null;
-function startGame(o){ if(o.mode === 'gunluk' && o.date === istDate() && SEVGUN !== o.date) seviyeYukle(); G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
+function startGame(o){ if(o.mode === 'gunluk' && o.date === istDate() && SEVGUN !== o.date) seviyeYukle(); G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome, secki:o.mode === 'gunluk' && o.date === istDate() }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
 function totals(ans){ var s = 0, m = 0; ans.forEach(function(a){ s += a.pts; m += a.m; }); return {score:s, depth:m}; }
 

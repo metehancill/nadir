@@ -29,14 +29,15 @@ function nLev(a, b, max) {
   return prev[b.length];
 }
 function nTol(len) { return len >= 10 ? 2 : (len >= 5 ? 1 : 0); }
-/* "seviye:Ad|takma|takma" -> {tier,kilit,name,keys[]}. "1!:Ad": kilitli, gece işi seviyesini değiştirmez. */
+/* "seviye:Ad|takma|takma" -> {tier,kilit,name,keys[]}. "1!:Ad": kilitli, gece işi seviyesini değiştirmez.
+   "5:Ad": editörün seçimi (Albino Tilki): her zaman kilitli; yalnızca bugünün günlük patikasında 5, başka yerde 4 sayılır (game.js) */
 /* TDK sözlüğünde olup elle yazılmış listede bulunmayan kelime (soruda "sozluk" alanı varsa) bu seviyeden sayılır */
 var SOZLUK_SEVIYE = 3;
 /* sozluk: { ad: [kelime, ...] } (content/sozluk/*.txt). Soruda "sozluk":"lik" varsa listedeki her kelime geçerli cevaptır. */
 function buildPrompt(p, sozluk) {
   var entries = (p.a || []).map(function (raw) {
     var i = raw.indexOf(':'), pre = raw.slice(0, i), parts = raw.slice(i + 1).split('|');
-    return { tier: /^[1-4]!?$/.test(pre) ? +pre[0] : NaN, kilit: pre.slice(-1) === '!', name: parts[0], aliases: parts.slice(1), raw: raw };
+    return { tier: /^([1-4]!?|5)$/.test(pre) ? +pre[0] : NaN, kilit: pre === '5' || pre.slice(-1) === '!', name: parts[0], aliases: parts.slice(1), raw: raw };
   });
   var used = {};
   entries.forEach(function (e) { [e.name].concat(e.aliases).forEach(function (x) { used[nKey(x)] = (used[nKey(x)] || 0) + 1; }); });

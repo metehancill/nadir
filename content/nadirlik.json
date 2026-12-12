@@ -5,9 +5,10 @@
     "seviye_1": "Yaprak",
     "seviye_2": "Böğürtlen",
     "seviye_3": "Mantar",
-    "seviye_4": "Ateşböceği"
+    "seviye_4": "Ateşböceği",
+    "seviye_5": "Albino Tilki"
   },
-  "_esikler": "Pay = bu cevabı yazan cihaz / o soruya doğru cevap veren cihaz. Pay >= esikler[0] ise 1, >= esikler[1] ise 2, >= esikler[2] ise 3, altı 4.",
+  "_esikler": "Pay = bu cevabı yazan cihaz / o soruya doğru cevap veren cihaz. Pay >= esikler[0] ise 1, >= esikler[1] ise 2, >= esikler[2] ise 3, altı 4. Seviye 5 (editörün seçimi, içerikte \"5:Ad\") algoritmaya girmez.",
   "esikler": [0.10, 0.03, 0.005],
   "minCihaz": 100,
   "adim": 1

@@ -27,7 +27,7 @@ for(const k of ['idle','walk','run','sprint']){
 }
 t=t.replace('/*@@FOXIMG@@*/null',()=>JSON.stringify(fox));
 // nadirlik: seviye adları (content/nadirlik.json) sayfaya gömülür
-t=t.replace('/*@@ADLAR@@*/null',()=>JSON.stringify([0,1,2,3,4].map(i=>N.adlar['seviye_'+i])).replace(/</g,'\\u003c'));
+t=t.replace('/*@@ADLAR@@*/null',()=>JSON.stringify([0,1,2,3,4,5].map(i=>N.adlar['seviye_'+i])).replace(/</g,'\\u003c'));
 if(/@@[A-Z]+@@/.test(t)){console.error('Doldurulmamış yer tutucu kaldı:',t.match(/@@[A-Z]+@@/)[0]);process.exit(1);}
 fs.mkdirSync(path.join(root,'dist'),{recursive:true});
 fs.writeFileSync(path.join(root,'dist/index.html'),t);

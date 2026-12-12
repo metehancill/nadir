@@ -48,7 +48,7 @@ function renderResult(){
   h += '<section class="sec resw">' + (G.stored ? '<p class="crumb"><button id="back">&lt; GERİ</button></p>' : '');
   h += '<div class="card"><div class="tag muted">' + (G.stored ? '' : 'MACERA TAMAMLANDI · ') + esc(G.title) + ' · ' + esc(G.date ? fmtDate(G.date, false) : G.sub) + '</div>';
   h += '<div class="rhead"><img src="' + ICON_URL + '" alt=""><div><div class="unv">' + esc(rankOf(t.score).toLocaleUpperCase('tr-TR')) + '</div>' +
-    '<div class="big"><span class="n">' + t.depth + ' m</span> · ' + altZone(t.depth) + '<br>' + t.score + ' / 70 PUAN</div></div></div>';
+    '<div class="big"><span class="n">' + t.depth + ' m</span> · ' + altZone(t.depth) + '<br>' + t.score + ' / ' + ALT_TOP + ' PUAN</div></div></div>';
   h += pathMap(G.ans);
   if(best) h += '<div class="enn" style="border-color:' + TIERC[best.tier] + '"><span class="tag" style="color:' + TIERC[best.tier] + '">EN NADİR İZİN · ' + TIERI[best.tier] + '</span>' + esc(best.name) + '</div>';
   G.ans.forEach(function(a, i){
@@ -61,7 +61,7 @@ function renderResult(){
     (today ? '<button class="pbtn alt" id="more">SONSUZ OYNA</button>' : '') +
     '<button class="pbtn alt" id="again">' + (G.mode === 'sinirsiz' ? 'YENİ PATİKA' : 'ANA SAYFA') + '</button></div><p class="muted" id="cmsg" style="margin:10px 0 0"></p></div></section>';
   app.innerHTML = h;
-  if(G.fresh){ G.fresh = false; sfxTier(t.score >= 30 ? 4 : t.score >= 15 ? 3 : 2); }
+  if(G.fresh){ G.fresh = false; sfxTier(t.score >= 300 ? 4 : t.score >= 150 ? 3 : 2); }
   if($('back')) $('back').addEventListener('click', function(){ var b = G.back; G = null; location.hash = b; });
   if($('more')) $('more').addEventListener('click', function(){ sfxClick(); startUnlimited(); });
   $('again').addEventListener('click', function(){ sfxClick(); if(G.mode === 'sinirsiz'){ startUnlimited(); } else { var b = G.back; G = null; location.hash = b === 'oyun' ? 'ana' : b; } });
