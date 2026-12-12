@@ -63,13 +63,13 @@ function sendRecord(bp, input, entry, sec, tier){
 
 /* ---------- ses ---------- */
 var AC = null;
-function beep(freq, dur, type, delay){
+function beep(freq, dur, type, delay, to){
   if(!S.sound) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     if(AC.state === 'suspended') AC.resume();
     var t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
-    o.type = type || 'square'; o.frequency.value = freq;
+    o.type = type || 'square'; o.frequency.value = freq; if(to) o.frequency.exponentialRampToValueAtTime(to, t + dur);   /* to: sesin kaydığı frekans */
     g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
   } catch(e){}
@@ -79,6 +79,7 @@ function sfxTier(t){
   var base = [0,330,392,523,659,784][t]; beep(base, .09); beep(base * 1.5, .12, 'square', .09); if(t >= 3) beep(base * 2, .16, 'square', .2);
 }
 function sfxClick(){ beep(440, .05); }
+function sfxPop(){ beep(380, .09, 'sine', 0, 1500); }   /* tencereye düşen malzeme: baloncuk patlaması */
 
 /* ---------- piksel çizim ---------- */
 function pix(map, pal, sc){
@@ -90,6 +91,7 @@ function pix(map, pal, sc){
 var ICON = {
   genel: ['..kkkkkk..','.kk....kk.','.kk....kk.','......kk..','.....kk...','....kk....','....kk....','..........','....kk....','....kk....'],
   tarih: ['kkkkkkkkkk','.kkkkkkkk.','..k.kk.k..','..k.kk.k..','..k.kk.k..','..k.kk.k..','..k.kk.k..','..k.kk.k..','.kkkkkkkk.','kkkkkkkkkk'],
+  yemek: ['...k..k...','..k..k....','...k..k...','..........','kkkkkkkkkk','.kkkkkkkk.','.kkkkkkkk.','.kkkkkkkk.','..kkkkkk..','..k....k..'],
   kilit: ['...kkkk...','..k....k..','..k....k..','.kkkkkkkk.','.kyyyyyyk.','.kyykkyyk.','.kyykkyyk.','.kyyyyyyk.','.kkkkkkkk.','..........']
 };
 function packIcon(id, color, sc){
@@ -129,6 +131,6 @@ function untilMidnight(){
 
 /* ---------- oyun durumu ---------- */
 var G = null;
-function startGame(o){ if(o.mode === 'gunluk' && o.date === istDate() && SEVGUN !== o.date) seviyeYukle(); G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome, secki:o.mode === 'gunluk' && o.date === istDate() }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
+function startGame(o){ if(o.mode === 'gunluk' && o.date === istDate() && SEVGUN !== o.date) seviyeYukle(); G = { mode:o.mode, title:o.title, sub:o.sub, prompts:o.prompts, i:0, ans:[], phase:'ask', key:o.key, bestKey:o.bestKey, date:o.date, back:o.back || 'ana', fromHome:!!o.fromHome, secki:o.mode === 'gunluk' && o.date === istDate() }; if(location.hash === '#oyun') render(); else location.hash = 'oyun'; }
 function totals(ans){ var s = 0, m = 0; ans.forEach(function(a){ s += a.pts; m += a.m; }); return {score:s, depth:m}; }
 

@@ -28,7 +28,7 @@ function countUp(el, from, to, suf){
 /* yol sayısı, bölge adı ve alttaki yol ölçeri */
 function setYol(v){
   var hd = $('hDist'), hz = $('hZone'), r = $('rkm');
-  if(hd) hd.textContent = Math.round(v) + ' m'; if(hz) hz.textContent = Stage.zone() || altZone(v); if(r) r.style.setProperty('--a', altFrac(v));
+  if(hd) hd.textContent = Stage.mutfak() ? '%' + Math.round(altFrac(v) * 100) : Math.round(v) + ' m';   /* mutfakta tencerenin doluluğu */ if(hz) hz.textContent = Stage.zone() || altZone(v); if(r) r.style.setProperty('--a', altFrac(v));
 }
 /* tilki yürürken (G.trav) yol, tilkiyle aynı sürede artar; yeni soru ekranı yürüyüş ortasında çizilse de kaldığı yerden sürer */
 function trav(){
@@ -63,6 +63,7 @@ VIEWS.oyun = function(){
   var already = review && G.walked === G.i, ra = review ? G.ans[G.i] : null, yol = review ? prev.depth : t.depth;
   Stage.show(); document.body.classList.add('qview');
   if(!G.trk){ G.trk = true; Stage.reset(); Stage.tema(PACKS[G.prompts[0].pack].id); }
+  var mut = Stage.mutfak(); if(mut && already) yol = t.depth;   /* mutfak: tencere cevap açılınca dolar (yürüyüş yok) */
   Stage.setAlt(yol, 0); Stage.era(yol, 0);
   if(!review && G.dlFor !== G.i){ G.dlFor = G.i; G.rd = Date.now() + READSEC * 1000; G.dl = G.rd + QSEC * 1000; }
   var pips = '';
@@ -80,7 +81,7 @@ VIEWS.oyun = function(){
   '.gsub .dsh{display:none}@media(max-width:520px){.gsub{font-size:9px}.gsub .dl{display:none}.gsub .dsh{display:inline}}' +
   /* soru kartı: tilkinin başının hemen üstünde biter; HUD'a taşmaz */
   '.qc{position:absolute;left:0;right:0;margin:0 auto;width:min(94vw,440px);bottom:calc(100% - var(--py) - var(--pth) * .7 + var(--k) * 48px + var(--hat,0px) + 12px);max-height:calc(var(--py) + var(--pth) * .7 - var(--k) * 48px - var(--hat,0px) - 12px - 172px);display:flex;flex-direction:column;justify-content:flex-end}' +
-  '.qc .flip{min-height:0}.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
+  '.qc.gone{animation:qgone .25s steps(4) forwards;pointer-events:none}@keyframes qgone{to{opacity:0}}.qc .flip{min-height:0}.pop-in{animation:popin .3s steps(5)}@keyframes popin{0%{transform:scale(.82);opacity:0}100%{transform:none;opacity:1}}' +
   '.flip{perspective:1400px}.fi{display:grid;transform-style:preserve-3d;transition:transform .7s steps(9)}' +
   '.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(7,20,31,.94);border:4px solid var(--qc);box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:10px 12px;min-width:0;overflow:hidden}' +
   '.fc.back{transform:rotateY(180deg);border-color:var(--rc)}.flipped .fi{transform:rotateY(180deg)}' +
@@ -124,7 +125,7 @@ VIEWS.oyun = function(){
     back = '<div class="fc back rev" style="--rc:' + TIERC[a.tier] + ';--qc:' + TIERC[a.tier] + '" role="status"><div class="rbadge">' + TIERI[a.tier] + ' · ' + TIERN[a.tier] + '</div><p class="slogan">' + esc(slogan(a, G.i)) + '</p>';
     if(e){
       back += '<p class="rname">' + esc(e.name) + '</p>' + (a.fuzzy ? '<p class="muted" style="margin:0 0 8px">"' + esc(a.input) + '" yazdın, bunu bu şekilde anladık.</p>' : '');
-      back += '<div class="rpts">+' + a.pts + ' PUAN · +' + a.m + ' m YOL</div>';
+      back += '<div class="rpts">+' + a.pts + ' PUAN' + (mut ? '' : ' · +' + a.m + ' m YOL') + '</div>';
     } else if(a.input){
       back += '<p class="rname">' + esc(a.input) + '</p><p class="muted" style="margin:0 0 8px">Bu cevap listemizde yok. Doğru olsa bile bu sorunun listesinde yer almadığı için 0 puan.</p><div class="rpts">+0 PUAN</div>';
     } else {
@@ -133,12 +134,16 @@ VIEWS.oyun = function(){
     back += '</div>';
     h += '<div class="apan" style="--qc:' + TIERC[a.tier] + '"><button class="pbtn" id="next">' + (G.i === 6 ? 'SONUCU GÖR &gt;' : 'SONRAKİ SORU &gt;') + '</button></div>';
   }
-  h += '<div class="rkm" id="rkm" style="--a:' + altFrac(yol) + '" role="img" aria-label="Yol ölçer: solda başlangıç, sağda bitiş"><span id="hDist">' + yol + ' m</span><div class="rkm-t"><i></i>' + [1, 2, 3].map(function(z){ return '<s title="' + ALT_NAMES[z] + '" style="left:' + (altM(z) / ALT_TOP * 100).toFixed(1) + '%"></s>'; }).join('') + '<u class="rkm-k"></u></div><span>' + ALT_TOP + ' m</span></div></div>';
+  if(mut) h += '<div class="rkm" id="rkm" style="--a:' + altFrac(yol) + '" role="img" aria-label="Tencere ölçer: tencerenin doluluğu"><span>TENCERE</span><div class="rkm-t"><i></i><u class="rkm-k"></u></div><span id="hDist">%' + Math.round(altFrac(yol) * 100) + '</span></div></div>';
+  else h += '<div class="rkm" id="rkm" style="--a:' + altFrac(yol) + '" role="img" aria-label="Yol ölçer: solda başlangıç, sağda bitiş"><span id="hDist">' + yol + ' m</span><div class="rkm-t"><i></i>' + [1, 2, 3].map(function(z){ return '<s title="' + ALT_NAMES[z] + '" style="left:' + (altM(z) / ALT_TOP * 100).toFixed(1) + '%"></s>'; }).join('') + '<u class="rkm-k"></u></div><span>' + ALT_TOP + ' m</span></div></div>';
   app.innerHTML = h;
   /* soru kartı: her soru için bir kart, tilkinin varacağı yerde (dünya konumu). Cevaptan sonra aynı kart döner */
   var tr = $('track'), card = tr.querySelector('[data-i="' + G.i + '"]');
+  var fresh = !card;
+  /* mutfak: yürüyüş yok, eski kart yerinde solar, yenisi aynı yerde belirir */
+  if(fresh && mut) [].forEach.call(tr.children, function(c){ c.classList.add('gone'); setTimeout(function(){ c.remove(); }, 300); });
   if(!card){ card = document.createElement('div'); card.className = 'qc'; card.setAttribute('data-i', G.i); card.setAttribute('data-wx', Stage.target()); tr.appendChild(card); }
-  card.innerHTML = '<div class="flip' + (already ? ' flipped' : '') + (G.i === 0 && !review ? ' pop-in' : '') + '"><div class="fi">' + front + back + '</div></div>';
+  card.innerHTML = '<div class="flip' + (already ? ' flipped' : '') + ((G.i === 0 && !review) || (mut && fresh) ? ' pop-in' : '') + '"><div class="fi">' + front + back + '</div></div>';
   Stage.place();
   trav();
   $('quit').addEventListener('click', function(){ clearInterval(TM); var b = G.back; G = null; location.hash = b; });
@@ -162,12 +167,14 @@ VIEWS.oyun = function(){
     var my = G, nx = $('next');
     if(!already){
       G.walked = G.i;
-      if(ra.tier >= 3){ var br = $('fox').firstElementChild.getBoundingClientRect(); Stage.sparkAt(br.left + br.width / 2, br.top + br.height * .4, ra.tier); }
+      if(mut){ var cd = Stage.cook(ra.tier); my.cookEnd = performance.now() + cd * 1000; if(cd){ my.trav = {a:prev.depth, b:t.depth, t0:performance.now(), dur:cd}; trav(); } }
+      else if(ra.tier >= 3){ var br = $('fox').firstElementChild.getBoundingClientRect(); Stage.sparkAt(br.left + br.width / 2, br.top + br.height * .4, ra.tier); }
       countUp($('hScore'), prev.score, t.score, '');
       var fl = card.firstChild; requestAnimationFrame(function(){ requestAnimationFrame(function(){ fl.classList.add('flipped'); }); });
     }
     nx.addEventListener('click', function(){
       sfxClick(); nx.disabled = true;
+      if(mut){ if(my.i === 6){ setTimeout(function(){ if(G === my) finishGame(); }, Math.max(300, my.cookEnd - performance.now())); return; } my.i++; my.phase = 'ask'; render(); return; }
       var dur = Stage.travel(ra.tier);
       my.trav = {a:prev.depth, b:t.depth, t0:performance.now(), dur:dur}; Stage.setAlt(t.depth, dur); Stage.era(t.depth, dur);
       if(my.i === 6){ trav(); setTimeout(function(){ if(G === my) finishGame(); }, dur * 1000 + 500); return; }
