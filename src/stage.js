@@ -10,11 +10,11 @@
 function reduced(){ return false; }
 var ICON_URL = '@@ICON@@';
 var FOXIMG = /*@@FOXIMG@@*/null;
-/* yol: 0 m = başlangıç (gece), ALT_TOP m = bitiş (öğle) = 7 sorunun hepsi en nadir. Bölgeler eşit aralıklı */
-var ALT_TOP = 7 * MET[MET.length - 1], ALT_NAMES = ['GECE', 'ŞAFAK', 'SABAH', 'ÖĞLE'];
-/* manzara eğrisi: puan ve yol ölçeri 700 m'de kalır, ama ışık daha erken açılır (ortalama oyunda şafak/sabah görülür).
-   SCENE_TOP m'de öğle; üs < 1 başı hızlandırır: ~78 m şafak, ~249 m sabah, 490 m öğle (altM ile) */
-var SCENE_TOP = 490, SCENE_G = .6;
+/* yol: 0 m = başlangıç (gece), ALT_TOP m = bitiş = 7 x Ateşböceği (Albino Tilki ölçeri aşabilir) */
+var ALT_TOP = 7 * MET[4], ALT_NAMES = ['GECE', 'ŞAFAK', 'SABAH', 'ÖĞLE'];
+/* manzara eğrisi: yol ölçeri 700 m'de biter, öğle SCENE_TOP m'de başlar. SCENE_G = 1: bölgeler eşit aralıklı,
+   200 m şafak, 400 m sabah, 600 m öğle (altM ile); üs < 1 olsa ışık daha erken açılırdı */
+var SCENE_TOP = 600, SCENE_G = 1;
 function altP(m){ return 3 * Math.pow(Math.max(0, Math.min(1, m / SCENE_TOP)), SCENE_G); }
 function altM(p){ return SCENE_TOP * Math.pow(p / 3, 1 / SCENE_G); }   // altP'nin tersi: bölgenin başladığı metre
 function altZone(m){ return ALT_NAMES[Math.min(3, Math.floor(altP(m)))]; }
@@ -245,9 +245,9 @@ var Stage = (function(){
   /* çağ yolculuğu (tema paketi): tema = paket id, scE = çağ manzaraları (sırayla), hat = tilkinin şapkası, hi = şapkanın çağı */
   var tema = null, scE = null, hat = null, hi = -1;
   /* seviyeye göre tilkinin yolu (ekran genişliği katı; en az bir ekran: eski kart çıkar, yenisi girer), süresi (sn) ve yürüyüşü.
-     Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir */
+     Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir < editörün seçimi */
   var GAIT = ['walk', 'run', 'sprint'];
-  var GO = [[1.05, 2, 'walk'], [1.25, 1.6, 'walk'], [1.65, 1.3, 'run'], [2.2, 1.15, 'run'], [2.8, 1.05, 'sprint']];
+  var GO = [[1.05, 2, 'walk'], [1.25, 1.6, 'walk'], [1.65, 1.3, 'run'], [2.2, 1.15, 'run'], [2.8, 1.05, 'sprint'], [3.4, 1.05, 'sprint']];
   var s = { cam: 0, camv: 0, fox: 0, f0: 0, f1: 0, ft0: 0, fdur: 1, walk: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false, py: 0, lead: .22, e: 0, e0: 0, e1: 0, et0: 0, edur: 1, eg: false };
   function size(){
     var w = window.innerWidth, h = window.innerHeight;

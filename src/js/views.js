@@ -128,7 +128,7 @@ VIEWS.ana = function(){
     '<div class="hstep"><b>1</b>Her gün 7 soru. Her biri için ' + QSEC + ' saniye.</div>' +
     '<div class="hstep"><b>2</b>Doğru ama az bilinen bir cevap yaz.</div>' +
     '<div class="hstep"><b>3</b>Cevap ne kadar nadirse tilki o kadar ilerler.</div></div>' +
-    '<h2>NADİRLİK</h2><div class="hgrid">' + [1, 2, 3, 4].map(function(t){
+    '<h2>NADİRLİK</h2><div class="hgrid">' + [1, 2, 3, 4, 5].map(function(t){
       return '<div class="htier" style="--c:' + TIERC[t] + '"><i></i><b>' + TIERI[t] + '</b><span>' + TIERN[t].toLocaleLowerCase('tr-TR') + ' · ' + MET[t] + ' m</span></div>';
     }).join('') + '</div></div></section>';
   app.innerHTML = h;

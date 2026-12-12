@@ -5,7 +5,8 @@ var SLOG = [
   ['Herkes bu yoldan gider.', 'Ana yol kalabalık!', 'Kalabalıkla yürüdün.', 'Bu izi herkes biliyor.'],
   ['Güzel iz, patika açılıyor.', 'Tanıdık bir koku geliyor.', 'Yoldasın, biraz daha kıvrıl.'],
   ['Gizli bir kestirme buldun!', 'Az tilki bu yolu bilir.', 'Mantar gibi sürpriz çıktın!', 'Orman seni fark etti.'],
-  ['Tilkinin aklına gelmez!', 'Bu patikayı kimse bilmiyordu!', 'Ateşböcekleri sana yol açtı!', 'Ormanın en nadir izi!']
+  ['Tilkinin aklına gelmez!', 'Bu patikayı kimse bilmiyordu!', 'Ateşböcekleri sana yol açtı!', 'Ormanın en nadir izi!'],
+  ['Editörün gözdesi buldun!', 'Albino tilki seni selamladı!', 'Bu iz bugüne özel!']
 ];
 var SLOGPAS = ['Tilki bir adım geri durdu.', 'Pas geçtin, patika bekler.'];
 var SLOGTIME = ['Süre doldu, tilki oyalandı!', 'Tilki beklerken dalıp gitti.', 'Zaman tükendi, patika bekler.'];
@@ -182,8 +183,9 @@ function submitAnswer(txt, timed){
   var bp = G.prompts[G.i], r = txt.trim() ? matchAnswer(bp, txt) : null;
   clearInterval(TM);
   var tier = r ? r.entry.tier : 0;
+  if(tier === 5 && !G.secki) tier = 4;   /* editörün seçimi yalnızca bugünün günlük patikasında */
   G.ans.push({input:txt.trim(), entry:r ? r.entry : null, name:r ? r.entry.name : '', fuzzy:r ? r.fuzzy : false, tier:tier, pts:PTS[tier], m:MET[tier], timeout:!!timed && !txt.trim()});
-  sendRecord(bp, txt, r ? r.entry : null, Math.max(0, QSEC - (G.dl - Date.now()) / 1000));   /* okuma payında 0: sunucu negatif süreyi reddeder */
+  sendRecord(bp, txt, r ? r.entry : null, Math.max(0, QSEC - (G.dl - Date.now()) / 1000), tier);   /* okuma payında 0: sunucu negatif süreyi reddeder */
   G.phase = 'review'; sfxTier(tier); render();
 }
 function finishGame(){
