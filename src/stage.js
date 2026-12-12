@@ -242,7 +242,7 @@ var Scene = (function(){
 var Stage = (function(){
   var host = $('stage'), cv = $('stageCv'), cx = cv.getContext('2d'), foxEl = $('fox'), track = $('track'), mbg = $('mbg');
   var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, home = false, auto = false, raf = 0, last = 0, T = 0, scn = null, PY = 0, mb = -1;
-  /* çağ yolculuğu (tema paketi): tema = paket id, scE = soru başına manzara (7), hat = tilkinin şapkası, hi = şapkanın çağı */
+  /* çağ yolculuğu (tema paketi): tema = paket id, scE = çağ manzaraları (sırayla), hat = tilkinin şapkası, hi = şapkanın çağı */
   var tema = null, scE = null, hat = null, hi = -1;
   /* seviyeye göre tilkinin yolu (ekran genişliği katı; en az bir ekran: eski kart çıkar, yenisi girer), süresi (sn) ve yürüyüşü.
      Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir */
@@ -266,9 +266,9 @@ var Stage = (function(){
     r.setProperty('--py', (PY * SC) + 'px'); r.setProperty('--pth', (Math.round(H * .05) * SC) + 'px');
   }
   function homeY(){ return Math.round(H * .795); }
-  /* soru i'nin manzarası: çağ i % çağ sayısı */
-  function eras(){ if(!tema || !W){ scE = null; return; } var b = Cag.build(tema, Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H); scE = [0, 1, 2, 3, 4, 5, 6].map(function(q){ return b[q % b.length]; }); }
-  function era(q){ var l = Cag.ERAS[tema]; return l[q % l.length]; }
+  /* çağ manzaraları (sırayla; hangisinin görüneceği yoldan: Cag.at) */
+  function eras(){ scE = tema && W ? Cag.build(tema, Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H) : null; }
+  function era(q){ return Cag.ERAS[tema][q]; }
   function draw(){
     var bl = S.opt.low ? 0 : Math.min(2, Math.abs(s.camv) / (W * 1.1));
     /* tuval tam mantıksal pikselde çizilir, artan kesir (cf) tuvali CSS'te kaydırır: yavaş kayışta 2-3 px'lik sıçrama olmaz */
@@ -344,9 +344,9 @@ var Stage = (function(){
     id = Cag.ERAS[id] ? id : null; if(id === tema) return;
     tema = id; s.e = s.e1 = 0; s.eg = false; eras(); hatOn(); if(on) draw();
   }
-  /* soru q'nun çağına geç; dur verilirse o sürede (tilkiyle birlikte) */
-  function setEra(q, dur){
-    if(!tema) return;
+  /* m metredeki çağa geç; dur verilirse o sürede (tilkiyle birlikte; birkaç sınır geçilirse aradakiler de görünür) */
+  function setEra(m, dur){
+    if(!tema) return; var q = Cag.at(tema, m);
     if(!dur){ if(!(s.eg && s.e1 === q)){ s.e = s.e1 = q; s.eg = false; } kick(); return; }
     s.e0 = s.e; s.e1 = q; s.et0 = T; s.edur = dur; s.eg = true; kick();
   }

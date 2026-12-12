@@ -34,7 +34,7 @@ function packCards(){
     if(Cag.ERAS[pk.id]){ h += cagCard(pk, n); return; }
     h += '<article class="pcard" style="--c:' + pk.color + '"><div class="pic">' + packIcon(pk.id, pk.color, 5) + '</div>' +
       '<div class="ptxt"><div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
-      '<div class="muted">' + n + ' soru' + (pk.gunluk === false ? ' · her oyunda rastgele 7' : ' · ' + pk.sections.length + ' bölüm') + '</div><p>' + esc(pk.line) + '</p>' +
+      '<div class="muted">' + n + ' soru' + (pk.gunluk === false ? ' · her oyunda rastgele 7' : ' · ' + pk.sections.length + ' bölüm') + '</div>' + rekor(pk.id) + '<p>' + esc(pk.line) + '</p>' +
       '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
   });
   [['Yemek ve Mutfak','LEZZET DURAĞI','tencere kaynıyor, sorular geliyor'],['Şehirler ve Coğrafya','81 İL','pasaportsuz bir tur']].forEach(function(c){
@@ -48,14 +48,21 @@ var STYLE_PACKS = '<style>' +
 '.pcard .pic{flex:none;padding-top:4px}.pcard .ptxt{min-width:0}.pcard h3{font-size:15px;margin:8px 0}.pcard p{margin:6px 0 14px;color:var(--ink)}' +
 '.pcard.soon{border-style:dashed;opacity:.75}' +
 '.pcard.cag{flex-direction:column;gap:0;padding:0}.cban{display:block;width:100%;height:auto;image-rendering:pixelated;border-bottom:4px solid var(--c)}.pcard.cag .ptxt{padding:12px 16px 16px}' +
+'.rekor{font-family:var(--f-pix);font-size:11px;margin:8px 0 0;text-shadow:1px 1px 0 #000}' +
 '.cags{font-family:var(--f-pix);font-size:8px;line-height:2;color:var(--dim);margin:2px 0 12px}.cags b{color:var(--c);font-weight:400}' +
 '</style>';
 
+/* tema kartında rekor: o pakette gidilen en uzun yol (puan metreyle orantılı: en iyi skorun yolu); uzadıkça gri > sarı > turuncu > kırmızı */
+function rekor(id){
+  var m = -1; Object.keys(S.best || {}).forEach(function(k){ if(k === id || k.indexOf(id + ':') === 0) m = Math.max(m, S.best[k].depth || 0); });
+  if(m < 0) return '';
+  return '<div class="rekor" style="color:' + (m >= 400 ? '#ff4a3a' : m >= 250 ? '#ff9a3c' : m >= 100 ? '#ffd23f' : '#8a97b5') + '">REKOR: ' + m + ' m</div>';
+}
 /* çağ yolculuğu olan tema paketinin kartı: üstte çağların manzarası, altında çağ adları */
 function cagCard(pk, n){
   return '<article class="pcard cag" style="--c:' + pk.color + '"><img class="cban" alt="" src="' + Cag.banner(pk.id) + '"><div class="ptxt">' +
     '<div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
-    '<div class="muted">' + n + ' soru · her oyunda rastgele 7</div><p>' + esc(pk.line) + '</p>' +
+    '<div class="muted">' + n + ' soru · her oyunda rastgele 7</div>' + rekor(pk.id) + '<p>' + esc(pk.line) + '</p>' +
     '<div class="cags">' + Cag.ERAS[pk.id].map(function(e){ return '<b>' + esc(e.ad) + '</b>'; }).join(' &gt; ') + '</div>' +
     '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
 }
