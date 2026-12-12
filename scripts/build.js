@@ -17,11 +17,13 @@ const data=JSON.stringify(content).replace(/</g,'\\u003c');
 t=t.replace('/*@@FONTS@@*/',()=>css).replace('/*@@DATA@@*/null',()=>data).replace('/*@@STAGE@@*/',()=>fs.readFileSync(path.join(root,'src/stage.js'),'utf8')).replace('/*@@MATCH@@*/',()=>fs.readFileSync(path.join(root,'src/match.js'),'utf8').replace(/if \(typeof module[\s\S]*$/,''));
 const icon='data:image/png;base64,'+fs.readFileSync(path.join(root,'src/assets/tilki-icon.png')).toString('base64');
 t=t.split('@@ICON@@').join(icon);
-// tilki sprite'ları (yürüme, koşma, depar): şeffaf PNG, base64 + piksel boyutu (PNG IHDR'dan)
-const fox={};
-for(const k of ['walk','run','sprint']){
-  const b=fs.readFileSync(path.join(root,`src/assets/fox-${k}.png`));
-  fox[k]={u:'data:image/png;base64,'+b.toString('base64'),w:b.readUInt32BE(16),h:b.readUInt32BE(20)};
+// tilki sprite'ları (bekleme, yürüme, koşma, depar): yatay kare şeridi, şeffaf PNG; her kare 88 px genişlik.
+// base64 + tek kare boyutu (fw, fh) + kare sayısı (n), boyutlar PNG IHDR'dan
+const fox={},FW=88;
+for(const k of ['idle','walk','run','sprint']){
+  const b=fs.readFileSync(path.join(root,`src/assets/fox-${k}.png`)),w=b.readUInt32BE(16);
+  if(w%FW){console.error(`fox-${k}.png genişliği ${FW}'in katı değil: ${w}`);process.exit(1);}
+  fox[k]={u:'data:image/png;base64,'+b.toString('base64'),fw:FW,fh:b.readUInt32BE(20),n:w/FW};
 }
 t=t.replace('/*@@FOXIMG@@*/null',()=>JSON.stringify(fox));
 // nadirlik: seviye adları (content/nadirlik.json) sayfaya gömülür

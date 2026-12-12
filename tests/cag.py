@@ -27,7 +27,7 @@ with sync_playwright() as p:
         check(tag + ': 1. soru Antik Mısır', pg.inner_text('#hZone') == 'ANTİK MISIR', pg.inner_text('#hZone'))
         hat = pg.locator('#fox .hat')
         check(tag + ': tilkide nemes', hat.count() == 1 and hat.get_attribute('data-sapka') == 'nemes')
-        hb, fb = hat.bounding_box(), pg.locator('#fox img').bounding_box()
+        hb, fb = hat.bounding_box(), pg.locator('#fox .fw').bounding_box()
         check(tag + ': şapka tilkinin başında', hb and fb and fb['x'] + fb['width'] * .6 < hb['x'] + hb['width'] / 2 < fb['x'] + fb['width'] and hb['y'] < fb['y'] + fb['height'] * .4, (hb, fb))
         pg.click('#skip'); pg.wait_for_timeout(900); pg.click('#next')
         # her karede kartın ve tuvalin konumu: yavaş kayışta da adım bir ekran pikselinden küçük olmalı (tam piksele yuvarlanmamalı)

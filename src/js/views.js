@@ -106,7 +106,7 @@ VIEWS.ana = function(){
   '.hfox{position:fixed;left:20%;top:82vh;transform:translate(-50%,-100%);z-index:3;pointer-events:none}.hfox .buddy{position:static}' +
   '@media(max-width:520px){.hunder{justify-content:center}.hno{width:100%}.hsplit b{font-size:12px}.hsplit span{font-size:18px}}' +
   '</style>';
-  h += '<div class="hfox" id="hfox">' + buddyHtml('walk') + '</div><section class="hm" id="hm"><div class="hero"><h1>TİLKİ</h1><div class="hplay">';
+  h += '<div class="hfox" id="hfox">' + buddyHtml('rest') + '</div><section class="hm" id="hm"><div class="hero"><h1>TİLKİ</h1><div class="hplay">';
   if(done){
     h += '<div class="hsplit"><button class="pbtn hres" id="dSee"><b>SONUCU GÖR</b><span>sonraki yolculuğa <i id="hcd">' + hms(secsToMidnight()) + '</i></span></button>' +
       '<button class="pbtn" id="dUnl"><b>SONSUZ &gt;</b><span>karışık sorular</span></button></div>';

@@ -52,6 +52,8 @@ with sync_playwright() as p:
         check(tag + ': ölçer 100/700', abs(frac(pg) - 100 / TOP) < .01, str(frac(pg)))
         check(tag + ': yeni kart ortaya gelir, eski kart gider', abs(new['x'] + new['width'] / 2 - vw / 2) < 3 and pg.locator('.qc[data-i="0"]').count() == 0, str(new))
         check(tag + ': tilki ortada durur', 'b-rest' in pg.get_attribute('#fox', 'class') and abs(pg.locator('#fox').bounding_box()['x'] - vw / 2) < 3)
+        fw = pg.evaluate("(() => { const f = document.querySelector('#fox .fw'), k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')); return [f.offsetWidth / k, f.offsetHeight / k, getComputedStyle(f.firstElementChild).animationName]; })()")
+        check(tag + ': tilki tek kare penceresi (88x48), bekleme kareleri döner', round(fw[0]) == 88 and round(fw[1]) == 48 and fw[2] == 'fr-rest', str(fw))
         check(tag + ': sayfa hâlâ kaymaz', pg.evaluate("document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth"))
         pg.close()
     b.close()

@@ -229,6 +229,7 @@ var Stage = (function(){
   var tema = null, scE = null, hat = null, hi = -1;
   /* seviyeye göre tilkinin yolu (ekran genişliği katı; en az bir ekran: eski kart çıkar, yenisi girer), süresi (sn) ve yürüyüşü.
      Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir */
+  var GAIT = ['walk', 'run', 'sprint'];
   var GO = [[1.1, 2, 'walk'], [1.2, 1.7, 'walk'], [1.5, 1.35, 'run'], [1.85, 1.1, 'run'], [2.3, .9, 'sprint']];
   var s = { cam: 0, camv: 0, fox: 0, f0: 0, f1: 0, ft0: 0, fdur: 1, walk: false, speed: 0, sparks: [], alt: 0, a0: 0, a1: 0, at0: 0, adur: 1, climb: false, py: 0, e: 0, e0: 0, e1: 0, et0: 0, edur: 1, eg: false };
   function size(){
@@ -281,6 +282,8 @@ var Stage = (function(){
       var p = Math.min(1, (T - s.ft0) / s.fdur), nf = s.f0 + (s.f1 - s.f0) * ease(p);
       fv = (nf - s.fox) / (dt || 1); s.fox = nf;
       if(p >= 1){ s.walk = false; s.fox = s.f1; fox('rest'); }
+      /* vites: anlık hıza göre yürü/koş/depar (ekran genişliği/sn), cevabın kazandığı yürüyüşü (gait) aşmadan; hızlanırken yükselir, varırken düşer */
+      else { var v = fv / W, want = v > 1.5 ? 2 : v > .6 ? 1 : 0; fox(GAIT[Math.min(want, GAIT.indexOf(s.gait))]); }
     }
     /* kamera tilkiyi gecikmeli izler (kritik sönümlü yay); tilki ekranın ortasından en çok %22 öne geçebilir */
     var w0 = 3.2, lead = W * .22;
@@ -304,20 +307,20 @@ var Stage = (function(){
   function kick(){ if(!on) return; if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } }
   /* tilkinin sprite'ı: walk | run | sprint | rest (yürüme karesi, kıpırtısız) */
   function fox(st){
-    var f = FOXIMG[st === 'rest' ? 'walk' : st], im = foxEl.firstElementChild;
-    if(im.getAttribute('data-st') !== st){ im.src = f.u; im.style.width = 'calc(var(--k,1.2) * ' + f.w + 'px)'; im.setAttribute('data-st', st); foxEl.className = 'fox b-' + st; hatPos(); }
+    var f = FOXIMG[st === 'rest' ? 'idle' : st], fw = foxEl.firstElementChild;
+    if(fw.getAttribute('data-st') !== st){ fw.firstElementChild.src = f.u; fw.style.width = kp(f.fw); fw.style.height = kp(f.fh); fw.setAttribute('data-st', st); foxEl.className = 'fox b-' + st; }
   }
-  /* çağın şapkası: tilkinin başına (öndeki kulağa göre) oturur, sprite ile aynı sallanır (transform-origin sprite'ın alt ortası) */
-  function kp(v){ return 'calc(var(--k,1.2) * ' + v + 'px)'; }
+  /* çağın şapkası: tilkinin başına oturur, karelerde başla birlikte kayar (sahne.css hat-*) */
+  function kp(v){ return 'calc(var(--k,2) * ' + v + 'px)'; }
   function hatOn(){
-    if(hat){ hat.remove(); hat = null; } hi = Math.round(s.e); if(!tema) return;
+    if(hat){ hat.remove(); hat = null; document.documentElement.style.removeProperty('--hat'); } hi = Math.round(s.e); if(!tema) return;
     hat = Cag.hatCanvas(era(hi).sapka); hat.className = 'hat'; hat.setAttribute('data-sapka', era(hi).sapka); foxEl.appendChild(hat); hatPos();
   }
   function hatPos(){
     if(!hat) return;
-    var st = foxEl.firstElementChild.getAttribute('data-st') || 'rest', k = st === 'rest' ? 'walk' : st, f = FOXIMG[k], h = Cag.HAT[hat.getAttribute('data-sapka')], P = Cag.HP;
-    var w = h.rows[0].length * P, left = Cag.KULAK[k] + h.x - f.w / 2 - w / 2, top = h.y - h.base * P, hs = hat.style;
-    hs.left = kp(left); hs.top = kp(top); hs.width = kp(w); hs.height = kp(h.rows.length * P); hs.transformOrigin = kp(-left) + ' ' + kp(f.h - top);
+    var h = Cag.HAT[hat.getAttribute('data-sapka')], P = Cag.HP, w = h.rows[0].length * P, hs = hat.style;
+    hs.left = kp(h.x - FOXIMG.walk.fw / 2 - w / 2); hs.top = kp(h.y - h.base * P); hs.width = kp(w); hs.height = kp(h.rows.length * P);
+    document.documentElement.style.setProperty('--hat', kp(Math.max(0, h.base * P - h.y)));   // soru kartı şapkanın üstünde dursun
   }
   /* tema paketi oyunu: id (Cag.ERAS'ta varsa) çağ yolculuğunu açar, yoksa orman */
   function setTema(id){
@@ -334,7 +337,7 @@ var Stage = (function(){
   /* cevabın seviyesine göre tilki patikada ilerler; dönen değer süre (sn). Kamera arkadan gelir */
   function travel(tier){
     var g = GO[tier] || GO[0];
-    s.f0 = s.fox; s.f1 = (s.walk ? s.f1 : s.fox) + Math.round(W * g[0]); s.ft0 = T; s.fdur = g[1]; s.walk = true; fox(g[2]); kick();
+    s.f0 = s.fox; s.f1 = (s.walk ? s.f1 : s.fox) + Math.round(W * g[0]); s.ft0 = T; s.fdur = g[1]; s.walk = true; s.gait = g[2]; fox('walk'); kick();
     return g[1];
   }
   /* tilkinin vardığı (ya da varacağı) dünya konumu: yeni soru kartı buraya konur */

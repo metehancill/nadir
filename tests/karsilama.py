@@ -25,6 +25,7 @@ with sync_playwright() as p:
         pg = page(b, vw, vh)
         hero = pg.inner_text('.hero')
         check(tag + ': sloganlar yok', 'ana yoldan' not in hero and 'aklına gelmeyen' not in hero, hero)
+        check(tag + ': ana sayfa tilkisi bekleme karelerinde', 'b-rest' in pg.get_attribute('#buddy', 'class') and pg.evaluate("getComputedStyle(document.querySelector('#buddy img')).animationName") == 'fr-rest')
         check(tag + ': YOLA ÇIK var, SONUCU GÖR yok', 'YOLA ÇIK' in pg.inner_text('#dGo') and pg.locator('#dSee').count() == 0)
         check(tag + ': YOLCULUK #3 (12 Aralık)', pg.inner_text('.hno').strip() == 'YOLCULUK #3', pg.inner_text('.hno'))
         check(tag + ': ARŞİV, TEMALAR, SONSUZ', [x.strip() for x in pg.locator('.hlk').all_inner_texts()] == ['ARŞİV', 'TEMALAR', 'SONSUZ'], pg.locator('.hlk').all_inner_texts())
