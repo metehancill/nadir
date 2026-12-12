@@ -65,6 +65,7 @@ with sync_playwright() as p:
     check('rekor: oyun sonu paket kimliğiyle kaydedilir', best.get('yemek', {}).get('score') == 700 and 'undefined' not in best, best)
     pg.goto(URL + '#paketler'); pg.wait_for_timeout(300)
     check('rekor: YEMEK kartında REKOR: 700 PUAN', pg.locator('.pcard:has([data-pack="yemek"]) .rekor').all_inner_texts() == ['REKOR: 700 PUAN'], pg.locator('.rekor').all_inner_texts())
+    check('YEMEK kartında aşçı tilki portresi, çağ listesi yok', (pg.locator('.pcard:has([data-pack="yemek"]) img.cban').get_attribute('src') or '').startswith('data:image/png') and pg.locator('.pcard:has([data-pack="yemek"]) .cags').count() == 0)
     pg.close()
     b.close()
 check('konsolda hata yok', not errs, errs[:3])

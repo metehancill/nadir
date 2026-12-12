@@ -31,7 +31,7 @@ function packCards(){
   PACKS.forEach(function(pk, pi){
     if(pk.gizli) return;   /* gizli paket listede görünmez; soruları günlük/sınırsız havuzda gelir, #paket-<id> ile yine açılır */
     var n = 0; pk.sections.forEach(function(s){ n += s.prompts.length; });
-    if(Cag.ERAS[pk.id]){ h += cagCard(pk, n); return; }
+    if(Cag.ERAS[pk.id] || Mutfak.has(pk.id)){ h += cagCard(pk, n); return; }
     h += '<article class="pcard" style="--c:' + pk.color + '"><div class="pic">' + packIcon(pk.id, pk.color, 5) + '</div>' +
       '<div class="ptxt"><div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
       '<div class="muted">' + n + ' soru' + (pk.gunluk === false ? ' · her oyunda rastgele 7' : ' · ' + pk.sections.length + ' bölüm') + '</div>' + rekor(pk.id) + '<p>' + esc(pk.line) + '</p>' +
@@ -47,7 +47,7 @@ var STYLE_PACKS = '<style>' +
 '.pcard{display:flex;gap:14px;background:var(--panel);border:4px solid var(--c);box-shadow:6px 6px 0 #000;padding:16px;min-width:0}' +
 '.pcard .pic{flex:none;padding-top:4px}.pcard .ptxt{min-width:0}.pcard h3{font-size:15px;margin:8px 0}.pcard p{margin:6px 0 14px;color:var(--ink)}' +
 '.pcard.soon{border-style:dashed;opacity:.75}' +
-'.pcard.cag{flex-direction:column;gap:0;padding:0}.cban{display:block;width:100%;height:auto;image-rendering:pixelated;border-bottom:4px solid var(--c)}.pcard.cag .ptxt{padding:12px 16px 16px}' +
+'.pcard.cag{flex-direction:column;gap:0;padding:0}.cban{display:block;width:100%;height:auto;image-rendering:pixelated;background:#0c2230;border-bottom:4px solid var(--c)}.pcard.cag .ptxt{padding:12px 16px 16px}' +
 '.rekor{font-family:var(--f-pix);font-size:11px;margin:8px 0 0;text-shadow:1px 1px 0 #000}' +
 '.cags{font-family:var(--f-pix);font-size:8px;line-height:2;color:var(--dim);margin:2px 0 12px}.cags b{color:var(--c);font-weight:400}' +
 '</style>';
@@ -58,12 +58,13 @@ function rekor(id){
   if(m < 0) return '';
   return '<div class="rekor" style="color:' + (m >= 400 ? '#ff4a3a' : m >= 250 ? '#ff9a3c' : m >= 100 ? '#ffd23f' : '#8a97b5') + '">REKOR: ' + m + (Mutfak.has(id) ? ' PUAN' : ' m') + '</div>';
 }
-/* çağ yolculuğu olan tema paketinin kartı: üstte çağların manzarası, altında çağ adları */
+/* kendi ekranı olan tema paketinin kartı: üstte tilkinin temaya uygun portreleri (çağ yolculuğunda her çağın şapkasıyla, mutfakta aşçı şapkasıyla), çağ yolculuğunda altında çağ adları */
 function cagCard(pk, n){
-  return '<article class="pcard cag" style="--c:' + pk.color + '"><img class="cban" alt="" src="' + Cag.banner(pk.id) + '"><div class="ptxt">' +
+  var es = Cag.ERAS[pk.id];
+  return '<article class="pcard cag" style="--c:' + pk.color + '"><img class="cban" alt="" src="' + Cag.portre(es ? es.map(function(e){ return e.sapka; }) : ['asci'], pk.color) + '"><div class="ptxt">' +
     '<div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
     '<div class="muted">' + n + ' soru · her oyunda rastgele 7</div>' + rekor(pk.id) + '<p>' + esc(pk.line) + '</p>' +
-    '<div class="cags">' + Cag.ERAS[pk.id].map(function(e){ return '<b>' + esc(e.ad) + '</b>'; }).join(' &gt; ') + '</div>' +
+    (es ? '<div class="cags">' + es.map(function(e){ return '<b>' + esc(e.ad) + '</b>'; }).join(' &gt; ') + '</div>' : '') +
     '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
 }
 
