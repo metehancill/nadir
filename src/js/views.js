@@ -37,7 +37,7 @@ function packCards(){
       '<div class="muted">' + n + ' soru' + (pk.gunluk === false ? ' · her oyunda rastgele 7' : ' · ' + pk.sections.length + ' bölüm') + '</div>' + rekor(pk.id) + '<p>' + esc(pk.line) + '</p>' +
       '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
   });
-  [['Yemek ve Mutfak','LEZZET DURAĞI','tencere kaynıyor, sorular geliyor'],['Şehirler ve Coğrafya','81 İL','pasaportsuz bir tur']].forEach(function(c){
+  [['Şehirler ve Coğrafya','81 İL','pasaportsuz bir tur']].forEach(function(c){
     h += '<article class="pcard soon" style="--c:#6b7a99"><div class="pic">' + packIcon('kilit', '#9cc7a8', 5) + '</div><div class="ptxt"><div class="tag" style="color:#8fa9d1">' + c[1] + '</div><h3>' + c[0].toLocaleUpperCase('tr-TR') + '</h3><div class="muted">yakında</div><p>' + c[2] + '</p></div></article>';
   });
   return h + '</div>';
@@ -56,7 +56,7 @@ var STYLE_PACKS = '<style>' +
 function rekor(id){
   var m = -1; Object.keys(S.best || {}).forEach(function(k){ if(k === id || k.indexOf(id + ':') === 0) m = Math.max(m, S.best[k].depth || 0); });
   if(m < 0) return '';
-  return '<div class="rekor" style="color:' + (m >= 400 ? '#ff4a3a' : m >= 250 ? '#ff9a3c' : m >= 100 ? '#ffd23f' : '#8a97b5') + '">REKOR: ' + m + ' m</div>';
+  return '<div class="rekor" style="color:' + (m >= 400 ? '#ff4a3a' : m >= 250 ? '#ff9a3c' : m >= 100 ? '#ffd23f' : '#8a97b5') + '">REKOR: ' + m + (Mutfak.has(id) ? ' PUAN' : ' m') + '</div>';
 }
 /* çağ yolculuğu olan tema paketinin kartı: üstte çağların manzarası, altında çağ adları */
 function cagCard(pk, n){

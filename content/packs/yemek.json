@@ -1,0 +1,52 @@
+{
+  "id": "yemek", "name": "YEMEK", "tag": "LEZZET DURAĞI", "line": "tencere kaynıyor: bilinen malzeme sıradan, nadir malzeme puan getirir", "cta": "KAZANI KARIŞTIR", "color": "#ff8a4a", "gunluk": false,
+  "sections": [
+    { "title": "Mutfak", "prompts": [
+      { "kimlik": "yemek-baharat", "q": "Bir baharat yaz.", "a": [
+        "1:Karabiber|kara biber", "1:Pul Biber|pulbiber|kırmızı pul biber", "1:Kimyon", "1:Nane|kuru nane",
+        "2:Kekik", "2:Tarçın", "2:Zerdeçal|zerdecal", "2:Sumak", "2:İsot|urfa biberi", "2:Yenibahar|yeni bahar", "2:Karanfil", "2:Zencefil",
+        "3:Çörek Otu|çörekotu", "3:Kişniş", "3:Muskat|muskat cevizi", "3:Safran", "3:Kakule", "3:Rezene", "3:Anason",
+        "4:Mahlep", "4:Çemen|çemen otu", "4:Yıldız Anason|yıldızanason" ] },
+      { "kimlik": "yemek-corba", "q": "Bir çorba çeşidi yaz.", "a": [
+        "1:Mercimek Çorbası|mercimek", "1:Ezogelin|ezogelin çorbası", "1:Tarhana|tarhana çorbası",
+        "2:Yayla Çorbası|yayla", "2:Domates Çorbası|domates", "2:Tavuk Suyu Çorbası|tavuk suyu|tavuk çorbası", "2:İşkembe Çorbası|işkembe", "2:Kelle Paça|kelle paça çorbası|paça çorbası",
+        "2:Düğün Çorbası|düğün", "2:Mantar Çorbası|mantar", "2:Şehriye Çorbası|şehriye",
+        "3:Toyga Çorbası|toyga", "3:Analı Kızlı|analı kızlı çorbası", "3:Beyran|beyran çorbası", "3:Arabaşı|arabaşı çorbası", "3:Lebeniye|lebeniye çorbası",
+        "4:Tutmaç Çorbası|tutmaç", "4:Ovmaç Çorbası|ovmaç" ] },
+      { "kimlik": "yemek-tatli", "q": "Bir Türk tatlısı yaz.", "a": [
+        "1:Baklava", "1:Künefe", "1:Sütlaç|fırın sütlaç",
+        "2:Kazandibi", "2:Revani", "2:Tulumba|tulumba tatlısı", "2:Lokma|lokma tatlısı", "2:Kemalpaşa|kemalpaşa tatlısı", "2:Aşure", "2:Tavuk Göğsü", "2:Şekerpare",
+        "2:Kadayıf|tel kadayıf", "2:Muhallebi", "2:Güllaç", "2:Ayva Tatlısı", "2:Kabak Tatlısı",
+        "3:Keşkül", "3:Supangle", "3:Höşmerim", "3:Kalburabastı|kalbur basma", "3:Zerde", "3:Cezerye", "3:Katmer",
+        "4:Paluze", "4:Hayrabolu Tatlısı|hayrabolu" ] },
+      { "kimlik": "yemek-sebze", "q": "Bir sebze yaz.", "a": [
+        "1:Domates", "1:Patates", "1:Soğan|kuru soğan", "1:Biber",
+        "2:Patlıcan", "2:Kabak", "2:Havuç", "2:Ispanak", "2:Lahana", "2:Karnabahar", "2:Brokoli", "2:Pırasa", "2:Bezelye", "2:Fasulye|taze fasulye", "2:Salatalık|hıyar", "2:Marul", "2:Sarımsak",
+        "3:Kereviz", "3:Enginar", "3:Bamya", "3:Pancar|kırmızı pancar", "3:Turp", "3:Şalgam", "3:Pazı", "3:Semizotu|semiz otu", "3:Kuşkonmaz",
+        "4:Yer Elması|yerelması|topinambur", "4:Hindiba", "4:Şevketi Bostan|şevketibostan" ] },
+      { "kimlik": "yemek-peynir", "q": "Bir peynir çeşidi yaz.", "a": [
+        "1:Beyaz Peynir|beyaz", "1:Kaşar|kaşar peyniri",
+        "2:Tulum|tulum peyniri", "2:Lor|lor peyniri", "2:Çökelek", "2:Örgü Peyniri|örgü", "2:Dil Peyniri|dil", "2:Hellim", "2:Ezine Peyniri|ezine", "2:Mozzarella|mozarella",
+        "2:Parmesan|parmigiano", "2:Cheddar|çedar", "2:Rokfor|roquefort", "2:Gravyer|gruyere", "2:Çeçil|çeçil peyniri",
+        "3:Mihaliç|mihaliç peyniri|kelle peyniri", "3:Otlu Peynir|otlu", "3:Brie|bri", "3:Camembert|kamamber", "3:Gouda", "3:Feta", "3:Mascarpone|maskarpone", "3:Gorgonzola",
+        "4:Divle Obruk Tulumu|divle tulumu|divle", "4:Kolot|kolot peyniri" ] },
+      { "kimlik": "yemek-makarna", "q": "Bir makarna çeşidi yaz.", "a": [
+        "1:Spagetti|spaghetti", "1:Penne|kalem makarna",
+        "2:Fettuccine|fettucine|fetuçini", "2:Lazanya|lasagna|lasagne", "2:Farfalle|fiyonk makarna|kelebek makarna", "2:Fusilli|burgu makarna", "2:Tagliatelle", "2:Ravioli|raviyoli",
+        "2:Linguine|linguini", "2:Tortellini|tortelini", "2:Rigatoni", "2:Erişte", "2:Arpa Şehriye|orzo",
+        "3:Cannelloni|kaneloni", "3:Conchiglie|deniz kabuğu makarna", "3:Pappardelle", "3:Orecchiette", "3:Bucatini", "3:Tel Şehriye|vermicelli",
+        "4:Cavatappi", "4:Strozzapreti", "4:Paccheri", "4:Ditalini", "4:Radiatori" ] },
+      { "kimlik": "yemek-meyve", "q": "Bir meyve yaz.", "a": [
+        "1:Elma", "1:Muz", "1:Portakal", "1:Çilek", "1:Karpuz",
+        "2:Armut", "2:Kiraz", "2:Üzüm", "2:Şeftali", "2:Kayısı", "2:Erik", "2:İncir", "2:Nar", "2:Mandalina", "2:Kavun", "2:Ayva", "2:Vişne", "2:Ananas", "2:Kivi", "2:Limon", "2:Greyfurt", "2:Dut", "2:Böğürtlen", "2:Ahududu|frambuaz",
+        "3:Mango", "3:Avokado", "3:Hurma", "3:Trabzon Hurması|cennet hurması", "3:Muşmula", "3:Yaban Mersini|maviyemiş", "3:Kızılcık", "3:Papaya", "3:Liçi", "3:Yenidünya|malta eriği", "3:Hindistan Cevizi",
+        "4:Ejder Meyvesi|pitaya", "4:Yıldız Meyvesi|karambola", "4:Alıç", "4:İğde", "4:Hünnap", "4:Rambutan", "4:Mangostan" ] },
+      { "kimlik": "yemek-kebap", "q": "Bir kebap çeşidi yaz.", "a": [
+        "1:Adana Kebap|adana kebabı|adana", "1:İskender|iskender kebap|iskender kebabı|bursa kebabı", "1:Döner|döner kebap",
+        "2:Urfa Kebap|urfa kebabı|urfa", "2:Beyti|beyti kebap", "2:Şiş Kebap|şiş kebabı|şiş", "2:Çöp Şiş", "2:Tavuk Şiş", "2:Testi Kebabı|testi kebap|testi", "2:Patlıcan Kebabı|patlıcan kebap",
+        "2:Ali Nazik|alinazik", "2:Cağ Kebabı|cağ kebap|cağ", "2:Tandır|tandır kebabı",
+        "3:Tokat Kebabı|tokat kebap", "3:Orman Kebabı", "3:Talaş Kebabı", "3:Çökertme Kebabı|çökertme", "3:Tas Kebabı", "3:Simit Kebabı", "3:Kuyu Kebabı",
+        "4:Kağıt Kebabı" ] }
+    ]}
+  ]
+}

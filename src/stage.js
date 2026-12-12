@@ -244,6 +244,8 @@ var Stage = (function(){
   var W = 0, H = 0, SC = 2, vw = -1, vh = -1, on = false, home = false, auto = false, raf = 0, last = 0, T = 0, scn = null, PY = 0, mb = -1;
   /* çağ yolculuğu (tema paketi): tema = paket id, scE = çağ manzaraları (sırayla), hat = tilkinin şapkası, hi = şapkanın çağı */
   var tema = null, scE = null, hat = null, hi = -1;
+  /* mutfak (YEMEK teması, Mutfak): tilki yürümez, tencereyi karıştırır; arka plan gece ormanında sabit */
+  var mut = false;
   /* seviyeye göre tilkinin yolu (ekran genişliği katı; en az bir ekran: eski kart çıkar, yenisi girer), süresi (sn) ve yürüyüşü.
      Süre kısaldıkça ve yol uzadıkça hız artar: pas/süre doldu < yaygın < tanıdık < nadir < çok nadir < editörün seçimi */
   var GAIT = ['walk', 'run', 'sprint'];
@@ -258,7 +260,7 @@ var Stage = (function(){
     SC = Math.max(2, Math.round(w / 640)) + (S.opt.low ? 1 : 0);   // düşük güç: daha az piksel
     W = Math.ceil(w / SC) + 2; H = Math.ceil(vh / SC) + 2;
     cv.width = W; cv.height = H; cv.style.width = (W * SC) + 'px'; cv.style.height = (H * SC) + 'px';
-    scn = Scene.build(Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H); eras();
+    scn = Scene.build(Math.max(Math.ceil(W * 1.12), Math.round(H * 1.78)), H); eras(); if(mut) kitSize();
     PY = Math.round(Math.max(h * .5, h - 290) / SC); layout();
   }
   function layout(){
@@ -274,7 +276,8 @@ var Stage = (function(){
     /* tuval tam mantıksal pikselde çizilir, artan kesir (cf) tuvali CSS'te kaydırır: yavaş kayışta 2-3 px'lik sıçrama olmaz */
     var cf = s.cam - Math.floor(s.cam);
     cv.style.transform = cf ? 'translateX(' + (-cf * SC).toFixed(2) + 'px)' : '';
-    Scene.draw(cx, W, H, { sc: scE || scn, p: scE ? s.e : altP(s.alt), era: !!scE, cam: s.cam - cf, cf: cf, cs: s.climb || s.walk || Math.abs(s.camv) > .5, py: Math.round(s.py), t: T, speed: Math.abs(s.camv), blur: bl, sparks: s.sparks, low: S.opt.low });
+    Scene.draw(cx, W, H, { sc: scE || scn, p: scE ? s.e : mut ? 0 : altP(s.alt), era: !!scE, cam: s.cam - cf, cf: cf, cs: s.climb || s.walk || Math.abs(s.camv) > .5, py: Math.round(s.py), t: T, speed: Math.abs(s.camv), blur: bl, sparks: s.sparks, low: S.opt.low });
+    if(mut) Mutfak.draw(T);
     place();
   }
   /* tilki ve soru kartları: dünya konumu (mantıksal px) - kamera = ekranın ortasından uzaklık. Kartlar hızla orantılı, yatay bulanıklaşır */
@@ -341,8 +344,10 @@ var Stage = (function(){
   }
   /* tema paketi oyunu: id (Cag.ERAS'ta varsa) çağ yolculuğunu açar, yoksa orman */
   function setTema(id){
-    id = Cag.ERAS[id] ? id : null; if(id === tema) return;
-    tema = id; s.e = s.e1 = 0; s.eg = false; eras(); hatOn(); if(on) draw();
+    var m = Mutfak.has(id); id = Cag.ERAS[id] ? id : null;
+    if(m !== mut){ mut = m; kitchen(); }
+    if(id === tema) return;
+    tema = id; s.e = s.e1 = 0; s.eg = false; eras(); hatOn(); if(mut) kitSize(); if(on) draw();   // hatOn --hat'ı siler: mutfakta yeniden kur
   }
   /* m metredeki çağa geç; dur verilirse o sürede (tilkiyle birlikte; birkaç sınır geçilirse aradakiler de görünür) */
   function setEra(m, dur){
@@ -350,7 +355,19 @@ var Stage = (function(){
     if(!dur){ if(!(s.eg && s.e1 === q)){ s.e = s.e1 = q; s.eg = false; } kick(); return; }
     s.e0 = s.e; s.e1 = q; s.et0 = T; s.edur = dur; s.eg = true; kick();
   }
-  function zone(){ return tema ? era(Math.round(s.e)).ad : null; }
+  function zone(){ return tema ? era(Math.round(s.e)).ad : mut ? 'MUTFAK' : null; }
+  /* mutfağı aç/kapat: tencere tuvali #fox içine girer, sprite gizlenir (body.mutfak); soru kartı tencerenin üstünde kalsın diye --hat */
+  function kitchen(){
+    document.body.classList.toggle('mutfak', mut); Mutfak.clear();
+    if(mut){ foxEl.appendChild(Mutfak.cv); kitSize(); kick(); } else { Mutfak.cv.remove(); document.documentElement.style.removeProperty('--hat'); }
+  }
+  function kitSize(){
+    var P = SC + (window.innerWidth > 520 ? 1 : 0), c = Mutfak.cv.style;   // geniş ekranda bir boy büyük (tam sayı px: keskin)
+    c.width = (Mutfak.W * P) + 'px'; c.height = (Mutfak.H * P) + 'px';
+    document.documentElement.style.setProperty('--hat', 'calc(' + (Mutfak.H * P) + 'px - var(--k,2) * 48px)');
+  }
+  /* cevap açıldı: seviyesine göre malzemeler belirip tencereye girer; dönen süre (sn) */
+  function cook(tier){ kick(); return Mutfak.cook(tier, T); }
   /* cevabın seviyesine göre tilki patikada ilerler; dönen değer süre (sn). Kamera arkadan gelir */
   function travel(tier){
     var g = GO[tier] || GO[0];
@@ -360,7 +377,7 @@ var Stage = (function(){
   /* tilkinin vardığı (ya da varacağı) dünya konumu: yeni soru kartı buraya konur */
   function target(){ return s.walk ? s.f1 : s.fox; }
   /* yeni oyun: tilki ve kamera başa, eski kartlar silinir */
-  function reset(){ s.fox = s.cam = s.camv = s.f0 = s.f1 = 0; s.walk = false; track.innerHTML = ''; fox('rest'); }
+  function reset(){ s.fox = s.cam = s.camv = s.f0 = s.f1 = 0; s.walk = false; track.innerHTML = ''; fox('rest'); Mutfak.clear(); }
   /* yolu (metre) ayarla; dur verilirse o sürede ilerleyerek (arka plan karışır) */
   function setAlt(m, dur){
     auto = false;
@@ -386,5 +403,5 @@ var Stage = (function(){
   /* düşük güç ayarı değişince yeniden kur */
   function refresh(){ vw = -1; if(on){ size(); draw(); } }
   window.addEventListener('resize', function(){ if(on){ size(); draw(); } });
-  return { show: show, hide: hide, travel: travel, target: target, reset: reset, fox: fox, place: place, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh, tema: setTema, era: setEra, zone: zone };
+  return { show: show, hide: hide, travel: travel, target: target, reset: reset, fox: fox, place: place, sparkAt: sparkAt, setAlt: setAlt, refresh: refresh, tema: setTema, era: setEra, zone: zone, cook: cook, mutfak: function(){ return mut; } };
 })();
