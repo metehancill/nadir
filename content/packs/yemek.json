@@ -1,5 +1,5 @@
 {
-  "id": "yemek", "name": "YEMEK", "tag": "LEZZET DURAĞI", "line": "tencere kaynıyor: bilinen malzeme sıradan, nadir malzeme puan getirir", "cta": "KAZANI KARIŞTIR", "color": "#ff8a4a", "gunluk": false,
+  "id": "yemek", "name": "YEMEK", "tag": "LEZZET DURAĞI", "line": "Herkes soğan atar; safranı bulan şef olur.", "cta": "KAZANI KARIŞTIR", "color": "#ff8a4a", "gunluk": false,
   "sections": [
     { "title": "Mutfak", "prompts": [
       { "kimlik": "yemek-baharat", "q": "Bir baharat yaz.", "a": [
