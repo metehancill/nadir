@@ -1,4 +1,4 @@
-"""Çağ yolculuğu (tema ekranı): TEMALAR'da TARİH kartı manzara şeridiyle ve rekorla, düğmesi ara sayfa olmadan oyunu başlatır; tarih oyununda çağ YOLDAN seçilir
+"""Çağ yolculuğu (tema ekranı): FARKLI PATİKALAR'da TARİH kartı köşeden bakan kavuklu tilkiyle ve rekorla, düğmesi ara sayfa olmadan oyunu başlatır; tarih oyununda çağ YOLDAN seçilir
 (0 m Antik Mısır, 550 m Osmanlı, aralar eşit; HUD bölge adı + tilkide şapka), pas çağı değiştirmez, kart ve arka plan alt pikselle akıcı kayar; ÇIK temalara döner; ana sayfaya ve günlüğe dönünce orman ve şapkasız tilki."""
 import os, sys, pathlib, json
 from playwright.sync_api import sync_playwright
@@ -24,12 +24,15 @@ with sync_playwright() as p:
         pg.goto(URL + '#paketler'); pg.wait_for_timeout(300)
         check(tag + ': oynanmamış temada rekor yok', pg.locator('.rekor').count() == 0)
         pg.evaluate("localStorage.setItem('nadir.v1', JSON.stringify({best: {tarih: {score: 45, depth: 450}}}))"); pg.reload(); pg.wait_for_timeout(300)
-        rk = pg.locator('.pcard.cag .rekor')
+        rk = pg.locator('.pcard .rekor')
         check(tag + ': kartta REKOR, 400 m üstü kırmızı', rk.count() == 1 and rk.inner_text() == 'REKOR: 450 m' and rk.evaluate('e => getComputedStyle(e).color') == 'rgb(255, 74, 58)', rk.all_inner_texts())
         pg.evaluate("localStorage.removeItem('nadir.v1')"); pg.reload(); pg.wait_for_timeout(300)
-        card = pg.locator('.pcard.cag:has([data-pack="tarih"])')
-        check(tag + ': TARİH kartında şapkalı tilki portreleri', card.count() == 1 and card.locator('img.cban').get_attribute('src').startswith('data:image/png'))
-        check(tag + ': kartta 8 çağ, eskiden yeniye', card.locator('.cags b').all_inner_texts() == CAGLAR, card.locator('.cags b').all_inner_texts())
+        card = pg.locator('.pcard:has([data-pack="tarih"])')
+        check(tag + ': TARİH kartında sol köşede kavuklu tilki', card.count() == 1 and card.locator('.pfox:not(.sag) img.pf-kavuk').count() == 1)
+        check(tag + ': YEMEK kartında sağ köşede aşçı tilki', pg.locator('.pcard:has([data-pack="yemek"]) .pfox.sag img.pf-asci').count() == 1)
+        check(tag + ': kartlarda teknik bilgi yok', all('soru' not in t and 'bölüm' not in t for t in pg.locator('.pcard').all_inner_texts()), pg.locator('.pcard').all_inner_texts())
+        fb, cb = card.locator('.pfox').bounding_box(), card.bounding_box()
+        check(tag + ': tilki kartın üstünden bakar, ekrandan taşmaz', fb['y'] < cb['y'] and fb['x'] >= 0 and fb['x'] + fb['width'] <= pg.viewport_size['width'], (fb, cb))
         check(tag + ': yatay kaydırma yok (temalar)', pg.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         card.locator('[data-pack="tarih"]').click(); pg.wait_for_timeout(500)
         check(tag + ': ZAMANDA YÜRÜ doğrudan oyuna', pg.evaluate('location.hash') == '#oyun', pg.evaluate('location.hash'))

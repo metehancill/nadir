@@ -26,30 +26,46 @@ var STYLE_COMMON = '<style>' +
 '.crumb{font-family:var(--f-pix);font-size:10px;margin:0 0 16px}.crumb button{background:none;border:0;color:var(--acc);cursor:pointer;font:inherit;padding:0}' +
 '</style>';
 
+/* FARKLI PATİKALAR kartları tek dilde konuşur: köşesinden (sırayla sol, sağ) kartın kenarına patilerini koymuş şapkalı logo tilkisi bakar,
+   üstte kısa etiket, ad, varsa rekor, tek cümle, düğme. Teknik bilgi (soru sayısı, bölüm) yok. Tema paketinin düğmesi ara sayfa olmadan oyunu başlatır */
+var PSAPKA = { tarih: 'kavuk', yemek: 'asci' };   /* tema portresinin şapkası (Cag.HAT) */
+var PATI = ['.cbbc......cbbc.', 'cbbbbc....cbbbbc', 'bbbbbb....bbbbbb', 'bdbbdb....bdbbdb', '.cccc......cccc.'], PATIC = { b: '#f4e7cd', c: '#d9c3a3', d: '#8a6a55' };
+function pixUrl(rows, col){
+  var c = document.createElement('canvas'); c.width = rows[0].length; c.height = rows.length; var g = c.getContext('2d');
+  rows.forEach(function(r, y){ for(var x = 0; x < r.length; x++) if(col[r[x]]){ g.fillStyle = col[r[x]]; g.fillRect(x, y, 1, 1); } });
+  return c.toDataURL();
+}
+function pfox(sapka, sag){
+  return '<div class="pfox' + (sag ? ' sag' : '') + '" aria-hidden="true">' + (sapka ? '<img class="pf-hat pf-' + sapka + '" alt="" src="' + Cag.hatCanvas(sapka).toDataURL() + '">' : '') +
+    '<img class="pf-face" alt="" src="' + ICON_URL + '"><img class="pf-paws" alt="" src="' + pixUrl(PATI, PATIC) + '"></div>';
+}
 function packCards(){
-  var h = '<div class="pgrid">';
-  PACKS.forEach(function(pk, pi){
+  var h = '<div class="pgrid">', k = 0;
+  function kart(c, id, tag, ad, line, dugme, sapka){
+    return '<article class="pcard' + (id ? '' : ' soon') + '" style="--c:' + c + '">' + pfox(sapka, k++ % 2) + '<div class="tag" style="color:' + c + '">' + esc(tag) + '</div><h3>' + esc(ad) + '</h3>' +
+      (id ? rekor(id) : '') + '<p>' + esc(line) + '</p>' + dugme + '</article>';
+  }
+  PACKS.forEach(function(pk){
     if(pk.gizli) return;   /* gizli paket listede görünmez; soruları günlük/sınırsız havuzda gelir, #paket-<id> ile yine açılır */
-    var n = 0; pk.sections.forEach(function(s){ n += s.prompts.length; });
-    if(Cag.ERAS[pk.id] || Mutfak.has(pk.id)){ h += cagCard(pk, n); return; }
-    h += '<article class="pcard" style="--c:' + pk.color + '"><div class="pic">' + packIcon(pk.id, pk.color, 5) + '</div>' +
-      '<div class="ptxt"><div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
-      '<div class="muted">' + n + ' soru' + (pk.gunluk === false ? ' · her oyunda rastgele 7' : ' · ' + pk.sections.length + ' bölüm') + '</div>' + rekor(pk.id) + '<p>' + esc(pk.line) + '</p>' +
-      '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
+    h += kart(pk.color, pk.id, pk.tag, pk.name, pk.line, '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button>', PSAPKA[pk.id]);
   });
-  [['Şehirler ve Coğrafya','81 İL','pasaportsuz bir tur']].forEach(function(c){
-    h += '<article class="pcard soon" style="--c:#6b7a99"><div class="pic">' + packIcon('kilit', '#9cc7a8', 5) + '</div><div class="ptxt"><div class="tag" style="color:#8fa9d1">' + c[1] + '</div><h3>' + c[0].toLocaleUpperCase('tr-TR') + '</h3><div class="muted">yakında</div><p>' + c[2] + '</p></div></article>';
+  [['Şehirler ve Coğrafya', '81 İL', '81 ilde pasaportsuz bir tur.']].forEach(function(c){
+    h += kart('#6b7a99', '', c[1], c[0].toLocaleUpperCase('tr-TR'), c[2], '<button class="pbtn" disabled>YAKINDA</button>', '');
   });
   return h + '</div>';
 }
 var STYLE_PACKS = '<style>' +
-'.pgrid{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:720px){.pgrid{grid-template-columns:1fr 1fr}}' +
-'.pcard{display:flex;gap:14px;background:var(--panel);border:4px solid var(--c);box-shadow:6px 6px 0 #000;padding:16px;min-width:0}' +
-'.pcard .pic{flex:none;padding-top:4px}.pcard .ptxt{min-width:0}.pcard h3{font-size:15px;margin:8px 0}.pcard p{margin:6px 0 14px;color:var(--ink)}' +
-'.pcard.soon{border-style:dashed;opacity:.75}' +
-'.pcard.cag{flex-direction:column;gap:0;padding:0}.cban{display:block;width:100%;height:auto;image-rendering:pixelated;background:#0c2230;border-bottom:4px solid var(--c)}.pcard.cag .ptxt{padding:12px 16px 16px}' +
+'.pgrid{display:grid;grid-template-columns:1fr;gap:120px 18px;padding-top:108px}@media(min-width:720px){.pgrid{grid-template-columns:1fr 1fr}}' +
+'.pcard{position:relative;background:var(--panel);border:4px solid var(--c);box-shadow:6px 6px 0 #000;padding:30px 16px 16px;min-width:0}' +
+'.pcard h3{font-size:15px;margin:8px 0}.pcard p{margin:8px 0 16px;color:var(--ink)}' +
+'.pcard.soon{border-style:dashed}.pcard.soon .pfox{filter:grayscale(1) brightness(.75)}.pcard.soon .pbtn{background:var(--panel2);color:var(--dim);border-color:var(--line)}' +
+/* portre: yüz kartın üstünde, patiler kenarın üstünde; şapka yüzün tepesinde */
+'.pfox{position:absolute;bottom:calc(100% - 8px);left:18px;width:100px;pointer-events:none;line-height:0}.pfox.sag{left:auto;right:18px}' +
+'.pfox img{image-rendering:pixelated;display:block}.pf-face{width:100%;height:auto}' +
+'.pf-paws{position:absolute;left:12%;bottom:-10px;width:76%;height:auto}' +
+'.pf-hat{position:absolute;left:50%;transform:translateX(-50%);width:64%;height:auto;bottom:72%}.pf-asci{width:50%;bottom:70%}' +
+'@media(max-width:520px){.pgrid{gap:100px 18px;padding-top:90px}.pfox{width:80px}}' +
 '.rekor{font-family:var(--f-pix);font-size:11px;margin:8px 0 0;text-shadow:1px 1px 0 #000}' +
-'.cags{font-family:var(--f-pix);font-size:8px;line-height:2;color:var(--dim);margin:2px 0 12px}.cags b{color:var(--c);font-weight:400}' +
 '</style>';
 
 /* tema kartında rekor: o pakette gidilen en uzun yol (puan metreyle orantılı: en iyi skorun yolu); uzadıkça gri > sarı > turuncu > kırmızı */
@@ -58,16 +74,6 @@ function rekor(id){
   if(m < 0) return '';
   return '<div class="rekor" style="color:' + (m >= 400 ? '#ff4a3a' : m >= 250 ? '#ff9a3c' : m >= 100 ? '#ffd23f' : '#8a97b5') + '">REKOR: ' + m + (Mutfak.has(id) ? ' PUAN' : ' m') + '</div>';
 }
-/* kendi ekranı olan tema paketinin kartı: üstte tilkinin temaya uygun portreleri (çağ yolculuğunda her çağın şapkasıyla, mutfakta aşçı şapkasıyla), çağ yolculuğunda altında çağ adları */
-function cagCard(pk, n){
-  var es = Cag.ERAS[pk.id];
-  return '<article class="pcard cag" style="--c:' + pk.color + '"><img class="cban" alt="" src="' + Cag.portre(es ? es.map(function(e){ return e.sapka; }) : ['asci'], pk.color) + '"><div class="ptxt">' +
-    '<div class="tag" style="color:' + pk.color + '">' + esc(pk.tag) + '</div><h3>' + esc(pk.name) + '</h3>' +
-    '<div class="muted">' + n + ' soru · her oyunda rastgele 7</div>' + rekor(pk.id) + '<p>' + esc(pk.line) + '</p>' +
-    (es ? '<div class="cags">' + es.map(function(e){ return '<b>' + esc(e.ad) + '</b>'; }).join(' &gt; ') + '</div>' : '') +
-    '<button class="pbtn" data-pack="' + esc(pk.id) + '" style="background:' + pk.color + '">' + esc(pk.cta) + ' &gt;</button></div></article>';
-}
-
 /* tema paketi: tüm paketten rastgele 7 soru */
 function startTema(pk, back){
   var pi = PACKS.indexOf(pk), havuz = PROMPTS.filter(function(p){ return p.pack === pi; });
@@ -77,7 +83,8 @@ function startTema(pk, back){
 function bindPacks(){
   app.querySelectorAll('[data-pack]').forEach(function(b){ b.addEventListener('click', function(){
     sfxClick(); var id = b.getAttribute('data-pack');
-    if(Cag.ERAS[id]){ PACKS.forEach(function(pk){ if(pk.id === id) startTema(pk, 'paketler'); }); return; }   /* çağ yolculuğu: ara sayfa yok, doğrudan oyun */
+    var pk = PACKS.filter(function(x){ return x.id === id; })[0];
+    if(pk && pk.gunluk === false){ startTema(pk, 'paketler'); return; }   /* tema paketi: ara sayfa yok, doğrudan oyun */
     location.hash = 'paket-' + id;
   }); });
 }
@@ -102,7 +109,7 @@ VIEWS.ana = function(){
   '.hno{font-family:var(--f-pix);font-size:9px;color:#cfe8d6;text-shadow:2px 2px 0 #000;letter-spacing:1px}.hno em{font-style:normal;color:#6fe39a}' +
   '.hlinks{display:flex;gap:8px;flex-wrap:wrap}' +
   '.hlk{font-family:var(--f-pix);font-size:9px;color:#cfe8d6;background:rgba(6,17,13,.8);border:2px solid #2e5a52;padding:12px;min-height:44px;cursor:pointer}.hlk:hover{background:var(--panel2)}' +
-  '.hhow{font-family:var(--f-pix);font-size:9px;color:#cfe8d6;background:none;border:0;text-shadow:2px 2px 0 #000;padding:14px;cursor:pointer}' +
+  '.hhow{font-family:var(--f-pix);font-size:10px;color:#eaf6ee;background:none;border:0;text-shadow:2px 2px 0 #000,0 0 10px rgba(0,0,0,.9);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;padding:14px;cursor:pointer}.hhow:hover{color:var(--acc)}' +
   '.hfold{position:relative;z-index:4;background:#06110d;border-top:4px solid #2e5a52;padding:30px 12px 36px}' +
   '.hfold h2{font-size:14px;color:var(--acc);letter-spacing:2px;margin:0 0 18px}' +
   '.hgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px;margin:0 auto 30px}.hgrid:last-child{margin-bottom:0}' +
@@ -124,7 +131,7 @@ VIEWS.ana = function(){
   h += '<div class="hunder"><div class="hno">YOLCULUK #' + dayNo(ds) + (done ? ' · <em>TAMAMLANDI</em>' : '') + '</div><div class="hlinks">' +
     '<button class="hlk" data-go="arsiv">ARŞİV</button><button class="hlk" data-go="paketler">FARKLI PATİKALAR</button>' +
     (done ? '' : '<button class="hlk" id="dUnl">SINIRSIZ PATİKA</button>') + '</div></div></div>' +
-    '<button class="hhow" id="hhow">NASIL OYNANIR? v</button></div>' +
+    '<button class="hhow" id="hhow">NASIL OYNANIR?</button></div>' +
     '<div class="hfold" id="nasil"><h2>NASIL OYNANIR</h2><div class="hgrid">' +
     '<div class="hstep"><b>1</b>Her gün yeni bir yolculuk: 7 soru. Her soruya ' + QSEC + ' saniye.</div>' +
     '<div class="hstep"><b>2</b>Doğru ama az bilinen bir cevap yaz.</div>' +

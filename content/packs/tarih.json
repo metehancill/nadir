@@ -1,5 +1,5 @@
 {
-  "id": "tarih", "name": "TARİH", "tag": "ÇAĞLAR BOYU", "line": "firavundan sultana: bilinen iz sıradan, nadir iz puan getirir", "cta": "ZAMANDA YÜRÜ", "color": "#e0b25c", "gunluk": false,
+  "id": "tarih", "name": "TARİH", "tag": "ÇAĞLAR BOYU", "line": "Piramitten saraya uzanan bu yolda ders kitabının dipnotları altın değerinde.", "cta": "ZAMANDA YÜRÜ", "color": "#e0b25c", "gunluk": false,
   "sections": [
     { "title": "Osmanlı ve Türkler", "prompts": [
       { "kimlik": "tarih-osmanli-padisahi", "q": "Bir Osmanlı padişahı yaz.", "a": [

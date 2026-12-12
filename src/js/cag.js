@@ -479,15 +479,6 @@ var Cag = (function(){
     g.imageSmoothingEnabled = false;
     g.drawImage(hatCanvas(sapka), Math.round(x + (h.x - HX) * s - w / 2), Math.round(y + (h.y - 1 - HY) * s - h.base * P), w, h.rows.length * P);
   }
-  /* TEMALAR kartı için portre şeridi: şapkalı tilki başları yan yana, arkalarında temanın renginde daire (data URL). En az 4 hücre: tek portre ortada */
-  function portre(sapkalar, renk){
-    var s = 2, CW = 30, top = 15, CH = top + HEAD.length + 2, n = Math.max(4, sapkalar.length), c = mk(CW * n * s, CH * s), g = c.getContext('2d'), x0 = (n - sapkalar.length) * CW * s / 2;
-    sapkalar.forEach(function(k, i){ var X = x0 + i * CW * s;
-      g.globalAlpha = .22; disc(g, X + CW * s / 2, (top + 12) * s, 12 * s, renk); g.globalAlpha = 1;
-      head(g, X + 5 * s, top * s, s, k); });
-    return c.toDataURL();
-  }
-
   var ERAS = {
     tarih: [
       { ad: 'ANTİK MISIR', ciz: misir, sapka: 'nemes' },
@@ -515,5 +506,5 @@ var Cag = (function(){
     h.rows.forEach(function(row, y){ for(var x = 0; x < row.length; x++){ var col = h.col[row[x]]; if(col){ g.fillStyle = col; g.fillRect(x, y, 1, 1); } } });
     return c;
   }
-  return { ERAS: ERAS, HAT: HAT, HP: HP, at: at, build: build, hatCanvas: hatCanvas, head: head, portre: portre };
+  return { ERAS: ERAS, HAT: HAT, HP: HP, at: at, build: build, hatCanvas: hatCanvas, head: head };
 })();
